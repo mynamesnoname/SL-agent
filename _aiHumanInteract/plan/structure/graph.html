@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Plan tree — Plan graph</title>
+<style>
+  :root { color-scheme: light; }
+  html, body { margin: 0; height: 100%; background: #F6F6F4;
+    font-family: "WenQuanYi Micro Hei", "Noto Sans CJK SC", "Segoe UI", sans-serif; }
+  #canvas { width: 100%; height: 100%; display: block; cursor: grab;
+    user-select: none; -webkit-user-select: none; touch-action: none;
+    visibility: hidden; }
+  #canvas text { user-select: none; -webkit-user-select: none; }
+  #canvas.dragging { cursor: grabbing; }
+  .id { font-size: 11px; font-weight: 500; letter-spacing: .02em; }
+  .title { font-size: 13px; font-weight: 600; }
+  .tag { font-size: 10px; font-weight: 600; letter-spacing: .08em; opacity: .8; }
+  .node:hover .card { filter: brightness(.97); }
+  #hud { position: fixed; left: 16px; top: 16px; background: rgba(255,255,255,.94);
+    border: 1px solid #dee2e6; border-radius: 10px; padding: 12px 14px;
+    font-size: 12px; line-height: 1.6; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  #hud b { font-size: 13px; }
+  #hud .swatch { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+  #filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 7px 0 2px; max-width: 340px; }
+  .filter { display: inline-flex; align-items: center; gap: 5px; border: 1px solid #dee2e6;
+    background: #fff; border-radius: 999px; padding: 2px 8px; font: inherit; font-size: 11px;
+    color: #495057; cursor: pointer; }
+  .filter b { font-weight: 600; color: #212529; }
+  .filter.active { border-color: #7C5CBF; background: #F1ECFB; }
+  #search-open { border: 1px solid #ced4da; background: #fff;
+    border-radius: 6px; padding: 3px 8px; font: inherit; font-size: 11px;
+    color: #495057; cursor: pointer; }
+  #search-open kbd { font: inherit; font-size: 10px; color: #868e96; }
+  #search-chip { display: flex; align-items: center; gap: 6px;
+    padding: 3px 8px; border-radius: 6px; background: #E8F0FB; color: #31577D;
+    font-size: 11px; }
+  #search-chip[hidden] { display: none; }
+  #search-clear { border: 0; background: none; color: #31577D; cursor: pointer;
+    font-size: 14px; line-height: 1; padding: 0 2px; }
+  #search-surface { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+    width: min(760px, calc(100vw - 48px)); z-index: 40; border-radius: 16px;
+    background: rgba(255,255,255,.82); backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px); box-shadow: 0 18px 50px rgba(0,0,0,.18);
+    border: 1px solid rgba(255,255,255,.75); padding: 8px; box-sizing: border-box; }
+  #search-surface[hidden] { display: none; }
+  #search-results { max-height: min(44vh, 420px); overflow-y: auto; padding: 2px; }
+  .search-result { display: flex; gap: 8px; align-items: baseline; padding: 7px 10px;
+    border-radius: 8px; cursor: pointer; font-size: 12px; }
+  .search-result:hover, .search-result.active { background: rgba(80,120,184,.12); }
+  .search-result .rid { font-weight: 600; color: #495057; }
+  .search-result .rtitle { color: #27313B; overflow: hidden; text-overflow: ellipsis;
+    white-space: nowrap; }
+  .search-result .rstatus { margin-left: auto; color: #868e96; font-size: 10px;
+    white-space: nowrap; }
+  .search-empty { padding: 12px 10px; color: #868e96; font-size: 11px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .dot-done { background: #A7CEB4; }
+  .dot-ready { background: #9CCFC7; }
+  .dot-in_progress { background: #E7BA91; }
+  .dot-proposed { background: #B3C9E2; }
+  .dot-blocked { background: #E0ACAC; }
+  .dot-superseded { background: #C9CDD2; }
+  #search-box { display: flex; gap: 10px; align-items: center; margin-top: 6px; }
+  #search { flex: 1; box-sizing: border-box; padding: 7px 10px; border-radius: 8px;
+    border: 1px solid #fff; background: #fff; font: inherit; font-size: 12px;
+    color: #27313B; box-shadow: 0 0 0 2px rgba(255,255,255,.9),
+    0 0 18px rgba(80,120,184,.35); }
+  #search:focus { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 22px rgba(80,120,184,.55); }
+  #search-help { color: #868e96; font-size: 10px; white-space: nowrap; }
+  #search-pin { flex: none; border: 1px solid #ced4da; background: #fff;
+    border-radius: 6px; padding: 3px 6px; font-size: 13px; line-height: 1;
+    cursor: pointer; color: #495057; }
+  #search-pin.active { border-color: #5078B8; background: #E8F0FB; }
+  #search-pin:focus-visible { outline: 2px solid #5078B8; outline-offset: 1px; }
+  #panel { position: fixed; top: 0; right: 0; width: 380px; height: 100%;
+    background: #fff; border-left: 1px solid #dee2e6; box-shadow: -4px 0 16px rgba(0,0,0,.08);
+    display: flex; flex-direction: column; box-sizing: border-box;
+    font-size: 12px; line-height: 1.65; }
+  #panel[hidden] { display: none; }
+  #panel-head { flex: none; position: relative; padding: 16px 18px 10px;
+    border-bottom: 1px solid #e9ecef; }
+  #panel-head.status-done { background: #EDF7F0; border-bottom-color: #A7CEB4; }
+  #panel-head.status-in_progress { background: #FFF4E8; border-bottom-color: #E7BA91; }
+  #panel-head.status-proposed { background: #EFF5FC; border-bottom-color: #B3C9E2; }
+  #panel-head.status-blocked { background: #FCEEEE; border-bottom-color: #E0ACAC; }
+  #panel-head.status-superseded { background: #F1F2F4; border-bottom-color: #C9CDD2; }
+  #panel-head.status-done h3 { color: #234B36; }
+  #panel-head.status-in_progress h3 { color: #80512A; }
+  #panel-head.status-proposed h3 { color: #31577D; }
+  #panel-head.status-blocked h3 { color: #873F3F; }
+  #panel-head.status-superseded h3 { color: #777D85; }
+  #panel-resizer { position: absolute; left: -7px; top: 0; bottom: 0; width: 14px;
+    cursor: col-resize; z-index: 2; }
+  #panel-resizer::after { content: ""; position: absolute; left: 6px; top: 50%;
+    width: 2px; height: 56px; margin-top: -28px; border-radius: 1px; background: #CED4DA; }
+  #panel-resizer:hover { background: rgba(80,120,184,.08); }
+  #panel-resizer:hover::after, #panel-resizer.dragging::after { background: #5078B8; }
+  body.resizing { user-select: none; cursor: col-resize; }
+  #shade { opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+  #shade.on { opacity: .45; pointer-events: auto; }
+  #panel-body { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 18px 20px; }
+  #panel h3 { margin: 0 26px 4px 0; font-size: 14px; line-height: 1.4; }
+  #panel .meta { color: #868e96; margin-bottom: 6px; }
+  #panel h4 { margin: 16px 0 4px; font-size: 10px; text-transform: uppercase;
+    letter-spacing: .08em; color: #868e96; }
+  #panel ul { margin: 0; padding-left: 16px; }
+  #panel li { margin: 2px 0; }
+  #panel code { background: #f1f3f5; padding: 1px 4px; border-radius: 3px;
+    font-size: 11px; word-break: break-all; }
+  #panel .kind { color: #495057; margin-top: 6px; font-size: 11px; }
+  #panel .source { margin: 2px 0 0; font-size: 11px; color: #495057; }
+  #panel a.ref-link { color: #31577D; text-decoration: none;
+    word-break: break-all; }
+  #panel a.ref-link:hover { text-decoration: underline; }
+  #panel .rel-summary { margin-top: 6px; font-size: 10px; color: #495057;
+    display: flex; flex-wrap: wrap; gap: 4px 10px; }
+  #panel .rel-summary b { font-weight: 600; }
+  #panel .rel-block { margin-top: 4px; }
+  #panel .rel-row { display: flex; gap: 8px; margin: 3px 0; font-size: 11px;
+    line-height: 1.5; }
+  #panel .rel-label { flex: none; width: 84px; color: #868e96; }
+  #panel .rel-values { flex: 1; min-width: 0; }
+  #panel .rel-link { display: inline-flex; align-items: baseline; gap: 5px;
+    color: #31577D; text-decoration: none; margin: 0 8px 2px 0; }
+  #panel .rel-link:hover { text-decoration: underline; }
+  #panel .rel-empty { color: #adb5bd; }
+  #close { position: absolute; right: 12px; top: 10px; border: 0; background: none;
+    font-size: 20px; line-height: 1; cursor: pointer; color: #868e96; }
+  .edge { fill: none; stroke: #B8C0C9; stroke-width: 1.2; stroke-linejoin: round;
+    stroke-linecap: round; transition: stroke .12s ease, stroke-width .12s ease; }
+  .edge.hot { stroke: #5078B8; stroke-width: 2.2; }
+  .card-mark { pointer-events: none; }
+  .halo { fill: transparent; pointer-events: none; }
+  .halo.on { fill: #DCEBFA; filter: blur(4px); }
+  .node { cursor: pointer; }
+  .card-outline, .card-select { pointer-events: none; }
+  .card-select { display: none; }
+  .node.selected .card-outline { display: none; }
+  .node.selected .card-select { display: inline; stroke: #5078B8; stroke-width: 2.5;
+    filter: drop-shadow(0 0 4px rgba(80,120,184,.35)); }
+  #controls { position: fixed; left: 16px; bottom: 16px; z-index: 26;
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    max-width: calc(100vw - 32px); background: rgba(255,255,255,.94);
+    border: 1px solid #dee2e6; border-radius: 10px; padding: 6px 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06); box-sizing: border-box; }
+  .controls-sep { width: 1px; height: 18px; background: #dee2e6; margin: 0 2px; }
+  #reset, #fit, #overview { border: 1px solid #ced4da;
+    background: #fff; border-radius: 6px; padding: 3px 8px; font-size: 11px;
+    cursor: pointer; }
+</style>
+</head>
+<body>
+<svg id="canvas" xmlns="http://www.w3.org/2000/svg">
+  <g id="scene"><g id="ground-layer"><ellipse class="shadow" data-id="WP-001" cx="154.0" cy="546.0" rx="118.0" ry="5" fill="#000" opacity="0.05"/><ellipse class="shadow" data-id="WP-002" cx="154.0" cy="630.0" rx="118.0" ry="5" fill="#000" opacity="0.05"/><ellipse class="shadow" data-id="WP-003" cx="154.0" cy="714.0" rx="118.0" ry="5" fill="#000" opacity="0.05"/><ellipse class="shadow" data-id="WP-004" cx="154.0" cy="798.0" rx="118.0" ry="5" fill="#000" opacity="0.05"/><ellipse class="shadow" data-id="WP-005" cx="154.0" cy="882.0" rx="118.0" ry="5" fill="#000" opacity="0.05"/><ellipse class="shadow" data-id="WP-006" cx="154.0" cy="966.0" rx="118.0" ry="5" fill="#000" opacity="0.05"/><ellipse class="shadow" data-id="ST-001" cx="154.0" cy="414.0" rx="118.0" ry="5" fill="#000" opacity="0.05"/><ellipse class="shadow" data-id="MT-001" cx="154.0" cy="282.0" rx="118.0" ry="5" fill="#000" opacity="0.05"/><ellipse class="shadow" data-id="WP-007" cx="450.0" cy="546.0" rx="118.0" ry="5" fill="#000" opacity="0.05"/><ellipse class="shadow" data-id="ST-002" cx="450.0" cy="414.0" rx="118.0" ry="5" fill="#000" opacity="0.05"/><ellipse class="shadow" data-id="WP-008" cx="746.0" cy="546.0" rx="118.0" ry="5" fill="#000" opacity="0.05"/><ellipse class="shadow" data-id="ST-003" cx="746.0" cy="414.0" rx="118.0" ry="5" fill="#000" opacity="0.05"/><ellipse class="shadow" data-id="WP-009" cx="1042.0" cy="546.0" rx="118.0" ry="5" fill="#000" opacity="0.05"/><ellipse class="shadow" data-id="ST-004" cx="1042.0" cy="414.0" rx="118.0" ry="5" fill="#000" opacity="0.05"/><ellipse class="shadow" data-id="WP-010" cx="1338.0" cy="546.0" rx="118.0" ry="5" fill="#000" opacity="0.05"/><ellipse class="shadow" data-id="ST-005" cx="1338.0" cy="414.0" rx="118.0" ry="5" fill="#000" opacity="0.05"/><ellipse class="shadow" data-id="MT-002" cx="894.0" cy="282.0" rx="118.0" ry="5" fill="#000" opacity="0.05"/><ellipse class="shadow" data-id="LT-001" cx="524.0" cy="150.0" rx="118.0" ry="5" fill="#000" opacity="0.05"/><path class="side" data-id="ST-001" d="M 39.6 398.0 L 279.6 398.0 L 274.0 414.0 L 34.0 414.0 Z" fill="#E1E5E8" stroke="#D5DADF" stroke-width="0.8"/><path class="side" data-id="MT-001" d="M 45.2 250.0 L 285.2 250.0 L 274.0 282.0 L 34.0 282.0 Z" fill="#E1E5E8" stroke="#D5DADF" stroke-width="0.8"/><path class="side" data-id="ST-002" d="M 335.6 398.0 L 575.6 398.0 L 570.0 414.0 L 330.0 414.0 Z" fill="#E1E5E8" stroke="#D5DADF" stroke-width="0.8"/><path class="side" data-id="ST-003" d="M 631.6 398.0 L 871.6 398.0 L 866.0 414.0 L 626.0 414.0 Z" fill="#E1E5E8" stroke="#D5DADF" stroke-width="0.8"/><path class="side" data-id="ST-004" d="M 927.6 398.0 L 1167.6 398.0 L 1162.0 414.0 L 922.0 414.0 Z" fill="#E1E5E8" stroke="#D5DADF" stroke-width="0.8"/><path class="side" data-id="ST-005" d="M 1223.6 398.0 L 1463.6 398.0 L 1458.0 414.0 L 1218.0 414.0 Z" fill="#E1E5E8" stroke="#D5DADF" stroke-width="0.8"/><path class="side" data-id="MT-002" d="M 785.2 250.0 L 1025.2 250.0 L 1014.0 282.0 L 774.0 282.0 Z" fill="#E1E5E8" stroke="#D5DADF" stroke-width="0.8"/><path class="side" data-id="LT-001" d="M 420.8 102.0 L 660.8 102.0 L 644.0 150.0 L 404.0 150.0 Z" fill="#E1E5E8" stroke="#D5DADF" stroke-width="0.8"/></g><g id="halo-layer"><rect class="halo" data-id="WP-001" x="24.0" y="468.0" width="260" height="88" rx="14"/><rect class="halo" data-id="WP-002" x="24.0" y="552.0" width="260" height="88" rx="14"/><rect class="halo" data-id="WP-003" x="24.0" y="636.0" width="260" height="88" rx="14"/><rect class="halo" data-id="WP-004" x="24.0" y="720.0" width="260" height="88" rx="14"/><rect class="halo" data-id="WP-005" x="24.0" y="804.0" width="260" height="88" rx="14"/><rect class="halo" data-id="WP-006" x="24.0" y="888.0" width="260" height="88" rx="14"/><rect class="halo" data-id="ST-001" x="29.6" y="320.0" width="260" height="88" rx="14"/><rect class="halo" data-id="MT-001" x="35.2" y="172.0" width="260" height="88" rx="14"/><rect class="halo" data-id="WP-007" x="320.0" y="468.0" width="260" height="88" rx="14"/><rect class="halo" data-id="ST-002" x="325.6" y="320.0" width="260" height="88" rx="14"/><rect class="halo" data-id="WP-008" x="616.0" y="468.0" width="260" height="88" rx="14"/><rect class="halo" data-id="ST-003" x="621.6" y="320.0" width="260" height="88" rx="14"/><rect class="halo" data-id="WP-009" x="912.0" y="468.0" width="260" height="88" rx="14"/><rect class="halo" data-id="ST-004" x="917.6" y="320.0" width="260" height="88" rx="14"/><rect class="halo" data-id="WP-010" x="1208.0" y="468.0" width="260" height="88" rx="14"/><rect class="halo" data-id="ST-005" x="1213.6" y="320.0" width="260" height="88" rx="14"/><rect class="halo" data-id="MT-002" x="775.2" y="172.0" width="260" height="88" rx="14"/><rect class="halo" data-id="LT-001" x="410.8" y="24.0" width="260" height="88" rx="14"/></g><g id="edge-layer"><path class="edge" data-to="WP-001" data-from="ST-001" d="M 159.6 398.0 V 430.0 H 20.0 V 512.0 H 34.0"/><path class="edge" data-to="WP-002" data-from="ST-001" d="M 159.6 398.0 V 430.0 H 20.0 V 596.0 H 34.0"/><path class="edge" data-to="WP-003" data-from="ST-001" d="M 159.6 398.0 V 430.0 H 20.0 V 680.0 H 34.0"/><path class="edge" data-to="WP-004" data-from="ST-001" d="M 159.6 398.0 V 430.0 H 20.0 V 764.0 H 34.0"/><path class="edge" data-to="WP-005" data-from="ST-001" d="M 159.6 398.0 V 430.0 H 20.0 V 848.0 H 34.0"/><path class="edge" data-to="WP-006" data-from="ST-001" d="M 159.6 398.0 V 430.0 H 20.0 V 932.0 H 34.0"/><path class="edge" data-to="ST-001" data-from="MT-001" d="M 165.2 250.0 V 282.0 H 159.6 V 330.0"/><path class="edge" data-to="MT-001" data-from="LT-001" d="M 540.8 102.0 V 134.0 H 165.2 V 182.0"/><path class="edge" data-to="MT-002" data-from="LT-001" d="M 540.8 102.0 V 134.0 H 905.2 V 182.0"/><path class="edge" data-to="WP-007" data-from="ST-002" d="M 455.6 398.0 V 430.0 H 450.0 V 478.0"/><path class="edge" data-to="ST-002" data-from="MT-002" d="M 905.2 250.0 V 282.0 H 455.6 V 330.0"/><path class="edge" data-to="ST-003" data-from="MT-002" d="M 905.2 250.0 V 282.0 H 751.6 V 330.0"/><path class="edge" data-to="ST-004" data-from="MT-002" d="M 905.2 250.0 V 282.0 H 1047.6 V 330.0"/><path class="edge" data-to="ST-005" data-from="MT-002" d="M 905.2 250.0 V 282.0 H 1343.6 V 330.0"/><path class="edge" data-to="WP-008" data-from="ST-003" d="M 751.6 398.0 V 430.0 H 746.0 V 478.0"/><path class="edge" data-to="WP-009" data-from="ST-004" d="M 1047.6 398.0 V 430.0 H 1042.0 V 478.0"/><path class="edge" data-to="WP-010" data-from="ST-005" d="M 1343.6 398.0 V 430.0 H 1338.0 V 478.0"/></g><g id="node-layer"><g class="node" data-id="WP-001"><title>构建 conda 环境 sl-agent 与分层训练/测试集（24/12）</title><path class="card" d="M 34.0 478.0 H 269.0 Q 274.0 478.0 274.0 483.0 V 541.0 Q 274.0 546.0 269.0 546.0 H 34.0 Z" fill="#EDF7F0"/><rect class="accent" x="34.0" y="477.2" width="7" height="69.5" fill="#A4ADB7"/><path class="card-outline" d="M 41.0 478.0 H 269.0 Q 274.0 478.0 274.0 483.0 V 541.0 Q 274.0 546.0 269.0 546.0 H 41.0" fill="none" stroke="#A7CEB4" stroke-width="1.5"/><path class="card-select" d="M 34.0 478.0 H 269.0 Q 274.0 478.0 274.0 483.0 V 541.0 Q 274.0 546.0 269.0 546.0 H 34.0 Z" fill="none"/><text x="48.0" y="498.0" class="id" fill="#78838D">WP-001</text><text x="264.0" y="498.0" class="tag" text-anchor="end" fill="#A4ADB7">WP</text><text x="48.0" y="519.0" class="title" fill="#234B36">构建 conda 环境 sl-agent</text><text x="48.0" y="536.0" class="title" fill="#234B36">与分层训练/测试集（24/12）</text></g><g class="node" data-id="WP-002"><title>实现天文视觉工具链（FITS/RGB、SEP前景拟合、测光与多像提取）</title><path class="card" d="M 34.0 562.0 H 269.0 Q 274.0 562.0 274.0 567.0 V 625.0 Q 274.0 630.0 269.0 630.0 H 34.0 Z" fill="#EDF7F0"/><rect class="accent" x="34.0" y="561.2" width="7" height="69.5" fill="#A4ADB7"/><path class="card-outline" d="M 41.0 562.0 H 269.0 Q 274.0 562.0 274.0 567.0 V 625.0 Q 274.0 630.0 269.0 630.0 H 41.0" fill="none" stroke="#A7CEB4" stroke-width="1.5"/><path class="card-select" d="M 34.0 562.0 H 269.0 Q 274.0 562.0 274.0 567.0 V 625.0 Q 274.0 630.0 269.0 630.0 H 34.0 Z" fill="none"/><text x="48.0" y="582.0" class="id" fill="#78838D">WP-002</text><text x="264.0" y="582.0" class="tag" text-anchor="end" fill="#A4ADB7">WP</text><text x="48.0" y="603.0" class="title" fill="#234B36">实现天文视觉工具链（FITS/RGB、SE</text><text x="48.0" y="620.0" class="title" fill="#234B36">P前景拟合、测光与多像提取）</text></g><g class="node" data-id="WP-003"><title>实现 LLM 视觉迭代圈选 Agent 与 deepseek-flash 自动评估器</title><path class="card" d="M 34.0 646.0 H 269.0 Q 274.0 646.0 274.0 651.0 V 709.0 Q 274.0 714.0 269.0 714.0 H 34.0 Z" fill="#EDF7F0"/><rect class="accent" x="34.0" y="645.2" width="7" height="69.5" fill="#A4ADB7"/><path class="card-outline" d="M 41.0 646.0 H 269.0 Q 274.0 646.0 274.0 651.0 V 709.0 Q 274.0 714.0 269.0 714.0 H 41.0" fill="none" stroke="#A7CEB4" stroke-width="1.5"/><path class="card-select" d="M 34.0 646.0 H 269.0 Q 274.0 646.0 274.0 651.0 V 709.0 Q 274.0 714.0 269.0 714.0 H 34.0 Z" fill="none"/><text x="48.0" y="666.0" class="id" fill="#78838D">WP-003</text><text x="264.0" y="666.0" class="tag" text-anchor="end" fill="#A4ADB7">WP</text><text x="48.0" y="687.0" class="title" fill="#234B36">实现 LLM 视觉迭代圈选 Agent 与</text><text x="48.0" y="704.0" class="title" fill="#234B36">deepseek-flash 自动评估器</text></g><g class="node" data-id="WP-004"><title>训练集调优与冻结测试集一次性 deepseek-flash 评估</title><path class="card" d="M 34.0 730.0 H 269.0 Q 274.0 730.0 274.0 735.0 V 793.0 Q 274.0 798.0 269.0 798.0 H 34.0 Z" fill="#EDF7F0"/><rect class="accent" x="34.0" y="729.2" width="7" height="69.5" fill="#A4ADB7"/><path class="card-outline" d="M 41.0 730.0 H 269.0 Q 274.0 730.0 274.0 735.0 V 793.0 Q 274.0 798.0 269.0 798.0 H 41.0" fill="none" stroke="#A7CEB4" stroke-width="1.5"/><path class="card-select" d="M 34.0 730.0 H 269.0 Q 274.0 730.0 274.0 735.0 V 793.0 Q 274.0 798.0 269.0 798.0 H 34.0 Z" fill="none"/><text x="48.0" y="750.0" class="id" fill="#78838D">WP-004</text><text x="264.0" y="750.0" class="tag" text-anchor="end" fill="#A4ADB7">WP</text><text x="48.0" y="771.0" class="title" fill="#234B36">训练集调优与冻结测试集一次性</text><text x="48.0" y="788.0" class="title" fill="#234B36">deepseek-flash 评估</text></g><g class="node" data-id="WP-005"><title>集成弧心落于前景物理校验与 EVAL-001 修复（v3 迭代调优与验证）</title><path class="card" d="M 34.0 814.0 H 269.0 Q 274.0 814.0 274.0 819.0 V 877.0 Q 274.0 882.0 269.0 882.0 H 34.0 Z" fill="#EDF7F0"/><rect class="accent" x="34.0" y="813.2" width="7" height="69.5" fill="#A4ADB7"/><path class="card-outline" d="M 41.0 814.0 H 269.0 Q 274.0 814.0 274.0 819.0 V 877.0 Q 274.0 882.0 269.0 882.0 H 41.0" fill="none" stroke="#A7CEB4" stroke-width="1.5"/><path class="card-select" d="M 34.0 814.0 H 269.0 Q 274.0 814.0 274.0 819.0 V 877.0 Q 274.0 882.0 269.0 882.0 H 34.0 Z" fill="none"/><text x="48.0" y="834.0" class="id" fill="#78838D">WP-005</text><text x="264.0" y="834.0" class="tag" text-anchor="end" fill="#A4ADB7">WP</text><text x="48.0" y="855.0" class="title" fill="#234B36">集成弧心落于前景物理校验与</text><text x="48.0" y="872.0" class="title" fill="#234B36">EVAL-001 修复（v3 迭代调优与验证…</text></g><g class="node" data-id="WP-006"><title>集成原仓库已训练像素级神经网络（MLP16）做 Iter 0 预选（v4 实验）</title><path class="card" d="M 34.0 898.0 H 269.0 Q 274.0 898.0 274.0 903.0 V 961.0 Q 274.0 966.0 269.0 966.0 H 34.0 Z" fill="#EDF7F0"/><rect class="accent" x="34.0" y="897.2" width="7" height="69.5" fill="#A4ADB7"/><path class="card-outline" d="M 41.0 898.0 H 269.0 Q 274.0 898.0 274.0 903.0 V 961.0 Q 274.0 966.0 269.0 966.0 H 41.0" fill="none" stroke="#A7CEB4" stroke-width="1.5"/><path class="card-select" d="M 34.0 898.0 H 269.0 Q 274.0 898.0 274.0 903.0 V 961.0 Q 274.0 966.0 269.0 966.0 H 34.0 Z" fill="none"/><text x="48.0" y="918.0" class="id" fill="#78838D">WP-006</text><text x="264.0" y="918.0" class="tag" text-anchor="end" fill="#A4ADB7">WP</text><text x="48.0" y="939.0" class="title" fill="#234B36">集成原仓库已训练像素级神经网络（M</text><text x="48.0" y="956.0" class="title" fill="#234B36">LP16）做 Iter 0 预选（v4 实验）</text></g><g class="node" data-id="ST-001"><title>环境搭建、核心实现、训练集调优与测试集验收</title><path class="card" d="M 39.6 330.0 H 274.6 Q 279.6 330.0 279.6 335.0 V 393.0 Q 279.6 398.0 274.6 398.0 H 39.6 Z" fill="#EDF7F0"/><rect class="accent" x="39.6" y="329.2" width="7" height="69.5" fill="#6F9DA2"/><path class="card-outline" d="M 46.6 330.0 H 274.6 Q 279.6 330.0 279.6 335.0 V 393.0 Q 279.6 398.0 274.6 398.0 H 46.6" fill="none" stroke="#A7CEB4" stroke-width="1.5"/><path class="card-select" d="M 39.6 330.0 H 274.6 Q 279.6 330.0 279.6 335.0 V 393.0 Q 279.6 398.0 274.6 398.0 H 39.6 Z" fill="none"/><text x="53.6" y="350.0" class="id" fill="#78838D">ST-001</text><text x="269.6" y="350.0" class="tag" text-anchor="end" fill="#6F9DA2">ST</text><text x="53.6" y="371.0" class="title" fill="#234B36">环境搭建、核心实现、训练集调优与</text><text x="53.6" y="388.0" class="title" fill="#234B36">测试集验收</text></g><g class="node" data-id="MT-001"><title>分层小样本（24训练/12测试）迭代圈选与调优闭环</title><path class="card" d="M 45.2 182.0 H 280.2 Q 285.2 182.0 285.2 187.0 V 245.0 Q 285.2 250.0 280.2 250.0 H 45.2 Z" fill="#EDF7F0"/><rect class="accent" x="45.2" y="181.2" width="7" height="69.5" fill="#6487AD"/><path class="card-outline" d="M 52.2 182.0 H 280.2 Q 285.2 182.0 285.2 187.0 V 245.0 Q 285.2 250.0 280.2 250.0 H 52.2" fill="none" stroke="#A7CEB4" stroke-width="1.5"/><path class="card-select" d="M 45.2 182.0 H 280.2 Q 285.2 182.0 285.2 187.0 V 245.0 Q 285.2 250.0 280.2 250.0 H 45.2 Z" fill="none"/><text x="59.2" y="202.0" class="id" fill="#78838D">MT-001</text><text x="275.2" y="202.0" class="tag" text-anchor="end" fill="#6487AD">MT</text><text x="59.2" y="223.0" class="title" fill="#234B36">分层小样本（24训练/12测试）迭代圈</text><text x="59.2" y="240.0" class="title" fill="#234B36">选与调优闭环</text></g><g class="node" data-id="WP-007"><title>未来计划：使用物理仿真强透镜微调专用深度学习分割/检测预选模型</title><path class="card" d="M 330.0 478.0 H 565.0 Q 570.0 478.0 570.0 483.0 V 541.0 Q 570.0 546.0 565.0 546.0 H 330.0 Z" fill="#EFF5FC"/><rect class="accent" x="330.0" y="477.2" width="7" height="69.5" fill="#A4ADB7"/><path class="card-outline" d="M 337.0 478.0 H 565.0 Q 570.0 478.0 570.0 483.0 V 541.0 Q 570.0 546.0 565.0 546.0 H 337.0" fill="none" stroke="#B3C9E2" stroke-width="1.5"/><path class="card-select" d="M 330.0 478.0 H 565.0 Q 570.0 478.0 570.0 483.0 V 541.0 Q 570.0 546.0 565.0 546.0 H 330.0 Z" fill="none"/><text x="344.0" y="498.0" class="id" fill="#78838D">WP-007</text><text x="560.0" y="498.0" class="tag" text-anchor="end" fill="#A4ADB7">WP</text><text x="344.0" y="519.0" class="title" fill="#31577D">未来计划：使用物理仿真强透镜微调</text><text x="344.0" y="536.0" class="title" fill="#31577D">专用深度学习分割/检测预选模型</text></g><g class="node" data-id="ST-002"><title>物理仿真强透镜深度学习预选模型训练计划</title><path class="card" d="M 335.6 330.0 H 570.6 Q 575.6 330.0 575.6 335.0 V 393.0 Q 575.6 398.0 570.6 398.0 H 335.6 Z" fill="#EFF5FC"/><rect class="accent" x="335.6" y="329.2" width="7" height="69.5" fill="#6F9DA2"/><path class="card-outline" d="M 342.6 330.0 H 570.6 Q 575.6 330.0 575.6 335.0 V 393.0 Q 575.6 398.0 570.6 398.0 H 342.6" fill="none" stroke="#B3C9E2" stroke-width="1.5"/><path class="card-select" d="M 335.6 330.0 H 570.6 Q 575.6 330.0 575.6 335.0 V 393.0 Q 575.6 398.0 570.6 398.0 H 335.6 Z" fill="none"/><text x="349.6" y="350.0" class="id" fill="#78838D">ST-002</text><text x="565.6" y="350.0" class="tag" text-anchor="end" fill="#6F9DA2">ST</text><text x="349.6" y="371.0" class="title" fill="#31577D">物理仿真强透镜深度学习预选模型训</text><text x="349.6" y="388.0" class="title" fill="#31577D">练计划</text></g><g class="node" data-id="WP-008"><title>实现椭圆伴星系 Flag 检测器（ellipse_iou/solidity/180°对称/RGB颜色）并跑 v5 迭代</title><path class="card" d="M 626.0 478.0 H 861.0 Q 866.0 478.0 866.0 483.0 V 541.0 Q 866.0 546.0 861.0 546.0 H 626.0 Z" fill="#EDF7F0"/><rect class="accent" x="626.0" y="477.2" width="7" height="69.5" fill="#A4ADB7"/><path class="card-outline" d="M 633.0 478.0 H 861.0 Q 866.0 478.0 866.0 483.0 V 541.0 Q 866.0 546.0 861.0 546.0 H 633.0" fill="none" stroke="#A7CEB4" stroke-width="1.5"/><path class="card-select" d="M 626.0 478.0 H 861.0 Q 866.0 478.0 866.0 483.0 V 541.0 Q 866.0 546.0 861.0 546.0 H 626.0 Z" fill="none"/><text x="640.0" y="498.0" class="id" fill="#78838D">WP-008</text><text x="856.0" y="498.0" class="tag" text-anchor="end" fill="#A4ADB7">WP</text><text x="640.0" y="519.0" class="title" fill="#234B36">实现椭圆伴星系 Flag</text><text x="640.0" y="536.0" class="title" fill="#234B36">检测器（ellipse_iou/solidity/18…</text></g><g class="node" data-id="ST-003"><title>椭圆伴星系形态/对称/颜色检测与 Flag 提醒（v5）</title><path class="card" d="M 631.6 330.0 H 866.6 Q 871.6 330.0 871.6 335.0 V 393.0 Q 871.6 398.0 866.6 398.0 H 631.6 Z" fill="#EDF7F0"/><rect class="accent" x="631.6" y="329.2" width="7" height="69.5" fill="#6F9DA2"/><path class="card-outline" d="M 638.6 330.0 H 866.6 Q 871.6 330.0 871.6 335.0 V 393.0 Q 871.6 398.0 866.6 398.0 H 638.6" fill="none" stroke="#A7CEB4" stroke-width="1.5"/><path class="card-select" d="M 631.6 330.0 H 866.6 Q 871.6 330.0 871.6 335.0 V 393.0 Q 871.6 398.0 866.6 398.0 H 631.6 Z" fill="none"/><text x="645.6" y="350.0" class="id" fill="#78838D">ST-003</text><text x="861.6" y="350.0" class="tag" text-anchor="end" fill="#6F9DA2">ST</text><text x="645.6" y="371.0" class="title" fill="#234B36">椭圆伴星系形态/对称/颜色检测与</text><text x="645.6" y="388.0" class="title" fill="#234B36">Flag 提醒（v5）</text></g><g class="node" data-id="WP-009"><title>集成 3D 等高线切片（topo_peaks）+ VIS/NIR 颜色测光与 v6 调优测试</title><path class="card" d="M 922.0 478.0 H 1157.0 Q 1162.0 478.0 1162.0 483.0 V 541.0 Q 1162.0 546.0 1157.0 546.0 H 922.0 Z" fill="#EDF7F0"/><rect class="accent" x="922.0" y="477.2" width="7" height="69.5" fill="#A4ADB7"/><path class="card-outline" d="M 929.0 478.0 H 1157.0 Q 1162.0 478.0 1162.0 483.0 V 541.0 Q 1162.0 546.0 1157.0 546.0 H 929.0" fill="none" stroke="#A7CEB4" stroke-width="1.5"/><path class="card-select" d="M 922.0 478.0 H 1157.0 Q 1162.0 478.0 1162.0 483.0 V 541.0 Q 1162.0 546.0 1157.0 546.0 H 922.0 Z" fill="none"/><text x="936.0" y="498.0" class="id" fill="#78838D">WP-009</text><text x="1152.0" y="498.0" class="tag" text-anchor="end" fill="#A4ADB7">WP</text><text x="936.0" y="519.0" class="title" fill="#234B36">集成 3D 等高线切片（topo_peaks）</text><text x="936.0" y="536.0" class="title" fill="#234B36">+ VIS/NIR 颜色测光与 v6 调优测试</text></g><g class="node" data-id="ST-004"><title>3D 等高线切片山峰/山谷提取 + VIS/NIR 多波段颜色验身（v6）</title><path class="card" d="M 927.6 330.0 H 1162.6 Q 1167.6 330.0 1167.6 335.0 V 393.0 Q 1167.6 398.0 1162.6 398.0 H 927.6 Z" fill="#EDF7F0"/><rect class="accent" x="927.6" y="329.2" width="7" height="69.5" fill="#6F9DA2"/><path class="card-outline" d="M 934.6 330.0 H 1162.6 Q 1167.6 330.0 1167.6 335.0 V 393.0 Q 1167.6 398.0 1162.6 398.0 H 934.6" fill="none" stroke="#A7CEB4" stroke-width="1.5"/><path class="card-select" d="M 927.6 330.0 H 1162.6 Q 1167.6 330.0 1167.6 335.0 V 393.0 Q 1167.6 398.0 1162.6 398.0 H 927.6 Z" fill="none"/><text x="941.6" y="350.0" class="id" fill="#78838D">ST-004</text><text x="1157.6" y="350.0" class="tag" text-anchor="end" fill="#6F9DA2">ST</text><text x="941.6" y="371.0" class="title" fill="#234B36">3D 等高线切片山峰/山谷提取 +</text><text x="941.6" y="388.0" class="title" fill="#234B36">VIS/NIR 多波段颜色验身（v6）</text></g><g class="node" data-id="WP-010"><title>实现 WCS 物理角半径与 3.5″ 阈值圈/Flag 并完成 v7（无神经网络）训练与测试</title><path class="card" d="M 1218.0 478.0 H 1453.0 Q 1458.0 478.0 1458.0 483.0 V 541.0 Q 1458.0 546.0 1453.0 546.0 H 1218.0 Z" fill="#EDF7F0"/><rect class="accent" x="1218.0" y="477.2" width="7" height="69.5" fill="#A4ADB7"/><path class="card-outline" d="M 1225.0 478.0 H 1453.0 Q 1458.0 478.0 1458.0 483.0 V 541.0 Q 1458.0 546.0 1453.0 546.0 H 1225.0" fill="none" stroke="#A7CEB4" stroke-width="1.5"/><path class="card-select" d="M 1218.0 478.0 H 1453.0 Q 1458.0 478.0 1458.0 483.0 V 541.0 Q 1458.0 546.0 1453.0 546.0 H 1218.0 Z" fill="none"/><text x="1232.0" y="498.0" class="id" fill="#78838D">WP-010</text><text x="1448.0" y="498.0" class="tag" text-anchor="end" fill="#A4ADB7">WP</text><text x="1232.0" y="519.0" class="title" fill="#234B36">实现 WCS 物理角半径与 3.5″</text><text x="1232.0" y="536.0" class="title" fill="#234B36">阈值圈/Flag 并完成 v7（无神经网…</text></g><g class="node" data-id="ST-005"><title>关闭神经网络 + WCS 物理角半径阈值（3.5″ 虚线圆与外圈星系 Flag）迭代（v7）</title><path class="card" d="M 1223.6 330.0 H 1458.6 Q 1463.6 330.0 1463.6 335.0 V 393.0 Q 1463.6 398.0 1458.6 398.0 H 1223.6 Z" fill="#EDF7F0"/><rect class="accent" x="1223.6" y="329.2" width="7" height="69.5" fill="#6F9DA2"/><path class="card-outline" d="M 1230.6 330.0 H 1458.6 Q 1463.6 330.0 1463.6 335.0 V 393.0 Q 1463.6 398.0 1458.6 398.0 H 1230.6" fill="none" stroke="#A7CEB4" stroke-width="1.5"/><path class="card-select" d="M 1223.6 330.0 H 1458.6 Q 1463.6 330.0 1463.6 335.0 V 393.0 Q 1463.6 398.0 1458.6 398.0 H 1223.6 Z" fill="none"/><text x="1237.6" y="350.0" class="id" fill="#78838D">ST-005</text><text x="1453.6" y="350.0" class="tag" text-anchor="end" fill="#6F9DA2">ST</text><text x="1237.6" y="371.0" class="title" fill="#234B36">关闭神经网络 + WCS</text><text x="1237.6" y="388.0" class="title" fill="#234B36">物理角半径阈值（3.5″ 虚线圆与外圈…</text></g><g class="node" data-id="MT-002"><title>未来阶段：专用深度学习分割预选模型训练与复杂伴星系抑制</title><path class="card" d="M 785.2 182.0 H 1020.2 Q 1025.2 182.0 1025.2 187.0 V 245.0 Q 1025.2 250.0 1020.2 250.0 H 785.2 Z" fill="#FFF4E8"/><rect class="accent" x="785.2" y="181.2" width="7" height="69.5" fill="#6487AD"/><path class="card-outline" d="M 792.2 182.0 H 1020.2 Q 1025.2 182.0 1025.2 187.0 V 245.0 Q 1025.2 250.0 1020.2 250.0 H 792.2" fill="none" stroke="#E7BA91" stroke-width="1.5"/><path class="card-select" d="M 785.2 182.0 H 1020.2 Q 1025.2 182.0 1025.2 187.0 V 245.0 Q 1025.2 250.0 1020.2 250.0 H 785.2 Z" fill="none"/><text x="799.2" y="202.0" class="id" fill="#78838D">MT-002</text><text x="1015.2" y="202.0" class="tag" text-anchor="end" fill="#6487AD">MT</text><text x="799.2" y="223.0" class="title" fill="#80512A">未来阶段：专用深度学习分割预选模</text><text x="799.2" y="240.0" class="title" fill="#80512A">型训练与复杂伴星系抑制</text></g><g class="node" data-id="LT-001"><title>基于 LLM 视觉与天文工具的强引力透镜自主迭代圈选系统</title><path class="card" d="M 420.8 34.0 H 655.8 Q 660.8 34.0 660.8 39.0 V 97.0 Q 660.8 102.0 655.8 102.0 H 420.8 Z" fill="#FFF4E8"/><rect class="accent" x="420.8" y="33.2" width="7" height="69.5" fill="#7766A6"/><path class="card-outline" d="M 427.8 34.0 H 655.8 Q 660.8 34.0 660.8 39.0 V 97.0 Q 660.8 102.0 655.8 102.0 H 427.8" fill="none" stroke="#E7BA91" stroke-width="1.5"/><path class="card-select" d="M 420.8 34.0 H 655.8 Q 660.8 34.0 660.8 39.0 V 97.0 Q 660.8 102.0 655.8 102.0 H 420.8 Z" fill="none"/><text x="434.8" y="54.0" class="id" fill="#78838D">LT-001</text><text x="650.8" y="54.0" class="tag" text-anchor="end" fill="#7766A6">LT</text><text x="434.8" y="75.0" class="title" fill="#80512A">基于 LLM</text><text x="434.8" y="92.0" class="title" fill="#80512A">视觉与天文工具的强引力透镜自主迭…</text></g></g><g id="card-mark-layer"></g><g id="hot-layer"></g></g>
+  <rect id="shade" width="100%" height="100%" fill="#1B1B1B"/>
+  <g id="top-layer"></g>
+</svg>
+<div id="hud">
+  <b>Plan graph</b>
+  <div id="filters"><button class="filter active" data-status="proposed" title="filter proposed"><span class="swatch" style="background:#EFF5FC;border:1px solid #B3C9E2"></span>proposed <b>2</b></button><button class="filter active" data-status="in_progress" title="filter in progress"><span class="swatch" style="background:#FFF4E8;border:1px solid #E7BA91"></span>in progress <b>2</b></button><button class="filter active" data-status="done" title="filter done"><span class="swatch" style="background:#EDF7F0;border:1px solid #A7CEB4"></span>done <b>14</b></button><button id="filter-all" class="filter filter-all">全选</button></div>
+</div>
+<div id="controls">
+  <button id="search-open" type="button">搜索 <kbd>Ctrl/⌘K</kbd></button>
+  <div id="search-chip" hidden><span id="search-chip-text"></span><button id="search-clear" aria-label="clear search">×</button></div>
+  <span class="controls-sep"></span>
+  <button id="reset">100%</button>
+  <button id="fit">适应宽度</button>
+  <button id="overview">全览</button>
+</div>
+<div id="search-surface" hidden>
+  <div id="search-results"></div>
+  <div id="search-box">
+    <input id="search" type="search" placeholder="搜索 plan 文本…" autocomplete="off"/>
+    <button id="search-pin" type="button" aria-label="固定搜索栏" aria-pressed="false" title="固定搜索栏">📌</button>
+    <div id="search-help">↑↓ 选择 · Enter 打开 · Esc 关闭</div>
+  </div>
+</div>
+<aside id="panel" hidden>
+  <div id="panel-resizer" role="separator" aria-orientation="vertical"
+       aria-label="resize detail panel" tabindex="0"></div>
+  <div id="panel-head">
+    <button id="close" aria-label="close">×</button>
+  </div>
+  <div id="panel-body"></div>
+</aside>
+<script>
+  const DETAILS = {"WP-001": {"id": "WP-001", "title": "构建 conda 环境 sl-agent 与分层训练/测试集（24/12）", "level": "work-package", "status": "done", "updated": "2026-11-29", "parent": "ST-001", "source": "_aiHumanInteract/plan/work-package/WP-001.md", "objective": "建立独立的 sl-agent Python 3.12 conda 环境，并从 newdata.tar.gz 分层抽取 24 例训练集与 12 例冻结测试集。", "deliverables": ["可用的 conda 环境 sl-agent（含 astropy/sep/photutils/openai 等）", "src/sl_vision/dataset.py 与固定随机种子的 data_splits/splits.json", "tests/test_dataset.py"], "acceptance": ["conda run -n sl-agent python 可正常导入全部核心依赖", "splits.json 包含 24 训练 + 12 测试、A/B/C 分层覆盖且训练/测试集零交集", "tests/test_dataset.py 通过"], "links": {"plan": ["_aiHumanInteract/plan/work-package/WP-001.md"], "spec": ["_aiHumanInteract/specs/nodes/SPEC-001.md"], "code": ["src/sl_vision/dataset.py"], "tests": ["tests/test_dataset.py"], "artifacts": ["data_splits/splits.json"]}, "evidence": ["data_splits/splits.json", "tests/test_dataset.py"]}, "WP-002": {"id": "WP-002", "title": "实现天文视觉工具链（FITS/RGB、SEP前景拟合、测光与多像提取）", "level": "work-package", "status": "done", "updated": "2026-11-29", "parent": "ST-001", "source": "_aiHumanInteract/plan/work-package/WP-002.md", "objective": "构建供 LLM 视觉 Agent 调用的确定性天文工具箱，支持前景拟合减除、多尺度拉伸渲染、ROI 弧/多像精确提取、切分合并与测光审计，并输出清晰圈选图。", "deliverables": ["src/sl_vision/io_utils.py", "src/sl_vision/tools.py", "src/sl_vision/render.py", "tests/test_tools.py"], "acceptance": ["能对真实 Euclid FITS + RGB 样本执行前景拟合、残差计算、ROI 弧/多像提取与测光测量", "输出的高清多面板圈选图清晰区分前景（青/蓝）、arc（绿）与其他多像（橙/品红）并带原生像素坐标网格", "tests/test_tools.py 通过"], "links": {"plan": ["_aiHumanInteract/plan/work-package/WP-002.md"], "spec": ["_aiHumanInteract/specs/nodes/SPEC-001.md"], "code": ["src/sl_vision/io_utils.py", "src/sl_vision/tools.py", "src/sl_vision/render.py"], "tests": ["tests/test_tools.py"]}, "evidence": ["tests/test_tools.py"]}, "WP-003": {"id": "WP-003", "title": "实现 LLM 视觉迭代圈选 Agent 与 deepseek-flash 自动评估器", "level": "work-package", "status": "done", "updated": "2026-11-29", "parent": "ST-001", "source": "_aiHumanInteract/plan/work-package/WP-003.md", "objective": "实现多轮 LLM 视觉+工具迭代圈选控制器，以及基于 /Users/auhuf/code/sl-agent/.env 中 deepseek-flash 的无状态独立视觉评估器。", "deliverables": ["src/sl_vision/llm_client.py", "src/sl_vision/agent.py", "src/sl_vision/evaluator.py", "scripts/run_experiment.py", "tests/test_agent_loop.py"], "acceptance": ["Agent 可驱动工具完成多轮迭代并每轮输出圈选图与结构化 JSON", "deepseek-flash 评估器可对每轮输出图给出结构化多维评分与改进建议", "tests/test_agent_loop.py（离线 mock）全部通过"], "links": {"plan": ["_aiHumanInteract/plan/work-package/WP-003.md"], "spec": ["_aiHumanInteract/specs/nodes/SPEC-001.md"], "code": ["src/sl_vision/llm_client.py", "src/sl_vision/agent.py", "src/sl_vision/evaluator.py", "scripts/run_experiment.py"], "tests": ["tests/test_agent_loop.py"]}, "evidence": ["tests/test_agent_loop.py"]}, "WP-004": {"id": "WP-004", "title": "训练集调优与冻结测试集一次性 deepseek-flash 评估", "level": "work-package", "status": "done", "updated": "2026-11-29", "parent": "ST-001", "source": "_aiHumanInteract/plan/work-package/WP-004.md", "objective": "在 24 例训练集上根据 deepseek-flash 评估反馈进行策略迭代调优，锁定最优配置后在 12 例冻结测试集上运行一次性评估并输出完整报告。", "deliverables": ["outputs/train_v1/ 与 outputs/train_v2/ 调优结果及对比报告", "outputs/test_final/ 12例圈选输出图与汇总指标报告", "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"], "acceptance": ["训练集完成基线运行与至少一轮基于 deepseek-flash 评估反馈的策略调优", "冻结测试集仅在锁定策略后一次性运行，全部样本生成圈选图与 deepseek-flash 评估记录"], "links": {"plan": ["_aiHumanInteract/plan/work-package/WP-004.md"], "spec": ["_aiHumanInteract/specs/nodes/SPEC-001.md"], "code": ["scripts/run_experiment.py"], "evaluation": ["_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"]}, "evidence": ["_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"]}, "WP-005": {"id": "WP-005", "title": "集成弧心落于前景物理校验与 EVAL-001 修复（v3 迭代调优与验证）", "level": "work-package", "status": "done", "updated": "2026-11-29", "parent": "ST-001", "source": "_aiHumanInteract/plan/work-package/WP-005.md", "objective": "移植项目原有分支中的鲁棒圆弧拟合与扇区切向几何算法，新增【弧心是否落在前景上】物理约束与可视化标记，并修复 EVAL-001 指出的 4 项代码问题，在训练集上跑 v3 调优并在测试集上验证。", "deliverables": ["src/sl_vision/arc_geometry.py", "更新后的 tools.py / render.py / agent.py / evaluator.py / run_experiment.py", "outputs/train_v3 与 outputs/test_v3 评估报告"], "acceptance": ["弧心拟合单元测试覆盖真弧（弧心在前景）与外弯假弧（弧心偏离前景）并通过", "训练集 v3 与测试集 v3 由 deepseek-flash 完成自动评估并与 v1/v2 形成完整对比"], "links": {"plan": ["_aiHumanInteract/plan/work-package/WP-005.md"], "spec": ["_aiHumanInteract/specs/nodes/SPEC-001.md"], "code": ["src/sl_vision/arc_geometry.py", "src/sl_vision/tools.py", "src/sl_vision/render.py", "src/sl_vision/agent.py", "src/sl_vision/evaluator.py"], "tests": ["tests/test_tools.py"], "evaluation": ["_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"]}, "evidence": ["tests/test_tools.py", "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"]}, "WP-006": {"id": "WP-006", "title": "集成原仓库已训练像素级神经网络（MLP16）做 Iter 0 预选（v4 实验）", "level": "work-package", "status": "done", "updated": "2026-11-29", "parent": "ST-001", "source": "_aiHumanInteract/plan/work-package/WP-006.md", "objective": "复用原仓库 release-hybrid-b-20261127 内置的已训练像素级神经网络集成模型（structure_pixel_selection.json, MLP16）作为 Iter 0 候选预选器，接入 v3 的弧心物理校验与 LLM 视觉迭代闭环（策略 v4），并在 24 训练 / 12 测试集上由 deepseek-flash 评估对比。", "deliverables": ["src/sl_vision/models/structure_pixel_selection.json", "src/sl_vision/nn_preselector.py", "outputs/train_v4 与 outputs/test_v4 评估报告"], "acceptance": ["test_nn_preselector_mlp16 通过", "完成 train_v4 与 test_v4 的 deepseek-flash 自动评估并与 v1/v2/v3 形成对比"], "links": {"plan": ["_aiHumanInteract/plan/work-package/WP-006.md"], "spec": ["_aiHumanInteract/specs/nodes/SPEC-001.md"], "code": ["src/sl_vision/nn_preselector.py", "src/sl_vision/tools.py", "src/sl_vision/agent.py", "scripts/run_experiment.py"], "tests": ["tests/test_tools.py"], "evaluation": ["_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"]}, "evidence": ["tests/test_tools.py", "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"]}, "ST-001": {"id": "ST-001", "title": "环境搭建、核心实现、训练集调优与测试集验收", "level": "short-term", "status": "done", "updated": "2026-11-29", "parent": "MT-001", "source": "_aiHumanInteract/plan/short-term/ST-001.md", "objective": "端到端交付 sl-agent 环境、数据集切分、天文视觉工具链、LLM 迭代 Agent、deepseek-flash 评估器，并完成训练集调优与测试集最终评估。", "deliverables": ["conda 环境 sl-agent 与分层数据切分", "src/sl_vision 核心包与单元测试", "训练集调优报告与冻结测试集最终报告"], "acceptance": ["全部 4 个工作包 WP-001..WP-004 均完成并通过验证"], "links": {"plan": ["_aiHumanInteract/plan/short-term/ST-001.md"], "spec": ["_aiHumanInteract/specs/nodes/SPEC-001.md"], "evaluation": ["_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"]}, "evidence": ["_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"]}, "MT-001": {"id": "MT-001", "title": "分层小样本（24训练/12测试）迭代圈选与调优闭环", "level": "mid-term", "status": "done", "updated": "2026-11-29", "parent": "LT-001", "source": "_aiHumanInteract/plan/mid-term/MT-001.md", "objective": "在从 newdata.tar.gz 分层抽取的 24 训练 / 12 测试样本上，完成工具链开发、LLM 视觉迭代策略实现、训练集调优以及冻结测试集一次性 deepseek-flash 评估。", "deliverables": ["分层 24/12 数据集清单与解包脚本", "视觉迭代 Agent 与 deepseek-flash 评估器", "训练集多版本调优对比记录与测试集最终报告"], "acceptance": ["训练集上完成至少两轮策略迭代调优且 deepseek-flash 综合评分提升或瓶颈明确", "冻结测试集一次性运行完成并输出全部 12 例圈选图与汇总指标"], "links": {"plan": ["_aiHumanInteract/plan/mid-term/MT-001.md"], "spec": ["_aiHumanInteract/specs/nodes/SPEC-001.md"], "evaluation": ["_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"]}, "evidence": ["_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"]}, "WP-007": {"id": "WP-007", "title": "未来计划：使用物理仿真强透镜微调专用深度学习分割/检测预选模型", "level": "work-package", "status": "proposed", "updated": "2026-11-29", "parent": "ST-002", "source": "_aiHumanInteract/plan/work-package/WP-007.md", "objective": "在后续阶段构建物理仿真强透镜数据集（SIE 光线追踪生成弧、双像、爱因斯坦十字及干扰星系），训练或微调专用深度学习分割/检测模型（如 U-Net / Mask R-CNN / 微调 SAM）替代轻量 MLP16，进一步提升 Iter 0 预选精度与暗弱弧召回。", "deliverables": ["物理仿真强透镜数据生成器（精确前景/弧像素真值）", "PyTorch 轻量 U-Net 或微调分割预选模型与推理接口", "与 MLP16 (v4) 在 24 训练 / 12 测试集上的 deepseek-flash 对比评估报告"], "acceptance": ["在真实 Euclid 训练集与冻结测试集上，新深度学习预选模型的 Iter 0 起点与最终 Best 综合分显著超过 v4"], "links": {"plan": ["_aiHumanInteract/plan/work-package/WP-007.md"], "spec": ["_aiHumanInteract/specs/nodes/SPEC-001.md"], "code": ["src/sl_vision/nn_preselector.py"]}, "evidence": []}, "ST-002": {"id": "ST-002", "title": "物理仿真强透镜深度学习预选模型训练计划", "level": "short-term", "status": "proposed", "updated": "2026-11-29", "parent": "MT-002", "source": "_aiHumanInteract/plan/short-term/ST-002.md", "objective": "构建物理仿真强透镜数据集并训练/微调专用深度学习分割/检测预选模型，待用户确认启动。", "deliverables": ["WP-007 对应仿真数据生成器与训练/推理脚本"], "acceptance": ["WP-007 完成并通过验证"], "links": {"plan": ["_aiHumanInteract/plan/short-term/ST-002.md"], "spec": ["_aiHumanInteract/specs/nodes/SPEC-001.md"]}, "evidence": []}, "WP-008": {"id": "WP-008", "title": "实现椭圆伴星系 Flag 检测器（ellipse_iou/solidity/180°对称/RGB颜色）并跑 v5 迭代", "level": "work-package", "status": "done", "updated": "2026-11-29", "parent": "ST-003", "source": "_aiHumanInteract/plan/work-package/WP-008.md", "objective": "在 arc_geometry.py 中新增 analyze_ellipse_interloper，在 Panel 4 中为疑似周围椭圆伴星系加 ?gal 视觉警示并在 v5 策略中引导 LLM 核查删除/拆分/改标，同时对暗弱样本增加 MLP16 自适应降阈（0.58）以兼顾召回。", "deliverables": ["src/sl_vision/arc_geometry.py", "src/sl_vision/tools.py", "src/sl_vision/render.py", "tests/test_tools.py", "outputs/train_v5 与 outputs/test_v5"], "acceptance": ["test_ellipse_interloper_flag 通过", "完成 train_v5（24例）与 test_v5（12例）deepseek-flash 自动评估"], "links": {"plan": ["_aiHumanInteract/plan/work-package/WP-008.md"], "spec": ["_aiHumanInteract/specs/nodes/SPEC-001.md"], "code": ["src/sl_vision/arc_geometry.py", "src/sl_vision/tools.py", "src/sl_vision/render.py", "scripts/run_experiment.py"], "tests": ["tests/test_tools.py"], "evaluation": ["_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"]}, "evidence": ["tests/test_tools.py", "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"]}, "ST-003": {"id": "ST-003", "title": "椭圆伴星系形态/对称/颜色检测与 Flag 提醒（v5）", "level": "short-term", "status": "done", "updated": "2026-11-29", "parent": "MT-002", "source": "_aiHumanInteract/plan/short-term/ST-003.md", "objective": "为每个候选目标计算等效椭圆贴合度（ellipse_iou）、凸度（solidity）、自身 180° 对称度与相对前景的 RGB 颜色差，对疑似周围椭圆伴星系打 interloper_galaxy_flag（?gal）提醒 LLM 核查。", "deliverables": ["WP-008 实现与 v5 训练/测试集评估报告"], "acceptance": ["WP-008 完成并通过单元测试与 deepseek-flash 评估"], "links": {"plan": ["_aiHumanInteract/plan/short-term/ST-003.md"], "spec": ["_aiHumanInteract/specs/nodes/SPEC-001.md"], "evaluation": ["_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"]}, "evidence": ["_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"]}, "WP-009": {"id": "WP-009", "title": "集成 3D 等高线切片（topo_peaks）+ VIS/NIR 颜色测光与 v6 调优测试", "level": "work-package", "status": "done", "updated": "2026-11-30", "parent": "ST-004", "source": "_aiHumanInteract/plan/work-package/WP-009.md", "objective": "实现 src/sl_vision/topo_peaks.py，在 tools.py 中融合 MLP16 预选与高显著度 3D 持续同调山峰补漏、新增 extract_topo_peaks 工具与 FITS VIS/NIR_H 颜色比值，修正 ?gal 对紧凑蓝反像的误标，并在 24 训练 / 12 测试集上跑 v6 验证。", "deliverables": ["src/sl_vision/topo_peaks.py", "更新后的 io_utils.py / tools.py / arc_geometry.py / render.py / agent.py / scripts/run_experiment.py", "outputs/train_v6 与 outputs/test_v6"], "acceptance": ["test_topo_peaks_and_multiband_color 通过", "完成 train_v6 与 test_v6 的 deepseek-flash 自动评估"], "links": {"plan": ["_aiHumanInteract/plan/work-package/WP-009.md"], "spec": ["_aiHumanInteract/specs/nodes/SPEC-001.md"], "code": ["src/sl_vision/topo_peaks.py", "src/sl_vision/io_utils.py", "src/sl_vision/tools.py", "src/sl_vision/agent.py", "scripts/run_experiment.py"], "tests": ["tests/test_tools.py"], "evaluation": ["_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"]}, "evidence": ["tests/test_tools.py", "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"]}, "ST-004": {"id": "ST-004", "title": "3D 等高线切片山峰/山谷提取 + VIS/NIR 多波段颜色验身（v6）", "level": "short-term", "status": "done", "updated": "2026-11-30", "parent": "MT-002", "source": "_aiHumanInteract/plan/short-term/ST-004.md", "objective": "将 VIS 残差 3D 等高线切片（0D 持续同调山峰/鞍点 + 分水岭）与 FITS VIS/NIR_H 多波段颜色比值接入迭代圈选 Agent（策略 v6），并收窄 ?gal 误伤紧凑蓝反像的问题，在 data_splits 的 24 训练 / 12 测试集上调优与评估。", "deliverables": ["src/sl_vision/topo_peaks.py", "更新后的 io_utils.py / tools.py / agent.py / run_experiment.py", "outputs/train_v6 与 outputs/test_v6 报告"], "acceptance": ["新增 topo_peaks 与多波段颜色单元测试通过", "完成 train_v6（24例）与 test_v6（12例）的 deepseek-flash 自动评估与对比"], "links": {"plan": ["_aiHumanInteract/plan/short-term/ST-004.md"], "spec": ["_aiHumanInteract/specs/nodes/SPEC-001.md"], "evaluation": ["_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"]}, "evidence": ["_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"]}, "WP-010": {"id": "WP-010", "title": "实现 WCS 物理角半径与 3.5″ 阈值圈/Flag 并完成 v7（无神经网络）训练与测试", "level": "work-package", "status": "done", "updated": "2026-11-30", "parent": "ST-005", "source": "_aiHumanInteract/plan/work-package/WP-010.md", "objective": "从 FITS WCS 读取像素尺度并计算各目标物理角半径 radius_arcsec，对 >3.5″ 目标直接 flag 为外围其他星系并在 Panel 2/4 绘制 3.5″ 琥珀色虚线圆；关闭原 MLP16 神经网络，跑完 train_v7（24例）与 test_v7（12例）。", "deliverables": ["更新后的 io_utils.py / tools.py / render.py / agent.py / evaluator.py / run_experiment.py", "tests/test_tools.py", "outputs/train_v7 与 outputs/test_v7"], "acceptance": ["test_angular_radius_threshold_flag 通过", "完成 train_v7 与 test_v7 评估并归档对比"], "links": {"plan": ["_aiHumanInteract/plan/work-package/WP-010.md"], "spec": ["_aiHumanInteract/specs/nodes/SPEC-001.md"], "code": ["src/sl_vision/io_utils.py", "src/sl_vision/tools.py", "src/sl_vision/render.py", "scripts/run_experiment.py"], "tests": ["tests/test_tools.py"], "evaluation": ["_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"]}, "evidence": ["tests/test_tools.py", "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"]}, "ST-005": {"id": "ST-005", "title": "关闭神经网络 + WCS 物理角半径阈值（3.5″ 虚线圆与外圈星系 Flag）迭代（v7）", "level": "short-term", "status": "done", "updated": "2026-11-30", "parent": "MT-002", "source": "_aiHumanInteract/plan/short-term/ST-005.md", "objective": "关闭原 MLP16 神经网络预选，仅用 VIS 3D 等高线切片 + FITS WCS 物理角半径（阈值 3.5″，超出直接 flag 为其他星系并在图上绘制 3.5″ 虚线圆）+ 弧心/椭圆/VIS-NIR 颜色校验，在 24 训练 / 12 测试集上完成 v7 迭代验证。", "deliverables": ["WP-010 实现与 outputs/train_v7、outputs/test_v7 报告"], "acceptance": ["test_angular_radius_threshold_flag 通过", "完成 train_v7 与 test_v7 的 deepseek-flash 自动评估"], "links": {"plan": ["_aiHumanInteract/plan/short-term/ST-005.md"], "spec": ["_aiHumanInteract/specs/nodes/SPEC-001.md"], "evaluation": ["_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"]}, "evidence": ["_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"]}, "MT-002": {"id": "MT-002", "title": "未来阶段：专用深度学习分割预选模型训练与复杂伴星系抑制", "level": "mid-term", "status": "in_progress", "updated": "2026-11-29", "parent": "LT-001", "source": "_aiHumanInteract/plan/mid-term/MT-002.md", "objective": "在 Phase 1（v1–v4）跑通的基础上，进一步引入物理仿真强透镜深度学习预选模型训练与伴星系几何/颜色抑制，将圈选精度推向更高水平。", "deliverables": ["物理仿真强透镜深度学习预选模型（U-Net / Mask R-CNN / SAM 微调）", "伴星系椭圆形态检测与 Flag 工具"], "acceptance": ["在 24 训练 / 12 测试集上显著优于 v4 基线"], "links": {"plan": ["_aiHumanInteract/plan/mid-term/MT-002.md"], "spec": ["_aiHumanInteract/specs/nodes/SPEC-001.md"]}, "evidence": []}, "LT-001": {"id": "LT-001", "title": "基于 LLM 视觉与天文工具的强引力透镜自主迭代圈选系统", "level": "long-term", "status": "in_progress", "updated": "2026-11-29", "parent": null, "source": "_aiHumanInteract/plan/long-term/LT-001.md", "objective": "构建一套可复现、可调优的强引力透镜 LLM 视觉迭代圈选系统，自动输出精确标注前景星系、引力透镜弧及其他多像（如爱因斯坦十字）的可视化结果与结构化掩膜。", "deliverables": ["完整的迭代圈选工具链与 Agent 代码库", "可复现的训练集/测试集划分与调优/测试评估报告"], "acceptance": ["在冻结测试集上完成一次性 deepseek-flash 自动评估并生成全部样本圈选输出图与汇总报告", "核心模块单元测试全部通过且 PtM 校验无误"], "links": {"plan": ["_aiHumanInteract/plan/long-term/LT-001.md"], "spec": ["_aiHumanInteract/specs/nodes/SPEC-001.md"], "evaluation": ["_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"]}, "evidence": ["_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"]}};
+  const RELATIONS = {"WP-001": {"parent": "ST-001", "children": [], "out": [{"type": "prerequisite_for", "target": "WP-002"}], "in": []}, "WP-002": {"parent": "ST-001", "children": [], "out": [{"type": "prerequisite_for", "target": "WP-003"}], "in": [{"type": "prerequisite_for", "target": "WP-001"}]}, "WP-003": {"parent": "ST-001", "children": [], "out": [{"type": "prerequisite_for", "target": "WP-004"}], "in": [{"type": "prerequisite_for", "target": "WP-002"}]}, "WP-004": {"parent": "ST-001", "children": [], "out": [{"type": "prerequisite_for", "target": "WP-005"}], "in": [{"type": "prerequisite_for", "target": "WP-003"}]}, "WP-005": {"parent": "ST-001", "children": [], "out": [{"type": "prerequisite_for", "target": "WP-006"}], "in": [{"type": "prerequisite_for", "target": "WP-004"}]}, "WP-006": {"parent": "ST-001", "children": [], "out": [{"type": "prerequisite_for", "target": "WP-007"}, {"type": "prerequisite_for", "target": "WP-008"}], "in": [{"type": "prerequisite_for", "target": "WP-005"}]}, "ST-001": {"parent": "MT-001", "children": ["WP-001", "WP-002", "WP-003", "WP-004", "WP-005", "WP-006"], "out": [{"type": "prerequisite_for", "target": "ST-002"}, {"type": "prerequisite_for", "target": "ST-003"}], "in": []}, "MT-001": {"parent": "LT-001", "children": ["ST-001"], "out": [{"type": "prerequisite_for", "target": "MT-002"}], "in": []}, "WP-007": {"parent": "ST-002", "children": [], "out": [], "in": [{"type": "prerequisite_for", "target": "WP-006"}]}, "ST-002": {"parent": "MT-002", "children": ["WP-007"], "out": [], "in": [{"type": "prerequisite_for", "target": "ST-001"}]}, "WP-008": {"parent": "ST-003", "children": [], "out": [{"type": "prerequisite_for", "target": "WP-009"}], "in": [{"type": "prerequisite_for", "target": "WP-006"}]}, "ST-003": {"parent": "MT-002", "children": ["WP-008"], "out": [{"type": "prerequisite_for", "target": "ST-004"}], "in": [{"type": "prerequisite_for", "target": "ST-001"}]}, "WP-009": {"parent": "ST-004", "children": [], "out": [{"type": "prerequisite_for", "target": "WP-010"}], "in": [{"type": "prerequisite_for", "target": "WP-008"}]}, "ST-004": {"parent": "MT-002", "children": ["WP-009"], "out": [{"type": "prerequisite_for", "target": "ST-005"}], "in": [{"type": "prerequisite_for", "target": "ST-003"}]}, "WP-010": {"parent": "ST-005", "children": [], "out": [], "in": [{"type": "prerequisite_for", "target": "WP-009"}]}, "ST-005": {"parent": "MT-002", "children": ["WP-010"], "out": [], "in": [{"type": "prerequisite_for", "target": "ST-004"}]}, "MT-002": {"parent": "LT-001", "children": ["ST-002", "ST-003", "ST-004", "ST-005"], "out": [], "in": [{"type": "prerequisite_for", "target": "MT-001"}]}, "LT-001": {"parent": null, "children": ["MT-001", "MT-002"], "out": [], "in": []}};
+  const REF_STATUS = {"_aiHumanInteract/plan/work-package/WP-001.md": true, "_aiHumanInteract/specs/nodes/SPEC-001.md": true, "src/sl_vision/dataset.py": true, "tests/test_dataset.py": true, "data_splits/splits.json": true, "_aiHumanInteract/plan/work-package/WP-002.md": true, "src/sl_vision/io_utils.py": true, "src/sl_vision/tools.py": true, "src/sl_vision/render.py": true, "tests/test_tools.py": true, "_aiHumanInteract/plan/work-package/WP-003.md": true, "src/sl_vision/llm_client.py": true, "src/sl_vision/agent.py": true, "src/sl_vision/evaluator.py": true, "scripts/run_experiment.py": true, "tests/test_agent_loop.py": true, "_aiHumanInteract/plan/work-package/WP-004.md": true, "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md": true, "_aiHumanInteract/plan/work-package/WP-005.md": true, "src/sl_vision/arc_geometry.py": true, "_aiHumanInteract/plan/work-package/WP-006.md": true, "src/sl_vision/nn_preselector.py": true, "_aiHumanInteract/plan/short-term/ST-001.md": true, "_aiHumanInteract/plan/mid-term/MT-001.md": true, "_aiHumanInteract/plan/work-package/WP-007.md": true, "_aiHumanInteract/plan/short-term/ST-002.md": true, "_aiHumanInteract/plan/work-package/WP-008.md": true, "_aiHumanInteract/plan/short-term/ST-003.md": true, "_aiHumanInteract/plan/work-package/WP-009.md": true, "src/sl_vision/topo_peaks.py": true, "_aiHumanInteract/plan/short-term/ST-004.md": true, "_aiHumanInteract/plan/work-package/WP-010.md": true, "_aiHumanInteract/plan/short-term/ST-005.md": true, "_aiHumanInteract/plan/mid-term/MT-002.md": true, "_aiHumanInteract/plan/long-term/LT-001.md": true};
+  const svg = document.getElementById('canvas');
+  const scene = document.getElementById('scene');
+  const topLayer = document.getElementById('top-layer');
+  const shade = document.getElementById('shade');
+  const nodeLayer = document.getElementById('node-layer');
+  const haloLayer = document.getElementById('halo-layer');
+  const groundLayer = document.getElementById('ground-layer');
+  const W = 1498, H = 990;
+  let k = 1, tx = 0, ty = 0, dragging = false, lastX = 0, lastY = 0, moved = false;
+  const panel = document.getElementById('panel');
+  const panelHead = document.getElementById('panel-head');
+  const panelBody = document.getElementById('panel-body');
+  const resizer = document.getElementById('panel-resizer');
+  const PANEL_MIN = 300, PANEL_MAX = 900, PANEL_DEFAULT = 380;
+  let resizingPanel = false;
+  let selectedId = null;
+
+  function setPanelWidth(width) {
+    const max = Math.max(PANEL_MIN, Math.min(PANEL_MAX, window.innerWidth - 240));
+    const clamped = Math.max(PANEL_MIN, Math.min(width, max));
+    panel.style.width = clamped + 'px';
+    try { localStorage.setItem('ptm-plan-panel-width', String(clamped)); } catch (error) {}
+  }
+
+  function endResize() {
+    if (!resizingPanel) return;
+    resizingPanel = false;
+    resizer.classList.remove('dragging');
+    document.body.classList.remove('resizing');
+  }
+
+  resizer.addEventListener('pointerdown', (event) => {
+    resizingPanel = true;
+    resizer.classList.add('dragging');
+    document.body.classList.add('resizing');
+    resizer.setPointerCapture(event.pointerId);
+    event.preventDefault();
+  });
+  resizer.addEventListener('pointermove', (event) => {
+    if (!resizingPanel) return;
+    setPanelWidth(window.innerWidth - event.clientX);
+  });
+  resizer.addEventListener('pointerup', endResize);
+  resizer.addEventListener('pointercancel', endResize);
+  resizer.addEventListener('dblclick', () => setPanelWidth(PANEL_DEFAULT));
+  resizer.addEventListener('keydown', (event) => {
+    const current = panel.getBoundingClientRect().width;
+    if (event.key === 'ArrowLeft') { setPanelWidth(current + 24); event.preventDefault(); }
+    if (event.key === 'ArrowRight') { setPanelWidth(current - 24); event.preventDefault(); }
+  });
+  try {
+    const saved = Number(localStorage.getItem('ptm-plan-panel-width'));
+    if (saved) setPanelWidth(saved);
+  } catch (error) {}
+  window.addEventListener('resize', () => {
+    if (!panel.hidden) setPanelWidth(panel.getBoundingClientRect().width);
+  });
+  const nodeById = new Map([...document.querySelectorAll('.node')].map(g => [g.dataset.id, g]));
+  const haloById = new Map([...document.querySelectorAll('.halo')].map(h => [h.dataset.id, h]));
+  const edgeLayer = document.getElementById('edge-layer');
+  const hotLayer = document.getElementById('hot-layer');
+  function clearHot() {
+    hotLayer.querySelectorAll('.edge').forEach(path => {
+      path.classList.remove('hot');
+      edgeLayer.appendChild(path);
+    });
+  }
+
+  function el(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function revealPanel() {
+    if (reduceMotion) return;
+    const items = [
+      ...panelHead.querySelectorAll('h3, .meta'),
+      ...panelBody.children,
+    ];
+    items.forEach((item, index) => {
+      item.animate(
+        [
+          { opacity: 0, transform: 'translateY(-6px)' },
+          { opacity: 1, transform: 'translateY(0)' },
+        ],
+        {
+          duration: 320,
+          delay: Math.min(index * 28, 280),
+          easing: 'cubic-bezier(.2, .7, .3, 1)',
+          fill: 'both',
+        }
+      );
+    });
+  }
+
+  function show(id) {
+    const d = DETAILS[id];
+    if (!d) return;
+    selectedId = id;
+    panelHead.className = 'status-' + d.status;
+    document.querySelectorAll('.node.selected').forEach(n => n.classList.remove('selected'));
+    nodeById.get(id)?.classList.add('selected');
+    clearHot();
+    document.querySelectorAll('.halo.on').forEach(h => h.classList.remove('on'));
+    haloById.get(id)?.classList.add('on');
+    let cursor = id;
+    while (cursor && DETAILS[cursor]) {
+      edgeLayer.querySelectorAll('.edge[data-to="' + cursor + '"]').forEach(p => {
+        p.classList.add('hot');
+        hotLayer.appendChild(p);
+      });
+      cursor = DETAILS[cursor].parent;
+    }
+    panelBody.replaceChildren();
+    if (d.source) panelBody.append(sourceLine(d.source));
+    [...panelHead.children].forEach(child => { if (child.id !== 'close') child.remove(); });
+    panelHead.append(el('h3', null, d.id + ' · ' + d.title));
+    panelHead.append(el('div', 'meta', d.level + ' · ' + d.status + ' · updated ' + d.updated + (d.parent ? ' · parent ' + d.parent : '')));
+    panelHead.append(renderRelationSummary(id));
+    panelBody.append(renderRelations(id));
+    panelBody.scrollTop = 0;
+    if (d.objective) {
+      panelBody.append(el('h4', null, 'Objective'));
+      panelBody.append(el('p', null, d.objective));
+    }
+    for (const [label, key] of [['Deliverables', 'deliverables'], ['Acceptance', 'acceptance']]) {
+      if (Array.isArray(d[key]) && d[key].length) {
+        panelBody.append(el('h4', null, label));
+        const ul = document.createElement('ul');
+        d[key].forEach(x => ul.append(el('li', null, x)));
+        panelBody.append(ul);
+      }
+    }
+    const links = d.links || {};
+    const kinds = Object.keys(links);
+    if (kinds.length) {
+      panelBody.append(el('h4', null, 'Links'));
+      for (const kind of kinds) {
+        panelBody.append(el('div', 'kind', kind));
+        const ul = document.createElement('ul');
+        const items = Array.isArray(links[kind]) ? links[kind] : [links[kind]];
+        items.forEach(x => {
+          const li = document.createElement('li');
+          li.append(referenceNode(x));
+          ul.append(li);
+        });
+        panelBody.append(ul);
+      }
+    }
+    if (Array.isArray(d.evidence) && d.evidence.length) {
+      panelBody.append(el('h4', null, 'Evidence'));
+      const ul = document.createElement('ul');
+      d.evidence.forEach(x => {
+        const li = document.createElement('li');
+        li.append(referenceNode(x));
+        ul.append(li);
+      });
+      panelBody.append(ul);
+    }
+    document.querySelectorAll('.card-mark').forEach(mark => {
+      mark.style.display = mark.dataset.owner === id ? '' : 'none';
+    });
+    panel.hidden = false;
+    revealPanel();
+    history.replaceState(null, '', '#' + encodeURIComponent(id));
+  }
+  function hidePanel() {
+    selectedId = null;
+    panel.hidden = true;
+    document.querySelectorAll('.node.selected').forEach(n => n.classList.remove('selected'));
+    document.querySelectorAll('.halo.on').forEach(h => h.classList.remove('on'));
+    clearHot();
+    document.querySelectorAll('.card-mark').forEach(mark => { mark.style.display = 'none'; });
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  const filterButtons = [...document.querySelectorAll('.filter[data-status]')];
+  const allStatuses = filterButtons.map(button => button.dataset.status);
+  const enabledStatuses = new Set(allStatuses);
+  filterButtons.forEach(button => button.classList.add('active'));
+  const searchInput = document.getElementById('search');
+  const searchSurface = document.getElementById('search-surface');
+  const searchResults = document.getElementById('search-results');
+  const searchChip = document.getElementById('search-chip');
+  const searchChipText = document.getElementById('search-chip-text');
+  const searchPin = document.getElementById('search-pin');
+  const searchHelp = document.getElementById('search-help');
+  let searchPinned = false;
+  try {
+    searchPinned = localStorage.getItem('ptm-plan-search-pinned') === '1';
+  } catch (error) {}
+  let preSearchStatuses = null;
+  let queryTokens = [];
+  let searchMatches = [];
+  let searchIndex = -1;
+  const searchText = new Map(Object.entries(DETAILS).map(([id, detail]) => {
+    const links = Object.values(detail.links || {}).flatMap(value =>
+      Array.isArray(value) ? value : [value]
+    );
+    return [id, [
+      detail.id, detail.title, detail.level, detail.status, detail.updated,
+      detail.parent, detail.source, detail.objective,
+      ...(detail.deliverables || []), ...(detail.acceptance || []),
+      ...(detail.evidence || []), ...links,
+    ].join(' ').toLowerCase()];
+  }));
+
+  function nodeMatches(id) {
+    const detail = DETAILS[id];
+    if (!detail) return false;
+    if (!enabledStatuses.has(detail.status)) return false;
+    if (queryTokens.length > 0) {
+      const haystack = searchText.get(id) || '';
+      if (!queryTokens.every(token => haystack.includes(token))) return false;
+    }
+    return true;
+  }
+
+  function renderSearchResults() {
+    searchMatches = Object.keys(DETAILS).filter(nodeMatches).sort().slice(0, 50);
+    searchIndex = -1;
+    searchResults.replaceChildren();
+    if (queryTokens.length === 0) {
+      const hint = document.createElement('div');
+      hint.className = 'search-empty';
+      hint.textContent = '输入关键词，匹配 id、标题、objective、deliverables、acceptance、links…';
+      searchResults.append(hint);
+      return;
+    }
+    if (searchMatches.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'search-empty';
+      empty.textContent = '没有匹配的 plan';
+      searchResults.append(empty);
+      return;
+    }
+    for (const id of searchMatches) {
+      const detail = DETAILS[id];
+      const row = document.createElement('div');
+      row.className = 'search-result';
+      row.dataset.id = id;
+      const dot = document.createElement('span');
+      dot.className = 'dot dot-' + detail.status;
+      const rid = document.createElement('span');
+      rid.className = 'rid';
+      rid.textContent = id;
+      const title = document.createElement('span');
+      title.className = 'rtitle';
+      title.textContent = detail.title;
+      const status = document.createElement('span');
+      status.className = 'rstatus';
+      status.textContent = detail.status + ' · ' + detail.level;
+      row.append(dot, rid, title, status);
+      row.addEventListener('click', () => openResult(id));
+      searchResults.append(row);
+    }
+  }
+
+  function syncPin() {
+    searchPin.classList.toggle('active', searchPinned);
+    searchPin.setAttribute('aria-pressed', String(searchPinned));
+    const label = searchPinned ? '取消固定搜索栏' : '固定搜索栏';
+    searchPin.title = label;
+    searchPin.setAttribute('aria-label', label);
+    searchHelp.textContent = searchPinned
+      ? '↑↓ 选择 · Enter 打开 · Esc 清空'
+      : '↑↓ 选择 · Enter 打开 · Esc 关闭';
+  }
+
+  function setPinned(value) {
+    searchPinned = value;
+    syncPin();
+    try {
+      localStorage.setItem('ptm-plan-search-pinned', value ? '1' : '0');
+    } catch (error) {}
+  }
+
+  function openSearch(focus = true) {
+    if (searchSurface.hidden) preSearchStatuses = new Set(enabledStatuses);
+    searchSurface.hidden = false;
+    renderSearchResults();
+    if (focus) {
+      searchInput.focus();
+      searchInput.select();
+    }
+  }
+
+  function closeSearch(force = false) {
+    if (searchPinned && !force) return;
+    searchSurface.hidden = true;
+  }
+
+  function restoreSearchBaseline() {
+    if (preSearchStatuses) {
+      enabledStatuses.clear();
+      preSearchStatuses.forEach(status => enabledStatuses.add(status));
+    }
+    filterButtons.forEach(button => {
+      button.classList.toggle('active', enabledStatuses.has(button.dataset.status));
+    });
+    searchInput.value = '';
+    queryTokens = [];
+    applyFilter(false);
+  }
+
+  function openResult(id) {
+    restoreSearchBaseline();
+    closeSearch();
+    show(id);
+  }
+
+  function updateSearchChrome() {
+    const value = searchInput.value.trim();
+    searchChip.hidden = !value;
+    searchChipText.textContent = value ? '搜索：' + value : '';
+  }
+
+  function relationCounts(rel) {
+    const count = (list, type) => (list || []).filter(item => item.type === type).length;
+    const targets = (list, type) => (list || []).filter(item => item.type === type).map(item => item.target);
+    return {
+      parent: (rel.parent ? 1 : 0) + (rel.children || []).length,
+      depends: count(rel.in, 'prerequisite_for') + count(rel.out, 'prerequisite_for'),
+      enables: count(rel.in, 'enables') + count(rel.out, 'enables'),
+      validates: count(rel.in, 'validates') + count(rel.out, 'validates'),
+      supersedes: count(rel.in, 'supersedes') + count(rel.out, 'supersedes'),
+      conflicts: new Set([...targets(rel.in, 'conflicts_with'), ...targets(rel.out, 'conflicts_with')]).size,
+      alternative: count(rel.in, 'alternative_of') + count(rel.out, 'alternative_of'),
+    };
+  }
+
+  function renderRelationSummary(id) {
+    const counts = relationCounts(RELATIONS[id] || {});
+    const labels = {
+      parent: 'parent', depends: 'depends', enables: 'enables',
+      validates: 'validates', supersedes: 'supersedes',
+      conflicts: 'conflicts', alternative: 'alternative',
+    };
+    const summary = el('div', 'rel-summary');
+    let any = false;
+    for (const [key, label] of Object.entries(labels)) {
+      if (!counts[key]) continue;
+      any = true;
+      const item = el('span', null, label + ' ');
+      item.append(el('b', null, String(counts[key])));
+      summary.append(item);
+    }
+    if (!any) summary.textContent = 'no relations';
+    return summary;
+  }
+
+  function relationLink(targetId) {
+    const detail = DETAILS[targetId] || { status: 'superseded', title: targetId };
+    const link = document.createElement('a');
+    link.className = 'rel-link';
+    link.href = '#' + encodeURIComponent(targetId);
+    link.dataset.id = targetId;
+    const dot = document.createElement('span');
+    dot.className = 'dot dot-' + detail.status;
+    link.append(dot, document.createTextNode(targetId + ' · ' + detail.title));
+    return link;
+  }
+
+  function referenceNode(value) {
+    if (REF_STATUS[value] === true) {
+      const link = document.createElement('a');
+      link.className = 'ref-link';
+      const clean = value.startsWith('./') ? value.slice(2) : value;
+      link.href = clean.startsWith('/') ? clean : '../../../' + encodeURI(clean);
+      link.textContent = value;
+      return link;
+    }
+    const code = document.createElement('code');
+    code.textContent = value;
+    return code;
+  }
+
+  function sourceLine(source) {
+    const line = el('div', 'source');
+    line.append(document.createTextNode('Source: '), referenceNode(source));
+    return line;
+  }
+
+  function relationRow(label, targets, emptyText = 'none') {
+    const row = el('div', 'rel-row');
+    const name = el('span', 'rel-label', label);
+    const values = el('span', 'rel-values');
+    if (!targets.length) {
+      values.append(el('span', 'rel-empty', emptyText));
+    } else {
+      targets.forEach(target => values.append(relationLink(target)));
+    }
+    row.append(name, values);
+    return row;
+  }
+
+  function renderRelations(id) {
+    const rel = RELATIONS[id] || {};
+    const block = el('div', 'rel-block');
+    block.append(el('h4', null, 'Relations'));
+    const outgoing = type => (rel.out || []).filter(item => item.type === type).map(item => item.target);
+    const incoming = type => (rel.in || []).filter(item => item.type === type).map(item => item.target);
+    block.append(relationRow('Parent/children', [], 'see the graph'));
+    block.append(relationRow('Depends on', incoming('prerequisite_for')));
+    block.append(relationRow('Required by', outgoing('prerequisite_for')));
+    block.append(relationRow('Enables', outgoing('enables')));
+    block.append(relationRow('Enabled by', incoming('enables')));
+    block.append(relationRow('Validates', outgoing('validates')));
+    block.append(relationRow('Validated by', incoming('validates')));
+    block.append(relationRow('Supersedes', outgoing('supersedes')));
+    block.append(relationRow('Superseded by', incoming('supersedes')));
+    const conflicts = [...new Set([...outgoing('conflicts_with'), ...incoming('conflicts_with')])];
+    block.append(relationRow('Conflicts with', conflicts));
+    block.append(relationRow('Alternative of', outgoing('alternative_of')));
+    block.append(relationRow('Has alternative', incoming('alternative_of')));
+    return block;
+  }
+
+  function navigateTo(id) {
+    enabledStatuses.clear();
+    filterButtons.forEach(button => {
+      enabledStatuses.add(button.dataset.status);
+      button.classList.add('active');
+    });
+    searchInput.value = '';
+    queryTokens = [];
+    applyFilter(false);
+    closeSearch();
+    show(id);
+  }
+
+  function clearTop() {
+    topLayer.querySelectorAll('.node').forEach(el => nodeLayer.appendChild(el));
+    topLayer.querySelectorAll('.halo').forEach(el => haloLayer.appendChild(el));
+    topLayer.querySelectorAll('.side').forEach(el => groundLayer.appendChild(el));
+  }
+
+  function applyFilter(pulse = true) {
+    const wasFiltering = shade.classList.contains('on');
+    clearTop();
+    const filtering = enabledStatuses.size < filterButtons.length || queryTokens.length > 0;
+    shade.classList.toggle('on', filtering);
+    if (filtering && wasFiltering && pulse) {
+      shade.animate(
+        [{ opacity: 0.32 }, { opacity: 0.45 }],
+        { duration: 300, easing: 'ease-out' }
+      );
+    }
+    if (filtering) {
+      const halos = [...document.querySelectorAll('.halo')].filter(el => nodeMatches(el.dataset.id));
+      const nodes = [...document.querySelectorAll('.node')].filter(el => nodeMatches(el.dataset.id));
+      halos.forEach(el => topLayer.appendChild(el));
+      nodes.forEach(el => topLayer.appendChild(el));
+    }
+    if (selectedId && !nodeMatches(selectedId)) hidePanel();
+    if (!searchSurface.hidden) renderSearchResults();
+    updateSearchChrome();
+  }
+
+  filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const status = button.dataset.status;
+      if (enabledStatuses.has(status)) enabledStatuses.delete(status);
+      else enabledStatuses.add(status);
+      button.classList.toggle('active', enabledStatuses.has(status));
+      applyFilter();
+    });
+  });
+
+  searchInput.addEventListener('input', () => {
+    queryTokens = searchInput.value.toLowerCase().split(/\s+/).filter(Boolean);
+    applyFilter(false);
+  });
+  searchInput.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      if (searchMatches.length === 0) return;
+      event.preventDefault();
+      const delta = event.key === 'ArrowDown' ? 1 : -1;
+      searchIndex = (searchIndex + delta + searchMatches.length) % searchMatches.length;
+      [...searchResults.querySelectorAll('.search-result')].forEach((row, index) => {
+        row.classList.toggle('active', index === searchIndex);
+      });
+      const active = searchResults.querySelector('.search-result.active');
+      if (active) active.scrollIntoView({ block: 'nearest' });
+      return;
+    }
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      const target = searchIndex >= 0 ? searchMatches[searchIndex] : searchMatches[0];
+      if (target) openResult(target);
+    }
+  });
+
+  document.getElementById('search-open').addEventListener('click', openSearch);
+  searchPin.addEventListener('click', () => {
+    setPinned(!searchPinned);
+    if (searchPinned) {
+      searchSurface.hidden = false;
+      searchInput.focus();
+    }
+  });
+  document.getElementById('search-clear').addEventListener('click', () => {
+    searchInput.value = '';
+    queryTokens = [];
+    applyFilter(false);
+    searchInput.focus();
+  });
+
+  document.getElementById('filter-all').addEventListener('click', () => {
+    enabledStatuses.clear();
+    filterButtons.forEach(button => {
+      enabledStatuses.add(button.dataset.status);
+      button.classList.add('active');
+    });
+    searchInput.value = '';
+    queryTokens = [];
+    applyFilter();
+  });
+
+  svg.addEventListener('click', (event) => {
+    if (moved) { moved = false; return; }
+    const g = event.target.closest('.node');
+    if (g) show(g.dataset.id);
+  });
+  document.getElementById('close').addEventListener('click', hidePanel);
+  panelBody.addEventListener('click', (event) => {
+    const link = event.target.closest('a.rel-link');
+    if (!link) return;
+    event.preventDefault();
+    navigateTo(link.dataset.id);
+  });
+  document.addEventListener('keydown', (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      if (searchSurface.hidden) openSearch();
+      else if (searchPinned) searchInput.focus();
+      else closeSearch();
+      return;
+    }
+    if (event.key === 'Escape') {
+      if (!searchSurface.hidden) {
+        closeSearch();
+        event.preventDefault();
+        return;
+      }
+      hidePanel();
+    }
+  });
+
+  function apply() {
+    const transform = `translate(${tx} ${ty}) scale(${k})`;
+    scene.setAttribute('transform', transform);
+    topLayer.setAttribute('transform', transform);
+  }
+  function fitWidth() {
+    const r = svg.getBoundingClientRect();
+    k = Math.min(1, (r.width - 40) / W);
+    tx = (r.width - W * k) / 2;
+    ty = 20;
+    apply();
+  }
+  function actualSize() {
+    const r = svg.getBoundingClientRect();
+    k = 1;
+    tx = Math.max(20, (r.width - W) / 2);
+    ty = 20;
+    apply();
+  }
+  function overview() {
+    const r = svg.getBoundingClientRect();
+    const pW = panel.hidden ? 0 : panel.getBoundingClientRect().width;
+    const availW = Math.max(280, r.width - pW - 40);
+    const topPad = 104;
+    const availH = Math.max(220, r.height - topPad - 52);
+    k = Math.min(1, availW / W, availH / H);
+    tx = Math.max(20, (availW - W * k) / 2 + 20);
+    ty = Math.max(topPad, topPad + (availH - H * k) / 2);
+    apply();
+  }
+  svg.addEventListener('wheel', (event) => {
+    event.preventDefault();
+    const r = svg.getBoundingClientRect();
+    const mx = event.clientX - r.left, my = event.clientY - r.top;
+    const next = Math.min(3, Math.max(0.12, k * Math.exp(-event.deltaY * 0.0015)));
+    tx = mx - (mx - tx) * (next / k);
+    ty = my - (my - ty) * (next / k);
+    k = next;
+    apply();
+  }, { passive: false });
+  svg.addEventListener('pointerdown', (event) => {
+    event.preventDefault();
+    const selection = window.getSelection();
+    if (selection) selection.removeAllRanges();
+    dragging = true; moved = false; lastX = event.clientX; lastY = event.clientY;
+    svg.classList.add('dragging');
+  });
+  svg.addEventListener('pointermove', (event) => {
+    if (!dragging) return;
+    if (Math.abs(event.clientX - lastX) + Math.abs(event.clientY - lastY) > 3) moved = true;
+    tx += event.clientX - lastX; ty += event.clientY - lastY;
+    lastX = event.clientX; lastY = event.clientY; apply();
+  });
+  svg.addEventListener('pointerup', () => { dragging = false; svg.classList.remove('dragging'); });
+  svg.addEventListener('pointercancel', () => { dragging = false; svg.classList.remove('dragging'); });
+  svg.addEventListener('dblclick', overview);
+  document.getElementById('reset').addEventListener('click', actualSize);
+  document.getElementById('fit').addEventListener('click', fitWidth);
+  document.getElementById('overview').addEventListener('click', overview);
+  syncPin();
+  if (searchPinned) openSearch(false);
+  overview();
+  svg.style.visibility = 'visible';
+  const initial = decodeURIComponent(location.hash.slice(1));
+  if (initial && DETAILS[initial]) show(initial);
+</script>
+</body>
+</html>

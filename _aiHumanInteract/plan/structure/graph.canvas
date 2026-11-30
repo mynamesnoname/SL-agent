@@ -1,0 +1,661 @@
+{
+  "nodes": [
+    {
+      "id": "note-plan-graph",
+      "type": "text",
+      "x": -600,
+      "y": -380,
+      "width": 1200,
+      "height": 260,
+      "color": "6",
+      "text": "# Layered Plan Graph\n\nRows are the authoritative LT → MT → ST → WP decomposition levels. Solid arrows decompose; labeled dashed arrows are typed cross-cutting relationships. Open a linked node for decisions and evidence; use `structure/graph.json` for programmatic traversal."
+    },
+    {
+      "id": "plan-LT-001",
+      "type": "text",
+      "x": -210,
+      "y": 0,
+      "width": 420,
+      "height": 240,
+      "color": "3",
+      "text": "## [[_aiHumanInteract/plan/long-term/LT-001.md|LT-001 · 基于 LLM 视觉与天文工具的强引力透镜自主迭代圈选系统]]\n\n**Level:** `long-term` · **Status:** `in_progress`\n**Updated:** 2026-11-29\n\n构建一套可复现、可调优的强引力透镜 LLM 视觉迭代圈选系统，自动输出精确标注前景星系、引力透镜弧及其他多像（如爱因斯坦十字）的可视化结果与结构化掩膜。\n\n**Qualities:** 圈选叠加图直观清晰、前景与多像边界贴合真实像素; 迭代策略可解释、每轮受 deepseek-flash 评估反馈驱动"
+    },
+    {
+      "id": "plan-MT-001",
+      "type": "text",
+      "x": -470,
+      "y": 420,
+      "width": 420,
+      "height": 240,
+      "color": "4",
+      "text": "## [[_aiHumanInteract/plan/mid-term/MT-001.md|MT-001 · 分层小样本（24训练/12测试）迭代圈选与调优闭环]]\n\n**Level:** `mid-term` · **Status:** `done`\n**Updated:** 2026-11-29\n\n在从 newdata.tar.gz 分层抽取的 24 训练 / 12 测试样本上，完成工具链开发、LLM 视觉迭代策略实现、训练集调优以及冻结测试集一次性 deepseek-flash 评估。"
+    },
+    {
+      "id": "plan-MT-002",
+      "type": "text",
+      "x": 50,
+      "y": 420,
+      "width": 420,
+      "height": 240,
+      "color": "3",
+      "text": "## [[_aiHumanInteract/plan/mid-term/MT-002.md|MT-002 · 未来阶段：专用深度学习分割预选模型训练与复杂伴星系抑制]]\n\n**Level:** `mid-term` · **Status:** `in_progress`\n**Updated:** 2026-11-29\n\n在 Phase 1（v1–v4）跑通的基础上，进一步引入物理仿真强透镜深度学习预选模型训练与伴星系几何/颜色抑制，将圈选精度推向更高水平。"
+    },
+    {
+      "id": "plan-ST-001",
+      "type": "text",
+      "x": -1250,
+      "y": 840,
+      "width": 420,
+      "height": 240,
+      "color": "4",
+      "text": "## [[_aiHumanInteract/plan/short-term/ST-001.md|ST-001 · 环境搭建、核心实现、训练集调优与测试集验收]]\n\n**Level:** `short-term` · **Status:** `done`\n**Updated:** 2026-11-29\n\n端到端交付 sl-agent 环境、数据集切分、天文视觉工具链、LLM 迭代 Agent、deepseek-flash 评估器，并完成训练集调优与测试集最终评估。"
+    },
+    {
+      "id": "plan-ST-002",
+      "type": "text",
+      "x": -730,
+      "y": 840,
+      "width": 420,
+      "height": 240,
+      "color": "5",
+      "text": "## [[_aiHumanInteract/plan/short-term/ST-002.md|ST-002 · 物理仿真强透镜深度学习预选模型训练计划]]\n\n**Level:** `short-term` · **Status:** `proposed`\n**Updated:** 2026-11-29\n\n构建物理仿真强透镜数据集并训练/微调专用深度学习分割/检测预选模型，待用户确认启动。"
+    },
+    {
+      "id": "plan-ST-003",
+      "type": "text",
+      "x": -210,
+      "y": 840,
+      "width": 420,
+      "height": 240,
+      "color": "4",
+      "text": "## [[_aiHumanInteract/plan/short-term/ST-003.md|ST-003 · 椭圆伴星系形态/对称/颜色检测与 Flag 提醒（v5）]]\n\n**Level:** `short-term` · **Status:** `done`\n**Updated:** 2026-11-29\n\n为每个候选目标计算等效椭圆贴合度（ellipse_iou）、凸度（solidity）、自身 180° 对称度与相对前景的 RGB 颜色差，对疑似周围椭圆伴星系打 interloper_galaxy_flag（?gal）提醒 LLM 核查。"
+    },
+    {
+      "id": "plan-ST-004",
+      "type": "text",
+      "x": 310,
+      "y": 840,
+      "width": 420,
+      "height": 240,
+      "color": "4",
+      "text": "## [[_aiHumanInteract/plan/short-term/ST-004.md|ST-004 · 3D 等高线切片山峰/山谷提取 + VIS/NIR 多波段颜色验身（v6）]]\n\n**Level:** `short-term` · **Status:** `done`\n**Updated:** 2026-11-30\n\n将 VIS 残差 3D 等高线切片（0D 持续同调山峰/鞍点 + 分水岭）与 FITS VIS/NIR_H 多波段颜色比值接入迭代圈选 Agent（策略 v6），并收窄 ?gal 误伤紧凑蓝反像的问题，在 data_splits 的 24 训练 / 12 测试集上调优与评估。"
+    },
+    {
+      "id": "plan-ST-005",
+      "type": "text",
+      "x": 830,
+      "y": 840,
+      "width": 420,
+      "height": 240,
+      "color": "4",
+      "text": "## [[_aiHumanInteract/plan/short-term/ST-005.md|ST-005 · 关闭神经网络 + WCS 物理角半径阈值（3.5″ 虚线圆与外圈星系 Flag）迭代（v7）]]\n\n**Level:** `short-term` · **Status:** `done`\n**Updated:** 2026-11-30\n\n关闭原 MLP16 神经网络预选，仅用 VIS 3D 等高线切片 + FITS WCS 物理角半径（阈值 3.5″，超出直接 flag 为其他星系并在图上绘制 3.5″ 虚线圆）+ 弧心/椭圆/VIS-NIR 颜色校验，在 24 训练 / 12 测试集上完成 v7 迭代验证。"
+    },
+    {
+      "id": "plan-WP-001",
+      "type": "text",
+      "x": -2550,
+      "y": 1260,
+      "width": 420,
+      "height": 240,
+      "color": "4",
+      "text": "## [[_aiHumanInteract/plan/work-package/WP-001.md|WP-001 · 构建 conda 环境 sl-agent 与分层训练/测试集（24/12）]]\n\n**Level:** `work-package` · **Status:** `done`\n**Updated:** 2026-11-29\n\n建立独立的 sl-agent Python 3.12 conda 环境，并从 newdata.tar.gz 分层抽取 24 例训练集与 12 例冻结测试集。"
+    },
+    {
+      "id": "plan-WP-002",
+      "type": "text",
+      "x": -2030,
+      "y": 1260,
+      "width": 420,
+      "height": 240,
+      "color": "4",
+      "text": "## [[_aiHumanInteract/plan/work-package/WP-002.md|WP-002 · 实现天文视觉工具链（FITS/RGB、SEP前景拟合、测光与多像提取）]]\n\n**Level:** `work-package` · **Status:** `done`\n**Updated:** 2026-11-29\n\n构建供 LLM 视觉 Agent 调用的确定性天文工具箱，支持前景拟合减除、多尺度拉伸渲染、ROI 弧/多像精确提取、切分合并与测光审计，并输出清晰圈选图。"
+    },
+    {
+      "id": "plan-WP-003",
+      "type": "text",
+      "x": -1510,
+      "y": 1260,
+      "width": 420,
+      "height": 240,
+      "color": "4",
+      "text": "## [[_aiHumanInteract/plan/work-package/WP-003.md|WP-003 · 实现 LLM 视觉迭代圈选 Agent 与 deepseek-flash 自动评估器]]\n\n**Level:** `work-package` · **Status:** `done`\n**Updated:** 2026-11-29\n\n实现多轮 LLM 视觉+工具迭代圈选控制器，以及基于 /Users/auhuf/code/sl-agent/.env 中 deepseek-flash 的无状态独立视觉评估器。"
+    },
+    {
+      "id": "plan-WP-004",
+      "type": "text",
+      "x": -990,
+      "y": 1260,
+      "width": 420,
+      "height": 240,
+      "color": "4",
+      "text": "## [[_aiHumanInteract/plan/work-package/WP-004.md|WP-004 · 训练集调优与冻结测试集一次性 deepseek-flash 评估]]\n\n**Level:** `work-package` · **Status:** `done`\n**Updated:** 2026-11-29\n\n在 24 例训练集上根据 deepseek-flash 评估反馈进行策略迭代调优，锁定最优配置后在 12 例冻结测试集上运行一次性评估并输出完整报告。"
+    },
+    {
+      "id": "plan-WP-005",
+      "type": "text",
+      "x": -470,
+      "y": 1260,
+      "width": 420,
+      "height": 240,
+      "color": "4",
+      "text": "## [[_aiHumanInteract/plan/work-package/WP-005.md|WP-005 · 集成弧心落于前景物理校验与 EVAL-001 修复（v3 迭代调优与验证）]]\n\n**Level:** `work-package` · **Status:** `done`\n**Updated:** 2026-11-29\n\n移植项目原有分支中的鲁棒圆弧拟合与扇区切向几何算法，新增【弧心是否落在前景上】物理约束与可视化标记，并修复 EVAL-001 指出的 4 项代码问题，在训练集上跑 v3 调优并在测试集上验证。"
+    },
+    {
+      "id": "plan-WP-006",
+      "type": "text",
+      "x": 50,
+      "y": 1260,
+      "width": 420,
+      "height": 240,
+      "color": "4",
+      "text": "## [[_aiHumanInteract/plan/work-package/WP-006.md|WP-006 · 集成原仓库已训练像素级神经网络（MLP16）做 Iter 0 预选（v4 实验）]]\n\n**Level:** `work-package` · **Status:** `done`\n**Updated:** 2026-11-29\n\n复用原仓库 release-hybrid-b-20261127 内置的已训练像素级神经网络集成模型（structure_pixel_selection.json, MLP16）作为 Iter 0 候选预选器，接入 v3 的弧心物理校验与 LLM 视觉迭代闭环（策略 v4），并在 24 训练 / 12 测试集上由 deepseek-flash 评估对比。"
+    },
+    {
+      "id": "plan-WP-007",
+      "type": "text",
+      "x": 570,
+      "y": 1260,
+      "width": 420,
+      "height": 240,
+      "color": "5",
+      "text": "## [[_aiHumanInteract/plan/work-package/WP-007.md|WP-007 · 未来计划：使用物理仿真强透镜微调专用深度学习分割/检测预选模型]]\n\n**Level:** `work-package` · **Status:** `proposed`\n**Updated:** 2026-11-29\n\n在后续阶段构建物理仿真强透镜数据集（SIE 光线追踪生成弧、双像、爱因斯坦十字及干扰星系），训练或微调专用深度学习分割/检测模型（如 U-Net / Mask R-CNN / 微调 SAM）替代轻量 MLP16，进一步提升 Iter 0 预选精度与暗弱弧召回。"
+    },
+    {
+      "id": "plan-WP-008",
+      "type": "text",
+      "x": 1090,
+      "y": 1260,
+      "width": 420,
+      "height": 240,
+      "color": "4",
+      "text": "## [[_aiHumanInteract/plan/work-package/WP-008.md|WP-008 · 实现椭圆伴星系 Flag 检测器（ellipse_iou/solidity/180°对称/RGB颜色）并跑 v5 迭代]]\n\n**Level:** `work-package` · **Status:** `done`\n**Updated:** 2026-11-29\n\n在 arc_geometry.py 中新增 analyze_ellipse_interloper，在 Panel 4 中为疑似周围椭圆伴星系加 ?gal 视觉警示并在 v5 策略中引导 LLM 核查删除/拆分/改标，同时对暗弱样本增加 MLP16 自适应降阈（0.58）以兼顾召回。"
+    },
+    {
+      "id": "plan-WP-009",
+      "type": "text",
+      "x": 1610,
+      "y": 1260,
+      "width": 420,
+      "height": 240,
+      "color": "4",
+      "text": "## [[_aiHumanInteract/plan/work-package/WP-009.md|WP-009 · 集成 3D 等高线切片（topo_peaks）+ VIS/NIR 颜色测光与 v6 调优测试]]\n\n**Level:** `work-package` · **Status:** `done`\n**Updated:** 2026-11-30\n\n实现 src/sl_vision/topo_peaks.py，在 tools.py 中融合 MLP16 预选与高显著度 3D 持续同调山峰补漏、新增 extract_topo_peaks 工具与 FITS VIS/NIR_H 颜色比值，修正 ?gal 对紧凑蓝反像的误标，并在 24 训练 / 12 测试集上跑 v6 验证。"
+    },
+    {
+      "id": "plan-WP-010",
+      "type": "text",
+      "x": 2130,
+      "y": 1260,
+      "width": 420,
+      "height": 240,
+      "color": "4",
+      "text": "## [[_aiHumanInteract/plan/work-package/WP-010.md|WP-010 · 实现 WCS 物理角半径与 3.5″ 阈值圈/Flag 并完成 v7（无神经网络）训练与测试]]\n\n**Level:** `work-package` · **Status:** `done`\n**Updated:** 2026-11-30\n\n从 FITS WCS 读取像素尺度并计算各目标物理角半径 radius_arcsec，对 >3.5″ 目标直接 flag 为外围其他星系并在 Panel 2/4 绘制 3.5″ 琥珀色虚线圆；关闭原 MLP16 神经网络，跑完 train_v7（24例）与 test_v7（12例）。"
+    }
+  ],
+  "edges": [
+    {
+      "id": "decomposes_to-LT-001--MT-001--MT-001",
+      "fromNode": "plan-LT-001",
+      "fromSide": "bottom",
+      "fromFloating": false,
+      "toNode": "plan-MT-001",
+      "toSide": "top",
+      "toFloating": false,
+      "label": "decomposes_to",
+      "color": "6",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "solid"
+      }
+    },
+    {
+      "id": "decomposes_to-LT-001--MT-002--MT-002",
+      "fromNode": "plan-LT-001",
+      "fromSide": "bottom",
+      "fromFloating": false,
+      "toNode": "plan-MT-002",
+      "toSide": "top",
+      "toFloating": false,
+      "label": "decomposes_to",
+      "color": "6",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "solid"
+      }
+    },
+    {
+      "id": "decomposes_to-MT-001--ST-001--ST-001",
+      "fromNode": "plan-MT-001",
+      "fromSide": "bottom",
+      "fromFloating": false,
+      "toNode": "plan-ST-001",
+      "toSide": "top",
+      "toFloating": false,
+      "label": "decomposes_to",
+      "color": "6",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "solid"
+      }
+    },
+    {
+      "id": "decomposes_to-MT-002--ST-002--ST-002",
+      "fromNode": "plan-MT-002",
+      "fromSide": "bottom",
+      "fromFloating": false,
+      "toNode": "plan-ST-002",
+      "toSide": "top",
+      "toFloating": false,
+      "label": "decomposes_to",
+      "color": "6",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "solid"
+      }
+    },
+    {
+      "id": "decomposes_to-MT-002--ST-003--ST-003",
+      "fromNode": "plan-MT-002",
+      "fromSide": "bottom",
+      "fromFloating": false,
+      "toNode": "plan-ST-003",
+      "toSide": "top",
+      "toFloating": false,
+      "label": "decomposes_to",
+      "color": "6",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "solid"
+      }
+    },
+    {
+      "id": "decomposes_to-MT-002--ST-004--ST-004",
+      "fromNode": "plan-MT-002",
+      "fromSide": "bottom",
+      "fromFloating": false,
+      "toNode": "plan-ST-004",
+      "toSide": "top",
+      "toFloating": false,
+      "label": "decomposes_to",
+      "color": "6",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "solid"
+      }
+    },
+    {
+      "id": "decomposes_to-MT-002--ST-005--ST-005",
+      "fromNode": "plan-MT-002",
+      "fromSide": "bottom",
+      "fromFloating": false,
+      "toNode": "plan-ST-005",
+      "toSide": "top",
+      "toFloating": false,
+      "label": "decomposes_to",
+      "color": "6",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "solid"
+      }
+    },
+    {
+      "id": "decomposes_to-ST-001--WP-001--WP-001",
+      "fromNode": "plan-ST-001",
+      "fromSide": "bottom",
+      "fromFloating": false,
+      "toNode": "plan-WP-001",
+      "toSide": "top",
+      "toFloating": false,
+      "label": "decomposes_to",
+      "color": "6",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "solid"
+      }
+    },
+    {
+      "id": "decomposes_to-ST-001--WP-002--WP-002",
+      "fromNode": "plan-ST-001",
+      "fromSide": "bottom",
+      "fromFloating": false,
+      "toNode": "plan-WP-002",
+      "toSide": "top",
+      "toFloating": false,
+      "label": "decomposes_to",
+      "color": "6",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "solid"
+      }
+    },
+    {
+      "id": "decomposes_to-ST-001--WP-003--WP-003",
+      "fromNode": "plan-ST-001",
+      "fromSide": "bottom",
+      "fromFloating": false,
+      "toNode": "plan-WP-003",
+      "toSide": "top",
+      "toFloating": false,
+      "label": "decomposes_to",
+      "color": "6",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "solid"
+      }
+    },
+    {
+      "id": "decomposes_to-ST-001--WP-004--WP-004",
+      "fromNode": "plan-ST-001",
+      "fromSide": "bottom",
+      "fromFloating": false,
+      "toNode": "plan-WP-004",
+      "toSide": "top",
+      "toFloating": false,
+      "label": "decomposes_to",
+      "color": "6",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "solid"
+      }
+    },
+    {
+      "id": "decomposes_to-ST-001--WP-005--WP-005",
+      "fromNode": "plan-ST-001",
+      "fromSide": "bottom",
+      "fromFloating": false,
+      "toNode": "plan-WP-005",
+      "toSide": "top",
+      "toFloating": false,
+      "label": "decomposes_to",
+      "color": "6",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "solid"
+      }
+    },
+    {
+      "id": "decomposes_to-ST-001--WP-006--WP-006",
+      "fromNode": "plan-ST-001",
+      "fromSide": "bottom",
+      "fromFloating": false,
+      "toNode": "plan-WP-006",
+      "toSide": "top",
+      "toFloating": false,
+      "label": "decomposes_to",
+      "color": "6",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "solid"
+      }
+    },
+    {
+      "id": "decomposes_to-ST-002--WP-007--WP-007",
+      "fromNode": "plan-ST-002",
+      "fromSide": "bottom",
+      "fromFloating": false,
+      "toNode": "plan-WP-007",
+      "toSide": "top",
+      "toFloating": false,
+      "label": "decomposes_to",
+      "color": "6",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "solid"
+      }
+    },
+    {
+      "id": "decomposes_to-ST-003--WP-008--WP-008",
+      "fromNode": "plan-ST-003",
+      "fromSide": "bottom",
+      "fromFloating": false,
+      "toNode": "plan-WP-008",
+      "toSide": "top",
+      "toFloating": false,
+      "label": "decomposes_to",
+      "color": "6",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "solid"
+      }
+    },
+    {
+      "id": "decomposes_to-ST-004--WP-009--WP-009",
+      "fromNode": "plan-ST-004",
+      "fromSide": "bottom",
+      "fromFloating": false,
+      "toNode": "plan-WP-009",
+      "toSide": "top",
+      "toFloating": false,
+      "label": "decomposes_to",
+      "color": "6",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "solid"
+      }
+    },
+    {
+      "id": "decomposes_to-ST-005--WP-010--WP-010",
+      "fromNode": "plan-ST-005",
+      "fromSide": "bottom",
+      "fromFloating": false,
+      "toNode": "plan-WP-010",
+      "toSide": "top",
+      "toFloating": false,
+      "label": "decomposes_to",
+      "color": "6",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "solid"
+      }
+    },
+    {
+      "id": "prerequisite_for-MT-001--MT-002--MT-002",
+      "fromNode": "plan-MT-001",
+      "fromSide": "right",
+      "fromFloating": false,
+      "toNode": "plan-MT-002",
+      "toSide": "left",
+      "toFloating": false,
+      "label": "prerequisite_for",
+      "color": "5",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "dashed"
+      }
+    },
+    {
+      "id": "prerequisite_for-ST-001--ST-002--ST-002",
+      "fromNode": "plan-ST-001",
+      "fromSide": "right",
+      "fromFloating": false,
+      "toNode": "plan-ST-002",
+      "toSide": "left",
+      "toFloating": false,
+      "label": "prerequisite_for",
+      "color": "5",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "dashed"
+      }
+    },
+    {
+      "id": "prerequisite_for-ST-001--ST-003--ST-003",
+      "fromNode": "plan-ST-001",
+      "fromSide": "right",
+      "fromFloating": false,
+      "toNode": "plan-ST-003",
+      "toSide": "left",
+      "toFloating": false,
+      "label": "prerequisite_for",
+      "color": "5",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "dashed"
+      }
+    },
+    {
+      "id": "prerequisite_for-ST-003--ST-004--ST-004",
+      "fromNode": "plan-ST-003",
+      "fromSide": "right",
+      "fromFloating": false,
+      "toNode": "plan-ST-004",
+      "toSide": "left",
+      "toFloating": false,
+      "label": "prerequisite_for",
+      "color": "5",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "dashed"
+      }
+    },
+    {
+      "id": "prerequisite_for-ST-004--ST-005--ST-005",
+      "fromNode": "plan-ST-004",
+      "fromSide": "right",
+      "fromFloating": false,
+      "toNode": "plan-ST-005",
+      "toSide": "left",
+      "toFloating": false,
+      "label": "prerequisite_for",
+      "color": "5",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "dashed"
+      }
+    },
+    {
+      "id": "prerequisite_for-WP-001--WP-002--WP-002",
+      "fromNode": "plan-WP-001",
+      "fromSide": "right",
+      "fromFloating": false,
+      "toNode": "plan-WP-002",
+      "toSide": "left",
+      "toFloating": false,
+      "label": "prerequisite_for",
+      "color": "5",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "dashed"
+      }
+    },
+    {
+      "id": "prerequisite_for-WP-002--WP-003--WP-003",
+      "fromNode": "plan-WP-002",
+      "fromSide": "right",
+      "fromFloating": false,
+      "toNode": "plan-WP-003",
+      "toSide": "left",
+      "toFloating": false,
+      "label": "prerequisite_for",
+      "color": "5",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "dashed"
+      }
+    },
+    {
+      "id": "prerequisite_for-WP-003--WP-004--WP-004",
+      "fromNode": "plan-WP-003",
+      "fromSide": "right",
+      "fromFloating": false,
+      "toNode": "plan-WP-004",
+      "toSide": "left",
+      "toFloating": false,
+      "label": "prerequisite_for",
+      "color": "5",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "dashed"
+      }
+    },
+    {
+      "id": "prerequisite_for-WP-004--WP-005--WP-005",
+      "fromNode": "plan-WP-004",
+      "fromSide": "right",
+      "fromFloating": false,
+      "toNode": "plan-WP-005",
+      "toSide": "left",
+      "toFloating": false,
+      "label": "prerequisite_for",
+      "color": "5",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "dashed"
+      }
+    },
+    {
+      "id": "prerequisite_for-WP-005--WP-006--WP-006",
+      "fromNode": "plan-WP-005",
+      "fromSide": "right",
+      "fromFloating": false,
+      "toNode": "plan-WP-006",
+      "toSide": "left",
+      "toFloating": false,
+      "label": "prerequisite_for",
+      "color": "5",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "dashed"
+      }
+    },
+    {
+      "id": "prerequisite_for-WP-006--WP-007--WP-007",
+      "fromNode": "plan-WP-006",
+      "fromSide": "right",
+      "fromFloating": false,
+      "toNode": "plan-WP-007",
+      "toSide": "left",
+      "toFloating": false,
+      "label": "prerequisite_for",
+      "color": "5",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "dashed"
+      }
+    },
+    {
+      "id": "prerequisite_for-WP-006--WP-008--WP-008",
+      "fromNode": "plan-WP-006",
+      "fromSide": "right",
+      "fromFloating": false,
+      "toNode": "plan-WP-008",
+      "toSide": "left",
+      "toFloating": false,
+      "label": "prerequisite_for",
+      "color": "5",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "dashed"
+      }
+    },
+    {
+      "id": "prerequisite_for-WP-008--WP-009--WP-009",
+      "fromNode": "plan-WP-008",
+      "fromSide": "right",
+      "fromFloating": false,
+      "toNode": "plan-WP-009",
+      "toSide": "left",
+      "toFloating": false,
+      "label": "prerequisite_for",
+      "color": "5",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "dashed"
+      }
+    },
+    {
+      "id": "prerequisite_for-WP-009--WP-010--WP-010",
+      "fromNode": "plan-WP-009",
+      "fromSide": "right",
+      "fromFloating": false,
+      "toNode": "plan-WP-010",
+      "toSide": "left",
+      "toFloating": false,
+      "label": "prerequisite_for",
+      "color": "5",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "dashed"
+      }
+    }
+  ]
+}

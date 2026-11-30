@@ -1,0 +1,1023 @@
+{
+  "edge_count": 31,
+  "edges": [
+    {
+      "declared_on": "MT-001",
+      "from": "LT-001",
+      "relationship": "decomposes_to",
+      "source_field": "parent",
+      "to": "MT-001"
+    },
+    {
+      "declared_on": "MT-002",
+      "from": "LT-001",
+      "relationship": "decomposes_to",
+      "source_field": "parent",
+      "to": "MT-002"
+    },
+    {
+      "declared_on": "ST-001",
+      "from": "MT-001",
+      "relationship": "decomposes_to",
+      "source_field": "parent",
+      "to": "ST-001"
+    },
+    {
+      "declared_on": "ST-002",
+      "from": "MT-002",
+      "relationship": "decomposes_to",
+      "source_field": "parent",
+      "to": "ST-002"
+    },
+    {
+      "declared_on": "ST-003",
+      "from": "MT-002",
+      "relationship": "decomposes_to",
+      "source_field": "parent",
+      "to": "ST-003"
+    },
+    {
+      "declared_on": "ST-004",
+      "from": "MT-002",
+      "relationship": "decomposes_to",
+      "source_field": "parent",
+      "to": "ST-004"
+    },
+    {
+      "declared_on": "ST-005",
+      "from": "MT-002",
+      "relationship": "decomposes_to",
+      "source_field": "parent",
+      "to": "ST-005"
+    },
+    {
+      "declared_on": "WP-001",
+      "from": "ST-001",
+      "relationship": "decomposes_to",
+      "source_field": "parent",
+      "to": "WP-001"
+    },
+    {
+      "declared_on": "WP-002",
+      "from": "ST-001",
+      "relationship": "decomposes_to",
+      "source_field": "parent",
+      "to": "WP-002"
+    },
+    {
+      "declared_on": "WP-003",
+      "from": "ST-001",
+      "relationship": "decomposes_to",
+      "source_field": "parent",
+      "to": "WP-003"
+    },
+    {
+      "declared_on": "WP-004",
+      "from": "ST-001",
+      "relationship": "decomposes_to",
+      "source_field": "parent",
+      "to": "WP-004"
+    },
+    {
+      "declared_on": "WP-005",
+      "from": "ST-001",
+      "relationship": "decomposes_to",
+      "source_field": "parent",
+      "to": "WP-005"
+    },
+    {
+      "declared_on": "WP-006",
+      "from": "ST-001",
+      "relationship": "decomposes_to",
+      "source_field": "parent",
+      "to": "WP-006"
+    },
+    {
+      "declared_on": "WP-007",
+      "from": "ST-002",
+      "relationship": "decomposes_to",
+      "source_field": "parent",
+      "to": "WP-007"
+    },
+    {
+      "declared_on": "WP-008",
+      "from": "ST-003",
+      "relationship": "decomposes_to",
+      "source_field": "parent",
+      "to": "WP-008"
+    },
+    {
+      "declared_on": "WP-009",
+      "from": "ST-004",
+      "relationship": "decomposes_to",
+      "source_field": "parent",
+      "to": "WP-009"
+    },
+    {
+      "declared_on": "WP-010",
+      "from": "ST-005",
+      "relationship": "decomposes_to",
+      "source_field": "parent",
+      "to": "WP-010"
+    },
+    {
+      "declared_on": "MT-002",
+      "from": "MT-001",
+      "relationship": "prerequisite_for",
+      "source_field": "depends_on",
+      "to": "MT-002"
+    },
+    {
+      "declared_on": "ST-002",
+      "from": "ST-001",
+      "relationship": "prerequisite_for",
+      "source_field": "depends_on",
+      "to": "ST-002"
+    },
+    {
+      "declared_on": "ST-003",
+      "from": "ST-001",
+      "relationship": "prerequisite_for",
+      "source_field": "depends_on",
+      "to": "ST-003"
+    },
+    {
+      "declared_on": "ST-004",
+      "from": "ST-003",
+      "relationship": "prerequisite_for",
+      "source_field": "depends_on",
+      "to": "ST-004"
+    },
+    {
+      "declared_on": "ST-005",
+      "from": "ST-004",
+      "relationship": "prerequisite_for",
+      "source_field": "depends_on",
+      "to": "ST-005"
+    },
+    {
+      "declared_on": "WP-002",
+      "from": "WP-001",
+      "relationship": "prerequisite_for",
+      "source_field": "depends_on",
+      "to": "WP-002"
+    },
+    {
+      "declared_on": "WP-003",
+      "from": "WP-002",
+      "relationship": "prerequisite_for",
+      "source_field": "depends_on",
+      "to": "WP-003"
+    },
+    {
+      "declared_on": "WP-004",
+      "from": "WP-003",
+      "relationship": "prerequisite_for",
+      "source_field": "depends_on",
+      "to": "WP-004"
+    },
+    {
+      "declared_on": "WP-005",
+      "from": "WP-004",
+      "relationship": "prerequisite_for",
+      "source_field": "depends_on",
+      "to": "WP-005"
+    },
+    {
+      "declared_on": "WP-006",
+      "from": "WP-005",
+      "relationship": "prerequisite_for",
+      "source_field": "depends_on",
+      "to": "WP-006"
+    },
+    {
+      "declared_on": "WP-007",
+      "from": "WP-006",
+      "relationship": "prerequisite_for",
+      "source_field": "depends_on",
+      "to": "WP-007"
+    },
+    {
+      "declared_on": "WP-008",
+      "from": "WP-006",
+      "relationship": "prerequisite_for",
+      "source_field": "depends_on",
+      "to": "WP-008"
+    },
+    {
+      "declared_on": "WP-009",
+      "from": "WP-008",
+      "relationship": "prerequisite_for",
+      "source_field": "depends_on",
+      "to": "WP-009"
+    },
+    {
+      "declared_on": "WP-010",
+      "from": "WP-009",
+      "relationship": "prerequisite_for",
+      "source_field": "depends_on",
+      "to": "WP-010"
+    }
+  ],
+  "levels": [
+    "long-term",
+    "mid-term",
+    "short-term",
+    "work-package"
+  ],
+  "node_count": 18,
+  "nodes": [
+    {
+      "acceptance": [
+        "在冻结测试集上完成一次性 deepseek-flash 自动评估并生成全部样本圈选输出图与汇总报告",
+        "核心模块单元测试全部通过且 PtM 校验无误"
+      ],
+      "conflicts_with": [],
+      "context": {
+        "invariants": [
+          "工作限定在空白分支 llm-vision-iterative 与 conda 环境 sl-agent",
+          "每次迭代均使用 deepseek-flash 自动评估，不人工替代测试",
+          "训练集调优与冻结测试集严格隔离",
+          "本阶段仅做圈选输出，暂不做 A/B/C/D 分类"
+        ],
+        "non_goals": [
+          "不实现端到端深度学习透镜建模网络",
+          "本阶段不做 A/B/C/D 分类标定"
+        ],
+        "problem": "传统纯 SEP 流程在复杂前景混叠和暗弱多像上易漏检或误切，而纯多模态 LLM 徒手画框存在明显像素漂移。"
+      },
+      "deliverables": [
+        "完整的迭代圈选工具链与 Agent 代码库",
+        "可复现的训练集/测试集划分与调优/测试评估报告"
+      ],
+      "depends_on": [],
+      "enables": [],
+      "evidence": [
+        "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"
+      ],
+      "id": "LT-001",
+      "level": "long-term",
+      "links": {
+        "evaluation": [
+          "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"
+        ],
+        "plan": [
+          "_aiHumanInteract/plan/long-term/LT-001.md"
+        ],
+        "spec": [
+          "_aiHumanInteract/specs/nodes/SPEC-001.md"
+        ]
+      },
+      "objective": "构建一套可复现、可调优的强引力透镜 LLM 视觉迭代圈选系统，自动输出精确标注前景星系、引力透镜弧及其他多像（如爱因斯坦十字）的可视化结果与结构化掩膜。",
+      "parent": null,
+      "qualities": [
+        "圈选叠加图直观清晰、前景与多像边界贴合真实像素",
+        "迭代策略可解释、每轮受 deepseek-flash 评估反馈驱动"
+      ],
+      "source": "_aiHumanInteract/plan/long-term/LT-001.md",
+      "status": "in_progress",
+      "supersedes": [],
+      "title": "基于 LLM 视觉与天文工具的强引力透镜自主迭代圈选系统",
+      "updated": "2026-11-29",
+      "validates": []
+    },
+    {
+      "acceptance": [
+        "训练集上完成至少两轮策略迭代调优且 deepseek-flash 综合评分提升或瓶颈明确",
+        "冻结测试集一次性运行完成并输出全部 12 例圈选图与汇总指标"
+      ],
+      "conflicts_with": [],
+      "deliverables": [
+        "分层 24/12 数据集清单与解包脚本",
+        "视觉迭代 Agent 与 deepseek-flash 评估器",
+        "训练集多版本调优对比记录与测试集最终报告"
+      ],
+      "depends_on": [],
+      "enables": [],
+      "evidence": [
+        "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"
+      ],
+      "id": "MT-001",
+      "level": "mid-term",
+      "links": {
+        "evaluation": [
+          "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"
+        ],
+        "plan": [
+          "_aiHumanInteract/plan/mid-term/MT-001.md"
+        ],
+        "spec": [
+          "_aiHumanInteract/specs/nodes/SPEC-001.md"
+        ]
+      },
+      "objective": "在从 newdata.tar.gz 分层抽取的 24 训练 / 12 测试样本上，完成工具链开发、LLM 视觉迭代策略实现、训练集调优以及冻结测试集一次性 deepseek-flash 评估。",
+      "parent": "LT-001",
+      "source": "_aiHumanInteract/plan/mid-term/MT-001.md",
+      "status": "done",
+      "supersedes": [],
+      "title": "分层小样本（24训练/12测试）迭代圈选与调优闭环",
+      "updated": "2026-11-29",
+      "validates": []
+    },
+    {
+      "acceptance": [
+        "在 24 训练 / 12 测试集上显著优于 v4 基线"
+      ],
+      "conflicts_with": [],
+      "deliverables": [
+        "物理仿真强透镜深度学习预选模型（U-Net / Mask R-CNN / SAM 微调）",
+        "伴星系椭圆形态检测与 Flag 工具"
+      ],
+      "depends_on": [
+        "MT-001"
+      ],
+      "enables": [],
+      "evidence": [],
+      "id": "MT-002",
+      "level": "mid-term",
+      "links": {
+        "plan": [
+          "_aiHumanInteract/plan/mid-term/MT-002.md"
+        ],
+        "spec": [
+          "_aiHumanInteract/specs/nodes/SPEC-001.md"
+        ]
+      },
+      "objective": "在 Phase 1（v1–v4）跑通的基础上，进一步引入物理仿真强透镜深度学习预选模型训练与伴星系几何/颜色抑制，将圈选精度推向更高水平。",
+      "parent": "LT-001",
+      "source": "_aiHumanInteract/plan/mid-term/MT-002.md",
+      "status": "in_progress",
+      "supersedes": [],
+      "title": "未来阶段：专用深度学习分割预选模型训练与复杂伴星系抑制",
+      "updated": "2026-11-29",
+      "validates": []
+    },
+    {
+      "acceptance": [
+        "全部 4 个工作包 WP-001..WP-004 均完成并通过验证"
+      ],
+      "conflicts_with": [],
+      "deliverables": [
+        "conda 环境 sl-agent 与分层数据切分",
+        "src/sl_vision 核心包与单元测试",
+        "训练集调优报告与冻结测试集最终报告"
+      ],
+      "depends_on": [],
+      "enables": [],
+      "evidence": [
+        "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"
+      ],
+      "id": "ST-001",
+      "level": "short-term",
+      "links": {
+        "evaluation": [
+          "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"
+        ],
+        "plan": [
+          "_aiHumanInteract/plan/short-term/ST-001.md"
+        ],
+        "spec": [
+          "_aiHumanInteract/specs/nodes/SPEC-001.md"
+        ]
+      },
+      "objective": "端到端交付 sl-agent 环境、数据集切分、天文视觉工具链、LLM 迭代 Agent、deepseek-flash 评估器，并完成训练集调优与测试集最终评估。",
+      "parent": "MT-001",
+      "source": "_aiHumanInteract/plan/short-term/ST-001.md",
+      "status": "done",
+      "supersedes": [],
+      "title": "环境搭建、核心实现、训练集调优与测试集验收",
+      "updated": "2026-11-29",
+      "validates": []
+    },
+    {
+      "acceptance": [
+        "WP-007 完成并通过验证"
+      ],
+      "conflicts_with": [],
+      "deliverables": [
+        "WP-007 对应仿真数据生成器与训练/推理脚本"
+      ],
+      "depends_on": [
+        "ST-001"
+      ],
+      "enables": [],
+      "evidence": [],
+      "id": "ST-002",
+      "level": "short-term",
+      "links": {
+        "plan": [
+          "_aiHumanInteract/plan/short-term/ST-002.md"
+        ],
+        "spec": [
+          "_aiHumanInteract/specs/nodes/SPEC-001.md"
+        ]
+      },
+      "objective": "构建物理仿真强透镜数据集并训练/微调专用深度学习分割/检测预选模型，待用户确认启动。",
+      "parent": "MT-002",
+      "source": "_aiHumanInteract/plan/short-term/ST-002.md",
+      "status": "proposed",
+      "supersedes": [],
+      "title": "物理仿真强透镜深度学习预选模型训练计划",
+      "updated": "2026-11-29",
+      "validates": []
+    },
+    {
+      "acceptance": [
+        "WP-008 完成并通过单元测试与 deepseek-flash 评估"
+      ],
+      "conflicts_with": [],
+      "deliverables": [
+        "WP-008 实现与 v5 训练/测试集评估报告"
+      ],
+      "depends_on": [
+        "ST-001"
+      ],
+      "enables": [],
+      "evidence": [
+        "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"
+      ],
+      "id": "ST-003",
+      "level": "short-term",
+      "links": {
+        "evaluation": [
+          "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"
+        ],
+        "plan": [
+          "_aiHumanInteract/plan/short-term/ST-003.md"
+        ],
+        "spec": [
+          "_aiHumanInteract/specs/nodes/SPEC-001.md"
+        ]
+      },
+      "objective": "为每个候选目标计算等效椭圆贴合度（ellipse_iou）、凸度（solidity）、自身 180° 对称度与相对前景的 RGB 颜色差，对疑似周围椭圆伴星系打 interloper_galaxy_flag（?gal）提醒 LLM 核查。",
+      "parent": "MT-002",
+      "source": "_aiHumanInteract/plan/short-term/ST-003.md",
+      "status": "done",
+      "supersedes": [],
+      "title": "椭圆伴星系形态/对称/颜色检测与 Flag 提醒（v5）",
+      "updated": "2026-11-29",
+      "validates": []
+    },
+    {
+      "acceptance": [
+        "新增 topo_peaks 与多波段颜色单元测试通过",
+        "完成 train_v6（24例）与 test_v6（12例）的 deepseek-flash 自动评估与对比"
+      ],
+      "conflicts_with": [],
+      "deliverables": [
+        "src/sl_vision/topo_peaks.py",
+        "更新后的 io_utils.py / tools.py / agent.py / run_experiment.py",
+        "outputs/train_v6 与 outputs/test_v6 报告"
+      ],
+      "depends_on": [
+        "ST-003"
+      ],
+      "enables": [],
+      "evidence": [
+        "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"
+      ],
+      "id": "ST-004",
+      "level": "short-term",
+      "links": {
+        "evaluation": [
+          "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"
+        ],
+        "plan": [
+          "_aiHumanInteract/plan/short-term/ST-004.md"
+        ],
+        "spec": [
+          "_aiHumanInteract/specs/nodes/SPEC-001.md"
+        ]
+      },
+      "objective": "将 VIS 残差 3D 等高线切片（0D 持续同调山峰/鞍点 + 分水岭）与 FITS VIS/NIR_H 多波段颜色比值接入迭代圈选 Agent（策略 v6），并收窄 ?gal 误伤紧凑蓝反像的问题，在 data_splits 的 24 训练 / 12 测试集上调优与评估。",
+      "parent": "MT-002",
+      "source": "_aiHumanInteract/plan/short-term/ST-004.md",
+      "status": "done",
+      "supersedes": [],
+      "title": "3D 等高线切片山峰/山谷提取 + VIS/NIR 多波段颜色验身（v6）",
+      "updated": "2026-11-30",
+      "validates": []
+    },
+    {
+      "acceptance": [
+        "test_angular_radius_threshold_flag 通过",
+        "完成 train_v7 与 test_v7 的 deepseek-flash 自动评估"
+      ],
+      "conflicts_with": [],
+      "deliverables": [
+        "WP-010 实现与 outputs/train_v7、outputs/test_v7 报告"
+      ],
+      "depends_on": [
+        "ST-004"
+      ],
+      "enables": [],
+      "evidence": [
+        "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"
+      ],
+      "id": "ST-005",
+      "level": "short-term",
+      "links": {
+        "evaluation": [
+          "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"
+        ],
+        "plan": [
+          "_aiHumanInteract/plan/short-term/ST-005.md"
+        ],
+        "spec": [
+          "_aiHumanInteract/specs/nodes/SPEC-001.md"
+        ]
+      },
+      "objective": "关闭原 MLP16 神经网络预选，仅用 VIS 3D 等高线切片 + FITS WCS 物理角半径（阈值 3.5″，超出直接 flag 为其他星系并在图上绘制 3.5″ 虚线圆）+ 弧心/椭圆/VIS-NIR 颜色校验，在 24 训练 / 12 测试集上完成 v7 迭代验证。",
+      "parent": "MT-002",
+      "source": "_aiHumanInteract/plan/short-term/ST-005.md",
+      "status": "done",
+      "supersedes": [],
+      "title": "关闭神经网络 + WCS 物理角半径阈值（3.5″ 虚线圆与外圈星系 Flag）迭代（v7）",
+      "updated": "2026-11-30",
+      "validates": []
+    },
+    {
+      "acceptance": [
+        "conda run -n sl-agent python 可正常导入全部核心依赖",
+        "splits.json 包含 24 训练 + 12 测试、A/B/C 分层覆盖且训练/测试集零交集",
+        "tests/test_dataset.py 通过"
+      ],
+      "conflicts_with": [],
+      "deliverables": [
+        "可用的 conda 环境 sl-agent（含 astropy/sep/photutils/openai 等）",
+        "src/sl_vision/dataset.py 与固定随机种子的 data_splits/splits.json",
+        "tests/test_dataset.py"
+      ],
+      "depends_on": [],
+      "enables": [],
+      "evidence": [
+        "data_splits/splits.json",
+        "tests/test_dataset.py"
+      ],
+      "id": "WP-001",
+      "level": "work-package",
+      "links": {
+        "artifacts": [
+          "data_splits/splits.json"
+        ],
+        "code": [
+          "src/sl_vision/dataset.py"
+        ],
+        "plan": [
+          "_aiHumanInteract/plan/work-package/WP-001.md"
+        ],
+        "spec": [
+          "_aiHumanInteract/specs/nodes/SPEC-001.md"
+        ],
+        "tests": [
+          "tests/test_dataset.py"
+        ]
+      },
+      "objective": "建立独立的 sl-agent Python 3.12 conda 环境，并从 newdata.tar.gz 分层抽取 24 例训练集与 12 例冻结测试集。",
+      "parent": "ST-001",
+      "source": "_aiHumanInteract/plan/work-package/WP-001.md",
+      "status": "done",
+      "supersedes": [],
+      "title": "构建 conda 环境 sl-agent 与分层训练/测试集（24/12）",
+      "updated": "2026-11-29",
+      "validates": []
+    },
+    {
+      "acceptance": [
+        "能对真实 Euclid FITS + RGB 样本执行前景拟合、残差计算、ROI 弧/多像提取与测光测量",
+        "输出的高清多面板圈选图清晰区分前景（青/蓝）、arc（绿）与其他多像（橙/品红）并带原生像素坐标网格",
+        "tests/test_tools.py 通过"
+      ],
+      "conflicts_with": [],
+      "deliverables": [
+        "src/sl_vision/io_utils.py",
+        "src/sl_vision/tools.py",
+        "src/sl_vision/render.py",
+        "tests/test_tools.py"
+      ],
+      "depends_on": [
+        "WP-001"
+      ],
+      "enables": [],
+      "evidence": [
+        "tests/test_tools.py"
+      ],
+      "id": "WP-002",
+      "level": "work-package",
+      "links": {
+        "code": [
+          "src/sl_vision/io_utils.py",
+          "src/sl_vision/tools.py",
+          "src/sl_vision/render.py"
+        ],
+        "plan": [
+          "_aiHumanInteract/plan/work-package/WP-002.md"
+        ],
+        "spec": [
+          "_aiHumanInteract/specs/nodes/SPEC-001.md"
+        ],
+        "tests": [
+          "tests/test_tools.py"
+        ]
+      },
+      "objective": "构建供 LLM 视觉 Agent 调用的确定性天文工具箱，支持前景拟合减除、多尺度拉伸渲染、ROI 弧/多像精确提取、切分合并与测光审计，并输出清晰圈选图。",
+      "parent": "ST-001",
+      "source": "_aiHumanInteract/plan/work-package/WP-002.md",
+      "status": "done",
+      "supersedes": [],
+      "title": "实现天文视觉工具链（FITS/RGB、SEP前景拟合、测光与多像提取）",
+      "updated": "2026-11-29",
+      "validates": []
+    },
+    {
+      "acceptance": [
+        "Agent 可驱动工具完成多轮迭代并每轮输出圈选图与结构化 JSON",
+        "deepseek-flash 评估器可对每轮输出图给出结构化多维评分与改进建议",
+        "tests/test_agent_loop.py（离线 mock）全部通过"
+      ],
+      "conflicts_with": [],
+      "deliverables": [
+        "src/sl_vision/llm_client.py",
+        "src/sl_vision/agent.py",
+        "src/sl_vision/evaluator.py",
+        "scripts/run_experiment.py",
+        "tests/test_agent_loop.py"
+      ],
+      "depends_on": [
+        "WP-002"
+      ],
+      "enables": [],
+      "evidence": [
+        "tests/test_agent_loop.py"
+      ],
+      "id": "WP-003",
+      "level": "work-package",
+      "links": {
+        "code": [
+          "src/sl_vision/llm_client.py",
+          "src/sl_vision/agent.py",
+          "src/sl_vision/evaluator.py",
+          "scripts/run_experiment.py"
+        ],
+        "plan": [
+          "_aiHumanInteract/plan/work-package/WP-003.md"
+        ],
+        "spec": [
+          "_aiHumanInteract/specs/nodes/SPEC-001.md"
+        ],
+        "tests": [
+          "tests/test_agent_loop.py"
+        ]
+      },
+      "objective": "实现多轮 LLM 视觉+工具迭代圈选控制器，以及基于 /Users/auhuf/code/sl-agent/.env 中 deepseek-flash 的无状态独立视觉评估器。",
+      "parent": "ST-001",
+      "source": "_aiHumanInteract/plan/work-package/WP-003.md",
+      "status": "done",
+      "supersedes": [],
+      "title": "实现 LLM 视觉迭代圈选 Agent 与 deepseek-flash 自动评估器",
+      "updated": "2026-11-29",
+      "validates": []
+    },
+    {
+      "acceptance": [
+        "训练集完成基线运行与至少一轮基于 deepseek-flash 评估反馈的策略调优",
+        "冻结测试集仅在锁定策略后一次性运行，全部样本生成圈选图与 deepseek-flash 评估记录"
+      ],
+      "conflicts_with": [],
+      "deliverables": [
+        "outputs/train_v1/ 与 outputs/train_v2/ 调优结果及对比报告",
+        "outputs/test_final/ 12例圈选输出图与汇总指标报告",
+        "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"
+      ],
+      "depends_on": [
+        "WP-003"
+      ],
+      "enables": [],
+      "evidence": [
+        "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"
+      ],
+      "id": "WP-004",
+      "level": "work-package",
+      "links": {
+        "code": [
+          "scripts/run_experiment.py"
+        ],
+        "evaluation": [
+          "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"
+        ],
+        "plan": [
+          "_aiHumanInteract/plan/work-package/WP-004.md"
+        ],
+        "spec": [
+          "_aiHumanInteract/specs/nodes/SPEC-001.md"
+        ]
+      },
+      "objective": "在 24 例训练集上根据 deepseek-flash 评估反馈进行策略迭代调优，锁定最优配置后在 12 例冻结测试集上运行一次性评估并输出完整报告。",
+      "parent": "ST-001",
+      "source": "_aiHumanInteract/plan/work-package/WP-004.md",
+      "status": "done",
+      "supersedes": [],
+      "title": "训练集调优与冻结测试集一次性 deepseek-flash 评估",
+      "updated": "2026-11-29",
+      "validates": []
+    },
+    {
+      "acceptance": [
+        "弧心拟合单元测试覆盖真弧（弧心在前景）与外弯假弧（弧心偏离前景）并通过",
+        "训练集 v3 与测试集 v3 由 deepseek-flash 完成自动评估并与 v1/v2 形成完整对比"
+      ],
+      "conflicts_with": [],
+      "deliverables": [
+        "src/sl_vision/arc_geometry.py",
+        "更新后的 tools.py / render.py / agent.py / evaluator.py / run_experiment.py",
+        "outputs/train_v3 与 outputs/test_v3 评估报告"
+      ],
+      "depends_on": [
+        "WP-004"
+      ],
+      "enables": [],
+      "evidence": [
+        "tests/test_tools.py",
+        "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"
+      ],
+      "id": "WP-005",
+      "level": "work-package",
+      "links": {
+        "code": [
+          "src/sl_vision/arc_geometry.py",
+          "src/sl_vision/tools.py",
+          "src/sl_vision/render.py",
+          "src/sl_vision/agent.py",
+          "src/sl_vision/evaluator.py"
+        ],
+        "evaluation": [
+          "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"
+        ],
+        "plan": [
+          "_aiHumanInteract/plan/work-package/WP-005.md"
+        ],
+        "spec": [
+          "_aiHumanInteract/specs/nodes/SPEC-001.md"
+        ],
+        "tests": [
+          "tests/test_tools.py"
+        ]
+      },
+      "objective": "移植项目原有分支中的鲁棒圆弧拟合与扇区切向几何算法，新增【弧心是否落在前景上】物理约束与可视化标记，并修复 EVAL-001 指出的 4 项代码问题，在训练集上跑 v3 调优并在测试集上验证。",
+      "parent": "ST-001",
+      "source": "_aiHumanInteract/plan/work-package/WP-005.md",
+      "status": "done",
+      "supersedes": [],
+      "title": "集成弧心落于前景物理校验与 EVAL-001 修复（v3 迭代调优与验证）",
+      "updated": "2026-11-29",
+      "validates": []
+    },
+    {
+      "acceptance": [
+        "test_nn_preselector_mlp16 通过",
+        "完成 train_v4 与 test_v4 的 deepseek-flash 自动评估并与 v1/v2/v3 形成对比"
+      ],
+      "conflicts_with": [],
+      "deliverables": [
+        "src/sl_vision/models/structure_pixel_selection.json",
+        "src/sl_vision/nn_preselector.py",
+        "outputs/train_v4 与 outputs/test_v4 评估报告"
+      ],
+      "depends_on": [
+        "WP-005"
+      ],
+      "enables": [],
+      "evidence": [
+        "tests/test_tools.py",
+        "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"
+      ],
+      "id": "WP-006",
+      "level": "work-package",
+      "links": {
+        "code": [
+          "src/sl_vision/nn_preselector.py",
+          "src/sl_vision/tools.py",
+          "src/sl_vision/agent.py",
+          "scripts/run_experiment.py"
+        ],
+        "evaluation": [
+          "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"
+        ],
+        "plan": [
+          "_aiHumanInteract/plan/work-package/WP-006.md"
+        ],
+        "spec": [
+          "_aiHumanInteract/specs/nodes/SPEC-001.md"
+        ],
+        "tests": [
+          "tests/test_tools.py"
+        ]
+      },
+      "objective": "复用原仓库 release-hybrid-b-20261127 内置的已训练像素级神经网络集成模型（structure_pixel_selection.json, MLP16）作为 Iter 0 候选预选器，接入 v3 的弧心物理校验与 LLM 视觉迭代闭环（策略 v4），并在 24 训练 / 12 测试集上由 deepseek-flash 评估对比。",
+      "parent": "ST-001",
+      "source": "_aiHumanInteract/plan/work-package/WP-006.md",
+      "status": "done",
+      "supersedes": [],
+      "title": "集成原仓库已训练像素级神经网络（MLP16）做 Iter 0 预选（v4 实验）",
+      "updated": "2026-11-29",
+      "validates": []
+    },
+    {
+      "acceptance": [
+        "在真实 Euclid 训练集与冻结测试集上，新深度学习预选模型的 Iter 0 起点与最终 Best 综合分显著超过 v4"
+      ],
+      "conflicts_with": [],
+      "deliverables": [
+        "物理仿真强透镜数据生成器（精确前景/弧像素真值）",
+        "PyTorch 轻量 U-Net 或微调分割预选模型与推理接口",
+        "与 MLP16 (v4) 在 24 训练 / 12 测试集上的 deepseek-flash 对比评估报告"
+      ],
+      "depends_on": [
+        "WP-006"
+      ],
+      "enables": [],
+      "evidence": [],
+      "id": "WP-007",
+      "level": "work-package",
+      "links": {
+        "code": [
+          "src/sl_vision/nn_preselector.py"
+        ],
+        "plan": [
+          "_aiHumanInteract/plan/work-package/WP-007.md"
+        ],
+        "spec": [
+          "_aiHumanInteract/specs/nodes/SPEC-001.md"
+        ]
+      },
+      "objective": "在后续阶段构建物理仿真强透镜数据集（SIE 光线追踪生成弧、双像、爱因斯坦十字及干扰星系），训练或微调专用深度学习分割/检测模型（如 U-Net / Mask R-CNN / 微调 SAM）替代轻量 MLP16，进一步提升 Iter 0 预选精度与暗弱弧召回。",
+      "parent": "ST-002",
+      "source": "_aiHumanInteract/plan/work-package/WP-007.md",
+      "status": "proposed",
+      "supersedes": [],
+      "title": "未来计划：使用物理仿真强透镜微调专用深度学习分割/检测预选模型",
+      "updated": "2026-11-29",
+      "validates": []
+    },
+    {
+      "acceptance": [
+        "test_ellipse_interloper_flag 通过",
+        "完成 train_v5（24例）与 test_v5（12例）deepseek-flash 自动评估"
+      ],
+      "conflicts_with": [],
+      "deliverables": [
+        "src/sl_vision/arc_geometry.py",
+        "src/sl_vision/tools.py",
+        "src/sl_vision/render.py",
+        "tests/test_tools.py",
+        "outputs/train_v5 与 outputs/test_v5"
+      ],
+      "depends_on": [
+        "WP-006"
+      ],
+      "enables": [],
+      "evidence": [
+        "tests/test_tools.py",
+        "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"
+      ],
+      "id": "WP-008",
+      "level": "work-package",
+      "links": {
+        "code": [
+          "src/sl_vision/arc_geometry.py",
+          "src/sl_vision/tools.py",
+          "src/sl_vision/render.py",
+          "scripts/run_experiment.py"
+        ],
+        "evaluation": [
+          "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"
+        ],
+        "plan": [
+          "_aiHumanInteract/plan/work-package/WP-008.md"
+        ],
+        "spec": [
+          "_aiHumanInteract/specs/nodes/SPEC-001.md"
+        ],
+        "tests": [
+          "tests/test_tools.py"
+        ]
+      },
+      "objective": "在 arc_geometry.py 中新增 analyze_ellipse_interloper，在 Panel 4 中为疑似周围椭圆伴星系加 ?gal 视觉警示并在 v5 策略中引导 LLM 核查删除/拆分/改标，同时对暗弱样本增加 MLP16 自适应降阈（0.58）以兼顾召回。",
+      "parent": "ST-003",
+      "source": "_aiHumanInteract/plan/work-package/WP-008.md",
+      "status": "done",
+      "supersedes": [],
+      "title": "实现椭圆伴星系 Flag 检测器（ellipse_iou/solidity/180°对称/RGB颜色）并跑 v5 迭代",
+      "updated": "2026-11-29",
+      "validates": []
+    },
+    {
+      "acceptance": [
+        "test_topo_peaks_and_multiband_color 通过",
+        "完成 train_v6 与 test_v6 的 deepseek-flash 自动评估"
+      ],
+      "conflicts_with": [],
+      "deliverables": [
+        "src/sl_vision/topo_peaks.py",
+        "更新后的 io_utils.py / tools.py / arc_geometry.py / render.py / agent.py / scripts/run_experiment.py",
+        "outputs/train_v6 与 outputs/test_v6"
+      ],
+      "depends_on": [
+        "WP-008"
+      ],
+      "enables": [],
+      "evidence": [
+        "tests/test_tools.py",
+        "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"
+      ],
+      "id": "WP-009",
+      "level": "work-package",
+      "links": {
+        "code": [
+          "src/sl_vision/topo_peaks.py",
+          "src/sl_vision/io_utils.py",
+          "src/sl_vision/tools.py",
+          "src/sl_vision/agent.py",
+          "scripts/run_experiment.py"
+        ],
+        "evaluation": [
+          "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"
+        ],
+        "plan": [
+          "_aiHumanInteract/plan/work-package/WP-009.md"
+        ],
+        "spec": [
+          "_aiHumanInteract/specs/nodes/SPEC-001.md"
+        ],
+        "tests": [
+          "tests/test_tools.py"
+        ]
+      },
+      "objective": "实现 src/sl_vision/topo_peaks.py，在 tools.py 中融合 MLP16 预选与高显著度 3D 持续同调山峰补漏、新增 extract_topo_peaks 工具与 FITS VIS/NIR_H 颜色比值，修正 ?gal 对紧凑蓝反像的误标，并在 24 训练 / 12 测试集上跑 v6 验证。",
+      "parent": "ST-004",
+      "source": "_aiHumanInteract/plan/work-package/WP-009.md",
+      "status": "done",
+      "supersedes": [],
+      "title": "集成 3D 等高线切片（topo_peaks）+ VIS/NIR 颜色测光与 v6 调优测试",
+      "updated": "2026-11-30",
+      "validates": []
+    },
+    {
+      "acceptance": [
+        "test_angular_radius_threshold_flag 通过",
+        "完成 train_v7 与 test_v7 评估并归档对比"
+      ],
+      "conflicts_with": [],
+      "deliverables": [
+        "更新后的 io_utils.py / tools.py / render.py / agent.py / evaluator.py / run_experiment.py",
+        "tests/test_tools.py",
+        "outputs/train_v7 与 outputs/test_v7"
+      ],
+      "depends_on": [
+        "WP-009"
+      ],
+      "enables": [],
+      "evidence": [
+        "tests/test_tools.py",
+        "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"
+      ],
+      "id": "WP-010",
+      "level": "work-package",
+      "links": {
+        "code": [
+          "src/sl_vision/io_utils.py",
+          "src/sl_vision/tools.py",
+          "src/sl_vision/render.py",
+          "scripts/run_experiment.py"
+        ],
+        "evaluation": [
+          "_aiHumanInteract/plan/evaluations/EXP-001-train-test-report.md"
+        ],
+        "plan": [
+          "_aiHumanInteract/plan/work-package/WP-010.md"
+        ],
+        "spec": [
+          "_aiHumanInteract/specs/nodes/SPEC-001.md"
+        ],
+        "tests": [
+          "tests/test_tools.py"
+        ]
+      },
+      "objective": "从 FITS WCS 读取像素尺度并计算各目标物理角半径 radius_arcsec，对 >3.5″ 目标直接 flag 为外围其他星系并在 Panel 2/4 绘制 3.5″ 琥珀色虚线圆；关闭原 MLP16 神经网络，跑完 train_v7（24例）与 test_v7（12例）。",
+      "parent": "ST-005",
+      "source": "_aiHumanInteract/plan/work-package/WP-010.md",
+      "status": "done",
+      "supersedes": [],
+      "title": "实现 WCS 物理角半径与 3.5″ 阈值圈/Flag 并完成 v7（无神经网络）训练与测试",
+      "updated": "2026-11-30",
+      "validates": []
+    }
+  ],
+  "schema_version": "paths-to-modernity-plan-graph-v4",
+  "source_of_truth": [
+    "_aiHumanInteract/plan/long-term/*.md",
+    "_aiHumanInteract/plan/mid-term/*.md",
+    "_aiHumanInteract/plan/short-term/*.md",
+    "_aiHumanInteract/plan/work-package/*.md"
+  ]
+}

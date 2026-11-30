@@ -1,0 +1,845 @@
+{
+  "schema_version": "paths-to-modernity-scripts-graph-v1",
+  "node_count": 20,
+  "edge_count": 24,
+  "cyclic_dependency": null,
+  "nodes": [
+    {
+      "id": "SCR:scripts/run_experiment.py",
+      "path": "scripts/run_experiment.py",
+      "name": "run_experiment.py",
+      "directory": "scripts",
+      "language": "python",
+      "role": "entrypoint",
+      "status": "clean",
+      "loc": 360,
+      "summary": "Batch runner for training-set tuning and frozen test-set evaluation using deepseek-flash.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "run_split",
+        "main"
+      ],
+      "is_entrypoint": true,
+      "governed_by_plans": [
+        "WP-003",
+        "WP-004",
+        "WP-006",
+        "WP-008",
+        "WP-009",
+        "WP-010"
+      ],
+      "governed_by_specs": [
+        "SPEC-001"
+      ],
+      "verifies_specs": [],
+      "centrality": 0.4156
+    },
+    {
+      "id": "SCR:scripts/run_grading.py",
+      "path": "scripts/run_grading.py",
+      "name": "run_grading.py",
+      "directory": "scripts",
+      "language": "python",
+      "role": "entrypoint",
+      "status": "clean",
+      "loc": 179,
+      "summary": "Run post-outlining A/B/C grading (deterministic 5-dim scorecard + deepseek-flash visual review) on a split.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "_metrics",
+        "run_grading_split",
+        "main"
+      ],
+      "is_entrypoint": true,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.4156
+    },
+    {
+      "id": "SCR:scripts/topo_3d_diff_demo.py",
+      "path": "scripts/topo_3d_diff_demo.py",
+      "name": "topo_3d_diff_demo.py",
+      "directory": "scripts",
+      "language": "python",
+      "role": "entrypoint",
+      "status": "clean",
+      "loc": 181,
+      "summary": "Compare 3D contour-slicing (0D persistence + watershed) on:",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "main"
+      ],
+      "is_entrypoint": true,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.4156
+    },
+    {
+      "id": "SCR:scripts/topo_3d_slice_demo.py",
+      "path": "scripts/topo_3d_slice_demo.py",
+      "name": "topo_3d_slice_demo.py",
+      "directory": "scripts",
+      "language": "python",
+      "role": "entrypoint",
+      "status": "clean",
+      "loc": 273,
+      "summary": "3D contour-slicing (0D persistent homology + watershed) across all 4 Euclid FITS bands vs PSD ground truth.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "load_psd_masks",
+        "persistent_peaks_and_saddles",
+        "iou_dice",
+        "main"
+      ],
+      "is_entrypoint": true,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.7689
+    },
+    {
+      "id": "SCR:src/sl_vision/__init__.py",
+      "path": "src/sl_vision/__init__.py",
+      "name": "__init__.py",
+      "directory": "src/sl_vision",
+      "language": "python",
+      "role": "module",
+      "status": "clean",
+      "loc": 3,
+      "summary": "SL Vision Iterative: LLM-vision + deterministic astronomical tools for strong lens outlining.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [],
+      "is_entrypoint": false,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.4156
+    },
+    {
+      "id": "SCR:src/sl_vision/agent.py",
+      "path": "src/sl_vision/agent.py",
+      "name": "agent.py",
+      "directory": "src/sl_vision",
+      "language": "python",
+      "role": "module",
+      "status": "clean",
+      "loc": 274,
+      "summary": "Iterative LLM-vision + deterministic astronomical tools outlining agent.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [
+        "StrategyConfig",
+        "IterativeLensAgent"
+      ],
+      "functions": [
+        "_execute_action"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [
+        "WP-003",
+        "WP-005",
+        "WP-006",
+        "WP-009"
+      ],
+      "governed_by_specs": [
+        "SPEC-001"
+      ],
+      "verifies_specs": [],
+      "centrality": 0.4156
+    },
+    {
+      "id": "SCR:src/sl_vision/arc_geometry.py",
+      "path": "src/sl_vision/arc_geometry.py",
+      "name": "arc_geometry.py",
+      "directory": "src/sl_vision",
+      "language": "python",
+      "role": "module",
+      "status": "clean",
+      "loc": 322,
+      "summary": "Arc curvature and arc-center-on-foreground geometric analysis.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "_extract_ridge_points",
+        "_fit_circle_robust",
+        "_fit_line_rms",
+        "measure_curved_geometry",
+        "analyze_arc_center",
+        "analyze_ellipse_interloper"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [
+        "WP-005",
+        "WP-008"
+      ],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.5856
+    },
+    {
+      "id": "SCR:src/sl_vision/color_photometry.py",
+      "path": "src/sl_vision/color_photometry.py",
+      "name": "color_photometry.py",
+      "directory": "src/sl_vision",
+      "language": "python",
+      "role": "module",
+      "status": "clean",
+      "loc": 486,
+      "summary": "RingFinder-style PSF cross-convolution color photometry and YattaLens multi-image color consistency.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [
+        "PSFColorWorkbench"
+      ],
+      "functions": [
+        "_normalize_psf",
+        "_subtract_elliptical_fg",
+        "classify_color_consistency",
+        "_ellipse_radius_map",
+        "trace_color_ellipses"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.5856
+    },
+    {
+      "id": "SCR:src/sl_vision/dataset.py",
+      "path": "src/sl_vision/dataset.py",
+      "name": "dataset.py",
+      "directory": "src/sl_vision",
+      "language": "python",
+      "role": "module",
+      "status": "clean",
+      "loc": 162,
+      "summary": "Stratified train/test dataset split and on-demand extraction from newdata.tar.gz.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [
+        "SampleRecord"
+      ],
+      "functions": [
+        "scan_archive",
+        "build_stratified_split",
+        "extract_split_samples"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [
+        "WP-001"
+      ],
+      "governed_by_specs": [
+        "SPEC-001"
+      ],
+      "verifies_specs": [],
+      "centrality": 0.4156
+    },
+    {
+      "id": "SCR:src/sl_vision/evaluator.py",
+      "path": "src/sl_vision/evaluator.py",
+      "name": "evaluator.py",
+      "directory": "src/sl_vision",
+      "language": "python",
+      "role": "module",
+      "status": "clean",
+      "loc": 74,
+      "summary": "Independent stateless deepseek-flash visual evaluator for every outlining iteration.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [
+        "DeepSeekFlashEvaluator"
+      ],
+      "functions": [],
+      "is_entrypoint": false,
+      "governed_by_plans": [
+        "WP-003",
+        "WP-005"
+      ],
+      "governed_by_specs": [
+        "SPEC-001"
+      ],
+      "verifies_specs": [],
+      "centrality": 0.5039
+    },
+    {
+      "id": "SCR:src/sl_vision/grader.py",
+      "path": "src/sl_vision/grader.py",
+      "name": "grader.py",
+      "directory": "src/sl_vision",
+      "language": "python",
+      "role": "module",
+      "status": "clean",
+      "loc": 367,
+      "summary": "Post-outlining A/B/C strong-lens grading: 5-dimension physical+image scorecard + deepseek-flash visual grader.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [
+        "DeepSeekFlashGrader"
+      ],
+      "functions": [
+        "compute_grading_features",
+        "score_lens_grade"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.4156
+    },
+    {
+      "id": "SCR:src/sl_vision/io_utils.py",
+      "path": "src/sl_vision/io_utils.py",
+      "name": "io_utils.py",
+      "directory": "src/sl_vision",
+      "language": "python",
+      "role": "module",
+      "status": "clean",
+      "loc": 137,
+      "summary": "FITS and RGB loading utilities for Euclid strong-lens cutouts.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [
+        "LoadedSample"
+      ],
+      "functions": [
+        "robust_rms",
+        "load_sample",
+        "load_rgb_array"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [
+        "WP-002",
+        "WP-009",
+        "WP-010"
+      ],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.9595
+    },
+    {
+      "id": "SCR:src/sl_vision/llm_client.py",
+      "path": "src/sl_vision/llm_client.py",
+      "name": "llm_client.py",
+      "directory": "src/sl_vision",
+      "language": "python",
+      "role": "module",
+      "status": "clean",
+      "loc": 96,
+      "summary": "OpenAI-compatible multimodal client for deepseek-flash loaded from .env.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [
+        "DeepSeekVisionClient"
+      ],
+      "functions": [
+        "_extract_json_object",
+        "_encode_image_b64"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [
+        "WP-003"
+      ],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.4156
+    },
+    {
+      "id": "SCR:src/sl_vision/nn_preselector.py",
+      "path": "src/sl_vision/nn_preselector.py",
+      "name": "nn_preselector.py",
+      "directory": "src/sl_vision",
+      "language": "python",
+      "role": "module",
+      "status": "clean",
+      "loc": 244,
+      "summary": "Bundled MLP16 pixel-level neural network pre-selector ported from SL-agent hybrid-b.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [
+        "MLP16PixelPreselector"
+      ],
+      "functions": [
+        "_crop_slices",
+        "_base_features",
+        "_context_features",
+        "_mlp16_forward"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [
+        "WP-006",
+        "WP-007"
+      ],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.5856
+    },
+    {
+      "id": "SCR:src/sl_vision/render.py",
+      "path": "src/sl_vision/render.py",
+      "name": "render.py",
+      "directory": "src/sl_vision",
+      "language": "python",
+      "role": "module",
+      "status": "clean",
+      "loc": 226,
+      "summary": "Diagnostic and final outline visualization rendering for LLM vision and human presentation.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "_arcsinh_norm",
+        "_crop_bounds",
+        "_draw_contours",
+        "render_iteration_panel"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [
+        "WP-002",
+        "WP-005",
+        "WP-008",
+        "WP-010"
+      ],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.5039
+    },
+    {
+      "id": "SCR:src/sl_vision/tools.py",
+      "path": "src/sl_vision/tools.py",
+      "name": "tools.py",
+      "directory": "src/sl_vision",
+      "language": "python",
+      "role": "module",
+      "status": "clean",
+      "loc": 1142,
+      "summary": "Deterministic astronomical tools for foreground subtraction, arc/multi-image extraction, and photometry.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [
+        "Detection",
+        "LensToolbox"
+      ],
+      "functions": [],
+      "is_entrypoint": false,
+      "governed_by_plans": [
+        "WP-002",
+        "WP-005",
+        "WP-006",
+        "WP-008",
+        "WP-009",
+        "WP-010"
+      ],
+      "governed_by_specs": [
+        "SPEC-001"
+      ],
+      "verifies_specs": [],
+      "centrality": 1.0
+    },
+    {
+      "id": "SCR:src/sl_vision/topo_peaks.py",
+      "path": "src/sl_vision/topo_peaks.py",
+      "name": "topo_peaks.py",
+      "directory": "src/sl_vision",
+      "language": "python",
+      "role": "module",
+      "status": "clean",
+      "loc": 158,
+      "summary": "3D contour-slicing (0D superlevel-set persistent homology + watershed) for VIS peak/valley extraction.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "persistent_peaks_and_saddles",
+        "extract_topo_basins"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [
+        "WP-009"
+      ],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.5856
+    },
+    {
+      "id": "SCR:tests/test_agent_loop.py",
+      "path": "tests/test_agent_loop.py",
+      "name": "test_agent_loop.py",
+      "directory": "tests",
+      "language": "python",
+      "role": "test",
+      "status": "clean",
+      "loc": 94,
+      "summary": "",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [
+        "_MockVisionClient"
+      ],
+      "functions": [
+        "test_iterative_agent_loop_offline"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [
+        "WP-003"
+      ],
+      "governed_by_specs": [],
+      "verifies_specs": [
+        "SPEC-001"
+      ],
+      "centrality": 0.4156
+    },
+    {
+      "id": "SCR:tests/test_dataset.py",
+      "path": "tests/test_dataset.py",
+      "name": "test_dataset.py",
+      "directory": "tests",
+      "language": "python",
+      "role": "test",
+      "status": "clean",
+      "loc": 20,
+      "summary": "",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "test_stratified_split_zero_leakage"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [
+        "WP-001"
+      ],
+      "governed_by_specs": [],
+      "verifies_specs": [
+        "SPEC-001"
+      ],
+      "centrality": 0.4156
+    },
+    {
+      "id": "SCR:tests/test_tools.py",
+      "path": "tests/test_tools.py",
+      "name": "test_tools.py",
+      "directory": "tests",
+      "language": "python",
+      "role": "test",
+      "status": "clean",
+      "loc": 326,
+      "summary": "",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "_synthetic_lens_sample",
+        "test_toolbox_foreground_arc_and_render",
+        "test_arc_center_on_foreground_geometry",
+        "test_nn_preselector_mlp16",
+        "test_ellipse_interloper_flag",
+        "test_topo_peaks_and_multiband_color",
+        "test_angular_radius_threshold_flag",
+        "test_tight_core_mask_preserves_inner_arc",
+        "test_psf_matched_color_and_yattalens_consistency",
+        "test_color_space_elliptical_trajectory_recovery",
+        "test_four_band_weighted_blue_excess_outlier_guard",
+        "test_post_outlining_grading_scorecard"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [
+        "WP-002",
+        "WP-005",
+        "WP-006",
+        "WP-008",
+        "WP-009",
+        "WP-010"
+      ],
+      "governed_by_specs": [],
+      "verifies_specs": [
+        "SPEC-001"
+      ],
+      "centrality": 0.4156
+    }
+  ],
+  "edges": [
+    {
+      "from": "SCR:scripts/topo_3d_diff_demo.py",
+      "to": "SCR:scripts/topo_3d_slice_demo.py",
+      "from_path": "scripts/topo_3d_diff_demo.py",
+      "to_path": "scripts/topo_3d_slice_demo.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "topo_3d_slice_demo"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/agent.py",
+      "to": "SCR:src/sl_vision/evaluator.py",
+      "from_path": "src/sl_vision/agent.py",
+      "to_path": "src/sl_vision/evaluator.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "evaluator"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/agent.py",
+      "to": "SCR:src/sl_vision/io_utils.py",
+      "from_path": "src/sl_vision/agent.py",
+      "to_path": "src/sl_vision/io_utils.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "io_utils"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/agent.py",
+      "to": "SCR:src/sl_vision/render.py",
+      "from_path": "src/sl_vision/agent.py",
+      "to_path": "src/sl_vision/render.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "render"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/agent.py",
+      "to": "SCR:src/sl_vision/tools.py",
+      "from_path": "src/sl_vision/agent.py",
+      "to_path": "src/sl_vision/tools.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "tools"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/grader.py",
+      "to": "SCR:src/sl_vision/tools.py",
+      "from_path": "src/sl_vision/grader.py",
+      "to_path": "src/sl_vision/tools.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "tools"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/render.py",
+      "to": "SCR:src/sl_vision/io_utils.py",
+      "from_path": "src/sl_vision/render.py",
+      "to_path": "src/sl_vision/io_utils.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "io_utils"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/render.py",
+      "to": "SCR:src/sl_vision/tools.py",
+      "from_path": "src/sl_vision/render.py",
+      "to_path": "src/sl_vision/tools.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "tools"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/tools.py",
+      "to": "SCR:src/sl_vision/arc_geometry.py",
+      "from_path": "src/sl_vision/tools.py",
+      "to_path": "src/sl_vision/arc_geometry.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "arc_geometry"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/tools.py",
+      "to": "SCR:src/sl_vision/color_photometry.py",
+      "from_path": "src/sl_vision/tools.py",
+      "to_path": "src/sl_vision/color_photometry.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "color_photometry"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/tools.py",
+      "to": "SCR:src/sl_vision/io_utils.py",
+      "from_path": "src/sl_vision/tools.py",
+      "to_path": "src/sl_vision/io_utils.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "io_utils"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/tools.py",
+      "to": "SCR:src/sl_vision/nn_preselector.py",
+      "from_path": "src/sl_vision/tools.py",
+      "to_path": "src/sl_vision/nn_preselector.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "nn_preselector"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/tools.py",
+      "to": "SCR:src/sl_vision/topo_peaks.py",
+      "from_path": "src/sl_vision/tools.py",
+      "to_path": "src/sl_vision/topo_peaks.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "topo_peaks"
+      ]
+    },
+    {
+      "from": "SCR:scripts/topo_3d_diff_demo.py",
+      "to": "SCR:scripts/topo_3d_slice_demo.py",
+      "from_path": "scripts/topo_3d_diff_demo.py",
+      "to_path": "scripts/topo_3d_slice_demo.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "load_psd_masks()",
+        "persistent_peaks_and_saddles()",
+        "iou_dice()"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/agent.py",
+      "to": "SCR:src/sl_vision/evaluator.py",
+      "from_path": "src/sl_vision/agent.py",
+      "to_path": "src/sl_vision/evaluator.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "DeepSeekFlashEvaluator()"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/agent.py",
+      "to": "SCR:src/sl_vision/io_utils.py",
+      "from_path": "src/sl_vision/agent.py",
+      "to_path": "src/sl_vision/io_utils.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "load_sample()"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/agent.py",
+      "to": "SCR:src/sl_vision/render.py",
+      "from_path": "src/sl_vision/agent.py",
+      "to_path": "src/sl_vision/render.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "render_iteration_panel()"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/agent.py",
+      "to": "SCR:src/sl_vision/tools.py",
+      "from_path": "src/sl_vision/agent.py",
+      "to_path": "src/sl_vision/tools.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "LensToolbox()"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/render.py",
+      "to": "SCR:src/sl_vision/io_utils.py",
+      "from_path": "src/sl_vision/render.py",
+      "to_path": "src/sl_vision/io_utils.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "load_rgb_array()"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/tools.py",
+      "to": "SCR:src/sl_vision/arc_geometry.py",
+      "from_path": "src/sl_vision/tools.py",
+      "to_path": "src/sl_vision/arc_geometry.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "analyze_arc_center()",
+        "measure_curved_geometry()",
+        "analyze_ellipse_interloper()"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/tools.py",
+      "to": "SCR:src/sl_vision/color_photometry.py",
+      "from_path": "src/sl_vision/tools.py",
+      "to_path": "src/sl_vision/color_photometry.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "trace_color_ellipses()",
+        "PSFColorWorkbench()",
+        "classify_color_consistency()"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/tools.py",
+      "to": "SCR:src/sl_vision/io_utils.py",
+      "from_path": "src/sl_vision/tools.py",
+      "to_path": "src/sl_vision/io_utils.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "load_rgb_array()"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/tools.py",
+      "to": "SCR:src/sl_vision/nn_preselector.py",
+      "from_path": "src/sl_vision/tools.py",
+      "to_path": "src/sl_vision/nn_preselector.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "MLP16PixelPreselector()"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/tools.py",
+      "to": "SCR:src/sl_vision/topo_peaks.py",
+      "from_path": "src/sl_vision/tools.py",
+      "to_path": "src/sl_vision/topo_peaks.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "extract_topo_basins()"
+      ]
+    }
+  ]
+}

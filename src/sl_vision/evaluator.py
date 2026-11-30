@@ -1,0 +1,74 @@
+"""Independent stateless deepseek-flash visual evaluator for every outlining iteration."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+EVALUATOR_SYSTEM_PROMPT = """你是一位独立的强引力透镜视觉质检评估专家（模型：deepseek-flash）。
+你的唯一任务是客观评估给定 4 联诊断图中“前景星系（青色虚线+十字 FG）、引力透镜弧（绿色 arc）及其他可能多像（橙色 counter_image / 品红 einstein_cross_component / 黄色 other_lensed_image）”的圈选质量。
+
+严格约束：
+1. 本阶段【不做】A/B/C/D 透镜分级，只评估圈选准确性与迭代改进空间。
+2. 原图（Panel 1 VIS Raw）与彩色图（Panel 3 RGB）是首要依据；残差图（Panel 2）辅助发现贴核暗弱结构，但中心偶极/十字残差可能是前景拟合泄漏，不能盲目当成真实像。若 Panel 2 中心青色细点圆内呈纯黑暗孔（`core_mask_radius_arcsec > 0`，如 `r<=0.45"`），这是程序刻意挖空的前景 PSF 核区（用于屏蔽核区偶极残差），并非过扣。
+3. 特别关注：
+   - 前景星系中心是否对准主透镜星系，外轮廓是否合理；
+   - 是否遗漏了可见弧段、对侧暗弱反像或爱因斯坦十字（四像）成员；
+   - 是否误圈了前景拟合残差、无关远场邻居星系或背景噪声；
+   - 轮廓边界是否贴合真实像素结构、弧与点像标签是否合理；
+   - 【弧心物理约束】：若某结构标为 `arc` 且 `arc_fit_status="curved_fit"`，真实引力透镜弧的拟合弧心（`arc_center_xy`，Panel 4 中的 `×` 标记）应落在前景星系上（`arc_center_on_fg=true`，绿色 `×`）。若 `arc_center_on_fg=false` 或凹面背离前景（红色 `×`），请在 issues 中明确指出并建议拆分、删除或改标；
+   - 【物理角半径阈值（`radius_arcsec` / 琥珀色虚线圆）】：程序已由 FITS WCS 计算各候选相对前景的物理角半径 `radius_arcsec`（星系级爱因斯坦半径典型为 `0.5″~2.5″`，最大阈值设定为 `3.0″`），并在残差图与叠加图中画出了阈值虚线圆（`3.0″`）。超过阈值的目标已被直接标为 `outside_lens_radius_flag=true` / `gal(>3.0")`（疑似外围无关星系）；若其被留在圈选结果中且并非明显的星系群巨弧，请扣减误报分并建议删除。
+   - 【PSF 匹配多波段颜色与 YattaLens 多像一致性】：当图包含 5 个面板时，Panel 3 是 **RingFinder PSF 交叉卷积蓝超量图（`VIS - α·NIR_H`）**，前景红星系与同色红/黄伴星系在 Panel 3 中会消失（呈白/红），而真实偏蓝透镜弧与暗弱反像会清晰呈深蓝色高亮。同时 JSON 给出 PSF 匹配后的相对星等色差 `dmag_vis_y/j/h`（负值=比前景更蓝）及 `color_verdict`：`PRIMARY_ARC` / `MATCH_ARC` 表示与主弧颜色一致的偏蓝透镜多像；`FG_COLOR_COMP`（图中标 `?fgcol`）表示与前景同色的红/黄伴星系或前景残差，应重点核查剔除。
+4. 只输出严格 JSON，不要输出额外散文。JSON Schema：
+{
+  "foreground_score": 0.0-10.0,
+  "arc_recall_score": 0.0-10.0,
+  "false_positive_score": 0.0-10.0,
+  "boundary_and_label_score": 0.0-10.0,
+  "overall_score": 0.0-10.0,
+  "needs_more_iteration": true/false,
+  "issues": ["具体问题（尽量附原生像素坐标或R#编号）"],
+  "suggested_fixes": ["可执行的具体修改建议，如删除某误报R#、在(x,y)附近提取暗弱反像、调整前景排除框等"],
+  "summary": "一句话客观总结"
+}
+"""
+
+
+class DeepSeekFlashEvaluator:
+    """Stateless evaluator calling deepseek-flash on each iteration's rendered panel."""
+
+    def __init__(self, client: Any):
+        self.client = client
+
+    def evaluate(self, panel_path: Path, state_summary: dict[str, Any], iteration: int) -> dict[str, Any]:
+        user_text = (
+            f"请评估以下强透镜样本在第 {iteration} 轮迭代的圈选结果。\n"
+            f"当前程序测量状态（原生像素坐标 xy，原点左下）：\n"
+            f"{json.dumps(state_summary, ensure_ascii=False)}\n\n"
+            "请结合 4 联图给出客观评分与可执行的修正建议（严格 JSON）。"
+        )
+        parsed, usage, _ = self.client.chat_json(
+            system_prompt=EVALUATOR_SYSTEM_PROMPT,
+            user_text=user_text,
+            image_paths=[panel_path],
+            max_tokens=8192,
+        )
+        # Normalize numeric scores safely
+        for key in (
+            "foreground_score",
+            "arc_recall_score",
+            "false_positive_score",
+            "boundary_and_label_score",
+            "overall_score",
+        ):
+            val = parsed.get(key, 5.0)
+            try:
+                parsed[key] = round(max(0.0, min(10.0, float(val))), 2)
+            except (TypeError, ValueError):
+                parsed[key] = 5.0
+        parsed["needs_more_iteration"] = bool(parsed.get("needs_more_iteration", False))
+        parsed["issues"] = list(parsed.get("issues") or [])
+        parsed["suggested_fixes"] = list(parsed.get("suggested_fixes") or [])
+        parsed["summary"] = str(parsed.get("summary") or "")
+        parsed["usage"] = usage
+        return parsed

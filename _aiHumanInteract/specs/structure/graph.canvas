@@ -1,0 +1,15 @@
+{
+  "nodes": [
+    {
+      "id": "spec-SPEC-001",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 220,
+      "color": "4",
+      "text": "## [[_aiHumanInteract/specs/nodes/SPEC-001.md|SPEC-001 · 强透镜 LLM 视觉迭代圈选系统的核心红线与数据隔离规范]]\n\n**INVARIANT** (`must` · `enforced`)\n\n规范空白分支、sl-agent conda 环境、确定性像素提取、deepseek-flash 自动评估与训练/测试集隔离等不可违反红线。"
+    }
+  ],
+  "edges": []
+}

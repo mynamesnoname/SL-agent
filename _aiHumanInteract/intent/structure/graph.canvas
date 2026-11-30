@@ -1,0 +1,84 @@
+{
+  "nodes": [
+    {
+      "id": "intent-INT-001",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 400,
+      "height": 240,
+      "color": "6",
+      "text": "## [[_aiHumanInteract/intent/nodes/INT-001.md|INT-001 · LLM 视觉与天文工具协同迭代圈选强透镜前景与多像]]\n\n> 请在PtM模式下开始一下工作：新建一个空白branch，我们的工作在这个branch里进行。设计使用LLM视觉+工具进行迭代的策略。输出图片，圈选出前景、arc和其他可能的像（如爱因斯坦十字）新建conda环境sl-agent，python环境管理在这里进行。允许使用SEP、sourceextractor等成熟工具。/Users/auhuf/code/sl-agent/.env中有deepseek-flash的api key，请使用deepseek flash模型评估每一次的迭代结果。不要亲自进行测试。请构建训练集和测试集，在训练集上调优，在测试集上测试。\n\n- **LLM视觉+工具迭代圈选** (`resolved`)\n- **deepseek-flash评估闭环** (`anchored`)\n- **分层小样本训练与冻结测试** (`resolved`)"
+    },
+    {
+      "id": "intent-INT-002",
+      "type": "text",
+      "x": 460,
+      "y": 0,
+      "width": 400,
+      "height": 240,
+      "color": "6",
+      "text": "## [[_aiHumanInteract/intent/nodes/INT-002.md|INT-002 · 前景、引力透镜弧与多像的多波段精确颜色测量]]\n\n> 有没有什么仓库或者论文讲述了前景、arc和像的颜色如何计算？请记录一下我们测颜色的意图，同时记录你找到的这几种参考实现和你的推荐方向。\n\n- **强透镜多波段颜色测量** (`anchored`)\n- **无 PSF 偏差测色** (`exploring`)\n- **多像颜色一致性** (`anchored`)"
+    },
+    {
+      "id": "intent-INT-003",
+      "type": "text",
+      "x": 920,
+      "y": 0,
+      "width": 400,
+      "height": 240,
+      "color": "6",
+      "text": "## [[_aiHumanInteract/intent/nodes/INT-003.md|INT-003 · 圈选后置的强引力透镜 A/B/C 分级评分与迭代校准]]\n\n> 下一个问题：我想把最终grading环节（A/B/C）加入进去，放到前景、arc和image迭代完成之后。请帮我想想都有哪些可能的评分方式？我想到的有arc/image与前景之间的色差，色差越大越好；arc/image的亮度，从中心到边缘的梯度越大越好（证明越sharp，反之越模糊）；从图像PS修图的角度来说，对比度、饱和度、直方图之类的指标是否能用得上？可以，尝试对标准进行测试和迭代。\n\n- **后置 A/B/C 分级** (`resolved`)\n- **物理+图像多维评分卡** (`anchored`)"
+    }
+  ],
+  "edges": [
+    {
+      "id": "int-edge-0",
+      "fromNode": "intent-INT-001",
+      "fromSide": "right",
+      "toNode": "intent-INT-002",
+      "toSide": "left",
+      "label": "decomposes_intent"
+    },
+    {
+      "id": "int-edge-1",
+      "fromNode": "intent-INT-001",
+      "fromSide": "right",
+      "toNode": "intent-INT-002",
+      "toSide": "left",
+      "label": "prerequisite_for"
+    },
+    {
+      "id": "int-edge-2",
+      "fromNode": "intent-INT-002",
+      "fromSide": "right",
+      "toNode": "intent-INT-001",
+      "toSide": "left",
+      "label": "refines"
+    },
+    {
+      "id": "int-edge-3",
+      "fromNode": "intent-INT-001",
+      "fromSide": "right",
+      "toNode": "intent-INT-003",
+      "toSide": "left",
+      "label": "decomposes_intent"
+    },
+    {
+      "id": "int-edge-4",
+      "fromNode": "intent-INT-001",
+      "fromSide": "right",
+      "toNode": "intent-INT-003",
+      "toSide": "left",
+      "label": "prerequisite_for"
+    },
+    {
+      "id": "int-edge-5",
+      "fromNode": "intent-INT-002",
+      "fromSide": "right",
+      "toNode": "intent-INT-003",
+      "toSide": "left",
+      "label": "prerequisite_for"
+    }
+  ]
+}
