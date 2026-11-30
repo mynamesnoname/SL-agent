@@ -1,6 +1,6 @@
 {
   "schema_version": "paths-to-modernity-verification-receipt-v1",
-  "timestamp": "2026-11-30T19:10:44",
+  "timestamp": "2026-12-01T00:21:17",
   "runner_command": "conda run -n sl-agent pytest tests/ -v",
   "overall_status": "passed",
   "exit_code": 0,
@@ -40,7 +40,7 @@
     "src/sl_vision/color_photometry.py": "eb5591b3153bf76d9557c3cf67ca0f9dc309129ae4c4af43c697fe20e7204df6",
     "src/sl_vision/dataset.py": "7025049158d34b67acd0870666cb51f15d84bf010a3f8a0784586eb6cc045c12",
     "src/sl_vision/evaluator.py": "27ccfbb4dd7e4905236e01d546b6a540b0e37623329aa1c98981462ca4804b94",
-    "src/sl_vision/grader.py": "2e82038eb01404482bfd928e6c677183199f88fab78bfb3bb6f4179cf57ed690",
+    "src/sl_vision/grader.py": "5c5a84f79f194e4cff15c5f16ff0b6f1050d5e086ae28c565c0b030dbb90a0e7",
     "src/sl_vision/io_utils.py": "0617144549080ffbd4c738b67a85a737fa05807c221e02c9276b65147388aeab",
     "src/sl_vision/llm_client.py": "7578a12b6ca64b80a4eaf34048047efa5fc7f05dedb90c7b516d5edcf809cc87",
     "src/sl_vision/nn_preselector.py": "b354906bf576576d769cf03c054914b9324f49d8a19ef04abf899781f648648d",
@@ -52,5 +52,5 @@
     "tests/test_dataset.py": "30c7079fc2eb46a48e8a3b05de1ffd5a26e5fb71b99f013296943394b3a65d07",
     "tests/test_tools.py": "b8d2397ca4dfeddf85ef50980ba6d58ad9154c6b140863b29cf081baa081fd7c"
   },
-  "output_tail": "collecting ... collected 14 items\n\ntests/test_agent_loop.py::test_iterative_agent_loop_offline PASSED       [  7%]\ntests/test_agent_loop.py::test_llm_markdown_report_generator PASSED      [ 14%]\ntests/test_dataset.py::test_stratified_split_zero_leakage PASSED         [ 21%]\ntests/test_tools.py::test_toolbox_foreground_arc_and_render PASSED       [ 28%]\ntests/test_tools.py::test_arc_center_on_foreground_geometry PASSED       [ 35%]\ntests/test_tools.py::test_nn_preselector_mlp16 PASSED                    [ 42%]\ntests/test_tools.py::test_ellipse_interloper_flag PASSED                 [ 50%]\ntests/test_tools.py::test_topo_peaks_and_multiband_color PASSED          [ 57%]\ntests/test_tools.py::test_angular_radius_threshold_flag PASSED           [ 64%]\ntests/test_tools.py::test_tight_core_mask_preserves_inner_arc PASSED     [ 71%]\ntests/test_tools.py::test_psf_matched_color_and_yattalens_consistency PASSED [ 78%]\ntests/test_tools.py::test_color_space_elliptical_trajectory_recovery PASSED [ 85%]\ntests/test_tools.py::test_four_band_weighted_blue_excess_outlier_guard PASSED [ 92%]\ntests/test_tools.py::test_post_outlining_grading_scorecard PASSED        [100%]\n\n============================= 14 passed in 17.55s =============================="
+  "output_tail": "collecting ... collected 14 items\n\ntests/test_agent_loop.py::test_iterative_agent_loop_offline PASSED       [  7%]\ntests/test_agent_loop.py::test_llm_markdown_report_generator PASSED      [ 14%]\ntests/test_dataset.py::test_stratified_split_zero_leakage PASSED         [ 21%]\ntests/test_tools.py::test_toolbox_foreground_arc_and_render PASSED       [ 28%]\ntests/test_tools.py::test_arc_center_on_foreground_geometry PASSED       [ 35%]\ntests/test_tools.py::test_nn_preselector_mlp16 PASSED                    [ 42%]\ntests/test_tools.py::test_ellipse_interloper_flag PASSED                 [ 50%]\ntests/test_tools.py::test_topo_peaks_and_multiband_color PASSED          [ 57%]\ntests/test_tools.py::test_angular_radius_threshold_flag PASSED           [ 64%]\ntests/test_tools.py::test_tight_core_mask_preserves_inner_arc PASSED     [ 71%]\ntests/test_tools.py::test_psf_matched_color_and_yattalens_consistency PASSED [ 78%]\ntests/test_tools.py::test_color_space_elliptical_trajectory_recovery PASSED [ 85%]\ntests/test_tools.py::test_four_band_weighted_blue_excess_outlier_guard PASSED [ 92%]\ntests/test_tools.py::test_post_outlining_grading_scorecard PASSED        [100%]\n\n============================= 14 passed in 19.90s =============================="
 }

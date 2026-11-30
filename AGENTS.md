@@ -41,10 +41,10 @@ authorization still hold, and load only the neighborhood needed for the next ste
 <!-- paths-to-modernity:protocol:end -->
 
 <!-- paths-to-modernity:portrait:start -->
-<!-- generated: 2026-11-30 | synthesizer: deterministic -->
+<!-- generated: 2026-12-01 | synthesizer: deterministic -->
 ### Project Recovery Portrait (Generated — Do Not Hand-Edit)
 
-- **意图画像 (Intent Portrait):** `INT-001` LLM 视觉与天文工具协同迭代圈选强透镜前景与多像 (`crystallized`) · `INT-002` 前景、引力透镜弧与多像的多波段精确颜色测量 (`crystallized`) · `INT-003` 圈选后置的强引力透镜 A/B/C 分级评分与迭代校准 (`clarified`)；核心体验品质：不牺牲 VIS 原生高分辨率几何轮廓提取精度；分级标准与圈选阶段解耦，不干扰圈选精度；定量指标物理可解释（色差、径向锐度、局部对比度、直方图偏度、弧心与多像对称性）；测色不引入跨波段 PSF 宽度不匹配导致的孔径漏光偏差。
+- **意图画像 (Intent Portrait):** `INT-001` LLM 视觉与天文工具协同迭代圈选强透镜前景与多像 (`crystallized`) · `INT-002` 前景、引力透镜弧与多像的多波段精确颜色测量 (`crystallized`) · `INT-003` 圈选后置的强引力透镜 A/B/C 分级评分与迭代校准 (`crystallized`)；核心体验品质：不牺牲 VIS 原生高分辨率几何轮廓提取精度；分级标准与圈选阶段解耦，不干扰圈选精度；定量指标物理可解释（色差、径向锐度、局部对比度、直方图偏度、弧心与多像对称性）；测色不引入跨波段 PSF 宽度不匹配导致的孔径漏光偏差。
 - **常驻规范与术语 (Spec & Glossary Portrait):** `SPEC-001` [invariant] 强透镜 LLM 视觉迭代圈选系统的核心红线与数据隔离规范。
 - **规划与验证画像 (Plan, Scripts & Verification Portrait):** 状态分布（done=14, in_progress=2, proposed=2）；当前焦点：LT-001 (基于 LLM 视觉与天文工具的强引力透镜自主迭代圈选系统), MT-002 (未来阶段：专用深度学习分割预选模型训练与复杂伴星系抑制)；核心代码枢纽：`src/sl_vision/tools.py`, `src/sl_vision/io_utils.py`, `scripts/topo_3d_slice_demo.py`；形式验证：14/14 用例通过且 SHA-256 指纹保鲜。
 - **评鉴关注、认知书签与关联枢纽 (Evaluations, Watchlist & Hubs):** 评鉴关注：`EVAL-001`(concerns · PtM Spec & Quality Auditor (isolated_subagent)) · 当前无开放 `KD` 书签；赫布高连接枢纽：`SPEC-001`(8.64), `SCR:src/sl_vision/tools.py`(7.55), `INT-001`(7.00)。

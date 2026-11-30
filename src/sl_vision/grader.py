@@ -188,67 +188,53 @@ def compute_grading_features(toolbox: LensToolbox) -> dict[str, Any]:
 def score_lens_grade(
     features: dict[str, Any],
     *,
-    a_threshold: float = 78.0,
-    b_threshold: float = 48.0,
+    a_threshold: float = 63.5,
+    b_threshold: float = 36.0,
 ) -> dict[str, Any]:
-    """Calibrated 5-dimension physical+image scorecard (0–100) mapping features to initial A/B/C grade."""
+    """258-sample train-calibrated physically monotone 5-dimension scorecard (0–100) mapping features to A/B/C."""
     f = features
 
-    # 1. Geometry & Multi-Image Configuration (0–36 pts)
+    # 1. Geometry & Multi-Image Configuration (0–32 pts)
     geom = 0.0
-    geom += min(10.0, (f["max_angular_span_deg"] / 120.0) * 10.0)
-    geom += min(4.0, (f["total_angular_span_deg"] / 200.0) * 4.0)
-    if f["has_arc_center_on_fg"]:
-        geom += 7.0
+    geom += min(9.0, (f["max_angular_span_deg"] / 140.0) * 9.0)
+    geom += min(5.0, (f["total_angular_span_deg"] / 220.0) * 5.0)
     if f["has_counter_image_180"]:
-        geom += 7.0
+        geom += 9.0
     if f["n_quadrants"] >= 3:
         geom += 6.0
     elif f["n_quadrants"] == 2:
-        geom += 2.0
-    if f["max_tangential_alignment"] >= 0.65 and f["max_axis_ratio"] >= 1.7:
-        geom += 2.0
-    geom = min(36.0, geom)
+        geom += 3.0
+    if f["has_arc_center_on_fg"]:
+        geom += 3.0
+    geom = min(32.0, geom)
 
-    # 2. Color Contrast vs FG & YattaLens Multi-Image Consistency (0–24 pts)
+    # 2. 4-Band Color Contrast & PS Blue-Excess Histogram Tail (0–32 pts; #1 empirical predictor r=+0.178)
     color = 0.0
-    color += min(9.0, (f["max_color_dist_to_fg"] / 2.5) * 9.0)
-    color += min(9.0, (max(0.0, f["max_blue_excess_snr"]) / 14.0) * 9.0)
+    color += min(14.0, (max(0.0, f["annulus_bex_p98_p50"]) / 11.0) * 14.0)
+    color += min(12.0, (max(0.0, f["max_blue_excess_snr"]) / 18.0) * 12.0)
+    color += min(4.0, (f["max_color_dist_to_fg"] / 3.0) * 4.0)
     if f["n_matched_blue_images"] >= 2:
-        color += 6.0
-    elif f["n_matched_blue_images"] == 1:
-        color += 2.5
-    color = min(24.0, color)
+        color += 2.0
+    color = min(32.0, color)
 
-    # 3. Brightness, Radial Sharpness Gradient & PS Contrast/Histogram (0–40 pts)
+    # 3. Brightness, Radial Sharpness Gradient & VIS Contrast (0–36 pts; #2 empirical predictor r=+0.164)
     sharp = 0.0
-    sharp += min(12.0, (f["max_peak_snr"] / 15.0) * 12.0)
-    sharp += min(8.0, (f["max_diag_snr"] / 40.0) * 8.0)
-    sharp += min(9.0, (f["radial_sharpness_grad_p90"] / 2.5) * 9.0)
-    # PS Histogram tails (both VIS residual & 4-band blue-excess annulus upper tails + skewness)
-    sharp += min(5.0, (max(0.0, f["annulus_res_p98_p50"]) / 4.0) * 5.0)
-    sharp += min(4.0, (max(0.0, f["annulus_bex_p98_p50"]) / 8.0) * 4.0)
-    sharp += min(2.0, (max(0.0, f["annulus_bex_skewness"]) / 2.5) * 2.0)
-    sharp = min(40.0, sharp)
+    sharp += min(14.0, (f["radial_sharpness_grad_p90"] / 2.6) * 14.0)
+    sharp += min(10.0, (f["max_peak_snr"] / 16.0) * 10.0)
+    sharp += min(7.0, (max(0.0, f["annulus_res_p98_p50"]) / 4.5) * 7.0)
+    sharp += min(5.0, (f["max_diag_snr"] / 45.0) * 5.0)
+    sharp = min(36.0, sharp)
 
-    # 4. Counter-Evidence & Low-SNR/Blurriness Penalties (0 to -30 pts)
+    # 4. Counter-Evidence & Low-SNR/Blurriness Penalties (0 to -25 pts)
     penalty = 0.0
     if f["n_active_detections"] == 0:
         penalty += 25.0
     if f["fg_companion_frac"] >= 0.99 and not f["has_arc_center_on_fg"]:
         penalty += 15.0
-    if f["all_interloper_flagged"] and not f["has_arc_center_on_fg"]:
-        penalty += 10.0
-    if f["min_fg_overlap"] >= 0.85 and not f["has_counter_image_180"]:
-        penalty += 8.0
-    # Faint AND blurry guard — protect genuine low-SB full blue Einstein rings (span>=130° & blue_excess>=8)
-    is_full_blue_ring = f["max_angular_span_deg"] >= 130.0 and f["max_blue_excess_snr"] >= 8.0
-    is_blue_cross = f["n_matched_blue_images"] >= 2 and f["n_quadrants"] >= 3 and f["max_color_dist_to_fg"] >= 1.5
-    if (not is_full_blue_ring) and (not is_blue_cross):
-        if f["max_peak_snr"] < 10.0 and f["radial_sharpness_grad_p90"] < 1.8:
-            penalty += 12.0
-        if f["annulus_res_p98_p50"] < 2.6:
-            penalty += 6.0
+    if f["min_fg_overlap"] >= 0.65:
+        penalty += 6.0
+    if f["max_peak_snr"] < 8.5 and f["radial_sharpness_grad_p90"] < 1.5 and f["annulus_bex_p98_p50"] < 6.0:
+        penalty += 12.0
 
     total = max(0.0, min(100.0, geom + color + sharp - penalty))
     if total >= a_threshold:
@@ -262,9 +248,9 @@ def score_lens_grade(
         "scorecard_total": round(total, 1),
         "scorecard_grade": grade,
         "subscores": {
-            "geometry_and_config_36": round(geom, 1),
-            "color_and_consistency_24": round(color, 1),
-            "brightness_sharpness_hist_40": round(sharp, 1),
+            "geometry_and_config_32": round(geom, 1),
+            "color_and_bex_hist_32": round(color, 1),
+            "brightness_sharpness_36": round(sharp, 1),
             "counter_evidence_penalty": round(-penalty, 1),
         },
         "thresholds": {"A": a_threshold, "B": b_threshold},
