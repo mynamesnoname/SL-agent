@@ -88,7 +88,41 @@ def test_iterative_agent_loop_offline(tmp_path: Path):
     assert res["initial_overall_score"] == 7.1
     assert res["best_overall_score"] == 8.8
     assert res["score_gain"] == 1.7
+    assert res["grading"]["pred_grade"] in ("A", "B", "C")
     assert Path(res["final_outline_path"]).exists()
     assert (tmp_path / "out" / "eval_0.json").exists()
     assert (tmp_path / "out" / "eval_1.json").exists()
     assert (tmp_path / "out" / "result.json").exists()
+
+
+def test_llm_markdown_report_generator(tmp_path: Path):
+    from types import SimpleNamespace
+    from sl_vision.reporter import generate_llm_markdown_report
+
+    class _FakeReportClient:
+        model = "mock-deepseek"
+
+        class client:
+            class chat:
+                class completions:
+                    @staticmethod
+                    def create(**kwargs):
+                        md = "# 强引力透镜自主迭代圈选与 A/B/C 分级实验报告\n\n" + ("测试报告正文内容。" * 30)
+                        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=md))])
+
+    summary = {
+        "split": "train",
+        "strategy": "v10",
+        "total_samples": 2,
+        "succeeded": 2,
+        "failed": 0,
+        "mean_initial_overall": 6.5,
+        "mean_best_overall": 7.8,
+        "mean_score_gain": 1.3,
+        "grading_metrics": {"accuracy": 0.5, "macro_f1": 0.5, "catastrophic_A_C_flips": 0},
+        "samples": [{"sample_id": "S1", "category": "A", "best_overall": 8.0, "pred_grade": "A", "scorecard_total": 85.0}],
+    }
+    out = generate_llm_markdown_report(_FakeReportClient(), summary, tmp_path / "final_llm_report.md")
+    assert out.exists()
+    text = out.read_text(encoding="utf-8")
+    assert "强引力透镜" in text and len(text) >= 200

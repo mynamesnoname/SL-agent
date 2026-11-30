@@ -1,9 +1,31 @@
 {
   "schema_version": "paths-to-modernity-scripts-graph-v1",
-  "node_count": 20,
-  "edge_count": 24,
+  "node_count": 22,
+  "edge_count": 26,
   "cyclic_dependency": null,
   "nodes": [
+    {
+      "id": "SCR:scripts/prepare_full_dataset.py",
+      "path": "scripts/prepare_full_dataset.py",
+      "name": "prepare_full_dataset.py",
+      "directory": "scripts",
+      "language": "python",
+      "role": "entrypoint",
+      "status": "untracked",
+      "loc": 66,
+      "summary": "Extract the full 262-train / 65-test dataset from newdata.tar.gz matching train.csv and test.csv.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "prepare_full_dataset"
+      ],
+      "is_entrypoint": true,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.4006
+    },
     {
       "id": "SCR:scripts/run_experiment.py",
       "path": "scripts/run_experiment.py",
@@ -11,13 +33,14 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "clean",
-      "loc": 360,
+      "status": "modified",
+      "loc": 432,
       "summary": "Batch runner for training-set tuning and frozen test-set evaluation using deepseek-flash.",
       "inferred_note": null,
       "inferred_evidence": null,
       "classes": [],
       "functions": [
+        "_grading_metrics",
         "run_split",
         "main"
       ],
@@ -34,7 +57,7 @@
         "SPEC-001"
       ],
       "verifies_specs": [],
-      "centrality": 0.4156
+      "centrality": 0.4006
     },
     {
       "id": "SCR:scripts/run_grading.py",
@@ -58,7 +81,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.4156
+      "centrality": 0.4006
     },
     {
       "id": "SCR:scripts/topo_3d_diff_demo.py",
@@ -80,7 +103,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.4156
+      "centrality": 0.4006
     },
     {
       "id": "SCR:scripts/topo_3d_slice_demo.py",
@@ -105,7 +128,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.7689
+      "centrality": 0.7412
     },
     {
       "id": "SCR:src/sl_vision/__init__.py",
@@ -125,7 +148,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.4156
+      "centrality": 0.4006
     },
     {
       "id": "SCR:src/sl_vision/agent.py",
@@ -134,8 +157,8 @@
       "directory": "src/sl_vision",
       "language": "python",
       "role": "module",
-      "status": "clean",
-      "loc": 274,
+      "status": "modified",
+      "loc": 286,
       "summary": "Iterative LLM-vision + deterministic astronomical tools outlining agent.",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -157,7 +180,7 @@
         "SPEC-001"
       ],
       "verifies_specs": [],
-      "centrality": 0.4156
+      "centrality": 0.4006
     },
     {
       "id": "SCR:src/sl_vision/arc_geometry.py",
@@ -187,7 +210,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.5856
+      "centrality": 0.5706
     },
     {
       "id": "SCR:src/sl_vision/color_photometry.py",
@@ -215,7 +238,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.5856
+      "centrality": 0.5706
     },
     {
       "id": "SCR:src/sl_vision/dataset.py",
@@ -245,7 +268,7 @@
         "SPEC-001"
       ],
       "verifies_specs": [],
-      "centrality": 0.4156
+      "centrality": 0.4006
     },
     {
       "id": "SCR:src/sl_vision/evaluator.py",
@@ -272,7 +295,7 @@
         "SPEC-001"
       ],
       "verifies_specs": [],
-      "centrality": 0.5039
+      "centrality": 0.4688
     },
     {
       "id": "SCR:src/sl_vision/grader.py",
@@ -297,7 +320,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.4156
+      "centrality": 0.4688
     },
     {
       "id": "SCR:src/sl_vision/io_utils.py",
@@ -327,7 +350,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.9595
+      "centrality": 0.9044
     },
     {
       "id": "SCR:src/sl_vision/llm_client.py",
@@ -354,7 +377,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.4156
+      "centrality": 0.4006
     },
     {
       "id": "SCR:src/sl_vision/nn_preselector.py",
@@ -384,7 +407,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.5856
+      "centrality": 0.5706
     },
     {
       "id": "SCR:src/sl_vision/render.py",
@@ -414,7 +437,30 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.5039
+      "centrality": 0.4688
+    },
+    {
+      "id": "SCR:src/sl_vision/reporter.py",
+      "path": "src/sl_vision/reporter.py",
+      "name": "reporter.py",
+      "directory": "src/sl_vision",
+      "language": "python",
+      "role": "module",
+      "status": "untracked",
+      "loc": 115,
+      "summary": "LLM-powered Markdown report generator summarizing outlining quality and deterministic A/B/C grading results.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "_build_report_payload",
+        "generate_llm_markdown_report"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.4006
     },
     {
       "id": "SCR:src/sl_vision/tools.py",
@@ -471,7 +517,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.5856
+      "centrality": 0.5706
     },
     {
       "id": "SCR:tests/test_agent_loop.py",
@@ -480,8 +526,8 @@
       "directory": "tests",
       "language": "python",
       "role": "test",
-      "status": "clean",
-      "loc": 94,
+      "status": "modified",
+      "loc": 128,
       "summary": "",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -489,7 +535,8 @@
         "_MockVisionClient"
       ],
       "functions": [
-        "test_iterative_agent_loop_offline"
+        "test_iterative_agent_loop_offline",
+        "test_llm_markdown_report_generator"
       ],
       "is_entrypoint": false,
       "governed_by_plans": [
@@ -499,7 +546,7 @@
       "verifies_specs": [
         "SPEC-001"
       ],
-      "centrality": 0.4156
+      "centrality": 0.4006
     },
     {
       "id": "SCR:tests/test_dataset.py",
@@ -525,7 +572,7 @@
       "verifies_specs": [
         "SPEC-001"
       ],
-      "centrality": 0.4156
+      "centrality": 0.4006
     },
     {
       "id": "SCR:tests/test_tools.py",
@@ -567,7 +614,7 @@
       "verifies_specs": [
         "SPEC-001"
       ],
-      "centrality": 0.4156
+      "centrality": 0.4006
     }
   ],
   "edges": [
@@ -591,6 +638,17 @@
       "provenance": "observed",
       "details": [
         "evaluator"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/agent.py",
+      "to": "SCR:src/sl_vision/grader.py",
+      "from_path": "src/sl_vision/agent.py",
+      "to_path": "src/sl_vision/grader.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "grader"
       ]
     },
     {
@@ -736,6 +794,18 @@
       "provenance": "observed",
       "details": [
         "DeepSeekFlashEvaluator()"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/agent.py",
+      "to": "SCR:src/sl_vision/grader.py",
+      "from_path": "src/sl_vision/agent.py",
+      "to_path": "src/sl_vision/grader.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "compute_grading_features()",
+        "score_lens_grade()"
       ]
     },
     {

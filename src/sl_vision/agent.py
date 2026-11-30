@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from .evaluator import DeepSeekFlashEvaluator
+from .grader import compute_grading_features, score_lens_grade
 from .io_utils import load_sample
 from .render import render_iteration_panel
 from .tools import LensToolbox
@@ -256,6 +257,12 @@ class IterativeLensAgent:
         final_outline = out_dir / "final_outline.png"
         shutil.copyfile(best["panel_path"], final_outline)
 
+        # Post-outlining deterministic 5-dimension A/B/C grading on the best iteration state
+        if best_snap is not None:
+            tb.restore(best_snap)
+        grading_features = compute_grading_features(tb)
+        grading_scorecard = score_lens_grade(grading_features)
+
         result = {
             "sample_id": sample.sample_id,
             "category": category,
@@ -266,6 +273,11 @@ class IterativeLensAgent:
             "best_overall_score": best["evaluation"]["overall_score"],
             "score_gain": round(best["evaluation"]["overall_score"] - iterations[0]["evaluation"]["overall_score"], 2),
             "best_evaluation": best["evaluation"],
+            "grading": {
+                "pred_grade": grading_scorecard["scorecard_grade"],
+                "scorecard": grading_scorecard,
+                "features": grading_features,
+            },
             "final_outline_path": str(final_outline),
             "total_tokens": total_tokens,
             "iterations": iterations,

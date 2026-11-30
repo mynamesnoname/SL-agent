@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 from pathlib import Path
@@ -10,6 +11,7 @@ import numpy as np
 
 from sl_vision.agent import IterativeLensAgent, StrategyConfig
 from sl_vision.llm_client import DeepSeekVisionClient
+from sl_vision.reporter import generate_llm_markdown_report
 
 STRATEGIES: dict[str, StrategyConfig] = {
     "v1": StrategyConfig(
@@ -211,6 +213,35 @@ STRATEGIES: dict[str, StrategyConfig] = {
 }
 
 
+def _grading_metrics(ok_results: list[dict[str, Any]]) -> dict[str, Any] | None:
+    pairs = [
+        (r["category"], r["grading"]["pred_grade"])
+        for r in ok_results
+        if r.get("grading") and r["grading"].get("pred_grade") in ("A", "B", "C")
+    ]
+    if not pairs:
+        return None
+    n = len(pairs)
+    cm = Counter(pairs)
+    acc = sum(1 for t, p in pairs if t == p) / max(n, 1)
+    f1s = {}
+    for c in ("A", "B", "C"):
+        tp = cm[(c, c)]
+        fp = sum(cm[(t, c)] for t in ("A", "B", "C") if t != c)
+        fn = sum(cm[(c, p)] for p in ("A", "B", "C") if p != c)
+        prec = tp / max(tp + fp, 1)
+        rec = tp / max(tp + fn, 1)
+        f1s[c] = round(2 * prec * rec / max(prec + rec, 1e-8), 3)
+    return {
+        "n": n,
+        "accuracy": round(acc, 3),
+        "macro_f1": round(sum(f1s.values()) / 3.0, 3),
+        "per_class_f1": f1s,
+        "catastrophic_A_C_flips": cm[("A", "C")] + cm[("C", "A")],
+        "confusion_matrix": {t: {p: cm[(t, p)] for p in ("A", "B", "C")} for t in ("A", "B", "C")},
+    }
+
+
 def run_split(
     manifest_path: Path,
     extracted_dir: Path,
@@ -219,6 +250,8 @@ def run_split(
     output_dir: Path,
     workers: int = 4,
     limit: int | None = None,
+    resume: bool = False,
+    llm_report: bool = True,
 ) -> dict[str, Any]:
     manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
     records = list(manifest[split_name])
@@ -230,10 +263,20 @@ def run_split(
     output_dir.mkdir(parents=True, exist_ok=True)
 
     def _run_one(rec: dict[str, Any]) -> dict[str, Any]:
-        client = DeepSeekVisionClient()
-        agent = IterativeLensAgent(client, config=cfg)
         sample_dir = Path(extracted_dir) / split_name / rec["category"] / rec["sample_id"]
         sample_out = output_dir / f"{rec['category']}_{rec['sample_id']}"
+        res_file = sample_out / "result.json"
+        outline_file = sample_out / "final_outline.png"
+        if resume and res_file.exists() and outline_file.exists() and outline_file.stat().st_size >= 20_000:
+            try:
+                cached = json.loads(res_file.read_text(encoding="utf-8"))
+                if "error" not in cached and "best_overall_score" in cached:
+                    cached["_resumed"] = True
+                    return cached
+            except Exception:
+                pass
+        client = DeepSeekVisionClient()
+        agent = IterativeLensAgent(client, config=cfg)
         try:
             return agent.run_sample(sample_dir, category=rec["category"], out_dir=sample_out)
         except Exception as exc:
@@ -252,10 +295,12 @@ def run_split(
             if "error" in res:
                 print(f"[ERR] {res['category']}/{res['sample_id']}: {res['error']}", flush=True)
             else:
+                tag = "RESUMED" if res.get("_resumed") else "OK"
+                pg = (res.get("grading") or {}).get("pred_grade", "-")
                 print(
-                    f"[OK] {res['category']}/{res['sample_id']} | "
+                    f"[{tag}] {res['category']}/{res['sample_id']} | "
                     f"iter0={res['initial_overall_score']:.2f} -> best={res['best_overall_score']:.2f} "
-                    f"(gain={res['score_gain']:+.2f}, iters={res['num_iterations']}, tokens={res['total_tokens']})",
+                    f"(gain={res['score_gain']:+.2f}, grade={pg}, iters={res['num_iterations']}, tokens={res['total_tokens']})",
                     flush=True,
                 )
 
@@ -266,6 +311,7 @@ def run_split(
     def _mean(vals: list[float]) -> float:
         return round(float(np.mean(vals)), 3) if vals else 0.0
 
+    gm = _grading_metrics(ok)
     summary = {
         "split": split_name,
         "strategy": strategy_name,
@@ -281,6 +327,7 @@ def run_split(
         "mean_boundary_and_label_score": _mean([r["best_evaluation"]["boundary_and_label_score"] for r in ok]),
         "mean_iterations": _mean([r["num_iterations"] for r in ok]),
         "total_tokens": int(sum(r["total_tokens"] for r in ok)),
+        "grading_metrics": gm,
         "per_category": {},
         "samples": [
             {
@@ -290,6 +337,8 @@ def run_split(
                 "best_overall": r.get("best_overall_score"),
                 "score_gain": r.get("score_gain"),
                 "best_iteration": r.get("best_iteration"),
+                "pred_grade": (r.get("grading") or {}).get("pred_grade"),
+                "scorecard_total": ((r.get("grading") or {}).get("scorecard") or {}).get("scorecard_total"),
                 "final_outline_path": r.get("final_outline_path"),
                 "issues": r.get("best_evaluation", {}).get("issues", []),
                 "error": r.get("error"),
@@ -317,6 +366,12 @@ def run_split(
         f"- Mean Overall Score (deepseek-flash): **{summary['mean_initial_overall']} -> {summary['mean_best_overall']}** (gain `{summary['mean_score_gain']:+.3f}`)",
         f"- Foreground: {summary['mean_foreground_score']} | Arc Recall: {summary['mean_arc_recall_score']} | FP Control: {summary['mean_false_positive_score']} | Boundary/Label: {summary['mean_boundary_and_label_score']}",
         f"- Mean Iterations: {summary['mean_iterations']} | Total Tokens: {summary['total_tokens']}",
+    ]
+    if gm is not None:
+        lines.append(
+            f"- Deterministic 5-Dim A/B/C Grading: Acc = **{gm['accuracy']:.3f}**, Macro-F1 = **{gm['macro_f1']:.3f}**, A↔C flips = `{gm['catastrophic_A_C_flips']}`"
+        )
+    lines += [
         "",
         "## Per-Category Summary",
         "| Cat | Count | Iter0 Overall | Best Overall | Gain |",
@@ -324,13 +379,26 @@ def run_split(
     ]
     for cat, stats in summary["per_category"].items():
         lines.append(f"| {cat} | {stats['count']} | {stats['mean_initial_overall']} | {stats['mean_best_overall']} | {stats['mean_score_gain']:+.3f} |")
-    lines += ["", "## Sample Results", "| Cat | Sample | Iter0 | Best | Gain | Outline |", "|---|---|---:|---:|---:|---|"]
+    if gm is not None:
+        lines += ["", "## Deterministic A/B/C Grading Confusion Matrix", "| True \\ Pred | A | B | C |", "|---|---:|---:|---:|"]
+        for t in ("A", "B", "C"):
+            c = gm["confusion_matrix"][t]
+            lines.append(f"| **{t}** | {c['A']} | {c['B']} | {c['C']} |")
+    lines += ["", "## Sample Results", "| Cat | Sample | Iter0 | Best | Gain | Pred | Score | Outline |", "|---|---|---:|---:|---:|:---:|---:|---|"]
     for s in summary["samples"]:
         if s["error"]:
-            lines.append(f"| {s['category']} | {s['sample_id']} | ERR | ERR | - | {s['error']} |")
+            lines.append(f"| {s['category']} | {s['sample_id']} | ERR | ERR | - | - | - | {s['error']} |")
         else:
-            lines.append(f"| {s['category']} | {s['sample_id']} | {s['initial_overall']} | {s['best_overall']} | {s['score_gain']:+.2f} | `{s['final_outline_path']}` |")
+            lines.append(
+                f"| {s['category']} | {s['sample_id']} | {s['initial_overall']} | {s['best_overall']} | "
+                f"{s['score_gain']:+.2f} | {s.get('pred_grade') or '-'} | {s.get('scorecard_total') or '-'} | `{s['final_outline_path']}` |"
+            )
     (output_dir / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    if llm_report and ok:
+        rep_path = generate_llm_markdown_report(DeepSeekVisionClient(), summary, output_dir / "final_llm_report.md")
+        summary["llm_report_path"] = str(rep_path)
+        (output_dir / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     return summary
 
 
@@ -339,10 +407,12 @@ def main() -> None:
     parser.add_argument("--manifest", type=Path, default=Path("data_splits/splits.json"))
     parser.add_argument("--extracted", type=Path, default=Path("data_extracted"))
     parser.add_argument("--split", choices=("train", "test"), required=True)
-    parser.add_argument("--strategy", choices=tuple(STRATEGIES.keys()), default="v3")
+    parser.add_argument("--strategy", choices=tuple(STRATEGIES.keys()), default="v10")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--no-llm-report", action="store_true")
     args = parser.parse_args()
     summary = run_split(
         manifest_path=args.manifest,
@@ -352,6 +422,8 @@ def main() -> None:
         output_dir=args.output,
         workers=args.workers,
         limit=args.limit,
+        resume=args.resume,
+        llm_report=not args.no_llm_report,
     )
     print(json.dumps({k: v for k, v in summary.items() if k != "samples"}, ensure_ascii=False, indent=2))
 

@@ -1,0 +1,115 @@
+"""LLM-powered Markdown report generator summarizing outlining quality and deterministic A/B/C grading results."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+REPORT_SYSTEM_PROMPT = """你是一位强引力透镜巡天项目首席科学家，负责将自动化多模态迭代圈选与后置 A/B/C 确定性分级实验的汇总结果，撰写为一份结构清晰、严谨客观、可直接用于科研汇报与项目归档的中文 **Markdown 实验报告**。
+
+写作要求：
+1. 只基于提供的真实统计数据、混淆矩阵与代表样本明细撰写，严禁编造任何未给出的数字或样本编号。
+2. 必须包含以下章节：
+   - `# 强引力透镜自主迭代圈选与 A/B/C 分级实验报告`（标明划分名称、策略版本、样本总数与成功率）
+   - `## 1. 核心结论与总体表现`（高亮 Iter0 → Best 圈选均分增益、前景/弧召回/误报/边界四项得分、确定性 5 维评分卡 A/B/C 准确率、Macro-F1、A↔C 极端误判数）
+   - `## 2. 迭代圈选质量分析`（按 A/B/C 三类拆解圈选表现与迭代收益，点评多波段 4 波段加权蓝超量图、2D 高斯 3σ 核挖空与颜色空间椭圆轨迹补桥的贡献）
+   - `## 3. 后置确定性 A/B/C 分级表现与混淆矩阵`（完整列出 3×3 混淆矩阵、各类 F1、高分/边界案例特征分析）
+   - `## 4. 代表性优秀样本与疑难样本诊断`（引用数据中真实给出的最高分与最低分样本 ID、得分与问题摘要）
+   - `## 5. 局限性与下一步迭代建议`（基于真实短板提出 3–4 条可执行的物理/算法优化方向）
+3. 直接输出纯 Markdown 正文，不要用 ```markdown 代码块包裹整篇文档。
+"""
+
+
+def _build_report_payload(summary: dict[str, Any]) -> dict[str, Any]:
+    samples = [s for s in summary.get("samples", []) if not s.get("error")]
+    sorted_by_outline = sorted(samples, key=lambda s: s.get("best_overall", 0.0))
+    lowest_5 = sorted_by_outline[:5]
+    highest_5 = sorted_by_outline[-5:][::-1]
+    misgraded = [
+        {
+            "sample_id": s["sample_id"],
+            "true_grade": s["category"],
+            "pred_grade": s.get("pred_grade"),
+            "scorecard_total": s.get("scorecard_total"),
+            "best_outline_score": s.get("best_overall"),
+        }
+        for s in samples
+        if s.get("pred_grade") and s.get("pred_grade") != s.get("category")
+    ][:12]
+    return {
+        "split": summary.get("split"),
+        "strategy": summary.get("strategy"),
+        "total_samples": summary.get("total_samples"),
+        "succeeded": summary.get("succeeded"),
+        "failed": summary.get("failed"),
+        "outlining_metrics": {
+            "mean_initial_overall": summary.get("mean_initial_overall"),
+            "mean_best_overall": summary.get("mean_best_overall"),
+            "mean_score_gain": summary.get("mean_score_gain"),
+            "mean_foreground_score": summary.get("mean_foreground_score"),
+            "mean_arc_recall_score": summary.get("mean_arc_recall_score"),
+            "mean_false_positive_score": summary.get("mean_false_positive_score"),
+            "mean_boundary_and_label_score": summary.get("mean_boundary_and_label_score"),
+            "mean_iterations": summary.get("mean_iterations"),
+            "total_tokens": summary.get("total_tokens"),
+            "per_category": summary.get("per_category"),
+        },
+        "grading_metrics": summary.get("grading_metrics"),
+        "highest_5_outline_samples": highest_5,
+        "lowest_5_outline_samples": lowest_5,
+        "sample_misgraded_cases": misgraded,
+    }
+
+
+def generate_llm_markdown_report(
+    client: Any,
+    summary: dict[str, Any],
+    out_path: Path,
+) -> Path:
+    """Use LLM (deepseek-flash) to synthesize a comprehensive Markdown experiment report."""
+    out_path = Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    payload = _build_report_payload(summary)
+
+    try:
+        resp = client.client.chat.completions.create(
+            model=client.model,
+            messages=[
+                {"role": "system", "content": REPORT_SYSTEM_PROMPT},
+                {
+                    "role": "user",
+                    "content": (
+                        "请根据以下真实实验汇总 JSON 撰写完整的中文 Markdown 实验报告：\n\n"
+                        f"{json.dumps(payload, ensure_ascii=False, indent=2)}"
+                    ),
+                },
+            ],
+            temperature=0.2,
+            max_tokens=8192,
+        )
+        content = (resp.choices[0].message.content or "").strip()
+        if content.startswith("```markdown"):
+            content = content[len("```markdown"):].strip()
+        if content.startswith("```"):
+            content = content[3:].strip()
+        if content.endswith("```"):
+            content = content[:-3].strip()
+        if len(content) >= 200:
+            out_path.write_text(content + "\n", encoding="utf-8")
+            return out_path
+    except Exception as exc:
+        fallback_note = f"> 注：LLM 报告生成调用异常（`{type(exc).__name__}: {exc}`），以下为确定性回退摘要。\n\n"
+    else:
+        fallback_note = "> 注：LLM 返回内容过短，以下为确定性回退摘要。\n\n"
+
+    gm = summary.get("grading_metrics") or {}
+    lines = [
+        f"# 强引力透镜自主迭代圈选与 A/B/C 分级实验报告（{summary.get('split', '').upper()} / `{summary.get('strategy', '')}`）",
+        "",
+        fallback_note,
+        f"- 样本完成率：`{summary.get('succeeded')}/{summary.get('total_samples')}`（失败 `{summary.get('failed')}`）",
+        f"- 迭代圈选综合均分：**{summary.get('mean_initial_overall')} → {summary.get('mean_best_overall')}**（增益 `{summary.get('mean_score_gain', 0):+.3f}`）",
+        f"- 确定性 5 维 A/B/C 分级：准确率 **{gm.get('accuracy', 'N/A')}**，Macro-F1 **{gm.get('macro_f1', 'N/A')}**，`A↔C` 极端误判 `{gm.get('catastrophic_A_C_flips', 'N/A')}`",
+    ]
+    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return out_path

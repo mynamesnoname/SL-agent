@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 data_extracted/
+data_extracted_full/
 outputs/
 *.egg-info/
 .DS_Store
