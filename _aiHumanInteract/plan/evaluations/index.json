@@ -58,7 +58,7 @@
       "verdict": "noted",
       "perspective": "未标注独立视角（旧版记录）",
       "reviewer_mode": "legacy",
-      "updated": "2026-12-03",
+      "updated": "2026-12-04",
       "summary": "- **分支**：`llm-vision-iterative`（空白 orphan 分支）",
       "evaluates_intents": [],
       "evaluates_specs": [],

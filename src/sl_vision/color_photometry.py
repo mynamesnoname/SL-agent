@@ -8,6 +8,8 @@ from scipy import ndimage as ndi
 from scipy.signal import fftconvolve
 from skimage.measure import label as sk_label
 
+from .mge import fit_mge_fixed_geometry
+
 
 def _normalize_psf(psf: np.ndarray | None) -> np.ndarray | None:
     if psf is None or psf.ndim != 2:
@@ -76,11 +78,14 @@ class PSFColorWorkbench:
         fg_q: float,
         fg_pa_rad: float,
         exclude_mask: np.ndarray,
+        use_mge_foreground: bool = False,
+        mge_fit_mode: str = "elliptical",
     ):
         self.shape = vis_bgsub.shape
         self.bands: dict[str, dict[str, Any]] = {}
         self.blue_excess_snr: np.ndarray | None = None
         self.blue_excess_bands: list[str] = []
+        self.use_mge_foreground = bool(use_mge_foreground)
 
         v_psf = _normalize_psf(vis_psf)
         h, w = self.shape
@@ -95,14 +100,27 @@ class PSFColorWorkbench:
             if b not in nir_bgsub or nir_bgsub[b].shape != self.shape:
                 continue
             bgsub = np.asarray(nir_bgsub[b], dtype=np.float64)
-            fg_mod = _subtract_elliptical_fg(bgsub, cx, cy, fg_q, fg_pa_rad, excl)
-            res = bgsub - fg_mod
-
             b_psf = _normalize_psf(nir_psfs.get(b))
             b_rms = nir_rms.get(b)
             if b_rms is None or b_rms.shape != self.shape:
                 med_abs = float(np.median(np.abs(bgsub - np.median(bgsub))))
                 b_rms = np.full(self.shape, max(1.4826 * med_abs, 1e-6), dtype=np.float64)
+
+            if self.use_mge_foreground:
+                fg_mod = fit_mge_fixed_geometry(
+                    bgsub,
+                    b_rms,
+                    b_psf,
+                    x0=cx,
+                    y0=cy,
+                    q=fg_q,
+                    pa_rad=fg_pa_rad,
+                    fit_mode=mge_fit_mode,
+                    exclude_mask=excl,
+                )
+            else:
+                fg_mod = _subtract_elliptical_fg(bgsub, cx, cy, fg_q, fg_pa_rad, excl)
+            res = bgsub - fg_mod
 
             if v_psf is not None and b_psf is not None:
                 vis_raw_m = fftconvolve(vis_bgsub, b_psf, mode="same")
@@ -131,7 +149,13 @@ class PSFColorWorkbench:
                 continue
             fg_ratio = f_vis_fg / f_nir_fg
 
-            bex_map = vis_raw_m - fg_ratio * nir_raw_m
+            # When MGE foreground subtraction is active in both VIS and NIR, compute the
+            # cross-PSF-matched Blue-Excess map directly on MGE residuals to eliminate
+            # foreground radial color-gradient artifacts while preserving PSF matching!
+            if self.use_mge_foreground:
+                bex_map = vis_res_m - fg_ratio * nir_res_m
+            else:
+                bex_map = vis_raw_m - fg_ratio * nir_raw_m
             bex_rms = np.hypot(vis_eff_rms, fg_ratio * nir_eff_rms)
             bex_snr = bex_map / np.maximum(bex_rms, 1e-8)
 

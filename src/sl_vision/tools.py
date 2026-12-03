@@ -12,6 +12,7 @@ from skimage.segmentation import watershed
 from .arc_geometry import analyze_arc_center, analyze_ellipse_interloper, measure_curved_geometry
 from .color_photometry import PSFColorWorkbench, classify_color_consistency, trace_color_ellipses
 from .io_utils import LoadedSample, load_rgb_array, robust_rms
+from .mge import MGEResult, run_mge_subtraction
 from .nn_preselector import MLP16PixelPreselector
 from .topo_peaks import extract_topo_basins
 
@@ -63,6 +64,7 @@ class LensToolbox:
         self.residual = self.data.copy()
         self.residual_snr = np.zeros(self.shape, dtype=np.float64)
         self.exclude_boxes: list[list[int]] = []
+        self.last_mge_result: MGEResult | None = None
 
         self.detections: dict[str, Detection] = {}
         self._next_id = 1
@@ -365,6 +367,8 @@ class LensToolbox:
             excl |= ndi.binary_dilation(det.mask, iterations=2)
         q = float(self.fg_params.get("axis_ratio_q", 0.85))
         pa_rad = math.radians(float(self.fg_params.get("pa_deg", 0.0)))
+        use_mge = self.last_mge_result is not None and str(self.fg_params.get("method", "")).startswith("mge_")
+        mge_fit_mode = self.last_mge_result.fit_mode if (use_mge and self.last_mge_result is not None) else "elliptical"
         self.color_workbench = PSFColorWorkbench(
             vis_bgsub=self.bg_sub,
             vis_res=self.residual,
@@ -377,6 +381,8 @@ class LensToolbox:
             fg_q=q,
             fg_pa_rad=pa_rad,
             exclude_mask=excl,
+            use_mge_foreground=use_mge,
+            mge_fit_mode=mge_fit_mode,
         )
         self.blue_excess_snr = self.color_workbench.blue_excess_snr
 
@@ -729,6 +735,88 @@ class LensToolbox:
 
         return {"status": "ok", "foreground": self.fg_params, "core_residual_max_snr": self._core_residual_max_snr()}
 
+    def mge_subtract(
+        self,
+        center_xy: list[float] | tuple[float, float] | None = None,
+        core_radius_px: float = 3.5,
+        fit_mode: str = "elliptical",
+        exclude_boxes: list[list[int]] | None = None,
+        mask_existing_detections: bool = True,
+        refine_centroid: bool = True,
+        apply_to_residual: bool = True,
+    ) -> dict[str, Any]:
+        """Run PSF-convolved MGE foreground subtraction with agent-controlled core_radius, fit_mode, and masks."""
+        cx, cy = (float(center_xy[0]), float(center_xy[1])) if center_xy is not None else self.fg_center_xy
+        cx = float(np.clip(cx, 5.0, self.shape[1] - 6.0))
+        cy = float(np.clip(cy, 5.0, self.shape[0] - 6.0))
+
+        boxes = [self._clip_box(b) for b in exclude_boxes] if exclude_boxes is not None else list(self.exclude_boxes)
+        exclude = np.zeros(self.shape, dtype=bool)
+        if self._sep_seg is not None and self._sep_seg.any():
+            center_label = int(self._sep_seg[int(round(cy)), int(round(cx))])
+            exclude |= (self._sep_seg > 0) & (self._sep_seg != center_label)
+            exclude = ndi.binary_dilation(exclude, iterations=2)
+        for x0, y0, x1, y1 in boxes:
+            exclude[y0:y1, x0:x1] = True
+        if mask_existing_detections:
+            for det in self.detections.values():
+                exclude |= ndi.binary_dilation(det.mask, iterations=1)
+
+        # Prefer Agent's outlined arc detections as main-arc anchor for 180-deg counter-image search
+        arc_union = np.zeros(self.shape, dtype=bool)
+        for det in self.detections.values():
+            if det.kind == "arc":
+                arc_union |= det.mask
+        preferred_arc_mask = arc_union if arc_union.any() else None
+
+        mge_res = run_mge_subtraction(
+            self.sample.data,
+            self.rms,
+            self.sample.psf,
+            pixel_scale_arcsec=self.pixel_scale_arcsec,
+            center_xy=(cx, cy),
+            core_radius_px=float(np.clip(core_radius_px, 2.0, 10.0)),
+            fit_mode=str(fit_mode),
+            exclude_mask=exclude,
+            preferred_arc_mask=preferred_arc_mask,
+            refine_centroid=bool(refine_centroid),
+        )
+        self.last_mge_result = mge_res
+
+        if apply_to_residual:
+            self.fg_center_xy = (mge_res.x0, mge_res.y0)
+            if exclude_boxes is not None:
+                self.exclude_boxes = boxes
+            self.fg_model = mge_res.model.copy()
+            self.residual = mge_res.residual.copy()
+            self.residual_snr = mge_res.residual_snr.copy()
+            self.fg_params = {
+                "method": f"mge_{mge_res.fit_mode}",
+                "center_xy": [round(mge_res.x0, 2), round(mge_res.y0, 2)],
+                "axis_ratio_q": round(mge_res.q, 3),
+                "pa_deg": round(mge_res.pa_deg, 1),
+                "active_gaussians": mge_res.n_active_components,
+                "core_dipole_score": round(mge_res.core_dipole_score, 2),
+            }
+            yy, xx = np.indices(self.shape)
+            r = np.hypot(xx - mge_res.x0, yy - mge_res.y0)
+            model_snr = self.fg_model / np.maximum(self.rms, 1e-8)
+            self.fg_mask = (model_snr >= 5.0) & (r <= 20.0)
+            if int(self.fg_mask.sum()) < 25:
+                self.fg_mask = (model_snr >= 2.5) & (r <= 14.0)
+            if not self.fg_mask.any():
+                self.fg_mask = r <= 6.0
+            self._update_fg_core_mask()
+            self._refresh_color_workbench(exclude_mask=exclude)
+            for det in self.detections.values():
+                pers = det.metrics.get("topo_persistence_snr")
+                det.metrics = self._measure_mask(det.mask)
+                if pers is not None:
+                    det.metrics["topo_persistence_snr"] = pers
+            self._refresh_color_consistency()
+
+        return {"status": "ok", "applied_to_residual": apply_to_residual, "mge": mge_res.to_summary_dict()}
+
     def _core_residual_max_snr(self) -> float:
         cx, cy = self.fg_center_xy
         yy, xx = np.indices(self.shape)
@@ -884,6 +972,7 @@ class LensToolbox:
             "residual": self.residual.copy(),
             "residual_snr": self.residual_snr.copy(),
             "exclude_boxes": [list(b) for b in self.exclude_boxes],
+            "last_mge_result": self.last_mge_result,
             "detections": {
                 k: Detection(id=d.id, kind=d.kind, mask=d.mask.copy(), metrics=dict(d.metrics), notes=d.notes)
                 for k, d in self.detections.items()
@@ -901,6 +990,7 @@ class LensToolbox:
         self.residual = snap["residual"].copy()
         self.residual_snr = snap["residual_snr"].copy()
         self.exclude_boxes = [list(b) for b in snap["exclude_boxes"]]
+        self.last_mge_result = snap.get("last_mge_result")
         self.detections = {
             k: Detection(id=d.id, kind=d.kind, mask=d.mask.copy(), metrics=dict(d.metrics), notes=d.notes)
             for k, d in snap["detections"].items()
@@ -1139,4 +1229,5 @@ class LensToolbox:
                 {"id": det.id, "kind": det.kind, "notes": det.notes, **det.metrics}
                 for det in self.detections.values()
             ],
+            **({"mge_summary": self.last_mge_result.to_summary_dict()} if self.last_mge_result is not None else {}),
         }

@@ -17,15 +17,29 @@ REPORT_SYSTEM_PROMPT = """你是一位强引力透镜巡天项目首席科学家
    - `## 4. 视觉形态与星系本体干扰复核（VLM Morphological Audit）`（若 JSON 中包含 `vlm_morphological_audit_summary` 且 `audited_samples > 0`，汇总旋涡臂 `spiral_arm`、星暴环 `ring_galaxy`、近邻伴星系 `companion_or_field`、卫星条纹 `satellite_streak` 等风险标记统计及代表性预警样本，供天文学家在透镜建模前参考；若无此数据则简述待启用视觉复核）
    - `## 5. 代表性优秀样本与疑难样本诊断`（引用数据中真实给出的最高分与最低分样本 ID、得分与问题摘要）
    - `## 6. 局限性与下一步迭代建议`（基于真实短板提出 3–4 条可执行的物理/算法优化方向）
-3. 直接输出纯 Markdown 正文，不要用 ```markdown 代码块包裹整篇文档。
+3. 请保持行文凝练高效，全文控制在 1800–2600 字以内，避免冗长思维链挤占正文配额，确保第 1 至第 6 节全部完整输出收尾。
+4. 直接输出纯 Markdown 正文，不要用 ```markdown 代码块包裹整篇文档。
 """
+
+
+def _slim_sample(s: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "sample_id": s.get("sample_id"),
+        "category": s.get("category"),
+        "initial_overall": s.get("initial_overall"),
+        "best_overall": s.get("best_overall"),
+        "score_gain": s.get("score_gain"),
+        "pred_grade": s.get("pred_grade"),
+        "predicted_expert_score": s.get("predicted_expert_score"),
+        "issues": (s.get("issues") or [])[:2],
+    }
 
 
 def _build_report_payload(summary: dict[str, Any]) -> dict[str, Any]:
     samples = [s for s in summary.get("samples", []) if not s.get("error")]
     sorted_by_outline = sorted(samples, key=lambda s: s.get("best_overall", 0.0))
-    lowest_5 = sorted_by_outline[:5]
-    highest_5 = sorted_by_outline[-5:][::-1]
+    lowest_5 = [_slim_sample(s) for s in sorted_by_outline[:5]]
+    highest_5 = [_slim_sample(s) for s in sorted_by_outline[-5:][::-1]]
     misgraded = [
         {
             "sample_id": s["sample_id"],
@@ -111,7 +125,7 @@ def generate_llm_markdown_report(
                 },
             ],
             temperature=0.2,
-            max_tokens=8192,
+            max_tokens=16384,
         )
         content = (resp.choices[0].message.content or "").strip()
         if content.startswith("```markdown"):

@@ -1,7 +1,7 @@
 {
   "schema_version": "paths-to-modernity-scripts-graph-v1",
-  "node_count": 38,
-  "edge_count": 73,
+  "node_count": 41,
+  "edge_count": 79,
   "cyclic_dependency": null,
   "nodes": [
     {
@@ -35,6 +35,30 @@
       "governed_by_specs": [],
       "verifies_specs": [],
       "centrality": 1.0
+    },
+    {
+      "id": "SCR:scripts/benchmark_mge_modes.py",
+      "path": "scripts/benchmark_mge_modes.py",
+      "name": "benchmark_mge_modes.py",
+      "directory": "scripts",
+      "language": "python",
+      "role": "entrypoint",
+      "status": "untracked",
+      "loc": 152,
+      "summary": "Live comparative benchmark of Mode A (integrated MGE) vs Mode B (post-audit MGE)",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "find_train_sample_dir",
+        "make_mode_config",
+        "main"
+      ],
+      "is_entrypoint": true,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.1636
     },
     {
       "id": "SCR:scripts/extract_extended_features.py",
@@ -165,7 +189,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "modified",
+      "status": "clean",
       "loc": 464,
       "summary": "Batch runner for training-set tuning and frozen test-set evaluation using deepseek-flash.",
       "inferred_note": null,
@@ -222,7 +246,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "untracked",
+      "status": "clean",
       "loc": 180,
       "summary": "Hierarchical Two-Stage Architecture (User Proposal):",
       "inferred_note": null,
@@ -326,7 +350,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "untracked",
+      "status": "clean",
       "loc": 349,
       "summary": "Benchmark Regime 1 (Discrete A/B/C Supervision) vs Regime 2 (Continuous expert_score Soft-Label Supervision)",
       "inferred_note": null,
@@ -357,7 +381,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "untracked",
+      "status": "clean",
       "loc": 295,
       "summary": "Corrected Official Benchmark using Zenodo 15025832 (q1_discovery_engine_lens_catalog.csv) TRUE labels.",
       "inferred_note": null,
@@ -501,7 +525,7 @@
       "language": "python",
       "role": "module",
       "status": "modified",
-      "loc": 309,
+      "loc": 525,
       "summary": "Iterative LLM-vision + deterministic astronomical tools outlining agent.",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -553,7 +577,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.2301
+      "centrality": 0.2183
     },
     {
       "id": "SCR:src/sl_vision/color_photometry.py",
@@ -562,8 +586,8 @@
       "directory": "src/sl_vision",
       "language": "python",
       "role": "module",
-      "status": "clean",
-      "loc": 486,
+      "status": "modified",
+      "loc": 510,
       "summary": "RingFinder-style PSF cross-convolution color photometry and YattaLens multi-image color consistency.",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -581,7 +605,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.2301
+      "centrality": 0.2183
     },
     {
       "id": "SCR:src/sl_vision/dataset.py",
@@ -638,7 +662,7 @@
         "SPEC-001"
       ],
       "verifies_specs": [],
-      "centrality": 0.1834
+      "centrality": 0.181
     },
     {
       "id": "SCR:src/sl_vision/grader.py",
@@ -647,7 +671,7 @@
       "directory": "src/sl_vision",
       "language": "python",
       "role": "module",
-      "status": "modified",
+      "status": "clean",
       "loc": 422,
       "summary": "Post-outlining A/B/C strong-lens grading: 5-dimension physical+image scorecard + deepseek-flash visual grader.",
       "inferred_note": null,
@@ -667,7 +691,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.1834
+      "centrality": 0.181
     },
     {
       "id": "SCR:src/sl_vision/io_utils.py",
@@ -697,7 +721,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.5099
+      "centrality": 0.492
     },
     {
       "id": "SCR:src/sl_vision/llm_client.py",
@@ -725,6 +749,38 @@
       "governed_by_specs": [],
       "verifies_specs": [],
       "centrality": 0.1636
+    },
+    {
+      "id": "SCR:src/sl_vision/mge.py",
+      "path": "src/sl_vision/mge.py",
+      "name": "mge.py",
+      "directory": "src/sl_vision",
+      "language": "python",
+      "role": "module",
+      "status": "untracked",
+      "loc": 742,
+      "summary": "PSF-convolved Multi-Gaussian Expansion (MGE) foreground subtraction,",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [
+        "MGEResult"
+      ],
+      "functions": [
+        "_normalize_psf",
+        "_estimate_initial_geometry",
+        "_build_gaussian_bank",
+        "_refine_core_geometry",
+        "fit_mge_fixed_geometry",
+        "_hysteresis_components",
+        "_component_arc_morphology",
+        "run_mge_subtraction",
+        "render_mge_diagnostic"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.4212
     },
     {
       "id": "SCR:src/sl_vision/morphology_features.py",
@@ -757,7 +813,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.1834
+      "centrality": 0.181
     },
     {
       "id": "SCR:src/sl_vision/nn_preselector.py",
@@ -787,7 +843,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.2301
+      "centrality": 0.2183
     },
     {
       "id": "SCR:src/sl_vision/render.py",
@@ -817,7 +873,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.1834
+      "centrality": 0.181
     },
     {
       "id": "SCR:src/sl_vision/reporter.py",
@@ -827,12 +883,13 @@
       "language": "python",
       "role": "module",
       "status": "modified",
-      "loc": 153,
+      "loc": 167,
       "summary": "LLM-powered Markdown report generator summarizing outlining quality and deterministic A/B/C grading results.",
       "inferred_note": null,
       "inferred_evidence": null,
       "classes": [],
       "functions": [
+        "_slim_sample",
         "_build_report_payload",
         "generate_llm_markdown_report"
       ],
@@ -852,8 +909,8 @@
       "directory": "src/sl_vision",
       "language": "python",
       "role": "module",
-      "status": "clean",
-      "loc": 1142,
+      "status": "modified",
+      "loc": 1233,
       "summary": "Deterministic astronomical tools for foreground subtraction, arc/multi-image extraction, and photometry.",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -875,7 +932,7 @@
         "SPEC-001"
       ],
       "verifies_specs": [],
-      "centrality": 0.3913
+      "centrality": 0.386
     },
     {
       "id": "SCR:src/sl_vision/topo_peaks.py",
@@ -900,7 +957,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.2301
+      "centrality": 0.2183
     },
     {
       "id": "SCR:src/sl_vision/vlm_veto.py",
@@ -929,7 +986,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.1834
+      "centrality": 0.181
     },
     {
       "id": "SCR:tests/test_agent_loop.py",
@@ -987,13 +1044,40 @@
       "centrality": 0.1636
     },
     {
+      "id": "SCR:tests/test_mge.py",
+      "path": "tests/test_mge.py",
+      "name": "test_mge.py",
+      "directory": "tests",
+      "language": "python",
+      "role": "test",
+      "status": "untracked",
+      "loc": 118,
+      "summary": "Unit tests for PSF-convolved MGE foreground subtraction, centroid refinement, and dipole veto.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "_make_synthetic_lens",
+        "test_mge_recovers_arc_and_counter_image_without_dipole",
+        "test_mge_no_false_counter_image_when_absent",
+        "test_mge_edge_on_mode_handles_thin_disk",
+        "test_mge_prefers_elongated_tangential_arc_over_bright_round_knot",
+        "test_mge_color_workbench_strips_foreground_radial_color_gradient"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.1636
+    },
+    {
       "id": "SCR:tests/test_morphology_and_vlm_veto.py",
       "path": "tests/test_morphology_and_vlm_veto.py",
       "name": "test_morphology_and_vlm_veto.py",
       "directory": "tests",
       "language": "python",
       "role": "test",
-      "status": "modified",
+      "status": "clean",
       "loc": 149,
       "summary": "Unit tests for upgraded foreground/morphology features and VLM red-flag scorer utilities.",
       "inferred_note": null,
@@ -1349,6 +1433,17 @@
     },
     {
       "from": "SCR:src/sl_vision/agent.py",
+      "to": "SCR:src/sl_vision/mge.py",
+      "from_path": "src/sl_vision/agent.py",
+      "to_path": "src/sl_vision/mge.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "mge"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/agent.py",
       "to": "SCR:src/sl_vision/morphology_features.py",
       "from_path": "src/sl_vision/agent.py",
       "to_path": "src/sl_vision/morphology_features.py",
@@ -1389,6 +1484,17 @@
       "provenance": "observed",
       "details": [
         "vlm_veto"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/color_photometry.py",
+      "to": "SCR:src/sl_vision/mge.py",
+      "from_path": "src/sl_vision/color_photometry.py",
+      "to_path": "src/sl_vision/mge.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "mge"
       ]
     },
     {
@@ -1466,6 +1572,17 @@
       "provenance": "observed",
       "details": [
         "io_utils"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/tools.py",
+      "to": "SCR:src/sl_vision/mge.py",
+      "from_path": "src/sl_vision/tools.py",
+      "to_path": "src/sl_vision/mge.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "mge"
       ]
     },
     {
@@ -1770,6 +1887,17 @@
     },
     {
       "from": "SCR:src/sl_vision/agent.py",
+      "to": "SCR:src/sl_vision/mge.py",
+      "from_path": "src/sl_vision/agent.py",
+      "to_path": "src/sl_vision/mge.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "render_mge_diagnostic()"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/agent.py",
       "to": "SCR:src/sl_vision/morphology_features.py",
       "from_path": "src/sl_vision/agent.py",
       "to_path": "src/sl_vision/morphology_features.py",
@@ -1810,6 +1938,17 @@
       "provenance": "observed",
       "details": [
         "VLMRedFlagScorer()"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/color_photometry.py",
+      "to": "SCR:src/sl_vision/mge.py",
+      "from_path": "src/sl_vision/color_photometry.py",
+      "to_path": "src/sl_vision/mge.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "fit_mge_fixed_geometry()"
       ]
     },
     {
@@ -1858,6 +1997,17 @@
       "provenance": "observed",
       "details": [
         "load_rgb_array()"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/tools.py",
+      "to": "SCR:src/sl_vision/mge.py",
+      "from_path": "src/sl_vision/tools.py",
+      "to_path": "src/sl_vision/mge.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "run_mge_subtraction()"
       ]
     },
     {

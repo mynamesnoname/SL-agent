@@ -59,6 +59,96 @@
       "height": 285,
       "color": "4",
       "text": "### 固化结论与知识债对账 (SYN-002)\n**Plans:** [[_aiHumanInteract/plan/short-term/ST-006.md|ST-006]], [[_aiHumanInteract/plan/work-package/WP-011.md|WP-011]], [[_aiHumanInteract/plan/work-package/WP-012.md|WP-012]]\n- **已清偿 KD:** 无\n- **仍开放 KD:** 无\n\n- 任务标签正交化：Euclid Q1 数据存在两套完全正交的标签——(1) 人工专家视觉分级（A/B/C 及连续 expert_score，来源 Zenodo 15025832 q1_discovery_engine_lens_catalog.csv）；(2) PyAutoLens 自动透镜建模成败（modeling_success vs modeling_unsuccess）。严禁再把 unsuccess 当作与 A/B/C 互斥的第 4 档非透镜类别。\n- 在官方真实 A/B/C 与 expert_score 上，VLM 结构化红旗评分成为全场前二强特征（vlm_auth_score Spearman ρ=+0.271、vlm_geom ρ=+0.252、vlm_ring_comp ρ=-0.207），直接印证 VLM 捕捉到了与 Euclid 人类专家高度一致的视觉评判信号。"
+    },
+    {
+      "id": "syn-file-SYN-003",
+      "type": "file",
+      "file": "_aiHumanInteract/syntheses/SYN-003.md",
+      "x": 2080,
+      "y": 0,
+      "width": 520,
+      "height": 580,
+      "color": "4"
+    },
+    {
+      "id": "syn-ep-SYN-003",
+      "type": "text",
+      "x": 2650,
+      "y": 0,
+      "width": 390,
+      "height": 265,
+      "color": "6",
+      "text": "### 认知起源与转折 (SYN-003)\n**Intents:** [[_aiHumanInteract/intent/nodes/INT-001.md|INT-001]], [[_aiHumanInteract/intent/nodes/INT-002.md|INT-002]], [[_aiHumanInteract/intent/nodes/INT-003.md|INT-003]] · **Specs:** [[_aiHumanInteract/specs/nodes/SPEC-001.md|SPEC-001]]\n\n> 为什么当前模型在官方 A/B/C 三分类上的准确率在 60% 左右（离线 63.0%、端到端实时 55.4%）？结合两篇 Euclid Q1 伴生论文，哪些来自数据集边界与复杂前景本身，哪些来自算法自身必须攻克的真实短板？\n\n- 实测区分清晰区与刀锋区：92 例测试集中 26 例（28.3%）处于 [1.80, 2.20] 临界带，v11 在清晰样本（59 例）为 64.4%、在临界带（33 例）降至 39.4%；且离线模型在自动建模成功集已达 69.2%，主要拖累在建模失败复杂前景集（48.1%）。\n- 统计口径与官方公式精确核验（引自 SYN-004 Paper A Eq.4 & Appendix B）：剔除不严谨的“蒙特卡洛反推单专家一致率 56.2%”说法——Paper A 明确 expert_score 为 10 名专家离散票（X=0, C=1, B=2, A/A+=3）均值再扣除逐专家加性乐观度偏移（Optimism Offset Debiasing，故全表为连续浮点 0.501–3.158），群体 A 档切在 >2.0 与单人离散选票（隐含中点 2.5）存在严重刻度错位；同时与 SYN-005（Rojas et al. 三档 1.20/0.70）严格区分。\n- 伴生论文揭示人类专家与 PyAutoLens 的核心物理判据（SYN-004 Sect. 7.2 & 8.1）：弧积分总 S/N ≈ 30 是人类专家区分 A/B 与 C 的主导瓶颈；MGE 前景光减除后的暗反像（counter-image）检验决定了 60 例升级确认与 42/59 例否决；unsuccess（114/488）含至少 80 例复杂真透镜（19 群尺度 + 61 星系尺度），解释了为何我方当前标量特征在 unsuccess 上表现偏弱。"
+    },
+    {
+      "id": "syn-kd-SYN-003",
+      "type": "text",
+      "x": 2650,
+      "y": 295,
+      "width": 390,
+      "height": 285,
+      "color": "4",
+      "text": "### 固化结论与知识债对账 (SYN-003)\n**Plans:** [[_aiHumanInteract/plan/short-term/ST-007.md|ST-007]], [[_aiHumanInteract/plan/work-package/WP-013.md|WP-013]]\n- **已清偿 KD:** 无\n- **仍开放 KD:** 无\n\n- 实测边界分布（零假设硬事实）：测试集 92 例（A:47, B:42, C:3）中有 26/92（28.3%）落在 expert_score ∈ [1.80, 2.20]，33/92（35.9%）落在 [1.75, 2.25]；离线 Monotone_EBM_Reg_44Fusion 总体 63.0%（建模成功集 69.2%、复杂建模失败集 48.1%），实时 v11 在 |score-2.0|>=0.25 清晰区（59 例）为 64.4%、在刀锋区（33 例）为 39.4%。\n- 方法论警戒线（结合 SYN-004 & SYN-005）：Zenodo 15025832 的 expert_score 为 10 票均值经 Appendix B 加性乐观度偏移校准后的连续分（切分线 >2.0 / >1.5），未公开逐人原始选票，严禁使用未经阈值校准的单人蒙特卡洛一致率（如 56.2%）作拔高对比，亦严禁与 Rojas et al.（SYN-005）的三档刻度（>1.20 / 0.70–1.20）混用。"
+    },
+    {
+      "id": "syn-file-SYN-004",
+      "type": "file",
+      "file": "_aiHumanInteract/syntheses/SYN-004.md",
+      "x": 3120,
+      "y": 0,
+      "width": 520,
+      "height": 580,
+      "color": "4"
+    },
+    {
+      "id": "syn-ep-SYN-004",
+      "type": "text",
+      "x": 3690,
+      "y": 0,
+      "width": 390,
+      "height": 265,
+      "color": "6",
+      "text": "### 认知起源与转折 (SYN-004)\n**Intents:** [[_aiHumanInteract/intent/nodes/INT-001.md|INT-001]], [[_aiHumanInteract/intent/nodes/INT-002.md|INT-002]], [[_aiHumanInteract/intent/nodes/INT-003.md|INT-003]] · **Specs:** [[_aiHumanInteract/specs/nodes/SPEC-001.md|SPEC-001]]\n\n> Zenodo 15025832 官方伴生论文（arXiv:2503.15324v1 / Paper A）中，Euclid Q1 强透镜发现引擎的专家打分公式、机器学习初筛与 PyAutoLens 自动建模的具体方法及失败原因是什么？\n\n- 揭开了 Zenodo 15025832 连续浮点数 expert_score 的真实生成机制：10 人离散打分（0/1/2/3）均值 + Appendix B 逐专家加性乐观度偏移去偏置，直接解释了为何全表最高分可达 3.1584。\n- 从官方论文正文中直接获得 SYN-002 结论的权威文本背书：unsuccess（114/488 自动建模失败）包含至少 80 例真强透镜，彻底终结“unsuccess = 非透镜第 4 类”的早期误判。\n- 明确了真假 B 类判别的核心物理杠杆：MGE 前景光减除后的反像检出（60 例靠此确认，42/59 靠无反像否决）与弧积分总信噪比（S/N ≈ 30 阈值）。"
+    },
+    {
+      "id": "syn-kd-SYN-004",
+      "type": "text",
+      "x": 3690,
+      "y": 295,
+      "width": 390,
+      "height": 285,
+      "color": "4",
+      "text": "### 固化结论与知识债对账 (SYN-004)\n**Plans:** [[_aiHumanInteract/plan/short-term/ST-007.md|ST-007]], [[_aiHumanInteract/plan/work-package/WP-013.md|WP-013]]\n- **已清偿 KD:** 无\n- **仍开放 KD:** 无\n\n- Euclid Q1 专家共识分（expert_score）精确公式：单票映射 X=0, C=1, B=2, A/A+=3，每图 10 票退役，先算均值再扣除每位专家在同批次样本上相对他人的加性乐观偏移（Optimism Offset Debiasing，Appendix B），故全表为连续浮点数（最高 3.1584）；官方硬阈值 Grade A > 2.0（309 例）、Grade B ∈ (1.5, 2.0]（267 例）、Grade C <= 1.5（论文正文不计为透镜候选）。\n- 专家选择函数的物理主导瓶颈是弧的积分信噪比（SNR）而非爱因斯坦半径：在 painted lenses 注入测试中，专家可稳定识别至 θ_E = 0.5″，但普遍将 S/N < 30 的模拟透镜评为 Grade C (< 1.5)。"
+    },
+    {
+      "id": "syn-file-SYN-005",
+      "type": "file",
+      "file": "_aiHumanInteract/syntheses/SYN-005.md",
+      "x": 4160,
+      "y": 0,
+      "width": 520,
+      "height": 580,
+      "color": "4"
+    },
+    {
+      "id": "syn-ep-SYN-005",
+      "type": "text",
+      "x": 4730,
+      "y": 0,
+      "width": 390,
+      "height": 265,
+      "color": "6",
+      "text": "### 认知起源与转折 (SYN-005)\n**Intents:** [[_aiHumanInteract/intent/nodes/INT-001.md|INT-001]], [[_aiHumanInteract/intent/nodes/INT-003.md|INT-003]] · **Specs:** [[_aiHumanInteract/specs/nodes/SPEC-001.md|SPEC-001]]\n\n> Euclid Q1 先导论文（arXiv:2503.15325v1, Rojas et al.）是如何基于光谱高速度弥散星系开展视觉普查、定义非透镜污染源并为 Paper A 构造机器学习训练集的？\n\n- 确认了本系统 VLM 形态审计红旗类别（旋臂、星系环、并合潮汐尾、前景 LRG/伴星系）与 Euclid 官方 Stage 1 形态分类体系一一对应。\n- 厘清了 Paper A（四档 0/1/2/3，切分 2.0/1.5）与 Rojas et al.（三档 0/1/3，切分 1.20/0.70）两套专家评分体系的本质区别，防止跨文献引用时发生刻度混淆。"
+    },
+    {
+      "id": "syn-kd-SYN-005",
+      "type": "text",
+      "x": 4730,
+      "y": 295,
+      "width": 390,
+      "height": 285,
+      "color": "4",
+      "text": "### 固化结论与知识债对账 (SYN-005)\n**Plans:** [[_aiHumanInteract/plan/short-term/ST-007.md|ST-007]], [[_aiHumanInteract/plan/work-package/WP-013.md|WP-013]]\n- **已清偿 KD:** 无\n- **仍开放 KD:** 无\n\n- 显式确立了 Euclid 高速度弥散星系样本中的四大非透镜/污染源形态分类（Stage 1，25–28 名专家分 6 组标注，>=3 票且 0 透镜票）：干净 LRGs（2,798 例）、Spirals 旋臂（2,578 例）、Mergers 并合/潮汐尾（250 例）、Rings 环状星系（61 例）及 Others（2,477 例），为 VLM 红旗审计类别提供了官方形态学对照基准。\n- 构建了 Paper A 深度学习冠军模型（Zoobot 2.0）的真实训练底座（Sect. 3.2）：基于 2,798 个真实 Euclid 干净 LRG（在 J_E 波段用 Nelder-Mead 做 Sérsic 拟合）+ Lenstronomy SIE + 真实 HST/HSC 背景源（θ_E > 0.5″）合成半实测 painted lenses，并将专家标注的真实 Spirals / Mergers / Rings / LRGs 作为硬负样本（hard negatives）。"
     }
   ],
   "edges": [
@@ -96,6 +186,54 @@
     },
     {
       "id": "syn-edge-4",
+      "fromNode": "syn-ep-SYN-003",
+      "fromSide": "left",
+      "toNode": "syn-file-SYN-003",
+      "toSide": "right",
+      "label": "sinnesgenesis"
+    },
+    {
+      "id": "syn-edge-5",
+      "fromNode": "syn-file-SYN-003",
+      "fromSide": "right",
+      "toNode": "syn-kd-SYN-003",
+      "toSide": "left",
+      "label": "debt_reckoning"
+    },
+    {
+      "id": "syn-edge-6",
+      "fromNode": "syn-ep-SYN-004",
+      "fromSide": "left",
+      "toNode": "syn-file-SYN-004",
+      "toSide": "right",
+      "label": "sinnesgenesis"
+    },
+    {
+      "id": "syn-edge-7",
+      "fromNode": "syn-file-SYN-004",
+      "fromSide": "right",
+      "toNode": "syn-kd-SYN-004",
+      "toSide": "left",
+      "label": "debt_reckoning"
+    },
+    {
+      "id": "syn-edge-8",
+      "fromNode": "syn-ep-SYN-005",
+      "fromSide": "left",
+      "toNode": "syn-file-SYN-005",
+      "toSide": "right",
+      "label": "sinnesgenesis"
+    },
+    {
+      "id": "syn-edge-9",
+      "fromNode": "syn-file-SYN-005",
+      "fromSide": "right",
+      "toNode": "syn-kd-SYN-005",
+      "toSide": "left",
+      "label": "debt_reckoning"
+    },
+    {
+      "id": "syn-edge-10",
       "fromNode": "syn-file-SYN-002",
       "fromSide": "bottom",
       "toNode": "syn-file-SYN-001",

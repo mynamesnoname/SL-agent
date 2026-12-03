@@ -10,6 +10,7 @@ from typing import Any
 from .evaluator import DeepSeekFlashEvaluator
 from .grader import compute_grading_features, score_lens_grade, score_unified_zenodo_grade
 from .io_utils import load_sample
+from .mge import render_mge_diagnostic
 from .morphology_features import compute_extended_morphology_features
 from .render import render_iteration_panel
 from .tools import LensToolbox
@@ -35,6 +36,8 @@ class StrategyConfig:
     rollback_on_regression: bool = False
     use_unified_zenodo_grader: bool = False
     use_vlm_morphological_audit: bool = False
+    mge_mode: str = "none"           # "none" | "integrated" (Mode A) | "integrated_plus" (Mode A+) | "post_audit" (Mode B)
+    mge_max_audit_rounds: int = 2    # Mode B post-outlining MGE audit rounds
     prompt_addendum: str = ""
 
 
@@ -135,9 +138,78 @@ def _execute_action(toolbox: LensToolbox, action: dict[str, Any]) -> dict[str, A
                 min_res_snr=float(args.get("min_res_snr", 1.0)),
                 max_trajectories=int(args.get("max_trajectories", 2)),
             )
+        if tool == "mge_subtract":
+            return toolbox.mge_subtract(
+                center_xy=args.get("center_xy"),
+                core_radius_px=float(args.get("core_radius_px", 3.5)),
+                fit_mode=str(args.get("fit_mode", "elliptical")),
+                exclude_boxes=args.get("exclude_boxes"),
+                mask_existing_detections=bool(args.get("mask_existing_detections", True)),
+                refine_centroid=bool(args.get("refine_centroid", True)),
+                apply_to_residual=bool(args.get("apply_to_residual", True)),
+            )
         return {"status": "error", "message": f"Unknown tool: {tool}"}
     except Exception as exc:
         return {"status": "error", "message": f"{type(exc).__name__}: {exc}"}
+
+
+MGE_MODE_A_ADDENDUM = """【模式 A · MGE 前景光减除与反像协同迭代】
+你现在额外拥有 PSF 卷积多高斯展开工具 `mge_subtract`，并且每轮会同时看到第 2 张附图——4 联 MGE 残差诊断图（1. Original VIS / 2. MGE Model / 3. MGE Residual / 4. Residual SNR & 180° 反像搜索扇区）：
+10. {"tool": "mge_subtract", "args": {"center_xy": [x, y], "core_radius_px": 3.5, "fit_mode": "elliptical", "exclude_boxes": [[x0,y0,x1,y1]], "mask_existing_detections": true, "refine_centroid": true}}
+使用规范：
+- `fit_mode` 可选 `"elliptical"`（常规椭圆前景）、`"edge_on"`（侧视盘前景，放宽轴比下限）、`"multi_core"`（群/团前景含邻近亮星系双核减除）。
+- 若你在 MGE 残差图中看到前景中心 `+` 两侧紧邻**一黑（负残差）一亮（正残差）偶极子**（或 `mge_summary.core_dipole_alert=true`），说明质心或核心半径受主弧/伴星系干扰——请先调小 `core_radius_px`（如 `2.5–3.0`）、把干扰弧或伴星系坐标放入 `exclude_boxes` 并开启 `refine_centroid: true` 重跑 `mge_subtract`，**切勿将偶极子假象误圈为 `counter_image`**！
+- 若前景为侧视盘导致残差留有长条盘面，切换 `fit_mode: "edge_on"` 重跑；若下方/邻近存在大星系外晕干扰，可尝试 `fit_mode: "multi_core"` 或将其框入 `exclude_boxes`。
+- 当 MGE 残差干净无偶极子且在主弧 180° 对侧显露出独立暗反像时，直接用 `add_point_source` / `extract_region` 将该反像精准圈出（`kind="counter_image"`）！
+- `mge_subtract` 同时会对 `NIR_Y/J/H` 复用精修几何做 PSF-MGE 前景扣减，自动净化 Panel 3 蓝超量 Color Map（消除前景径向色梯度伪影）。
+"""
+
+MGE_MODE_A_PLUS_EXTRA = """【模式 A+ · 同步输出结构化 MGE 反像判决（零额外轮次）】
+请在你输出的 JSON 顶层额外附加 `"mge_verdict"` 字段（随每轮认知更新，作为最终反像物理判决）：
+"mge_verdict": {
+  "residual_quality": "clean | minor_core_residual | dipole_present | complex_halo",
+  "counter_image_verdict": "confirmed | tentative | dipole_artifact | absent",
+  "ci_estimated_xy": [x, y],
+  "reasoning": "一句话物理依据（结合 MGE 残差、偶极子排查与 MGE 净化后的 Color Map 颜色一致性）"
+}
+"""
+
+MGE_POST_AUDIT_PROMPT = """你是一位强引力透镜 MGE 前景减除与暗反像审查专家。
+你当前会看到两张图：
+- 图 1：已完成圈选的 4 联诊断图（含 VIS、旧残差、RGB 彩色图、当前圈选叠加图）；
+- 图 2：当前轮次的 4 联 MGE 诊断图（1. Original VIS / 2. MGE Model / 3. MGE Residual / 4. Residual SNR & 180° 共轭反像搜索扇区）。
+
+你的任务是通过最多 2 轮“观察—调参—复审”闭环，把前景星系用 MGE 剥干净，并给出严谨的暗反像物理核验结论：
+1. 检查图 2 面板 3 和面板 4 的前景中心 `+`：
+   - 如果中心紧邻**一黑（深蓝负残差）一亮（深红正残差）偶极子**（或 `core_dipole_alert=true`），说明核心质心或形状受主弧/伴星系拉偏，**绝不能把偶极子当反像**！应调整 `core_radius_px`（如 `2.5` 或 `4.5`）、微调 `center_xy`、或把亮伴星系放入 `exclude_boxes` 重跑 `mge_subtract`；
+   - 如果前景是侧视盘导致沿长轴残留两条亮翼，切换 `fit_mode="edge_on"` 重跑；
+   - 如果附近存在大星系/伴星系外晕干扰，切换 `fit_mode="multi_core"` 或将其坐标写入 `exclude_boxes` 重跑。
+2. 当残差已干净（或已达最后一轮）时，设 `"stop": true` 并给出最终 `verdict`：
+   - `"confirmed"`：在主弧 180° 对侧看到独立、无伴生黑坑（非偶极子）的显著反像；
+   - `"tentative"`：对侧存在微弱信号或受邻近核区/外晕轻度干扰，疑似反像但尚需更高信噪比确认；
+   - `"dipole_artifact"`：所谓对侧亮斑实质为核心减除偶极子假象；
+   - `"absent"`：前景剥离干净后对侧无反像信号（疑似单像或非透镜）。
+
+只输出严格 JSON：
+{
+  "observation": "简述你在 MGE 残差图中看到的前景减除质量、是否存在偶极子/侧视盘/伴星系残留，以及对侧反像特征",
+  "stop": false,
+  "mge_action": {
+    "core_radius_px": 3.0,
+    "fit_mode": "elliptical",
+    "center_xy": null,
+    "exclude_boxes": [],
+    "mask_existing_detections": true,
+    "refine_centroid": true
+  },
+  "verdict": {
+    "residual_quality": "clean | minor_core_residual | dipole_present | complex_halo",
+    "counter_image_verdict": "confirmed | tentative | dipole_artifact | absent",
+    "ci_estimated_xy": [x, y],
+    "reasoning": "一句话物理依据（说明为何判定为真反像/偶极子/无反像）"
+  }
+}
+"""
 
 
 class IterativeLensAgent:
@@ -168,7 +240,22 @@ class IterativeLensAgent:
             use_color_ellipse=self.config.use_color_ellipse,
         )
 
+        # Mode A / A+ (integrated / integrated_plus): initialize multi-band MGE foreground subtraction right after auto_init
+        is_integrated_mge = self.config.mge_mode in ("integrated", "integrated_plus")
+        if is_integrated_mge:
+            tb.mge_subtract(
+                core_radius_px=3.5,
+                fit_mode="elliptical",
+                mask_existing_detections=True,
+                refine_centroid=True,
+                apply_to_residual=True,
+            )
+
         system_prompt = AGENT_BASE_PROMPT
+        if is_integrated_mge:
+            system_prompt = system_prompt + "\n\n" + MGE_MODE_A_ADDENDUM
+        if self.config.mge_mode == "integrated_plus":
+            system_prompt = system_prompt + "\n" + MGE_MODE_A_PLUS_EXTRA
         if self.config.prompt_addendum:
             system_prompt = system_prompt + "\n\n补充调优策略：\n" + self.config.prompt_addendum
 
@@ -176,13 +263,24 @@ class IterativeLensAgent:
         total_tokens = 0
         best_snap: dict[str, Any] | None = None
         best_panel_path: Path | None = None
+        best_mge_panel_path: Path | None = None
         best_eval: dict[str, Any] | None = None
         best_score = -1.0
+        latest_mge_verdict: dict[str, Any] = {}
         prev_action_results: list[dict[str, Any]] = []
 
         for it in range(self.config.max_iterations):
             state = tb.summary()
             panel_path = render_iteration_panel(tb, out_dir / f"iter_{it}.png", iteration=it, title_suffix=f"[{self.config.version}]")
+            mge_panel_path: Path | None = None
+            if is_integrated_mge and tb.last_mge_result is not None:
+                mge_panel_path = render_mge_diagnostic(
+                    sample.data,
+                    tb.rms,
+                    tb.last_mge_result,
+                    out_dir / f"mge_iter_{it}.png",
+                    title_prefix=f"[Iter {it}] ",
+                )
             (out_dir / f"state_{it}.json").write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
 
             # Independent deepseek-flash evaluation of this iteration's image
@@ -195,6 +293,7 @@ class IterativeLensAgent:
                 best_score = eval_res["overall_score"]
                 best_snap = tb.snapshot()
                 best_panel_path = panel_path
+                best_mge_panel_path = mge_panel_path
                 best_eval = eval_res
             elif self.config.rollback_on_regression and best_snap is not None and it < self.config.max_iterations - 1:
                 tb.restore(best_snap)
@@ -203,6 +302,7 @@ class IterativeLensAgent:
             iter_record: dict[str, Any] = {
                 "iteration": it,
                 "panel_path": str(panel_path),
+                "mge_panel_path": str(mge_panel_path) if mge_panel_path is not None else None,
                 "state": state,
                 "evaluation": eval_res,
                 "rolled_back_after_eval": rolled_back,
@@ -220,6 +320,7 @@ class IterativeLensAgent:
             # Ask vision agent for next refinement actions; when rolled back, pass the matching best image & eval!
             active_state = tb.summary() if rolled_back else state
             active_panel = best_panel_path if (rolled_back and best_panel_path is not None) else panel_path
+            active_mge_panel = best_mge_panel_path if (rolled_back and best_mge_panel_path is not None) else mge_panel_path
             active_eval = best_eval if (rolled_back and best_eval is not None) else eval_res
             user_payload: dict[str, Any] = {
                 "iteration": it,
@@ -236,14 +337,17 @@ class IterativeLensAgent:
                     "suggested_fixes": active_eval["suggested_fixes"],
                 }
 
+            img_list = [active_panel] + ([active_mge_panel] if active_mge_panel is not None else [])
             decision, usage, _ = self.client.chat_json(
                 system_prompt=system_prompt,
-                user_text=f"当前状态与反馈：\n{json.dumps(user_payload, ensure_ascii=False)}\n请结合 4 联图输出本轮迭代工具动作 JSON。",
-                image_paths=[active_panel],
+                user_text=f"当前状态与反馈：\n{json.dumps(user_payload, ensure_ascii=False)}\n请结合诊断图输出本轮迭代工具动作 JSON。",
+                image_paths=img_list,
                 max_tokens=8192,
             )
             total_tokens += usage.get("total_tokens", 0)
             iter_record["agent_decision"] = {**decision, "usage": usage}
+            if isinstance(decision.get("mge_verdict"), dict) and decision["mge_verdict"]:
+                latest_mge_verdict = decision["mge_verdict"]
 
             actions = list(decision.get("actions") or [])[:5]
             if decision.get("stop") or not actions:
@@ -264,6 +368,20 @@ class IterativeLensAgent:
         # Post-outlining deterministic 5-dimension A/B/C grading on the best iteration state
         if best_snap is not None:
             tb.restore(best_snap)
+
+        # Mode B (post_audit): standalone 1-2 round interactive MGE subtraction & counter-image audit
+        mge_audit_block: dict[str, Any] | None = None
+        if self.config.mge_mode == "post_audit":
+            mge_audit_block, audit_tokens = self._run_mge_post_audit(tb, sample, final_outline, out_dir)
+            total_tokens += audit_tokens
+        elif is_integrated_mge and tb.last_mge_result is not None:
+            mge_audit_block = {
+                "mode": self.config.mge_mode,
+                "final_mge": tb.last_mge_result.to_summary_dict(),
+                "final_mge_panel_path": str(best_mge_panel_path) if best_mge_panel_path is not None else None,
+                **({"final_verdict": latest_mge_verdict} if latest_mge_verdict else {}),
+            }
+
         grading_features = compute_grading_features(tb)
         grading_scorecard = score_lens_grade(grading_features)
 
@@ -294,12 +412,14 @@ class IterativeLensAgent:
             "sample_id": sample.sample_id,
             "category": category,
             "strategy_version": self.config.version,
+            "mge_mode": self.config.mge_mode,
             "num_iterations": len(iterations),
             "best_iteration": best["iteration"],
             "initial_overall_score": iterations[0]["evaluation"]["overall_score"],
             "best_overall_score": best["evaluation"]["overall_score"],
             "score_gain": round(best["evaluation"]["overall_score"] - iterations[0]["evaluation"]["overall_score"], 2),
             "best_evaluation": best["evaluation"],
+            "mge_audit": mge_audit_block,
             "grading": grading_block,
             "final_outline_path": str(final_outline),
             "total_tokens": total_tokens,
@@ -307,3 +427,99 @@ class IterativeLensAgent:
         }
         (out_dir / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
         return result
+
+    def _run_mge_post_audit(
+        self,
+        tb: LensToolbox,
+        sample: Any,
+        final_outline_path: Path,
+        out_dir: Path,
+    ) -> tuple[dict[str, Any], int]:
+        """Mode B: standalone interactive MGE foreground subtraction & counter-image audit sub-loop."""
+        max_rounds = max(1, int(self.config.mge_max_audit_rounds))
+        audit_tokens = 0
+        rounds: list[dict[str, Any]] = []
+
+        # Initial non-destructive MGE pass using best outlining detections as exclusion masks
+        cur_params: dict[str, Any] = {
+            "center_xy": None,
+            "core_radius_px": 3.5,
+            "fit_mode": "elliptical",
+            "exclude_boxes": None,
+            "mask_existing_detections": True,
+            "refine_centroid": True,
+        }
+        last_verdict: dict[str, Any] = {}
+        last_panel: Path | None = None
+
+        for r_idx in range(max_rounds):
+            tb.mge_subtract(
+                center_xy=cur_params.get("center_xy"),
+                core_radius_px=float(cur_params.get("core_radius_px", 3.5)),
+                fit_mode=str(cur_params.get("fit_mode", "elliptical")),
+                exclude_boxes=cur_params.get("exclude_boxes"),
+                mask_existing_detections=bool(cur_params.get("mask_existing_detections", True)),
+                refine_centroid=bool(cur_params.get("refine_centroid", True)),
+                apply_to_residual=False,
+            )
+            assert tb.last_mge_result is not None
+            mge_summary = tb.last_mge_result.to_summary_dict()
+            mge_panel = render_mge_diagnostic(
+                sample.data,
+                tb.rms,
+                tb.last_mge_result,
+                out_dir / f"mge_audit_{r_idx}.png",
+                title_prefix=f"[Audit R{r_idx}] ",
+            )
+            last_panel = mge_panel
+
+            payload = {
+                "audit_round": r_idx,
+                "remaining_rounds": max_rounds - 1 - r_idx,
+                "current_mge_params": cur_params,
+                "mge_summary": mge_summary,
+                "outlining_detections": [
+                    {"id": d.id, "kind": d.kind, "radius_px": d.metrics.get("radius_px"), "peak_snr": d.metrics.get("peak_snr")}
+                    for d in tb.detections.values()
+                ],
+            }
+            decision, usage, _ = self.client.chat_json(
+                system_prompt=MGE_POST_AUDIT_PROMPT,
+                user_text=f"MGE 后置审查数据：\n{json.dumps(payload, ensure_ascii=False)}\n请结合图 1（圈选图）与图 2（MGE 残差图）输出审查 JSON。",
+                image_paths=[final_outline_path, mge_panel],
+                max_tokens=12288,
+            )
+            audit_tokens += int(usage.get("total_tokens", 0))
+            last_verdict = decision.get("verdict") or {}
+            rounds.append({
+                "round": r_idx,
+                "params": dict(cur_params),
+                "mge_summary": mge_summary,
+                "panel_path": str(mge_panel),
+                "observation": decision.get("observation", ""),
+                "stop": bool(decision.get("stop", False)),
+                "next_action": decision.get("mge_action"),
+                "verdict": last_verdict,
+                "usage": usage,
+            })
+
+            if decision.get("stop") or r_idx == max_rounds - 1 or not decision.get("mge_action"):
+                break
+            nxt = decision["mge_action"]
+            cur_params = {
+                "center_xy": nxt.get("center_xy"),
+                "core_radius_px": float(nxt.get("core_radius_px", cur_params["core_radius_px"])),
+                "fit_mode": str(nxt.get("fit_mode", cur_params["fit_mode"])),
+                "exclude_boxes": nxt.get("exclude_boxes"),
+                "mask_existing_detections": bool(nxt.get("mask_existing_detections", True)),
+                "refine_centroid": bool(nxt.get("refine_centroid", True)),
+            }
+
+        return {
+            "mode": "post_audit",
+            "num_rounds": len(rounds),
+            "final_mge": tb.last_mge_result.to_summary_dict() if tb.last_mge_result is not None else None,
+            "final_mge_panel_path": str(last_panel) if last_panel is not None else None,
+            "final_verdict": last_verdict,
+            "rounds": rounds,
+        }, audit_tokens
