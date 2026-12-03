@@ -97,8 +97,8 @@
       "y": 840,
       "width": 420,
       "height": 240,
-      "color": "3",
-      "text": "## [[_aiHumanInteract/plan/short-term/ST-006.md|ST-006 · A/B/C/unsuccess 四档强透镜论文级多算法 Benchmark 与精细迭代]]\n\n**Level:** `short-term` · **Status:** `in_progress`\n**Updated:** 2026-12-03\n\n补充 Euclid Q1 建模失败案例（unsuccess），在严格零泄漏的 368 Train / 92 Frozen Test 四档切分上保留并系统评测全部非神经 ML 与 VLM 多模态算法（Dual-Head Monotone GAM / EBM / CatBoost / Direct 4-Class CatBoost / VLM 结构化红旗 / 特征融合 / 灰区级联），形成论文级 Benchmark，并挑出最高价值路径做精细迭代。"
+      "color": "4",
+      "text": "## [[_aiHumanInteract/plan/short-term/ST-006.md|ST-006 · A/B/C/unsuccess 四档强透镜论文级多算法 Benchmark 与精细迭代]]\n\n**Level:** `short-term` · **Status:** `done`\n**Updated:** 2026-12-03\n\n补充 Euclid Q1 建模失败案例（unsuccess），在严格零泄漏的 368 Train / 92 Frozen Test 四档切分上保留并系统评测全部非神经 ML 与 VLM 多模态算法（Dual-Head Monotone GAM / EBM / CatBoost / Direct 4-Class CatBoost / VLM 结构化红旗 / 特征融合 / 灰区级联），形成论文级 Benchmark，并挑出最高价值路径做精细迭代。"
     },
     {
       "id": "plan-WP-001",
@@ -217,8 +217,8 @@
       "y": 1260,
       "width": 420,
       "height": 240,
-      "color": "3",
-      "text": "## [[_aiHumanInteract/plan/work-package/WP-012.md|WP-012 · 三条高价值路径精细迭代（灰区级联工作点 + SIE 建模可行性特征 + 6″核区特写 VLM）]]\n\n**Level:** `work-package` · **Status:** `in_progress`\n**Updated:** 2026-12-03\n\n在保留 WP-011 全部论文 Benchmark 算法的基础上，针对三条最高价值瓶颈开展严格训练集 CV 调优的精细迭代，力争将 Test 4-Acc 推过 50%+、Lens vs Unsuccess ROC-AUC 推向 0.70+、并同时兼顾高 Unsuccess F1 与低 A↔U 严重翻转。"
+      "color": "4",
+      "text": "## [[_aiHumanInteract/plan/work-package/WP-012.md|WP-012 · 三条高价值路径精细迭代（灰区级联工作点 + SIE 建模可行性特征 + 6″核区特写 VLM）]]\n\n**Level:** `work-package` · **Status:** `done`\n**Updated:** 2026-12-03\n\n在保留 WP-011 全部论文 Benchmark 算法的基础上，针对三条最高价值瓶颈开展严格训练集 CV 调优的精细迭代，输出论文级帕累托工作点与全算法消融对照表。"
     }
   ],
   "edges": [

@@ -1,7 +1,7 @@
 {
   "schema_version": "paths-to-modernity-scripts-graph-v1",
-  "node_count": 32,
-  "edge_count": 33,
+  "node_count": 35,
+  "edge_count": 51,
   "cyclic_dependency": null,
   "nodes": [
     {
@@ -11,7 +11,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "untracked",
+      "status": "clean",
       "loc": 365,
       "summary": "Benchmark 3 modern non-neural ML models on 4-class (A/B/C/unsuccess) strong-lens grading:",
       "inferred_note": null,
@@ -34,7 +34,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.8484
+      "centrality": 1.0
     },
     {
       "id": "SCR:scripts/extract_extended_features.py",
@@ -43,7 +43,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "untracked",
+      "status": "clean",
       "loc": 91,
       "summary": "Extract & cache extended foreground/morphology/detachment features for all 4-class Train & Test samples.",
       "inferred_note": null,
@@ -57,7 +57,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.3218
+      "centrality": 0.2526
     },
     {
       "id": "SCR:scripts/prepare_4class_dataset.py",
@@ -66,7 +66,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "untracked",
+      "status": "clean",
       "loc": 157,
       "summary": "Organize 4-class (A/B/C/unsuccess) full and small train/val-test splits with strict zero leakage.",
       "inferred_note": null,
@@ -81,7 +81,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.3218
+      "centrality": 0.2526
     },
     {
       "id": "SCR:scripts/prepare_full_dataset.py",
@@ -103,7 +103,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.3218
+      "centrality": 0.2526
     },
     {
       "id": "SCR:scripts/run_exp_a_physics.py",
@@ -112,7 +112,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "untracked",
+      "status": "clean",
       "loc": 235,
       "summary": "Exp A (Path 1): Upgraded Physics Features + Fixed Head-K Monotone Signs on 4-class (A/B/C/unsuccess).",
       "inferred_note": null,
@@ -130,7 +130,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.4586
+      "centrality": 0.5405
     },
     {
       "id": "SCR:scripts/run_exp_bc_fusion.py",
@@ -139,7 +139,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "untracked",
+      "status": "clean",
       "loc": 231,
       "summary": "Exp B & Exp C Benchmark Suite: Pure VLM Gate (Exp B), Feature Fusion (Exp C1), and Gray-Zone Cascade (Exp C2).",
       "inferred_note": null,
@@ -152,12 +152,11 @@
       "is_entrypoint": true,
       "governed_by_plans": [
         "ST-006",
-        "WP-011",
-        "WP-012"
+        "WP-011"
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.3218
+      "centrality": 0.3793
     },
     {
       "id": "SCR:scripts/run_experiment.py",
@@ -166,7 +165,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "modified",
+      "status": "clean",
       "loc": 432,
       "summary": "Batch runner for training-set tuning and frozen test-set evaluation using deepseek-flash.",
       "inferred_note": null,
@@ -190,7 +189,7 @@
         "SPEC-001"
       ],
       "verifies_specs": [],
-      "centrality": 0.3218
+      "centrality": 0.2526
     },
     {
       "id": "SCR:scripts/run_grading.py",
@@ -214,7 +213,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.3218
+      "centrality": 0.2526
     },
     {
       "id": "SCR:scripts/run_vlm_veto_full.py",
@@ -223,7 +222,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "untracked",
+      "status": "clean",
       "loc": 135,
       "summary": "Run frozen VLM Red-Flag Scorer (v1, max_tokens=8192) on all 368 Train + 92 Test samples.",
       "inferred_note": null,
@@ -240,7 +239,86 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.3218
+      "centrality": 0.2526
+    },
+    {
+      "id": "SCR:scripts/run_wp012_iter1.py",
+      "path": "scripts/run_wp012_iter1.py",
+      "name": "run_wp012_iter1.py",
+      "directory": "scripts",
+      "language": "python",
+      "role": "entrypoint",
+      "status": "untracked",
+      "loc": 196,
+      "summary": "WP-012 Path 1 & Path 2:",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "load_phys_matrices",
+        "_cascade_4class_probs",
+        "_predict_with_u_threshold",
+        "_tune_operating_points",
+        "main"
+      ],
+      "is_entrypoint": true,
+      "governed_by_plans": [
+        "WP-012"
+      ],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.2956
+    },
+    {
+      "id": "SCR:scripts/run_wp012_multiscale_cascade.py",
+      "path": "scripts/run_wp012_multiscale_cascade.py",
+      "name": "run_wp012_multiscale_cascade.py",
+      "directory": "scripts",
+      "language": "python",
+      "role": "entrypoint",
+      "status": "untracked",
+      "loc": 244,
+      "summary": "WP-012 Final: Multi-Scale Gray-Zone VLM Cascade (Exp A+ 38-feat + v1 14\" Full-View + v6_zoom 6\" Core-Zoom).",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "_load_jsonl",
+        "run_zoom_on_keys",
+        "main"
+      ],
+      "is_entrypoint": true,
+      "governed_by_plans": [
+        "WP-012"
+      ],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.2526
+    },
+    {
+      "id": "SCR:scripts/test_zoomed_vlm_dev.py",
+      "path": "scripts/test_zoomed_vlm_dev.py",
+      "name": "test_zoomed_vlm_dev.py",
+      "directory": "scripts",
+      "language": "python",
+      "role": "entrypoint",
+      "status": "untracked",
+      "loc": 192,
+      "summary": "WP-012 Path 3: Render 6\"x6\" zoomed core-crop 4-panel images and evaluate v6_zoom on 24 Train-dev samples.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "render_6arcsec_zoom_panel",
+        "main"
+      ],
+      "is_entrypoint": true,
+      "governed_by_plans": [
+        "WP-012"
+      ],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.2956
     },
     {
       "id": "SCR:scripts/topo_3d_diff_demo.py",
@@ -262,7 +340,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.3218
+      "centrality": 0.2526
     },
     {
       "id": "SCR:scripts/topo_3d_slice_demo.py",
@@ -287,7 +365,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.5954
+      "centrality": 0.4674
     },
     {
       "id": "SCR:scripts/tune_vlm_veto.py",
@@ -296,7 +374,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "untracked",
+      "status": "clean",
       "loc": 117,
       "summary": "Iterative Train-dev tuning harness for the VLM Red-Flag Scorer (strictly Train-only, SPEC-001).",
       "inferred_note": null,
@@ -312,7 +390,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.3218
+      "centrality": 0.5039
     },
     {
       "id": "SCR:src/sl_vision/__init__.py",
@@ -332,7 +410,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.3218
+      "centrality": 0.2526
     },
     {
       "id": "SCR:src/sl_vision/agent.py",
@@ -364,7 +442,7 @@
         "SPEC-001"
       ],
       "verifies_specs": [],
-      "centrality": 0.3218
+      "centrality": 0.2526
     },
     {
       "id": "SCR:src/sl_vision/arc_geometry.py",
@@ -394,7 +472,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.4584
+      "centrality": 0.3598
     },
     {
       "id": "SCR:src/sl_vision/color_photometry.py",
@@ -422,7 +500,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.4584
+      "centrality": 0.3598
     },
     {
       "id": "SCR:src/sl_vision/dataset.py",
@@ -452,7 +530,7 @@
         "SPEC-001"
       ],
       "verifies_specs": [],
-      "centrality": 0.3218
+      "centrality": 0.2526
     },
     {
       "id": "SCR:src/sl_vision/evaluator.py",
@@ -479,7 +557,7 @@
         "SPEC-001"
       ],
       "verifies_specs": [],
-      "centrality": 0.3765
+      "centrality": 0.2956
     },
     {
       "id": "SCR:src/sl_vision/grader.py",
@@ -504,7 +582,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.3765
+      "centrality": 0.2956
     },
     {
       "id": "SCR:src/sl_vision/io_utils.py",
@@ -534,7 +612,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 1.0
+      "centrality": 0.785
     },
     {
       "id": "SCR:src/sl_vision/llm_client.py",
@@ -561,7 +639,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.3218
+      "centrality": 0.2526
     },
     {
       "id": "SCR:src/sl_vision/morphology_features.py",
@@ -570,8 +648,8 @@
       "directory": "src/sl_vision",
       "language": "python",
       "role": "module",
-      "status": "untracked",
-      "loc": 268,
+      "status": "modified",
+      "loc": 419,
       "summary": "Upgraded foreground-morphology, NIR-band structure, and arc-detachment physics features.",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -581,6 +659,9 @@
         "_azimuthal_fourier_powers",
         "_radial_concentration",
         "_arc_radial_valley_metrics",
+        "_smooth_radial_profile_chi2",
+        "_sie_counter_image_and_radius_metrics",
+        "_linear_streak_score",
         "compute_extended_morphology_features"
       ],
       "is_entrypoint": false,
@@ -591,7 +672,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.3218
+      "centrality": 0.2526
     },
     {
       "id": "SCR:src/sl_vision/nn_preselector.py",
@@ -621,7 +702,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.4584
+      "centrality": 0.3598
     },
     {
       "id": "SCR:src/sl_vision/render.py",
@@ -651,7 +732,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.3765
+      "centrality": 0.2956
     },
     {
       "id": "SCR:src/sl_vision/reporter.py",
@@ -674,7 +755,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.3218
+      "centrality": 0.2526
     },
     {
       "id": "SCR:src/sl_vision/tools.py",
@@ -706,7 +787,7 @@
         "SPEC-001"
       ],
       "verifies_specs": [],
-      "centrality": 0.8033
+      "centrality": 0.6306
     },
     {
       "id": "SCR:src/sl_vision/topo_peaks.py",
@@ -731,7 +812,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.4584
+      "centrality": 0.3598
     },
     {
       "id": "SCR:src/sl_vision/vlm_veto.py",
@@ -740,8 +821,8 @@
       "directory": "src/sl_vision",
       "language": "python",
       "role": "module",
-      "status": "untracked",
-      "loc": 307,
+      "status": "modified",
+      "loc": 357,
       "summary": "Structured VLM Physical Red-Flag Scorer for Euclid Q1 Strong-Lens Authenticity (Lens vs Unsuccess).",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -760,7 +841,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.3218
+      "centrality": 0.2526
     },
     {
       "id": "SCR:tests/test_agent_loop.py",
@@ -789,7 +870,7 @@
       "verifies_specs": [
         "SPEC-001"
       ],
-      "centrality": 0.3218
+      "centrality": 0.2526
     },
     {
       "id": "SCR:tests/test_dataset.py",
@@ -815,7 +896,7 @@
       "verifies_specs": [
         "SPEC-001"
       ],
-      "centrality": 0.3218
+      "centrality": 0.2526
     },
     {
       "id": "SCR:tests/test_morphology_and_vlm_veto.py",
@@ -824,8 +905,8 @@
       "directory": "tests",
       "language": "python",
       "role": "test",
-      "status": "untracked",
-      "loc": 98,
+      "status": "modified",
+      "loc": 101,
       "summary": "Unit tests for upgraded foreground/morphology features and VLM red-flag scorer utilities.",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -838,11 +919,12 @@
       "is_entrypoint": false,
       "governed_by_plans": [
         "ST-006",
-        "WP-011"
+        "WP-011",
+        "WP-012"
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.3218
+      "centrality": 0.2526
     },
     {
       "id": "SCR:tests/test_tools.py",
@@ -884,7 +966,7 @@
       "verifies_specs": [
         "SPEC-001"
       ],
-      "centrality": 0.3218
+      "centrality": 0.2526
     }
   ],
   "edges": [
@@ -919,6 +1001,105 @@
       "provenance": "observed",
       "details": [
         "run_exp_a_physics"
+      ]
+    },
+    {
+      "from": "SCR:scripts/run_wp012_iter1.py",
+      "to": "SCR:scripts/benchmark_4class_graders.py",
+      "from_path": "scripts/run_wp012_iter1.py",
+      "to_path": "scripts/benchmark_4class_graders.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "benchmark_4class_graders"
+      ]
+    },
+    {
+      "from": "SCR:scripts/run_wp012_iter1.py",
+      "to": "SCR:scripts/run_exp_a_physics.py",
+      "from_path": "scripts/run_wp012_iter1.py",
+      "to_path": "scripts/run_exp_a_physics.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "run_exp_a_physics"
+      ]
+    },
+    {
+      "from": "SCR:scripts/run_wp012_iter1.py",
+      "to": "SCR:scripts/run_exp_bc_fusion.py",
+      "from_path": "scripts/run_wp012_iter1.py",
+      "to_path": "scripts/run_exp_bc_fusion.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "run_exp_bc_fusion"
+      ]
+    },
+    {
+      "from": "SCR:scripts/run_wp012_multiscale_cascade.py",
+      "to": "SCR:scripts/benchmark_4class_graders.py",
+      "from_path": "scripts/run_wp012_multiscale_cascade.py",
+      "to_path": "scripts/benchmark_4class_graders.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "benchmark_4class_graders"
+      ]
+    },
+    {
+      "from": "SCR:scripts/run_wp012_multiscale_cascade.py",
+      "to": "SCR:scripts/run_exp_a_physics.py",
+      "from_path": "scripts/run_wp012_multiscale_cascade.py",
+      "to_path": "scripts/run_exp_a_physics.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "run_exp_a_physics"
+      ]
+    },
+    {
+      "from": "SCR:scripts/run_wp012_multiscale_cascade.py",
+      "to": "SCR:scripts/run_exp_bc_fusion.py",
+      "from_path": "scripts/run_wp012_multiscale_cascade.py",
+      "to_path": "scripts/run_exp_bc_fusion.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "run_exp_bc_fusion"
+      ]
+    },
+    {
+      "from": "SCR:scripts/run_wp012_multiscale_cascade.py",
+      "to": "SCR:scripts/run_wp012_iter1.py",
+      "from_path": "scripts/run_wp012_multiscale_cascade.py",
+      "to_path": "scripts/run_wp012_iter1.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "run_wp012_iter1"
+      ]
+    },
+    {
+      "from": "SCR:scripts/run_wp012_multiscale_cascade.py",
+      "to": "SCR:scripts/test_zoomed_vlm_dev.py",
+      "from_path": "scripts/run_wp012_multiscale_cascade.py",
+      "to_path": "scripts/test_zoomed_vlm_dev.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "test_zoomed_vlm_dev"
+      ]
+    },
+    {
+      "from": "SCR:scripts/test_zoomed_vlm_dev.py",
+      "to": "SCR:scripts/tune_vlm_veto.py",
+      "from_path": "scripts/test_zoomed_vlm_dev.py",
+      "to_path": "scripts/tune_vlm_veto.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "tune_vlm_veto"
       ]
     },
     {
@@ -1123,6 +1304,108 @@
       "details": [
         "load_extended_matrices()",
         "run_suite()"
+      ]
+    },
+    {
+      "from": "SCR:scripts/run_wp012_iter1.py",
+      "to": "SCR:scripts/benchmark_4class_graders.py",
+      "from_path": "scripts/run_wp012_iter1.py",
+      "to_path": "scripts/benchmark_4class_graders.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "evaluate_predictions()"
+      ]
+    },
+    {
+      "from": "SCR:scripts/run_wp012_iter1.py",
+      "to": "SCR:scripts/run_exp_a_physics.py",
+      "from_path": "scripts/run_wp012_iter1.py",
+      "to_path": "scripts/run_exp_a_physics.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "run_suite()"
+      ]
+    },
+    {
+      "from": "SCR:scripts/run_wp012_iter1.py",
+      "to": "SCR:scripts/run_exp_bc_fusion.py",
+      "from_path": "scripts/run_wp012_iter1.py",
+      "to_path": "scripts/run_exp_bc_fusion.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "load_vlm_matrix()"
+      ]
+    },
+    {
+      "from": "SCR:scripts/run_wp012_multiscale_cascade.py",
+      "to": "SCR:scripts/benchmark_4class_graders.py",
+      "from_path": "scripts/run_wp012_multiscale_cascade.py",
+      "to_path": "scripts/benchmark_4class_graders.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "evaluate_predictions()"
+      ]
+    },
+    {
+      "from": "SCR:scripts/run_wp012_multiscale_cascade.py",
+      "to": "SCR:scripts/run_exp_a_physics.py",
+      "from_path": "scripts/run_wp012_multiscale_cascade.py",
+      "to_path": "scripts/run_exp_a_physics.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "run_suite()"
+      ]
+    },
+    {
+      "from": "SCR:scripts/run_wp012_multiscale_cascade.py",
+      "to": "SCR:scripts/run_exp_bc_fusion.py",
+      "from_path": "scripts/run_wp012_multiscale_cascade.py",
+      "to_path": "scripts/run_exp_bc_fusion.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "load_vlm_matrix()"
+      ]
+    },
+    {
+      "from": "SCR:scripts/run_wp012_multiscale_cascade.py",
+      "to": "SCR:scripts/run_wp012_iter1.py",
+      "from_path": "scripts/run_wp012_multiscale_cascade.py",
+      "to_path": "scripts/run_wp012_iter1.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "load_phys_matrices()",
+        "_cascade_4class_probs()",
+        "_tune_operating_points()",
+        "_predict_with_u_threshold()"
+      ]
+    },
+    {
+      "from": "SCR:scripts/run_wp012_multiscale_cascade.py",
+      "to": "SCR:scripts/test_zoomed_vlm_dev.py",
+      "from_path": "scripts/run_wp012_multiscale_cascade.py",
+      "to_path": "scripts/test_zoomed_vlm_dev.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "render_6arcsec_zoom_panel()"
+      ]
+    },
+    {
+      "from": "SCR:scripts/test_zoomed_vlm_dev.py",
+      "to": "SCR:scripts/tune_vlm_veto.py",
+      "from_path": "scripts/test_zoomed_vlm_dev.py",
+      "to_path": "scripts/tune_vlm_veto.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "get_train_dev_keys()"
       ]
     },
     {

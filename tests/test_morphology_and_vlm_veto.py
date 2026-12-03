@@ -72,10 +72,13 @@ def test_extended_morphology_features_detached_blue_arc():
     assert feats["fg_conc_h"] > 0.2
     assert feats["best_arc_offset_ratio"] == 0.12
     assert feats["outlining_eval_score"] == 8.2
+    # WP-012 SIE modeling-viability & streak features present and finite
+    for k in ("sie_radius_mismatch", "linear_streak_score", "predicted_counter_bex_snr", "predicted_counter_vis_snr", "fg_chi2_vis", "fg_chi2_h"):
+        assert k in feats and np.isfinite(feats[k])
 
 
 def test_vlm_veto_normalization_and_prompts():
-    assert "v1" in VLM_VETO_PROMPTS and "v3" in VLM_VETO_PROMPTS
+    assert "v1" in VLM_VETO_PROMPTS and "v3" in VLM_VETO_PROMPTS and "v6_zoom" in VLM_VETO_PROMPTS
     norm = normalize_veto_response({
         "fg_is_red_elliptical": 5,
         "is_spiral_or_tidal_arm": -1,

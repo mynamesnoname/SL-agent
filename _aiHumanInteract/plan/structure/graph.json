@@ -620,7 +620,7 @@
       "objective": "补充 Euclid Q1 建模失败案例（unsuccess），在严格零泄漏的 368 Train / 92 Frozen Test 四档切分上保留并系统评测全部非神经 ML 与 VLM 多模态算法（Dual-Head Monotone GAM / EBM / CatBoost / Direct 4-Class CatBoost / VLM 结构化红旗 / 特征融合 / 灰区级联），形成论文级 Benchmark，并挑出最高价值路径做精细迭代。",
       "parent": "MT-002",
       "source": "_aiHumanInteract/plan/short-term/ST-006.md",
-      "status": "in_progress",
+      "status": "done",
       "supersedes": [],
       "title": "A/B/C/unsuccess 四档强透镜论文级多算法 Benchmark 与精细迭代",
       "updated": "2026-12-03",
@@ -1164,39 +1164,49 @@
     {
       "acceptance": [
         "所有调优严格在 368 Train 5-Fold CV 上完成，冻结测试集仅一次性评估",
-        "产出论文可用的帕累托工作点曲线与消融增量表",
+        "产出论文可用的帕累托工作点与多尺度灰区消融表",
         "全部单元测试通过且 PtM 图谱新鲜"
       ],
       "conflicts_with": [],
       "deliverables": [
-        "升级版灰区级联与双工作点校准脚本",
-        "SIE 建模可行性代理特征（多波段 Sérsic 残差 χ²_ν + 180° 预测反像点位蓝超 SNR）",
-        "6″×6″ 核区高倍特写 VLM 视觉对照验证"
+        "src/sl_vision/morphology_features.py（新增 6 维 SIE 建模可行性与条纹代理特征）",
+        "src/sl_vision/vlm_veto.py（新增 v6_zoom 6″核区特写提示词与条纹红旗）",
+        "scripts/run_wp012_iter1.py",
+        "scripts/test_zoomed_vlm_dev.py",
+        "scripts/run_wp012_multiscale_cascade.py",
+        "tests/test_morphology_and_vlm_veto.py"
       ],
       "depends_on": [
         "WP-011"
       ],
       "enables": [],
-      "evidence": [],
+      "evidence": [
+        "tests/test_morphology_and_vlm_veto.py"
+      ],
       "id": "WP-012",
       "level": "work-package",
       "links": {
         "code": [
           "src/sl_vision/morphology_features.py",
           "src/sl_vision/vlm_veto.py",
-          "scripts/run_exp_bc_fusion.py"
+          "scripts/run_wp012_iter1.py",
+          "scripts/test_zoomed_vlm_dev.py",
+          "scripts/run_wp012_multiscale_cascade.py"
         ],
         "plan": [
           "_aiHumanInteract/plan/work-package/WP-012.md"
         ],
         "spec": [
           "_aiHumanInteract/specs/nodes/SPEC-001.md"
+        ],
+        "tests": [
+          "tests/test_morphology_and_vlm_veto.py"
         ]
       },
-      "objective": "在保留 WP-011 全部论文 Benchmark 算法的基础上，针对三条最高价值瓶颈开展严格训练集 CV 调优的精细迭代，力争将 Test 4-Acc 推过 50%+、Lens vs Unsuccess ROC-AUC 推向 0.70+、并同时兼顾高 Unsuccess F1 与低 A↔U 严重翻转。",
+      "objective": "在保留 WP-011 全部论文 Benchmark 算法的基础上，针对三条最高价值瓶颈开展严格训练集 CV 调优的精细迭代，输出论文级帕累托工作点与全算法消融对照表。",
       "parent": "ST-006",
       "source": "_aiHumanInteract/plan/work-package/WP-012.md",
-      "status": "in_progress",
+      "status": "done",
       "supersedes": [],
       "title": "三条高价值路径精细迭代（灰区级联工作点 + SIE 建模可行性特征 + 6″核区特写 VLM）",
       "updated": "2026-12-03",

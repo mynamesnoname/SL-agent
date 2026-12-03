@@ -171,6 +171,39 @@ VLM_VETO_PROMPTS: dict[str, str] = {
   "reason": "不超过60字的一句话物理依据"
 }
 """,
+    "v6_zoom": """你是一位专攻 Euclid 望远镜强引力透镜证认（Visual Inspection & SIE Lens Modeling Triage）的天体物理专家。
+你将同时看到**两张图**以及程序测量的关键物理量：
+- **图 1（14″×14″ 全景 5 联诊断图）**：从左到右为 VIS 原图、去前景残差、RingFinder 4 波段蓝超量 SNR、多波段 RGB、最终圈选轮廓（用于观察大尺度环境、伴星系、外围旋涡臂与跨视场亮条纹）。
+- **图 2（6″×6″ 核区高倍特写 4 联图）**：以透镜核心为中心放大 2.3 倍的 VIS 原图、去前景残差、蓝超量代理图与 RGB 彩色图（虚线圆为 `1.0″` 与 `2.0″` 参考圈，用于看清 `0.5″–2.0″` 核周紧致弧的真实分离度、内旋涡臂/棒旋结构及暗弱反像）。
+
+重要背景（Euclid Q1 假阳性特征）：
+- 所有样本均已通过神经网络初筛，`unsuccess` 假阳性往往很亮！
+- 六大常见 `unsuccess` 假阳性：
+  1. **旋涡星系 / 棒旋星系内旋臂（Spiral / Bar）**：在高倍核区特写中可见亮结构沿 S 型旋臂从核心/棒端顺滑旋出、与盘连续相连。
+  2. **恒星形成环（Star-forming Ring）**：环绕核区的结节状/均匀蓝白星暴环，与前景盘共面过渡。
+  3. **星系并合 / 潮汐尾 / 近邻伴星系（Merger / Companion）**：前景旁独立团块或双核扰动，缺乏绕前景弯曲的切向拉伸。
+  4. **侧向盘星系（Edge-on Disk）**：高度扁平的盘星系本身。
+  5. **仪器亮条纹 / 卫星轨迹 / 衍射芒（Streak / Artifact）**：跨视场的笔直亮线干扰前景定心或残差。
+  6. **无真实蓝弧的前景减影残差（FG Residual）**：高倍特写中仅见核区偶极残差或微弱噪点，无法用 SIE 透镜模型自洽拟合。
+
+评分纪律：
+- **严禁居中保守打分（不要堆在 5.0–6.0）**，充分拉开分差：
+  - 明显假阳性（旋臂/星暴环/伴星系/条纹伪影/无真实弧残差）→ `0.0 ~ 3.5`
+  - 边界存疑 → `3.5 ~ 6.0`
+  - 清晰可建模的真实强透镜（高倍特写下可见清晰分离的切向蓝弧、双像反像或爱因斯坦环/十字）→ `6.5 ~ 10.0`
+
+请严格只输出一个 JSON 对象：
+{
+  "fg_is_red_elliptical": 0 | 1 | 2,          // 0=蓝盘/旋涡/并合/侧向盘/条纹干扰, 1=不确定, 2=典型光滑红序列早型椭圆星系
+  "is_spiral_or_tidal_arm": 0 | 1 | 2,        // 0=不像, 1=疑似旋涡臂/盘延伸, 2=高倍图下明显旋涡臂/棒旋/潮汐尾
+  "arc_detached_from_fg": 0 | 1 | 2,          // 0=与前景盘/核相连或残差, 1=分离模糊, 2=高倍图下清晰暗谷分离的切向弧/多像
+  "is_ring_or_companion_impostor": 0 | 1 | 2, // 0=不像, 1=疑似星暴环/伴星系/伪影, 2=明显星暴环/伴星系/侧向盘/卫星条纹伪影
+  "lensing_geometry_plausibility": 0 | 1 | 2, // 0=无法SIE建模, 1=勉强可能/证据单一, 2=典型可建模强透镜几何
+  "lens_authenticity_score": 0.0-10.0,        // 0=确定假阳性(unsuccess)，10=教科书级真强透镜(A)
+  "impostor_type": "none" | "spiral_arm" | "ring_galaxy" | "merger_tidal" | "edge_on_disk" | "companion_or_field" | "satellite_streak" | "fg_residual_or_faint",
+  "reason": "不超过60字的一句话物理依据（结合6″高倍特写细节）"
+}
+""",
 }
 
 VLM_FEATURE_KEYS = (
@@ -281,11 +314,27 @@ class VLMRedFlagScorer:
         self.prompt_version = prompt_version
         self.system_prompt = VLM_VETO_PROMPTS[prompt_version]
 
-    def score_sample(self, panel_path: Path, features: dict[str, Any]) -> dict[str, Any]:
+    def score_sample(
+        self,
+        panel_path: Path,
+        features: dict[str, Any],
+        extra_image_paths: list[Path] | None = None,
+    ) -> dict[str, Any]:
         if self.prompt_version == "v4":
             user_text = (
                 "请仅根据下方 5 联诊断图（Panel 1 VIS原图、Panel 2 去前景残差、Panel 3 蓝超量SNR、Panel 4 RGB彩色图、Panel 5 圈选轮廓）"
                 "的真实像素形态与颜色，完成强引力透镜真伪（Lens vs Unsuccess）结构化红旗评分。请严格输出 JSON。"
+            )
+        elif self.prompt_version == "v6_zoom":
+            summary = build_compact_physics_summary(features, prompt_version="v1")
+            for extra_k in ("sie_radius_mismatch", "linear_streak_score", "predicted_counter_bex_snr", "fg_chi2_h"):
+                if extra_k in features and features[extra_k] is not None:
+                    summary[extra_k] = round(float(features[extra_k]), 3)
+            user_text = (
+                "请结合下方两张图（图1：14″全景5联诊断图；图2：6″×6″核区高倍特写4联图）及程序测量的物理量，"
+                "完成强引力透镜真伪（Lens vs Unsuccess）结构化红旗评分。\n"
+                f"辅助物理测量：\n{json.dumps(summary, ensure_ascii=False)}\n\n"
+                "请严格输出 JSON。"
             )
         else:
             summary = build_compact_physics_summary(features, prompt_version=self.prompt_version)
@@ -295,10 +344,11 @@ class VLMRedFlagScorer:
                 f"{json.dumps(summary, ensure_ascii=False)}\n\n"
                 "请严格输出 JSON。"
             )
+        imgs = [panel_path] + list(extra_image_paths or [])
         parsed, usage, _ = self.client.chat_json(
             system_prompt=self.system_prompt,
             user_text=user_text,
-            image_paths=[panel_path],
+            image_paths=imgs,
             max_tokens=8192,
         )
         result = normalize_veto_response(parsed)

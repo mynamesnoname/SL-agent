@@ -130,6 +130,139 @@ def _arc_radial_valley_metrics(
     }
 
 
+def _smooth_radial_profile_chi2(
+    img_sub: np.ndarray,
+    rms: np.ndarray,
+    r_arcsec: np.ndarray,
+    r_min: float = 0.4,
+    r_max: float = 2.5,
+) -> float:
+    """Reduced chi-squared of residual after subtracting an azimuthal-median circular profile.
+
+    Low in NIR_H for smooth red ETG deflectors; high in both VIS and NIR_H for spirals/mergers.
+    """
+    ann = (r_arcsec >= r_min) & (r_arcsec <= r_max)
+    if int(ann.sum()) < 30:
+        return 0.0
+    bins = np.linspace(r_min, r_max, 14)
+    model = np.zeros_like(img_sub)
+    for b0, b1 in zip(bins[:-1], bins[1:]):
+        m = (r_arcsec >= b0) & (r_arcsec < b1)
+        if m.any():
+            model[m] = float(np.median(img_sub[m]))
+    res = (img_sub[ann] - model[ann]) / np.maximum(rms[ann], 1e-8)
+    # Clip extreme cosmic rays/cores so chi2 reflects coherent galaxy structure
+    res = np.clip(res, -25.0, 25.0)
+    return float(np.mean(res ** 2))
+
+
+def _sie_counter_image_and_radius_metrics(
+    vis_sub: np.ndarray,
+    rms: np.ndarray,
+    nir_h_sub: np.ndarray | None,
+    cx: float,
+    cy: float,
+    px_scale: float,
+    detections: list[dict[str, Any]],
+) -> dict[str, float]:
+    """Analytical SIE proxy:
+      1. Radius self-consistency: |R_arc_fit - R_centroid| / R_centroid (small for true Einstein arcs).
+      2. Predicted 180-deg counter-image probe: peak VIS residual SNR and blue-excess SNR in the
+         opposite azimuthal wedge [0.50*R, 1.15*R], +/-28 deg — even when no counter-image was outlined!
+    """
+    h, w = vis_sub.shape
+    yy, xx = np.indices((h, w), dtype=np.float64)
+    r_px = np.hypot(xx - cx, yy - cy)
+    theta = np.arctan2(yy - cy, xx - cx)
+
+    # Subtract quick azimuthal median profile from VIS (and NIR_H if available)
+    vis_res = vis_sub.copy()
+    max_r = min(45.0, min(h, w) * 0.4)
+    for rb in range(2, int(max_r), 2):
+        m = (r_px >= rb) & (r_px < rb + 2)
+        if m.any():
+            vis_res[m] -= float(np.median(vis_sub[m]))
+    vis_res_snr = vis_res / np.maximum(rms, 1e-8)
+
+    bex_proxy = vis_res_snr
+    if nir_h_sub is not None and nir_h_sub.shape == vis_sub.shape:
+        # Scale NIR_H to match VIS inside core r <= 8 px, then compute quick blue-excess proxy
+        core = r_px <= 8.0
+        fv = float(np.sum(np.maximum(vis_sub[core], 0.0)))
+        fh = float(np.sum(np.maximum(nir_h_sub[core], 0.0)))
+        if fh > 1e-9 and fv > 1e-9:
+            alpha = fv / fh
+            diff = vis_sub - alpha * nir_h_sub
+            bex_proxy = diff / np.maximum(rms, 1e-8)
+
+    inner_dets = [d for d in detections if not d.get("outside_lens_radius_flag", False)]
+    active = [
+        d for d in inner_dets
+        if d.get("color_verdict") in ("PRIMARY_ARC", "MATCH_ARC", "BLUE_OTHER")
+        or (d.get("arc_center_on_fg") is True and d.get("kind") == "arc")
+        or d.get("color_verdict") not in ("FG_COLOR_COMP", "OUTER_GAL")
+    ] or inner_dets
+
+    best_rad_cons = 2.0
+    counter_vis_snr = 0.0
+    counter_bex_snr = 0.0
+
+    # Pick primary arc (prefer PRIMARY_ARC, else largest angular_span_deg)
+    primary = None
+    for d in active:
+        if d.get("color_verdict") == "PRIMARY_ARC":
+            primary = d
+            break
+    if primary is None and active:
+        primary = max(active, key=lambda x: float(x.get("angular_span_deg") or 0.0))
+
+    for d in active:
+        r_c = float(d.get("radius_arcsec") or 0.0)
+        r_fit = d.get("arc_radius_arcsec")
+        if r_c >= 0.35 and r_fit is not None and float(r_fit) > 0:
+            cons = abs(float(r_fit) - r_c) / max(r_c, 0.35)
+            best_rad_cons = min(best_rad_cons, float(np.clip(cons, 0.0, 3.0)))
+
+    if primary is not None and primary.get("centroid_xy"):
+        ax, ay = float(primary["centroid_xy"][0]), float(primary["centroid_xy"][1])
+        r_prim = math.hypot(ax - cx, ay - cy)
+        if r_prim >= 4.0:
+            th_opp = math.atan2(-(ay - cy), -(ax - cx))
+            dth = np.abs(((theta - th_opp + math.pi) % (2.0 * math.pi)) - math.pi)
+            wedge = (r_px >= max(3.5, 0.50 * r_prim)) & (r_px <= min(35.0, 1.15 * r_prim)) & (dth <= math.radians(28.0))
+            if wedge.any():
+                counter_vis_snr = float(np.clip(np.percentile(vis_res_snr[wedge], 95), -5.0, 30.0))
+                counter_bex_snr = float(np.clip(np.percentile(bex_proxy[wedge], 95), -5.0, 30.0))
+
+    return {
+        "sie_radius_mismatch": round(best_rad_cons, 4),
+        "predicted_counter_vis_snr": round(counter_vis_snr, 4),
+        "predicted_counter_bex_snr": round(counter_bex_snr, 4),
+    }
+
+
+def _linear_streak_score(vis_sub: np.ndarray, rms: np.ndarray, cx: float, cy: float) -> float:
+    """Detect cross-cutout satellite trails / diffraction spikes via max directional line-mean SNR."""
+    h, w = vis_sub.shape
+    # Crop central 80x80 around cutout center to catch streaks crossing near the lens
+    yc, xc = h // 2, w // 2
+    half = min(40, yc, xc)
+    snr = np.clip(vis_sub[yc - half : yc + half, xc - half : xc + half] / np.maximum(rms[yc - half : yc + half, xc - half : xc + half], 1e-8), -5.0, 20.0)
+    # Mask central 10px radius (the galaxy itself) so bright galaxies don't trigger streak score
+    yy, xx = np.indices(snr.shape)
+    snr_no_core = np.where(np.hypot(xx - half, yy - half) <= 10.0, 0.0, snr)
+    best_line = 0.0
+    for angle in range(0, 180, 10):
+        rot = ndi.rotate(snr_no_core, angle, reshape=False, order=1, mode="constant", cval=0.0)
+        # A genuine streak has high mean SNR along an entire row (length >= 60 px)
+        row_means = np.mean(rot, axis=1)
+        # Exclude rows passing through masked core
+        val = float(np.max(row_means))
+        if val > best_line:
+            best_line = val
+    return round(float(np.clip(best_line, 0.0, 20.0)), 4)
+
+
 def compute_extended_morphology_features(
     sample: LoadedSample,
     state_dict: dict[str, Any],
@@ -188,26 +321,38 @@ def compute_extended_morphology_features(
 
     # 3. NIR_H morphology: spiral arms & edge-on disks remain strong/asymmetric/m2-heavy in NIR_H!
     nir_h = sample.extra_bands.get("NIR_H")
+    h_sub = None
     fg_conc_h = fg_conc_vis
     ann_asym_h = ann_asym_vis
     ann_m2_h = ann_fourier_vis["m2"]
     ann_vis_over_h_asym = 1.0
+    fg_chi2_vis = _smooth_radial_profile_chi2(vis_sub, rms, r_arcsec)
+    fg_chi2_h = fg_chi2_vis
+    fg_chi2_vis_over_h = 1.0
     if nir_h is not None and nir_h.shape == vis.shape:
         h_bg = float(np.median(nir_h[sky_mask])) if sky_mask.any() else float(np.median(nir_h))
         h_sub = nir_h - h_bg
+        h_rms = sample.extra_rms.get("NIR_H")
+        if h_rms is None or h_rms.shape != vis.shape:
+            h_rms = np.full_like(h_sub, max(float(np.std(h_sub[sky_mask])) if sky_mask.any() else 1.0, 1e-6))
         fg_conc_h = _radial_concentration(h_sub, r_arcsec, 0.4, 1.6)
         ann_asym_h = _rot180_asymmetry(h_sub, cx, cy, ann_m)
         ann_m2_h = _azimuthal_fourier_powers(h_sub, cx, cy, ann_m)["m2"]
         # High ratio = asymmetric structure exists in VIS (blue arc) but NOT in NIR_H (smooth red FG)!
         ann_vis_over_h_asym = float(np.clip(ann_asym_vis / max(ann_asym_h, 0.03), 0.0, 10.0))
+        fg_chi2_h = _smooth_radial_profile_chi2(h_sub, h_rms, r_arcsec)
+        fg_chi2_vis_over_h = float(np.clip(math.log1p(fg_chi2_vis) / max(math.log1p(fg_chi2_h), 0.1), 0.0, 10.0))
 
-    # 4. Foreground axis ratio & core residual SNR from state
+    # 4. Foreground axis ratio, core residual SNR, centering offset & satellite-streak score
     fg_axis_ratio_q = float(fg.get("axis_ratio_q") or 0.8)
     fg_core_res_snr = float(fg.get("core_residual_max_snr") or 0.0)
+    fg_center_offset_arcsec = float(math.hypot(cx - w / 2.0, cy - h / 2.0) * px_scale)
+    streak_score = _linear_streak_score(vis_sub, rms, cx, cy)
 
-    # 5. Arc-to-FG radial valley depth & detachment
+    # 5. Arc-to-FG radial valley depth & analytical SIE counter-image/radius consistency
     dets = state_dict.get("detections") or []
     valley = _arc_radial_valley_metrics(vis_sub, rms, cx, cy, px_scale, dets)
+    sie_proxy = _sie_counter_image_and_radius_metrics(vis_sub, rms, h_sub, cx, cy, px_scale, dets)
 
     # 6. Extra rich geometry metrics already computed in state_<best_iter>.json
     inner_dets = [d for d in dets if not d.get("outside_lens_radius_flag", False)]
@@ -264,5 +409,11 @@ def compute_extended_morphology_features(
         "max_ellipse_iou": round(max_ellipse_iou, 4),
         "frac_interloper": round(frac_interloper, 4),
         "outlining_eval_score": round(eval_score, 4),
+        "fg_chi2_vis": round(fg_chi2_vis, 4),
+        "fg_chi2_h": round(fg_chi2_h, 4),
+        "fg_chi2_vis_over_h": round(fg_chi2_vis_over_h, 4),
+        "fg_center_offset_arcsec": round(fg_center_offset_arcsec, 4),
+        "linear_streak_score": streak_score,
         **valley,
+        **sie_proxy,
     }
