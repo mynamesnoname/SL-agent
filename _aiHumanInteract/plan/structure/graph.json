@@ -1,5 +1,5 @@
 {
-  "edge_count": 37,
+  "edge_count": 41,
   "edges": [
     {
       "declared_on": "MT-001",
@@ -56,6 +56,13 @@
       "relationship": "decomposes_to",
       "source_field": "parent",
       "to": "ST-006"
+    },
+    {
+      "declared_on": "ST-007",
+      "from": "MT-002",
+      "relationship": "decomposes_to",
+      "source_field": "parent",
+      "to": "ST-007"
     },
     {
       "declared_on": "WP-001",
@@ -142,6 +149,13 @@
       "to": "WP-012"
     },
     {
+      "declared_on": "WP-013",
+      "from": "ST-007",
+      "relationship": "decomposes_to",
+      "source_field": "parent",
+      "to": "WP-013"
+    },
+    {
       "declared_on": "MT-002",
       "from": "MT-001",
       "relationship": "prerequisite_for",
@@ -182,6 +196,13 @@
       "relationship": "prerequisite_for",
       "source_field": "depends_on",
       "to": "ST-006"
+    },
+    {
+      "declared_on": "ST-007",
+      "from": "ST-006",
+      "relationship": "prerequisite_for",
+      "source_field": "depends_on",
+      "to": "ST-007"
     },
     {
       "declared_on": "WP-002",
@@ -259,6 +280,13 @@
       "relationship": "prerequisite_for",
       "source_field": "depends_on",
       "to": "WP-012"
+    },
+    {
+      "declared_on": "WP-013",
+      "from": "WP-012",
+      "relationship": "prerequisite_for",
+      "source_field": "depends_on",
+      "to": "WP-013"
     }
   ],
   "levels": [
@@ -267,7 +295,7 @@
     "short-term",
     "work-package"
   ],
-  "node_count": 21,
+  "node_count": 23,
   "nodes": [
     {
       "acceptance": [
@@ -623,6 +651,53 @@
       "status": "done",
       "supersedes": [],
       "title": "A/B/C/unsuccess 四档强透镜论文级多算法 Benchmark 与精细迭代",
+      "updated": "2026-12-03",
+      "validates": []
+    },
+    {
+      "acceptance": [
+        "离散 A/B/C 监督与连续 expert_score 软标签监督共 14 组模型在 367 Train / 92 Frozen Test 上完成零泄漏对照",
+        "score_unified_zenodo_grade 与 reporter 视觉形态复核栏通过全部 17 项单元测试"
+      ],
+      "conflicts_with": [],
+      "deliverables": [
+        "scripts/run_zenodo_official_benchmark.py",
+        "scripts/run_zenodo_dual_supervision.py",
+        "src/sl_vision/models/zenodo_gam_v1.json",
+        "更新后的 src/sl_vision/grader.py 与 src/sl_vision/reporter.py",
+        "WP-013 与已签收的 SYN-002.md"
+      ],
+      "depends_on": [
+        "ST-006"
+      ],
+      "enables": [],
+      "evidence": [
+        "tests/test_morphology_and_vlm_veto.py"
+      ],
+      "id": "ST-007",
+      "level": "short-term",
+      "links": {
+        "code": [
+          "src/sl_vision/grader.py",
+          "src/sl_vision/reporter.py",
+          "scripts/run_zenodo_dual_supervision.py"
+        ],
+        "plan": [
+          "_aiHumanInteract/plan/short-term/ST-007.md"
+        ],
+        "spec": [
+          "_aiHumanInteract/specs/nodes/SPEC-001.md"
+        ],
+        "tests": [
+          "tests/test_morphology_and_vlm_veto.py"
+        ]
+      },
+      "objective": "基于 SYN-002 认知纠偏，将 136 例 unsuccess 恢复为 Zenodo 15025832 官方真实 A/B/C 与 expert_score 标签，对比离散 A/B/C 监督与连续 expert_score 软标签监督两套训练范式，并将胜出的白盒单调 EBM（63.0% 准确率）与 VLM 星系形态干扰预警合并为极简 3 步统一生产管线。",
+      "parent": "MT-002",
+      "source": "_aiHumanInteract/plan/short-term/ST-007.md",
+      "status": "done",
+      "supersedes": [],
+      "title": "Zenodo 15025832 官方真实标签重训（离散 A/B/C vs 连续 expert_score 双监督）与极简 3 步统一管线集成",
       "updated": "2026-12-03",
       "validates": []
     },
@@ -1209,6 +1284,54 @@
       "status": "done",
       "supersedes": [],
       "title": "三条高价值路径精细迭代（灰区级联工作点 + SIE 建模可行性特征 + 6″核区特写 VLM）",
+      "updated": "2026-12-03",
+      "validates": []
+    },
+    {
+      "acceptance": [
+        "14 组双监督模型完成零泄漏评估且 Monotone_EBM_Reg_44Fusion 刷新 Test 3-Acc 63.0% / A-F1 0.687",
+        "全部 17 项单元测试通过且 PtM 图谱新鲜"
+      ],
+      "conflicts_with": [],
+      "deliverables": [
+        "scripts/run_zenodo_dual_supervision.py",
+        "src/sl_vision/models/zenodo_gam_v1.json",
+        "src/sl_vision/grader.py (score_unified_zenodo_grade)",
+        "src/sl_vision/reporter.py (VLM Morphological Audit)",
+        "tests/test_morphology_and_vlm_veto.py"
+      ],
+      "depends_on": [
+        "WP-012"
+      ],
+      "enables": [],
+      "evidence": [
+        "tests/test_morphology_and_vlm_veto.py"
+      ],
+      "id": "WP-013",
+      "level": "work-package",
+      "links": {
+        "code": [
+          "src/sl_vision/grader.py",
+          "src/sl_vision/reporter.py",
+          "scripts/run_zenodo_dual_supervision.py",
+          "scripts/run_zenodo_official_benchmark.py"
+        ],
+        "plan": [
+          "_aiHumanInteract/plan/work-package/WP-013.md"
+        ],
+        "spec": [
+          "_aiHumanInteract/specs/nodes/SPEC-001.md"
+        ],
+        "tests": [
+          "tests/test_morphology_and_vlm_veto.py"
+        ]
+      },
+      "objective": "在 367 Train / 92 Frozen Test 官方 Zenodo 15025832 数据集上对比离散 A/B/C 监督（Regime 1）与连续 expert_score 软标签监督（Regime 2），导出白盒 EBM 查表模型至 grader.py，并在 reporter.py 中保留 VLM 关于旋涡臂/星暴环/伴星系/卫星条纹的形态复核参考栏。",
+      "parent": "ST-007",
+      "source": "_aiHumanInteract/plan/work-package/WP-013.md",
+      "status": "done",
+      "supersedes": [],
+      "title": "官方标签双监督训练对比（离散 A/B/C vs 连续 expert_score）及统一分级与报告形态预警集成",
       "updated": "2026-12-03",
       "validates": []
     }

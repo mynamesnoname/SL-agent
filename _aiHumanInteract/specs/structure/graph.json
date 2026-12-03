@@ -82,6 +82,7 @@
           "ST-004",
           "ST-005",
           "ST-006",
+          "ST-007",
           "WP-001",
           "WP-002",
           "WP-003",
@@ -93,7 +94,8 @@
           "WP-009",
           "WP-010",
           "WP-011",
-          "WP-012"
+          "WP-012",
+          "WP-013"
         ],
         "downstream_plans": [],
         "linked_knowledge_debt": [],

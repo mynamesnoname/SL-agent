@@ -18,7 +18,7 @@
       "width": 350,
       "height": 190,
       "color": "5",
-      "text": "## `scripts/extract_extended_features.py`\n\n**Role:** `entrypoint` · **LOC:** 91 · **Hub:** 0.25\n\nExtract & cache extended foreground/morphology/detachment features for all 4-class Train & Test samples."
+      "text": "## `scripts/extract_extended_features.py`\n\n**Role:** `entrypoint` · **LOC:** 91 · **Hub:** 0.16\n\nExtract & cache extended foreground/morphology/detachment features for all 4-class Train & Test samples."
     },
     {
       "id": "SCR-scripts_prepare_4class_dataset.py",
@@ -28,7 +28,7 @@
       "width": 350,
       "height": 190,
       "color": "5",
-      "text": "## `scripts/prepare_4class_dataset.py`\n\n**Role:** `entrypoint` · **LOC:** 157 · **Hub:** 0.25\n\nOrganize 4-class (A/B/C/unsuccess) full and small train/val-test splits with strict zero leakage."
+      "text": "## `scripts/prepare_4class_dataset.py`\n\n**Role:** `entrypoint` · **LOC:** 157 · **Hub:** 0.16\n\nOrganize 4-class (A/B/C/unsuccess) full and small train/val-test splits with strict zero leakage."
     },
     {
       "id": "SCR-scripts_prepare_full_dataset.py",
@@ -38,7 +38,7 @@
       "width": 350,
       "height": 190,
       "color": "5",
-      "text": "## `scripts/prepare_full_dataset.py`\n\n**Role:** `entrypoint` · **LOC:** 66 · **Hub:** 0.25\n\nExtract the full 262-train / 65-test dataset from newdata.tar.gz matching train.csv and test.csv."
+      "text": "## `scripts/prepare_full_dataset.py`\n\n**Role:** `entrypoint` · **LOC:** 66 · **Hub:** 0.16\n\nExtract the full 262-train / 65-test dataset from newdata.tar.gz matching train.csv and test.csv."
     },
     {
       "id": "SCR-scripts_run_exp_a_physics.py",
@@ -48,7 +48,7 @@
       "width": 350,
       "height": 190,
       "color": "5",
-      "text": "## `scripts/run_exp_a_physics.py`\n\n**Role:** `entrypoint` · **LOC:** 235 · **Hub:** 0.54\n\nExp A (Path 1): Upgraded Physics Features + Fixed Head-K Monotone Signs on 4-class (A/B/C/unsuccess)."
+      "text": "## `scripts/run_exp_a_physics.py`\n\n**Role:** `entrypoint` · **LOC:** 235 · **Hub:** 0.46\n\nExp A (Path 1): Upgraded Physics Features + Fixed Head-K Monotone Signs on 4-class (A/B/C/unsuccess)."
     },
     {
       "id": "SCR-scripts_run_exp_bc_fusion.py",
@@ -58,7 +58,7 @@
       "width": 350,
       "height": 190,
       "color": "5",
-      "text": "## `scripts/run_exp_bc_fusion.py`\n\n**Role:** `entrypoint` · **LOC:** 231 · **Hub:** 0.38\n\nExp B & Exp C Benchmark Suite: Pure VLM Gate (Exp B), Feature Fusion (Exp C1), and Gray-Zone Cascade (Exp C2)."
+      "text": "## `scripts/run_exp_bc_fusion.py`\n\n**Role:** `entrypoint` · **LOC:** 231 · **Hub:** 0.43\n\nExp B & Exp C Benchmark Suite: Pure VLM Gate (Exp B), Feature Fusion (Exp C1), and Gray-Zone Cascade (Exp C2)."
     },
     {
       "id": "SCR-scripts_run_experiment.py",
@@ -68,7 +68,7 @@
       "width": 350,
       "height": 190,
       "color": "5",
-      "text": "## `scripts/run_experiment.py`\n\n**Role:** `entrypoint` · **LOC:** 432 · **Hub:** 0.25\n\nBatch runner for training-set tuning and frozen test-set evaluation using deepseek-flash."
+      "text": "## `scripts/run_experiment.py`\n\n**Role:** `entrypoint` · **LOC:** 464 · **Hub:** 0.16\n\nBatch runner for training-set tuning and frozen test-set evaluation using deepseek-flash."
     },
     {
       "id": "SCR-scripts_run_grading.py",
@@ -78,277 +78,307 @@
       "width": 350,
       "height": 190,
       "color": "5",
-      "text": "## `scripts/run_grading.py`\n\n**Role:** `entrypoint` · **LOC:** 179 · **Hub:** 0.25\n\nRun post-outlining A/B/C grading (deterministic 5-dim scorecard + deepseek-flash visual review) on a split."
+      "text": "## `scripts/run_grading.py`\n\n**Role:** `entrypoint` · **LOC:** 179 · **Hub:** 0.16\n\nRun post-outlining A/B/C grading (deterministic 5-dim scorecard + deepseek-flash visual review) on a split."
+    },
+    {
+      "id": "SCR-scripts_run_twostage_sl_abc.py",
+      "type": "text",
+      "x": 0,
+      "y": 480,
+      "width": 350,
+      "height": 190,
+      "color": "5",
+      "text": "## `scripts/run_twostage_sl_abc.py`\n\n**Role:** `entrypoint` · **LOC:** 180 · **Hub:** 0.16\n\nHierarchical Two-Stage Architecture (User Proposal):"
     },
     {
       "id": "SCR-scripts_run_vlm_veto_full.py",
       "type": "text",
-      "x": 0,
+      "x": 400,
       "y": 480,
       "width": 350,
       "height": 190,
       "color": "5",
-      "text": "## `scripts/run_vlm_veto_full.py`\n\n**Role:** `entrypoint` · **LOC:** 135 · **Hub:** 0.25\n\nRun frozen VLM Red-Flag Scorer (v1, max_tokens=8192) on all 368 Train + 92 Test samples."
+      "text": "## `scripts/run_vlm_veto_full.py`\n\n**Role:** `entrypoint` · **LOC:** 135 · **Hub:** 0.16\n\nRun frozen VLM Red-Flag Scorer (v1, max_tokens=8192) on all 368 Train + 92 Test samples."
     },
     {
       "id": "SCR-scripts_run_wp012_iter1.py",
       "type": "text",
-      "x": 400,
+      "x": 800,
       "y": 480,
       "width": 350,
       "height": 190,
       "color": "5",
-      "text": "## `scripts/run_wp012_iter1.py`\n\n**Role:** `entrypoint` · **LOC:** 196 · **Hub:** 0.30\n\nWP-012 Path 1 & Path 2:"
+      "text": "## `scripts/run_wp012_iter1.py`\n\n**Role:** `entrypoint` · **LOC:** 196 · **Hub:** 0.29\n\nWP-012 Path 1 & Path 2:"
     },
     {
       "id": "SCR-scripts_run_wp012_multiscale_cascade.py",
       "type": "text",
-      "x": 800,
+      "x": 1200,
       "y": 480,
       "width": 350,
       "height": 190,
       "color": "5",
-      "text": "## `scripts/run_wp012_multiscale_cascade.py`\n\n**Role:** `entrypoint` · **LOC:** 244 · **Hub:** 0.25\n\nWP-012 Final: Multi-Scale Gray-Zone VLM Cascade (Exp A+ 38-feat + v1 14\" Full-View + v6_zoom 6\" Core-Zoom)."
+      "text": "## `scripts/run_wp012_multiscale_cascade.py`\n\n**Role:** `entrypoint` · **LOC:** 244 · **Hub:** 0.16\n\nWP-012 Final: Multi-Scale Gray-Zone VLM Cascade (Exp A+ 38-feat + v1 14\" Full-View + v6_zoom 6\" Core-Zoom)."
+    },
+    {
+      "id": "SCR-scripts_run_zenodo_dual_supervision.py",
+      "type": "text",
+      "x": 0,
+      "y": 720,
+      "width": 350,
+      "height": 190,
+      "color": "5",
+      "text": "## `scripts/run_zenodo_dual_supervision.py`\n\n**Role:** `entrypoint` · **LOC:** 349 · **Hub:** 0.16\n\nBenchmark Regime 1 (Discrete A/B/C Supervision) vs Regime 2 (Continuous expert_score Soft-Label Supervision)"
+    },
+    {
+      "id": "SCR-scripts_run_zenodo_official_benchmark.py",
+      "type": "text",
+      "x": 400,
+      "y": 720,
+      "width": 350,
+      "height": 190,
+      "color": "5",
+      "text": "## `scripts/run_zenodo_official_benchmark.py`\n\n**Role:** `entrypoint` · **LOC:** 295 · **Hub:** 0.20\n\nCorrected Official Benchmark using Zenodo 15025832 (q1_discovery_engine_lens_catalog.csv) TRUE labels."
     },
     {
       "id": "SCR-scripts_test_zoomed_vlm_dev.py",
       "type": "text",
-      "x": 1200,
-      "y": 480,
+      "x": 800,
+      "y": 720,
       "width": 350,
       "height": 190,
       "color": "5",
-      "text": "## `scripts/test_zoomed_vlm_dev.py`\n\n**Role:** `entrypoint` · **LOC:** 192 · **Hub:** 0.30\n\nWP-012 Path 3: Render 6\"x6\" zoomed core-crop 4-panel images and evaluate v6_zoom on 24 Train-dev samples."
+      "text": "## `scripts/test_zoomed_vlm_dev.py`\n\n**Role:** `entrypoint` · **LOC:** 192 · **Hub:** 0.19\n\nWP-012 Path 3: Render 6\"x6\" zoomed core-crop 4-panel images and evaluate v6_zoom on 24 Train-dev samples."
     },
     {
       "id": "SCR-scripts_topo_3d_diff_demo.py",
       "type": "text",
-      "x": 0,
+      "x": 1200,
       "y": 720,
       "width": 350,
       "height": 190,
       "color": "5",
-      "text": "## `scripts/topo_3d_diff_demo.py`\n\n**Role:** `entrypoint` · **LOC:** 181 · **Hub:** 0.25\n\nCompare 3D contour-slicing (0D persistence + watershed) on:"
+      "text": "## `scripts/topo_3d_diff_demo.py`\n\n**Role:** `entrypoint` · **LOC:** 181 · **Hub:** 0.16\n\nCompare 3D contour-slicing (0D persistence + watershed) on:"
     },
     {
       "id": "SCR-scripts_topo_3d_slice_demo.py",
       "type": "text",
-      "x": 400,
-      "y": 720,
+      "x": 0,
+      "y": 960,
       "width": 350,
       "height": 190,
       "color": "5",
-      "text": "## `scripts/topo_3d_slice_demo.py`\n\n**Role:** `entrypoint` · **LOC:** 273 · **Hub:** 0.47\n\n3D contour-slicing (0D persistent homology + watershed) across all 4 Euclid FITS bands vs PSD ground truth."
+      "text": "## `scripts/topo_3d_slice_demo.py`\n\n**Role:** `entrypoint` · **LOC:** 273 · **Hub:** 0.30\n\n3D contour-slicing (0D persistent homology + watershed) across all 4 Euclid FITS bands vs PSD ground truth."
     },
     {
       "id": "SCR-scripts_tune_vlm_veto.py",
       "type": "text",
-      "x": 800,
-      "y": 720,
+      "x": 400,
+      "y": 960,
       "width": 350,
       "height": 190,
       "color": "5",
-      "text": "## `scripts/tune_vlm_veto.py`\n\n**Role:** `entrypoint` · **LOC:** 117 · **Hub:** 0.50\n\nIterative Train-dev tuning harness for the VLM Red-Flag Scorer (strictly Train-only, SPEC-001)."
+      "text": "## `scripts/tune_vlm_veto.py`\n\n**Role:** `entrypoint` · **LOC:** 117 · **Hub:** 0.33\n\nIterative Train-dev tuning harness for the VLM Red-Flag Scorer (strictly Train-only, SPEC-001)."
     },
     {
       "id": "SCR-src_sl_vision___init__.py",
       "type": "text",
-      "x": 1200,
-      "y": 720,
+      "x": 800,
+      "y": 960,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/__init__.py`\n\n**Role:** `module` · **LOC:** 3 · **Hub:** 0.25\n\nSL Vision Iterative: LLM-vision + deterministic astronomical tools for strong lens outlining."
+      "text": "## `src/sl_vision/__init__.py`\n\n**Role:** `module` · **LOC:** 3 · **Hub:** 0.16\n\nSL Vision Iterative: LLM-vision + deterministic astronomical tools for strong lens outlining."
     },
     {
       "id": "SCR-src_sl_vision_agent.py",
       "type": "text",
-      "x": 0,
+      "x": 1200,
       "y": 960,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/agent.py`\n\n**Role:** `module` · **LOC:** 286 · **Hub:** 0.25\n\nIterative LLM-vision + deterministic astronomical tools outlining agent."
+      "text": "## `src/sl_vision/agent.py`\n\n**Role:** `module` · **LOC:** 309 · **Hub:** 0.16\n\nIterative LLM-vision + deterministic astronomical tools outlining agent."
     },
     {
       "id": "SCR-src_sl_vision_arc_geometry.py",
       "type": "text",
-      "x": 400,
-      "y": 960,
+      "x": 0,
+      "y": 1200,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/arc_geometry.py`\n\n**Role:** `module` · **LOC:** 322 · **Hub:** 0.36\n\nArc curvature and arc-center-on-foreground geometric analysis."
+      "text": "## `src/sl_vision/arc_geometry.py`\n\n**Role:** `module` · **LOC:** 322 · **Hub:** 0.23\n\nArc curvature and arc-center-on-foreground geometric analysis."
     },
     {
       "id": "SCR-src_sl_vision_color_photometry.py",
       "type": "text",
-      "x": 800,
-      "y": 960,
+      "x": 400,
+      "y": 1200,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/color_photometry.py`\n\n**Role:** `module` · **LOC:** 486 · **Hub:** 0.36\n\nRingFinder-style PSF cross-convolution color photometry and YattaLens multi-image color consistency."
+      "text": "## `src/sl_vision/color_photometry.py`\n\n**Role:** `module` · **LOC:** 486 · **Hub:** 0.23\n\nRingFinder-style PSF cross-convolution color photometry and YattaLens multi-image color consistency."
     },
     {
       "id": "SCR-src_sl_vision_dataset.py",
       "type": "text",
-      "x": 1200,
-      "y": 960,
+      "x": 800,
+      "y": 1200,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/dataset.py`\n\n**Role:** `module` · **LOC:** 162 · **Hub:** 0.25\n\nStratified train/test dataset split and on-demand extraction from newdata.tar.gz."
+      "text": "## `src/sl_vision/dataset.py`\n\n**Role:** `module` · **LOC:** 162 · **Hub:** 0.16\n\nStratified train/test dataset split and on-demand extraction from newdata.tar.gz."
     },
     {
       "id": "SCR-src_sl_vision_evaluator.py",
       "type": "text",
-      "x": 0,
+      "x": 1200,
       "y": 1200,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/evaluator.py`\n\n**Role:** `module` · **LOC:** 74 · **Hub:** 0.30\n\nIndependent stateless deepseek-flash visual evaluator for every outlining iteration."
+      "text": "## `src/sl_vision/evaluator.py`\n\n**Role:** `module` · **LOC:** 74 · **Hub:** 0.18\n\nIndependent stateless deepseek-flash visual evaluator for every outlining iteration."
     },
     {
       "id": "SCR-src_sl_vision_grader.py",
       "type": "text",
-      "x": 400,
-      "y": 1200,
+      "x": 0,
+      "y": 1440,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/grader.py`\n\n**Role:** `module` · **LOC:** 353 · **Hub:** 0.30\n\nPost-outlining A/B/C strong-lens grading: 5-dimension physical+image scorecard + deepseek-flash visual grader."
+      "text": "## `src/sl_vision/grader.py`\n\n**Role:** `module` · **LOC:** 422 · **Hub:** 0.18\n\nPost-outlining A/B/C strong-lens grading: 5-dimension physical+image scorecard + deepseek-flash visual grader."
     },
     {
       "id": "SCR-src_sl_vision_io_utils.py",
       "type": "text",
-      "x": 800,
-      "y": 1200,
+      "x": 400,
+      "y": 1440,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/io_utils.py`\n\n**Role:** `module` · **LOC:** 137 · **Hub:** 0.79\n\nFITS and RGB loading utilities for Euclid strong-lens cutouts."
+      "text": "## `src/sl_vision/io_utils.py`\n\n**Role:** `module` · **LOC:** 137 · **Hub:** 0.51\n\nFITS and RGB loading utilities for Euclid strong-lens cutouts."
     },
     {
       "id": "SCR-src_sl_vision_llm_client.py",
       "type": "text",
-      "x": 1200,
-      "y": 1200,
+      "x": 800,
+      "y": 1440,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/llm_client.py`\n\n**Role:** `module` · **LOC:** 96 · **Hub:** 0.25\n\nOpenAI-compatible multimodal client for deepseek-flash loaded from .env."
+      "text": "## `src/sl_vision/llm_client.py`\n\n**Role:** `module` · **LOC:** 96 · **Hub:** 0.16\n\nOpenAI-compatible multimodal client for deepseek-flash loaded from .env."
     },
     {
       "id": "SCR-src_sl_vision_morphology_features.py",
       "type": "text",
-      "x": 0,
+      "x": 1200,
       "y": 1440,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/morphology_features.py`\n\n**Role:** `module` · **LOC:** 419 · **Hub:** 0.25\n\nUpgraded foreground-morphology, NIR-band structure, and arc-detachment physics features."
+      "text": "## `src/sl_vision/morphology_features.py`\n\n**Role:** `module` · **LOC:** 419 · **Hub:** 0.18\n\nUpgraded foreground-morphology, NIR-band structure, and arc-detachment physics features."
     },
     {
       "id": "SCR-src_sl_vision_nn_preselector.py",
       "type": "text",
-      "x": 400,
-      "y": 1440,
+      "x": 0,
+      "y": 1680,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/nn_preselector.py`\n\n**Role:** `module` · **LOC:** 244 · **Hub:** 0.36\n\nBundled MLP16 pixel-level neural network pre-selector ported from SL-agent hybrid-b."
+      "text": "## `src/sl_vision/nn_preselector.py`\n\n**Role:** `module` · **LOC:** 244 · **Hub:** 0.23\n\nBundled MLP16 pixel-level neural network pre-selector ported from SL-agent hybrid-b."
     },
     {
       "id": "SCR-src_sl_vision_render.py",
       "type": "text",
-      "x": 800,
-      "y": 1440,
+      "x": 400,
+      "y": 1680,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/render.py`\n\n**Role:** `module` · **LOC:** 226 · **Hub:** 0.30\n\nDiagnostic and final outline visualization rendering for LLM vision and human presentation."
+      "text": "## `src/sl_vision/render.py`\n\n**Role:** `module` · **LOC:** 226 · **Hub:** 0.18\n\nDiagnostic and final outline visualization rendering for LLM vision and human presentation."
     },
     {
       "id": "SCR-src_sl_vision_reporter.py",
       "type": "text",
-      "x": 1200,
-      "y": 1440,
+      "x": 800,
+      "y": 1680,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/reporter.py`\n\n**Role:** `module` · **LOC:** 115 · **Hub:** 0.25\n\nLLM-powered Markdown report generator summarizing outlining quality and deterministic A/B/C grading results."
+      "text": "## `src/sl_vision/reporter.py`\n\n**Role:** `module` · **LOC:** 153 · **Hub:** 0.16\n\nLLM-powered Markdown report generator summarizing outlining quality and deterministic A/B/C grading results."
     },
     {
       "id": "SCR-src_sl_vision_tools.py",
       "type": "text",
-      "x": 0,
-      "y": 1680,
-      "width": 350,
-      "height": 190,
-      "color": "6",
-      "text": "## `src/sl_vision/tools.py`\n\n**Role:** `module` · **LOC:** 1142 · **Hub:** 0.63\n\nDeterministic astronomical tools for foreground subtraction, arc/multi-image extraction, and photometry."
-    },
-    {
-      "id": "SCR-src_sl_vision_topo_peaks.py",
-      "type": "text",
-      "x": 400,
-      "y": 1680,
-      "width": 350,
-      "height": 190,
-      "color": "6",
-      "text": "## `src/sl_vision/topo_peaks.py`\n\n**Role:** `module` · **LOC:** 158 · **Hub:** 0.36\n\n3D contour-slicing (0D superlevel-set persistent homology + watershed) for VIS peak/valley extraction."
-    },
-    {
-      "id": "SCR-src_sl_vision_vlm_veto.py",
-      "type": "text",
-      "x": 800,
-      "y": 1680,
-      "width": 350,
-      "height": 190,
-      "color": "6",
-      "text": "## `src/sl_vision/vlm_veto.py`\n\n**Role:** `module` · **LOC:** 357 · **Hub:** 0.25\n\nStructured VLM Physical Red-Flag Scorer for Euclid Q1 Strong-Lens Authenticity (Lens vs Unsuccess)."
-    },
-    {
-      "id": "SCR-tests_test_agent_loop.py",
-      "type": "text",
       "x": 1200,
       "y": 1680,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `tests/test_agent_loop.py`\n\n**Role:** `test` · **LOC:** 128 · **Hub:** 0.25\n\n"
+      "text": "## `src/sl_vision/tools.py`\n\n**Role:** `module` · **LOC:** 1142 · **Hub:** 0.39\n\nDeterministic astronomical tools for foreground subtraction, arc/multi-image extraction, and photometry."
     },
     {
-      "id": "SCR-tests_test_dataset.py",
+      "id": "SCR-src_sl_vision_topo_peaks.py",
       "type": "text",
       "x": 0,
       "y": 1920,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `tests/test_dataset.py`\n\n**Role:** `test` · **LOC:** 20 · **Hub:** 0.25\n\n"
+      "text": "## `src/sl_vision/topo_peaks.py`\n\n**Role:** `module` · **LOC:** 158 · **Hub:** 0.23\n\n3D contour-slicing (0D superlevel-set persistent homology + watershed) for VIS peak/valley extraction."
     },
     {
-      "id": "SCR-tests_test_morphology_and_vlm_veto.py",
+      "id": "SCR-src_sl_vision_vlm_veto.py",
       "type": "text",
       "x": 400,
       "y": 1920,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `tests/test_morphology_and_vlm_veto.py`\n\n**Role:** `test` · **LOC:** 101 · **Hub:** 0.25\n\nUnit tests for upgraded foreground/morphology features and VLM red-flag scorer utilities."
+      "text": "## `src/sl_vision/vlm_veto.py`\n\n**Role:** `module` · **LOC:** 357 · **Hub:** 0.18\n\nStructured VLM Physical Red-Flag Scorer for Euclid Q1 Strong-Lens Authenticity (Lens vs Unsuccess)."
     },
     {
-      "id": "SCR-tests_test_tools.py",
+      "id": "SCR-tests_test_agent_loop.py",
       "type": "text",
       "x": 800,
       "y": 1920,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `tests/test_tools.py`\n\n**Role:** `test` · **LOC:** 326 · **Hub:** 0.25\n\n"
+      "text": "## `tests/test_agent_loop.py`\n\n**Role:** `test` · **LOC:** 128 · **Hub:** 0.16\n\n"
+    },
+    {
+      "id": "SCR-tests_test_dataset.py",
+      "type": "text",
+      "x": 1200,
+      "y": 1920,
+      "width": 350,
+      "height": 190,
+      "color": "6",
+      "text": "## `tests/test_dataset.py`\n\n**Role:** `test` · **LOC:** 20 · **Hub:** 0.16\n\n"
+    },
+    {
+      "id": "SCR-tests_test_morphology_and_vlm_veto.py",
+      "type": "text",
+      "x": 0,
+      "y": 2160,
+      "width": 350,
+      "height": 190,
+      "color": "6",
+      "text": "## `tests/test_morphology_and_vlm_veto.py`\n\n**Role:** `test` · **LOC:** 149 · **Hub:** 0.16\n\nUnit tests for upgraded foreground/morphology features and VLM red-flag scorer utilities."
+    },
+    {
+      "id": "SCR-tests_test_tools.py",
+      "type": "text",
+      "x": 400,
+      "y": 2160,
+      "width": 350,
+      "height": 190,
+      "color": "6",
+      "text": "## `tests/test_tools.py`\n\n**Role:** `test` · **LOC:** 326 · **Hub:** 0.16\n\n"
     }
   ],
   "edges": [
@@ -378,7 +408,7 @@
     },
     {
       "id": "scr-edge-3",
-      "fromNode": "SCR-scripts_run_wp012_iter1.py",
+      "fromNode": "SCR-scripts_run_twostage_sl_abc.py",
       "fromSide": "right",
       "toNode": "SCR-scripts_benchmark_4class_graders.py",
       "toSide": "left",
@@ -386,23 +416,23 @@
     },
     {
       "id": "scr-edge-4",
-      "fromNode": "SCR-scripts_run_wp012_iter1.py",
-      "fromSide": "right",
-      "toNode": "SCR-scripts_run_exp_a_physics.py",
-      "toSide": "left",
-      "label": "imports"
-    },
-    {
-      "id": "scr-edge-5",
-      "fromNode": "SCR-scripts_run_wp012_iter1.py",
+      "fromNode": "SCR-scripts_run_twostage_sl_abc.py",
       "fromSide": "right",
       "toNode": "SCR-scripts_run_exp_bc_fusion.py",
       "toSide": "left",
       "label": "imports"
     },
     {
+      "id": "scr-edge-5",
+      "fromNode": "SCR-scripts_run_twostage_sl_abc.py",
+      "fromSide": "right",
+      "toNode": "SCR-scripts_run_wp012_iter1.py",
+      "toSide": "left",
+      "label": "imports"
+    },
+    {
       "id": "scr-edge-6",
-      "fromNode": "SCR-scripts_run_wp012_multiscale_cascade.py",
+      "fromNode": "SCR-scripts_run_wp012_iter1.py",
       "fromSide": "right",
       "toNode": "SCR-scripts_benchmark_4class_graders.py",
       "toSide": "left",
@@ -410,7 +440,7 @@
     },
     {
       "id": "scr-edge-7",
-      "fromNode": "SCR-scripts_run_wp012_multiscale_cascade.py",
+      "fromNode": "SCR-scripts_run_wp012_iter1.py",
       "fromSide": "right",
       "toNode": "SCR-scripts_run_exp_a_physics.py",
       "toSide": "left",
@@ -418,7 +448,7 @@
     },
     {
       "id": "scr-edge-8",
-      "fromNode": "SCR-scripts_run_wp012_multiscale_cascade.py",
+      "fromNode": "SCR-scripts_run_wp012_iter1.py",
       "fromSide": "right",
       "toNode": "SCR-scripts_run_exp_bc_fusion.py",
       "toSide": "left",
@@ -428,7 +458,7 @@
       "id": "scr-edge-9",
       "fromNode": "SCR-scripts_run_wp012_multiscale_cascade.py",
       "fromSide": "right",
-      "toNode": "SCR-scripts_run_wp012_iter1.py",
+      "toNode": "SCR-scripts_benchmark_4class_graders.py",
       "toSide": "left",
       "label": "imports"
     },
@@ -436,12 +466,92 @@
       "id": "scr-edge-10",
       "fromNode": "SCR-scripts_run_wp012_multiscale_cascade.py",
       "fromSide": "right",
-      "toNode": "SCR-scripts_test_zoomed_vlm_dev.py",
+      "toNode": "SCR-scripts_run_exp_a_physics.py",
       "toSide": "left",
       "label": "imports"
     },
     {
       "id": "scr-edge-11",
+      "fromNode": "SCR-scripts_run_wp012_multiscale_cascade.py",
+      "fromSide": "right",
+      "toNode": "SCR-scripts_run_exp_bc_fusion.py",
+      "toSide": "left",
+      "label": "imports"
+    },
+    {
+      "id": "scr-edge-12",
+      "fromNode": "SCR-scripts_run_wp012_multiscale_cascade.py",
+      "fromSide": "right",
+      "toNode": "SCR-scripts_run_wp012_iter1.py",
+      "toSide": "left",
+      "label": "imports"
+    },
+    {
+      "id": "scr-edge-13",
+      "fromNode": "SCR-scripts_run_wp012_multiscale_cascade.py",
+      "fromSide": "right",
+      "toNode": "SCR-scripts_test_zoomed_vlm_dev.py",
+      "toSide": "left",
+      "label": "imports"
+    },
+    {
+      "id": "scr-edge-14",
+      "fromNode": "SCR-scripts_run_zenodo_dual_supervision.py",
+      "fromSide": "right",
+      "toNode": "SCR-scripts_benchmark_4class_graders.py",
+      "toSide": "left",
+      "label": "imports"
+    },
+    {
+      "id": "scr-edge-15",
+      "fromNode": "SCR-scripts_run_zenodo_dual_supervision.py",
+      "fromSide": "right",
+      "toNode": "SCR-scripts_run_exp_bc_fusion.py",
+      "toSide": "left",
+      "label": "imports"
+    },
+    {
+      "id": "scr-edge-16",
+      "fromNode": "SCR-scripts_run_zenodo_dual_supervision.py",
+      "fromSide": "right",
+      "toNode": "SCR-scripts_run_wp012_iter1.py",
+      "toSide": "left",
+      "label": "imports"
+    },
+    {
+      "id": "scr-edge-17",
+      "fromNode": "SCR-scripts_run_zenodo_dual_supervision.py",
+      "fromSide": "right",
+      "toNode": "SCR-scripts_run_zenodo_official_benchmark.py",
+      "toSide": "left",
+      "label": "imports"
+    },
+    {
+      "id": "scr-edge-18",
+      "fromNode": "SCR-scripts_run_zenodo_official_benchmark.py",
+      "fromSide": "right",
+      "toNode": "SCR-scripts_benchmark_4class_graders.py",
+      "toSide": "left",
+      "label": "imports"
+    },
+    {
+      "id": "scr-edge-19",
+      "fromNode": "SCR-scripts_run_zenodo_official_benchmark.py",
+      "fromSide": "right",
+      "toNode": "SCR-scripts_run_exp_bc_fusion.py",
+      "toSide": "left",
+      "label": "imports"
+    },
+    {
+      "id": "scr-edge-20",
+      "fromNode": "SCR-scripts_run_zenodo_official_benchmark.py",
+      "fromSide": "right",
+      "toNode": "SCR-scripts_run_wp012_iter1.py",
+      "toSide": "left",
+      "label": "imports"
+    },
+    {
+      "id": "scr-edge-21",
       "fromNode": "SCR-scripts_test_zoomed_vlm_dev.py",
       "fromSide": "right",
       "toNode": "SCR-scripts_tune_vlm_veto.py",
@@ -449,7 +559,7 @@
       "label": "imports"
     },
     {
-      "id": "scr-edge-12",
+      "id": "scr-edge-22",
       "fromNode": "SCR-scripts_topo_3d_diff_demo.py",
       "fromSide": "right",
       "toNode": "SCR-scripts_topo_3d_slice_demo.py",
@@ -457,7 +567,7 @@
       "label": "imports"
     },
     {
-      "id": "scr-edge-13",
+      "id": "scr-edge-23",
       "fromNode": "SCR-src_sl_vision_agent.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_evaluator.py",
@@ -465,7 +575,7 @@
       "label": "imports"
     },
     {
-      "id": "scr-edge-14",
+      "id": "scr-edge-24",
       "fromNode": "SCR-src_sl_vision_agent.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_grader.py",
@@ -473,7 +583,7 @@
       "label": "imports"
     },
     {
-      "id": "scr-edge-15",
+      "id": "scr-edge-25",
       "fromNode": "SCR-src_sl_vision_agent.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_io_utils.py",
@@ -481,7 +591,15 @@
       "label": "imports"
     },
     {
-      "id": "scr-edge-16",
+      "id": "scr-edge-26",
+      "fromNode": "SCR-src_sl_vision_agent.py",
+      "fromSide": "right",
+      "toNode": "SCR-src_sl_vision_morphology_features.py",
+      "toSide": "left",
+      "label": "imports"
+    },
+    {
+      "id": "scr-edge-27",
       "fromNode": "SCR-src_sl_vision_agent.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_render.py",
@@ -489,7 +607,7 @@
       "label": "imports"
     },
     {
-      "id": "scr-edge-17",
+      "id": "scr-edge-28",
       "fromNode": "SCR-src_sl_vision_agent.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_tools.py",
@@ -497,7 +615,15 @@
       "label": "imports"
     },
     {
-      "id": "scr-edge-18",
+      "id": "scr-edge-29",
+      "fromNode": "SCR-src_sl_vision_agent.py",
+      "fromSide": "right",
+      "toNode": "SCR-src_sl_vision_vlm_veto.py",
+      "toSide": "left",
+      "label": "imports"
+    },
+    {
+      "id": "scr-edge-30",
       "fromNode": "SCR-src_sl_vision_grader.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_tools.py",
@@ -505,7 +631,7 @@
       "label": "imports"
     },
     {
-      "id": "scr-edge-19",
+      "id": "scr-edge-31",
       "fromNode": "SCR-src_sl_vision_morphology_features.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_io_utils.py",
@@ -513,7 +639,7 @@
       "label": "imports"
     },
     {
-      "id": "scr-edge-20",
+      "id": "scr-edge-32",
       "fromNode": "SCR-src_sl_vision_render.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_io_utils.py",
@@ -521,7 +647,7 @@
       "label": "imports"
     },
     {
-      "id": "scr-edge-21",
+      "id": "scr-edge-33",
       "fromNode": "SCR-src_sl_vision_render.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_tools.py",
@@ -529,7 +655,7 @@
       "label": "imports"
     },
     {
-      "id": "scr-edge-22",
+      "id": "scr-edge-34",
       "fromNode": "SCR-src_sl_vision_tools.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_arc_geometry.py",
@@ -537,7 +663,7 @@
       "label": "imports"
     },
     {
-      "id": "scr-edge-23",
+      "id": "scr-edge-35",
       "fromNode": "SCR-src_sl_vision_tools.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_color_photometry.py",
@@ -545,7 +671,7 @@
       "label": "imports"
     },
     {
-      "id": "scr-edge-24",
+      "id": "scr-edge-36",
       "fromNode": "SCR-src_sl_vision_tools.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_io_utils.py",
@@ -553,7 +679,7 @@
       "label": "imports"
     },
     {
-      "id": "scr-edge-25",
+      "id": "scr-edge-37",
       "fromNode": "SCR-src_sl_vision_tools.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_nn_preselector.py",
@@ -561,7 +687,7 @@
       "label": "imports"
     },
     {
-      "id": "scr-edge-26",
+      "id": "scr-edge-38",
       "fromNode": "SCR-src_sl_vision_tools.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_topo_peaks.py",
@@ -569,7 +695,7 @@
       "label": "imports"
     },
     {
-      "id": "scr-edge-27",
+      "id": "scr-edge-39",
       "fromNode": "SCR-scripts_run_exp_a_physics.py",
       "fromSide": "right",
       "toNode": "SCR-scripts_benchmark_4class_graders.py",
@@ -577,7 +703,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-28",
+      "id": "scr-edge-40",
       "fromNode": "SCR-scripts_run_exp_bc_fusion.py",
       "fromSide": "right",
       "toNode": "SCR-scripts_benchmark_4class_graders.py",
@@ -585,7 +711,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-29",
+      "id": "scr-edge-41",
       "fromNode": "SCR-scripts_run_exp_bc_fusion.py",
       "fromSide": "right",
       "toNode": "SCR-scripts_run_exp_a_physics.py",
@@ -593,7 +719,31 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-30",
+      "id": "scr-edge-42",
+      "fromNode": "SCR-scripts_run_twostage_sl_abc.py",
+      "fromSide": "right",
+      "toNode": "SCR-scripts_benchmark_4class_graders.py",
+      "toSide": "left",
+      "label": "invokes"
+    },
+    {
+      "id": "scr-edge-43",
+      "fromNode": "SCR-scripts_run_twostage_sl_abc.py",
+      "fromSide": "right",
+      "toNode": "SCR-scripts_run_exp_bc_fusion.py",
+      "toSide": "left",
+      "label": "invokes"
+    },
+    {
+      "id": "scr-edge-44",
+      "fromNode": "SCR-scripts_run_twostage_sl_abc.py",
+      "fromSide": "right",
+      "toNode": "SCR-scripts_run_wp012_iter1.py",
+      "toSide": "left",
+      "label": "invokes"
+    },
+    {
+      "id": "scr-edge-45",
       "fromNode": "SCR-scripts_run_wp012_iter1.py",
       "fromSide": "right",
       "toNode": "SCR-scripts_benchmark_4class_graders.py",
@@ -601,7 +751,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-31",
+      "id": "scr-edge-46",
       "fromNode": "SCR-scripts_run_wp012_iter1.py",
       "fromSide": "right",
       "toNode": "SCR-scripts_run_exp_a_physics.py",
@@ -609,7 +759,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-32",
+      "id": "scr-edge-47",
       "fromNode": "SCR-scripts_run_wp012_iter1.py",
       "fromSide": "right",
       "toNode": "SCR-scripts_run_exp_bc_fusion.py",
@@ -617,7 +767,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-33",
+      "id": "scr-edge-48",
       "fromNode": "SCR-scripts_run_wp012_multiscale_cascade.py",
       "fromSide": "right",
       "toNode": "SCR-scripts_benchmark_4class_graders.py",
@@ -625,7 +775,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-34",
+      "id": "scr-edge-49",
       "fromNode": "SCR-scripts_run_wp012_multiscale_cascade.py",
       "fromSide": "right",
       "toNode": "SCR-scripts_run_exp_a_physics.py",
@@ -633,7 +783,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-35",
+      "id": "scr-edge-50",
       "fromNode": "SCR-scripts_run_wp012_multiscale_cascade.py",
       "fromSide": "right",
       "toNode": "SCR-scripts_run_exp_bc_fusion.py",
@@ -641,7 +791,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-36",
+      "id": "scr-edge-51",
       "fromNode": "SCR-scripts_run_wp012_multiscale_cascade.py",
       "fromSide": "right",
       "toNode": "SCR-scripts_run_wp012_iter1.py",
@@ -649,7 +799,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-37",
+      "id": "scr-edge-52",
       "fromNode": "SCR-scripts_run_wp012_multiscale_cascade.py",
       "fromSide": "right",
       "toNode": "SCR-scripts_test_zoomed_vlm_dev.py",
@@ -657,7 +807,47 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-38",
+      "id": "scr-edge-53",
+      "fromNode": "SCR-scripts_run_zenodo_dual_supervision.py",
+      "fromSide": "right",
+      "toNode": "SCR-scripts_benchmark_4class_graders.py",
+      "toSide": "left",
+      "label": "invokes"
+    },
+    {
+      "id": "scr-edge-54",
+      "fromNode": "SCR-scripts_run_zenodo_dual_supervision.py",
+      "fromSide": "right",
+      "toNode": "SCR-scripts_run_exp_bc_fusion.py",
+      "toSide": "left",
+      "label": "invokes"
+    },
+    {
+      "id": "scr-edge-55",
+      "fromNode": "SCR-scripts_run_zenodo_dual_supervision.py",
+      "fromSide": "right",
+      "toNode": "SCR-scripts_run_zenodo_official_benchmark.py",
+      "toSide": "left",
+      "label": "invokes"
+    },
+    {
+      "id": "scr-edge-56",
+      "fromNode": "SCR-scripts_run_zenodo_official_benchmark.py",
+      "fromSide": "right",
+      "toNode": "SCR-scripts_benchmark_4class_graders.py",
+      "toSide": "left",
+      "label": "invokes"
+    },
+    {
+      "id": "scr-edge-57",
+      "fromNode": "SCR-scripts_run_zenodo_official_benchmark.py",
+      "fromSide": "right",
+      "toNode": "SCR-scripts_run_exp_bc_fusion.py",
+      "toSide": "left",
+      "label": "invokes"
+    },
+    {
+      "id": "scr-edge-58",
       "fromNode": "SCR-scripts_test_zoomed_vlm_dev.py",
       "fromSide": "right",
       "toNode": "SCR-scripts_tune_vlm_veto.py",
@@ -665,7 +855,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-39",
+      "id": "scr-edge-59",
       "fromNode": "SCR-scripts_topo_3d_diff_demo.py",
       "fromSide": "right",
       "toNode": "SCR-scripts_topo_3d_slice_demo.py",
@@ -673,7 +863,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-40",
+      "id": "scr-edge-60",
       "fromNode": "SCR-src_sl_vision_agent.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_evaluator.py",
@@ -681,7 +871,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-41",
+      "id": "scr-edge-61",
       "fromNode": "SCR-src_sl_vision_agent.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_grader.py",
@@ -689,7 +879,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-42",
+      "id": "scr-edge-62",
       "fromNode": "SCR-src_sl_vision_agent.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_io_utils.py",
@@ -697,7 +887,15 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-43",
+      "id": "scr-edge-63",
+      "fromNode": "SCR-src_sl_vision_agent.py",
+      "fromSide": "right",
+      "toNode": "SCR-src_sl_vision_morphology_features.py",
+      "toSide": "left",
+      "label": "invokes"
+    },
+    {
+      "id": "scr-edge-64",
       "fromNode": "SCR-src_sl_vision_agent.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_render.py",
@@ -705,7 +903,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-44",
+      "id": "scr-edge-65",
       "fromNode": "SCR-src_sl_vision_agent.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_tools.py",
@@ -713,7 +911,15 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-45",
+      "id": "scr-edge-66",
+      "fromNode": "SCR-src_sl_vision_agent.py",
+      "fromSide": "right",
+      "toNode": "SCR-src_sl_vision_vlm_veto.py",
+      "toSide": "left",
+      "label": "invokes"
+    },
+    {
+      "id": "scr-edge-67",
       "fromNode": "SCR-src_sl_vision_render.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_io_utils.py",
@@ -721,7 +927,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-46",
+      "id": "scr-edge-68",
       "fromNode": "SCR-src_sl_vision_tools.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_arc_geometry.py",
@@ -729,7 +935,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-47",
+      "id": "scr-edge-69",
       "fromNode": "SCR-src_sl_vision_tools.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_color_photometry.py",
@@ -737,7 +943,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-48",
+      "id": "scr-edge-70",
       "fromNode": "SCR-src_sl_vision_tools.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_io_utils.py",
@@ -745,7 +951,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-49",
+      "id": "scr-edge-71",
       "fromNode": "SCR-src_sl_vision_tools.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_nn_preselector.py",
@@ -753,7 +959,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-50",
+      "id": "scr-edge-72",
       "fromNode": "SCR-src_sl_vision_tools.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_topo_peaks.py",

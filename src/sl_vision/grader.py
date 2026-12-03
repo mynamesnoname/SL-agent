@@ -257,6 +257,75 @@ def score_lens_grade(
     }
 
 
+DEFAULT_ZENODO_MODEL_PATH = Path(__file__).resolve().parent / "models" / "zenodo_gam_v1.json"
+
+
+def score_unified_zenodo_grade(
+    features: dict[str, Any],
+    vlm_audit: dict[str, Any] | None = None,
+    *,
+    model_path: Path = DEFAULT_ZENODO_MODEL_PATH,
+) -> dict[str, Any]:
+    """Unified single-step A/B/C & expert_score grader trained on official Zenodo 15025832 labels.
+
+    - Uses glass-box `ebm_44Fusion` (38 physics/SIE + 6 VLM features) when `vlm_audit` is provided,
+      falling back seamlessly to zero-API `ebm_38Phys` when `vlm_audit` is None.
+    - Preserves VLM's galaxy/spiral/companion morphological audit as a human-readable warning block
+      for the final report without requiring multi-head or multi-stage routing.
+    """
+    raw_models = json.loads(Path(model_path).read_text(encoding="utf-8"))
+    use_fusion = vlm_audit is not None and "ebm_44Fusion" in raw_models
+    model_key = "ebm_44Fusion" if use_fusion else "ebm_38Phys"
+    spec = raw_models[model_key]
+
+    merged = dict(features)
+    if vlm_audit is not None:
+        merged.update(vlm_audit)
+
+    score = float(spec["intercept"])
+    for term in spec["terms"]:
+        val = float(merged.get(term["feature"], 0.0) or 0.0)
+        idx = int(np.searchsorted(term["cuts"], val, side="right"))
+        idx = max(0, min(idx, len(term["scores"]) - 1))
+        score += float(term["scores"][idx])
+
+    t_cb = float(spec["thresholds"]["c_to_b"])
+    t_ba = float(spec["thresholds"]["b_to_a"])
+    if score >= t_ba:
+        grade = "A"
+    elif score >= t_cb:
+        grade = "B"
+    else:
+        grade = "C"
+
+    audit_block = None
+    if vlm_audit is not None:
+        imp = str(vlm_audit.get("impostor_type") or "none")
+        auth = float(vlm_audit.get("lens_authenticity_score", 5.0))
+        spi = float(vlm_audit.get("is_spiral_or_tidal_arm", 0.0))
+        ring = float(vlm_audit.get("is_ring_or_companion_impostor", 0.0))
+        flagged = bool(imp != "none" or auth < 4.5 or spi >= 1.5 or ring >= 1.5)
+        audit_block = {
+            "has_galaxy_structure_warning": flagged,
+            "impostor_type": imp,
+            "lens_authenticity_score": round(auth, 2),
+            "fg_is_red_elliptical": float(vlm_audit.get("fg_is_red_elliptical", 1.0)),
+            "is_spiral_or_tidal_arm": round(spi, 2),
+            "arc_detached_from_fg": float(vlm_audit.get("arc_detached_from_fg", 1.0)),
+            "is_ring_or_companion_impostor": round(ring, 2),
+            "lensing_geometry_plausibility": float(vlm_audit.get("lensing_geometry_plausibility", 1.0)),
+            "reason": str(vlm_audit.get("reason") or ""),
+        }
+
+    return {
+        "pred_grade": grade,
+        "predicted_expert_score": round(score, 4),
+        "model_key": model_key,
+        "thresholds": {"c_to_b": round(t_cb, 4), "b_to_a": round(t_ba, 4)},
+        "morphological_audit": audit_block,
+    }
+
+
 GRADER_SYSTEM_PROMPT = """你是一位强引力透镜终审分级专家（模型：deepseek-flash）。
 前景星系、引力透镜弧（arc）与其他多像的圈选已经完成。你现在唯一的任务是根据最终 5 联诊断图与 5 维物理+图像定量证据卡，对该强透镜候选体给出客观的 **A / B / C** 终审等级：
 

@@ -14,8 +14,9 @@ REPORT_SYSTEM_PROMPT = """你是一位强引力透镜巡天项目首席科学家
    - `## 1. 核心结论与总体表现`（高亮 Iter0 → Best 圈选均分增益、前景/弧召回/误报/边界四项得分、确定性 5 维评分卡 A/B/C 准确率、Macro-F1、A↔C 极端误判数）
    - `## 2. 迭代圈选质量分析`（按 A/B/C 三类拆解圈选表现与迭代收益，点评多波段 4 波段加权蓝超量图、2D 高斯 3σ 核挖空与颜色空间椭圆轨迹补桥的贡献）
    - `## 3. 后置确定性 A/B/C 分级表现与混淆矩阵`（完整列出 3×3 混淆矩阵、各类 F1、高分/边界案例特征分析）
-   - `## 4. 代表性优秀样本与疑难样本诊断`（引用数据中真实给出的最高分与最低分样本 ID、得分与问题摘要）
-   - `## 5. 局限性与下一步迭代建议`（基于真实短板提出 3–4 条可执行的物理/算法优化方向）
+   - `## 4. 视觉形态与星系本体干扰复核（VLM Morphological Audit）`（若 JSON 中包含 `vlm_morphological_audit_summary` 且 `audited_samples > 0`，汇总旋涡臂 `spiral_arm`、星暴环 `ring_galaxy`、近邻伴星系 `companion_or_field`、卫星条纹 `satellite_streak` 等风险标记统计及代表性预警样本，供天文学家在透镜建模前参考；若无此数据则简述待启用视觉复核）
+   - `## 5. 代表性优秀样本与疑难样本诊断`（引用数据中真实给出的最高分与最低分样本 ID、得分与问题摘要）
+   - `## 6. 局限性与下一步迭代建议`（基于真实短板提出 3–4 条可执行的物理/算法优化方向）
 3. 直接输出纯 Markdown 正文，不要用 ```markdown 代码块包裹整篇文档。
 """
 
@@ -36,6 +37,30 @@ def _build_report_payload(summary: dict[str, Any]) -> dict[str, Any]:
         for s in samples
         if s.get("pred_grade") and s.get("pred_grade") != s.get("category")
     ][:12]
+    # Summarize optional VLM morphological galaxy/impostor audit flags for astronomer reference
+    audited = [s for s in samples if isinstance(s.get("morphological_audit"), dict)]
+    flagged_cases = []
+    impostor_counts: dict[str, int] = {}
+    for s in audited:
+        ma = s["morphological_audit"]
+        imp = str(ma.get("impostor_type") or "none")
+        impostor_counts[imp] = impostor_counts.get(imp, 0) + 1
+        if ma.get("has_galaxy_structure_warning"):
+            flagged_cases.append({
+                "sample_id": s["sample_id"],
+                "pred_grade": s.get("pred_grade"),
+                "predicted_expert_score": s.get("predicted_expert_score"),
+                "impostor_type": imp,
+                "lens_authenticity_score": ma.get("lens_authenticity_score"),
+                "reason": ma.get("reason"),
+            })
+    audit_summary = {
+        "audited_samples": len(audited),
+        "flagged_warning_count": len(flagged_cases),
+        "impostor_type_counts": impostor_counts,
+        "sample_flagged_warnings": flagged_cases[:10],
+    }
+
     return {
         "split": summary.get("split"),
         "strategy": summary.get("strategy"),
@@ -55,6 +80,7 @@ def _build_report_payload(summary: dict[str, Any]) -> dict[str, Any]:
             "per_category": summary.get("per_category"),
         },
         "grading_metrics": summary.get("grading_metrics"),
+        "vlm_morphological_audit_summary": audit_summary,
         "highest_5_outline_samples": highest_5,
         "lowest_5_outline_samples": lowest_5,
         "sample_misgraded_cases": misgraded,
@@ -111,5 +137,17 @@ def generate_llm_markdown_report(
         f"- 迭代圈选综合均分：**{summary.get('mean_initial_overall')} → {summary.get('mean_best_overall')}**（增益 `{summary.get('mean_score_gain', 0):+.3f}`）",
         f"- 确定性 5 维 A/B/C 分级：准确率 **{gm.get('accuracy', 'N/A')}**，Macro-F1 **{gm.get('macro_f1', 'N/A')}**，`A↔C` 极端误判 `{gm.get('catastrophic_A_C_flips', 'N/A')}`",
     ]
+    audit = payload.get("vlm_morphological_audit_summary") or {}
+    if audit.get("audited_samples", 0) > 0:
+        lines.extend([
+            "",
+            "## 视觉形态与星系本体干扰复核（VLM Morphological Audit）",
+            f"- 已复核样本：`{audit['audited_samples']}`，触发星系结构/伪影风险提示：`{audit['flagged_warning_count']}`",
+            f"- 形态分类统计：`{json.dumps(audit['impostor_type_counts'], ensure_ascii=False)}`",
+        ])
+        for fc in audit.get("sample_flagged_warnings", [])[:5]:
+            lines.append(
+                f"  - `{fc['sample_id']}`（预测 `{fc['pred_grade']}`，真实性分 `{fc['lens_authenticity_score']}`，疑似 `{fc['impostor_type']}`）：{fc['reason']}"
+            )
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return out_path

@@ -43,7 +43,7 @@
     {
       "id": "plan-ST-001",
       "type": "text",
-      "x": -1510,
+      "x": -1770,
       "y": 840,
       "width": 420,
       "height": 240,
@@ -53,7 +53,7 @@
     {
       "id": "plan-ST-002",
       "type": "text",
-      "x": -990,
+      "x": -1250,
       "y": 840,
       "width": 420,
       "height": 240,
@@ -63,7 +63,7 @@
     {
       "id": "plan-ST-003",
       "type": "text",
-      "x": -470,
+      "x": -730,
       "y": 840,
       "width": 420,
       "height": 240,
@@ -73,7 +73,7 @@
     {
       "id": "plan-ST-004",
       "type": "text",
-      "x": 50,
+      "x": -210,
       "y": 840,
       "width": 420,
       "height": 240,
@@ -83,7 +83,7 @@
     {
       "id": "plan-ST-005",
       "type": "text",
-      "x": 570,
+      "x": 310,
       "y": 840,
       "width": 420,
       "height": 240,
@@ -93,7 +93,7 @@
     {
       "id": "plan-ST-006",
       "type": "text",
-      "x": 1090,
+      "x": 830,
       "y": 840,
       "width": 420,
       "height": 240,
@@ -101,9 +101,19 @@
       "text": "## [[_aiHumanInteract/plan/short-term/ST-006.md|ST-006 · A/B/C/unsuccess 四档强透镜论文级多算法 Benchmark 与精细迭代]]\n\n**Level:** `short-term` · **Status:** `done`\n**Updated:** 2026-12-03\n\n补充 Euclid Q1 建模失败案例（unsuccess），在严格零泄漏的 368 Train / 92 Frozen Test 四档切分上保留并系统评测全部非神经 ML 与 VLM 多模态算法（Dual-Head Monotone GAM / EBM / CatBoost / Direct 4-Class CatBoost / VLM 结构化红旗 / 特征融合 / 灰区级联），形成论文级 Benchmark，并挑出最高价值路径做精细迭代。"
     },
     {
+      "id": "plan-ST-007",
+      "type": "text",
+      "x": 1350,
+      "y": 840,
+      "width": 420,
+      "height": 240,
+      "color": "4",
+      "text": "## [[_aiHumanInteract/plan/short-term/ST-007.md|ST-007 · Zenodo 15025832 官方真实标签重训（离散 A/B/C vs 连续 expert_score 双监督）与极简 3 步统一管线集成]]\n\n**Level:** `short-term` · **Status:** `done`\n**Updated:** 2026-12-03\n\n基于 SYN-002 认知纠偏，将 136 例 unsuccess 恢复为 Zenodo 15025832 官方真实 A/B/C 与 expert_score 标签，对比离散 A/B/C 监督与连续 expert_score 软标签监督两套训练范式，并将胜出的白盒单调 EBM（63.0% 准确率）与 VLM 星系形态干扰预警合并为极简 3 步统一生产管线。"
+    },
+    {
       "id": "plan-WP-001",
       "type": "text",
-      "x": -3070,
+      "x": -3330,
       "y": 1260,
       "width": 420,
       "height": 240,
@@ -113,7 +123,7 @@
     {
       "id": "plan-WP-002",
       "type": "text",
-      "x": -2550,
+      "x": -2810,
       "y": 1260,
       "width": 420,
       "height": 240,
@@ -123,7 +133,7 @@
     {
       "id": "plan-WP-003",
       "type": "text",
-      "x": -2030,
+      "x": -2290,
       "y": 1260,
       "width": 420,
       "height": 240,
@@ -133,7 +143,7 @@
     {
       "id": "plan-WP-004",
       "type": "text",
-      "x": -1510,
+      "x": -1770,
       "y": 1260,
       "width": 420,
       "height": 240,
@@ -143,7 +153,7 @@
     {
       "id": "plan-WP-005",
       "type": "text",
-      "x": -990,
+      "x": -1250,
       "y": 1260,
       "width": 420,
       "height": 240,
@@ -153,7 +163,7 @@
     {
       "id": "plan-WP-006",
       "type": "text",
-      "x": -470,
+      "x": -730,
       "y": 1260,
       "width": 420,
       "height": 240,
@@ -163,7 +173,7 @@
     {
       "id": "plan-WP-007",
       "type": "text",
-      "x": 50,
+      "x": -210,
       "y": 1260,
       "width": 420,
       "height": 240,
@@ -173,7 +183,7 @@
     {
       "id": "plan-WP-008",
       "type": "text",
-      "x": 570,
+      "x": 310,
       "y": 1260,
       "width": 420,
       "height": 240,
@@ -183,7 +193,7 @@
     {
       "id": "plan-WP-009",
       "type": "text",
-      "x": 1090,
+      "x": 830,
       "y": 1260,
       "width": 420,
       "height": 240,
@@ -193,7 +203,7 @@
     {
       "id": "plan-WP-010",
       "type": "text",
-      "x": 1610,
+      "x": 1350,
       "y": 1260,
       "width": 420,
       "height": 240,
@@ -203,7 +213,7 @@
     {
       "id": "plan-WP-011",
       "type": "text",
-      "x": 2130,
+      "x": 1870,
       "y": 1260,
       "width": 420,
       "height": 240,
@@ -213,12 +223,22 @@
     {
       "id": "plan-WP-012",
       "type": "text",
-      "x": 2650,
+      "x": 2390,
       "y": 1260,
       "width": 420,
       "height": 240,
       "color": "4",
       "text": "## [[_aiHumanInteract/plan/work-package/WP-012.md|WP-012 · 三条高价值路径精细迭代（灰区级联工作点 + SIE 建模可行性特征 + 6″核区特写 VLM）]]\n\n**Level:** `work-package` · **Status:** `done`\n**Updated:** 2026-12-03\n\n在保留 WP-011 全部论文 Benchmark 算法的基础上，针对三条最高价值瓶颈开展严格训练集 CV 调优的精细迭代，输出论文级帕累托工作点与全算法消融对照表。"
+    },
+    {
+      "id": "plan-WP-013",
+      "type": "text",
+      "x": 2910,
+      "y": 1260,
+      "width": 420,
+      "height": 240,
+      "color": "4",
+      "text": "## [[_aiHumanInteract/plan/work-package/WP-013.md|WP-013 · 官方标签双监督训练对比（离散 A/B/C vs 连续 expert_score）及统一分级与报告形态预警集成]]\n\n**Level:** `work-package` · **Status:** `done`\n**Updated:** 2026-12-03\n\n在 367 Train / 92 Frozen Test 官方 Zenodo 15025832 数据集上对比离散 A/B/C 监督（Regime 1）与连续 expert_score 软标签监督（Regime 2），导出白盒 EBM 查表模型至 grader.py，并在 reporter.py 中保留 VLM 关于旋涡臂/星暴环/伴星系/卫星条纹的形态复核参考栏。"
     }
   ],
   "edges": [
@@ -333,6 +353,21 @@
       "fromSide": "bottom",
       "fromFloating": false,
       "toNode": "plan-ST-006",
+      "toSide": "top",
+      "toFloating": false,
+      "label": "decomposes_to",
+      "color": "6",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "solid"
+      }
+    },
+    {
+      "id": "decomposes_to-MT-002--ST-007--ST-007",
+      "fromNode": "plan-MT-002",
+      "fromSide": "bottom",
+      "fromFloating": false,
+      "toNode": "plan-ST-007",
       "toSide": "top",
       "toFloating": false,
       "label": "decomposes_to",
@@ -523,6 +558,21 @@
       }
     },
     {
+      "id": "decomposes_to-ST-007--WP-013--WP-013",
+      "fromNode": "plan-ST-007",
+      "fromSide": "bottom",
+      "fromFloating": false,
+      "toNode": "plan-WP-013",
+      "toSide": "top",
+      "toFloating": false,
+      "label": "decomposes_to",
+      "color": "6",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "solid"
+      }
+    },
+    {
       "id": "prerequisite_for-MT-001--MT-002--MT-002",
       "fromNode": "plan-MT-001",
       "fromSide": "right",
@@ -603,6 +653,21 @@
       "fromSide": "right",
       "fromFloating": false,
       "toNode": "plan-ST-006",
+      "toSide": "left",
+      "toFloating": false,
+      "label": "prerequisite_for",
+      "color": "5",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "dashed"
+      }
+    },
+    {
+      "id": "prerequisite_for-ST-006--ST-007--ST-007",
+      "fromNode": "plan-ST-006",
+      "fromSide": "right",
+      "fromFloating": false,
+      "toNode": "plan-ST-007",
       "toSide": "left",
       "toFloating": false,
       "label": "prerequisite_for",
@@ -768,6 +833,21 @@
       "fromSide": "right",
       "fromFloating": false,
       "toNode": "plan-WP-012",
+      "toSide": "left",
+      "toFloating": false,
+      "label": "prerequisite_for",
+      "color": "5",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "dashed"
+      }
+    },
+    {
+      "id": "prerequisite_for-WP-012--WP-013--WP-013",
+      "fromNode": "plan-WP-012",
+      "fromSide": "right",
+      "fromFloating": false,
+      "toNode": "plan-WP-013",
       "toSide": "left",
       "toFloating": false,
       "label": "prerequisite_for",

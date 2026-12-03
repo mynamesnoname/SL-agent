@@ -210,6 +210,31 @@ STRATEGIES: dict[str, StrategyConfig] = {
             "2. 结合【YattaLens 颜色判定（`color_verdict`）】与【弧心落于前景（× 标记）】：`FG_COLOR_COMP`（`?fgcol`）重点核查剔除；`PRIMARY_ARC`/`MATCH_ARC` 优先保留并精准标注为 `arc`/`counter_image`/`einstein_cross_component`。"
         ),
     ),
+    "v11": StrategyConfig(
+        version="v11",
+        max_iterations=3,
+        init_snr_thresh=2.6,
+        max_init_candidates=8,
+        use_nn_preselector=False,
+        use_topo_peaks=True,
+        use_color_ellipse=True,
+        angular_radius_threshold_arcsec=3.0,
+        core_mask_radius_arcsec=0.45,
+        core_mask_mode="gaussian_3sigma",
+        core_mask_n_sigma=3.0,
+        stop_score_threshold=8.5,
+        pass_eval_feedback=True,
+        rollback_on_regression=True,
+        use_unified_zenodo_grader=True,
+        use_vlm_morphological_audit=True,
+        prompt_addendum=(
+            "0. 本轮采用【无神经网络 + 2D 高斯前景核 3σ 椭圆挖空 + RingFinder PSF 测色 + 颜色空间椭圆轨迹自动补桥/拾取（trace_color_ellipse）+ YattaLens 多像一致性 + 3.0″ 阈值圆】协同策略。\n"
+            "   - Iter 0 已自动在 RingFinder 蓝超量空间拟合椭圆轨迹，将断裂的同环蓝弧补桥连成完整弧，并拾取轨迹上漏检的暗弱反像/十字成员；如迭代中弧仍断开或漏像，可再次调用 trace_color_ellipse。\n"
+            "   - Panel 2 中心青色细点椭圆内纯黑暗孔为 2D 高斯 3.0σ 核挖空；Panel 3 为 RingFinder PSF 匹配蓝超量图（深蓝=真实偏蓝透镜弧/多像，白/红=前景与红/黄伴星系）。\n"
+            "1. 严格执行【3.0″ 物理角半径阈值】：凡 outside_lens_radius_flag=true（`gal(>3.0\")`）的目标，默认视为外围其他星系，直接 remove_region。\n"
+            "2. 结合【YattaLens 颜色判定（`color_verdict`）】与【弧心落于前景（× 标记）】：`FG_COLOR_COMP`（`?fgcol`）重点核查剔除；`PRIMARY_ARC`/`MATCH_ARC` 优先保留并精准标注为 `arc`/`counter_image`/`einstein_cross_component`。"
+        ),
+    ),
 }
 
 
@@ -263,7 +288,12 @@ def run_split(
     output_dir.mkdir(parents=True, exist_ok=True)
 
     def _run_one(rec: dict[str, Any]) -> dict[str, Any]:
-        sample_dir = Path(extracted_dir) / split_name / rec["category"] / rec["sample_id"]
+        src_cat = rec.get("source_category", rec["category"])
+        sample_dir = Path(extracted_dir) / split_name / src_cat / rec["sample_id"]
+        if not sample_dir.exists() and src_cat == "unsuccess":
+            alt = Path("/Users/auhuf/code/sl-agent/data/unsuccess") / rec["sample_id"]
+            if alt.exists():
+                sample_dir = alt
         sample_out = output_dir / f"{rec['category']}_{rec['sample_id']}"
         res_file = sample_out / "result.json"
         outline_file = sample_out / "final_outline.png"
@@ -338,6 +368,8 @@ def run_split(
                 "score_gain": r.get("score_gain"),
                 "best_iteration": r.get("best_iteration"),
                 "pred_grade": (r.get("grading") or {}).get("pred_grade"),
+                "predicted_expert_score": (r.get("grading") or {}).get("predicted_expert_score"),
+                "morphological_audit": (r.get("grading") or {}).get("morphological_audit"),
                 "scorecard_total": ((r.get("grading") or {}).get("scorecard") or {}).get("scorecard_total"),
                 "final_outline_path": r.get("final_outline_path"),
                 "issues": r.get("best_evaluation", {}).get("issues", []),

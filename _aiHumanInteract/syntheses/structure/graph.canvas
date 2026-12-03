@@ -1,0 +1,106 @@
+{
+  "nodes": [
+    {
+      "id": "syn-file-SYN-001",
+      "type": "file",
+      "file": "_aiHumanInteract/syntheses/SYN-001.md",
+      "x": 0,
+      "y": 0,
+      "width": 520,
+      "height": 580,
+      "color": "0"
+    },
+    {
+      "id": "syn-ep-SYN-001",
+      "type": "text",
+      "x": 570,
+      "y": 0,
+      "width": 390,
+      "height": 265,
+      "color": "6",
+      "text": "### 认知起源与转折 (SYN-001)\n**Intents:** [[_aiHumanInteract/intent/nodes/INT-001.md|INT-001]], [[_aiHumanInteract/intent/nodes/INT-002.md|INT-002]], [[_aiHumanInteract/intent/nodes/INT-003.md|INT-003]] · **Specs:** [[_aiHumanInteract/specs/nodes/SPEC-001.md|SPEC-001]]\n\n> 抛开 Agent 产出的圈选结果，直接从 Euclid Q1 原始多波段图像与天体物理本质出发，建模失败样本（unsuccess）与人工确认建模成功的真强透镜样本（A/B/C）之间最大的区别是什么？\n\n- 证伪“unsuccess=暗弱噪声”的朴素假设：unsuccess 是通过 Euclid Q1 神经网络初筛的最难假阳性，其 VIS 原始亮度反而高于 A/B 真透镜，导致仅看亮度的单调模型（如上游 B 线）将其批量误判为 A。\n- 将区分重心从“孤立弧段亮度”转向“前景本体形态（NIR_H 光滑度/集中度/红度）+ 跨波段不对称反差 + SIE 几何/反像自洽性 + 直线条纹伪影”。\n- 通过合作者 5 例 unsuccess 逐图复查，补齐了“仪器跨视场卫星条纹/衍射芒”与“小半径建模简并交叠区”两类先前被低估的物理边界。"
+    },
+    {
+      "id": "syn-kd-SYN-001",
+      "type": "text",
+      "x": 570,
+      "y": 295,
+      "width": 390,
+      "height": 285,
+      "color": "4",
+      "text": "### 固化结论与知识债对账 (SYN-001)\n**Plans:** [[_aiHumanInteract/plan/short-term/ST-006.md|ST-006]], [[_aiHumanInteract/plan/work-package/WP-011.md|WP-011]], [[_aiHumanInteract/plan/work-package/WP-012.md|WP-012]]\n- **已清偿 KD:** 无\n- **仍开放 KD:** 无\n\n- 前景星系本体差异：A/B/C 前景多为光滑红序列早型椭圆星系（NIR_H 集中度 fg_conc_h 更高、VIS-NIR_H/J 更红、NIR_H 平滑轮廓残差 fg_chi2_h 更低 1.36–1.65）；unsuccess 混入大量晚型盘/棒旋/并合星系（fg_chi2_h=1.88 且 NIR_H 环带 m=2 四极旋臂功率 ann_m2_h 更高）。\n- 跨波段结构反差差异：A/B/C 呈现红端光滑、蓝端局域尖锐的强反差（ann_vis_over_h_asym 2.10–2.26 > U 2.02；蓝超量偏度 annulus_bex_skewness A/B 1.93 vs U 1.38）；unsuccess 往往红蓝全波段杂乱且原始 VIS 亮度反而更高（annulus_res_p98_p50 U 4.20 > A 3.93 / B 3.83）。"
+    },
+    {
+      "id": "syn-file-SYN-002",
+      "type": "file",
+      "file": "_aiHumanInteract/syntheses/SYN-002.md",
+      "x": 1040,
+      "y": 0,
+      "width": 520,
+      "height": 580,
+      "color": "4"
+    },
+    {
+      "id": "syn-ep-SYN-002",
+      "type": "text",
+      "x": 1610,
+      "y": 0,
+      "width": 390,
+      "height": 265,
+      "color": "6",
+      "text": "### 认知起源与转折 (SYN-002)\n**Intents:** [[_aiHumanInteract/intent/nodes/INT-001.md|INT-001]], [[_aiHumanInteract/intent/nodes/INT-002.md|INT-002]], [[_aiHumanInteract/intent/nodes/INT-003.md|INT-003]] · **Specs:** [[_aiHumanInteract/specs/nodes/SPEC-001.md|SPEC-001]]\n\n> unsuccess 样本在 Euclid Q1 官方星表中是否本身就带有 A/B/C 专家评级？将其当作独立第 4 类（非透镜）是否造成了根本性的任务定义偏差？\n\n- 核心纠偏：经 Zenodo 15025832 官方星表交叉核验，137 例 unsuccess 中竟包含 39 例官方 A 级、85 例 B 级、12 例 C 级（A+B 占 91%），彻底证伪“unsuccess = 非透镜第 4 类”的错误前提。\n- 任务重构：将视觉评级（A/B/C 及连续 expert_score）与自动建模成败（modeling_success vs modeling_unsuccess）拆回两个正交任务，取代 SYN-001 中的旧归因框架。\n- 特征价值反转验证：恢复真实标签后，此前看似一般的 VLM 结构化评分（vlm_auth_score / vlm_geom）立刻跃升为预测 Euclid 人类专家 expert_score 的全表前二强特征。"
+    },
+    {
+      "id": "syn-kd-SYN-002",
+      "type": "text",
+      "x": 1610,
+      "y": 295,
+      "width": 390,
+      "height": 285,
+      "color": "4",
+      "text": "### 固化结论与知识债对账 (SYN-002)\n**Plans:** [[_aiHumanInteract/plan/short-term/ST-006.md|ST-006]], [[_aiHumanInteract/plan/work-package/WP-011.md|WP-011]], [[_aiHumanInteract/plan/work-package/WP-012.md|WP-012]]\n- **已清偿 KD:** 无\n- **仍开放 KD:** 无\n\n- 任务标签正交化：Euclid Q1 数据存在两套完全正交的标签——(1) 人工专家视觉分级（A/B/C 及连续 expert_score，来源 Zenodo 15025832 q1_discovery_engine_lens_catalog.csv）；(2) PyAutoLens 自动透镜建模成败（modeling_success vs modeling_unsuccess）。严禁再把 unsuccess 当作与 A/B/C 互斥的第 4 档非透镜类别。\n- 在官方真实 A/B/C 与 expert_score 上，VLM 结构化红旗评分成为全场前二强特征（vlm_auth_score Spearman ρ=+0.271、vlm_geom ρ=+0.252、vlm_ring_comp ρ=-0.207），直接印证 VLM 捕捉到了与 Euclid 人类专家高度一致的视觉评判信号。"
+    }
+  ],
+  "edges": [
+    {
+      "id": "syn-edge-0",
+      "fromNode": "syn-ep-SYN-001",
+      "fromSide": "left",
+      "toNode": "syn-file-SYN-001",
+      "toSide": "right",
+      "label": "sinnesgenesis"
+    },
+    {
+      "id": "syn-edge-1",
+      "fromNode": "syn-file-SYN-001",
+      "fromSide": "right",
+      "toNode": "syn-kd-SYN-001",
+      "toSide": "left",
+      "label": "debt_reckoning"
+    },
+    {
+      "id": "syn-edge-2",
+      "fromNode": "syn-ep-SYN-002",
+      "fromSide": "left",
+      "toNode": "syn-file-SYN-002",
+      "toSide": "right",
+      "label": "sinnesgenesis"
+    },
+    {
+      "id": "syn-edge-3",
+      "fromNode": "syn-file-SYN-002",
+      "fromSide": "right",
+      "toNode": "syn-kd-SYN-002",
+      "toSide": "left",
+      "label": "debt_reckoning"
+    },
+    {
+      "id": "syn-edge-4",
+      "fromNode": "syn-file-SYN-002",
+      "fromSide": "bottom",
+      "toNode": "syn-file-SYN-001",
+      "toSide": "bottom",
+      "label": "supersedes"
+    }
+  ]
+}

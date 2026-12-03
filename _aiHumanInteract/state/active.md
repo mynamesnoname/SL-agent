@@ -1,18 +1,18 @@
 # Active Session Checkpoint
 
-- **Branch**: `llm-vision-iterative` (orphan blank branch, synced with `origin`)
+- **Branch**: `llm-vision-iterative` (orphan blank branch)
 - **Conda Environment**: `sl-agent` (Python 3.12, incl. `catboost`, `interpret` EBM, `scikit-learn`, `psd-tools`)
-- **Active Intents**: `INT-001` (outlining), `INT-002` (multi-band color), `INT-003` (post-outlining A/B/C/unsuccess grading) — all `crystallized`
+- **Active Intents**: `INT-001` (outlining), `INT-002` (multi-band color), `INT-003` (post-outlining grading) — all `crystallized`
 - **Standing Spec**: `SPEC-001` (`enforced`, strict Train/Test isolation)
-- **Plan Status**: `ST-001..ST-006`, `WP-001..WP-012` all `done`; `ST-002`/`WP-007` (future DL training) `proposed`
-- **4-Class Dataset (`data_splits/full_splits_4class.json`)**:
-  - Train: **368 / 372** succeeded (`A:150, B:106, C:6, unsuccess:106`)
-  - Frozen Test: **92 / 92** succeeded (`A:37, B:26, C:2, unsuccess:27`)
-- **Complete Paper Benchmark Pareto Frontier (92 Frozen Test Samples, WP-011 + WP-012)**:
-  - **Best Overall 4-Class Macro-F1 & Balanced Cascade**: `C2v2_GrayZone_30_70__balanced` (38f Phys+SIE + 45% VLM `v1`) — `CV 4-Acc 0.481`, **`Test 4-Acc 0.489`**, **`Macro-F1 0.363`**, **`A-F1 0.611`**, `U-F1 0.441`
-  - **Best Zero-API 4-Class & Unsuccess F1**: `Exp A 4_Direct_4Class_CatBoost` (32f Phys, 0% VLM) — **`Test 4-Acc 0.489`**, `Macro-F1 0.357`, **`U-F1 0.492`**, `A-F1 0.603`
-  - **Best Binary `Lens vs Unsuccess` Accuracy**: `C2v2_FullBlend_on_CatBoost38__balanced` — **`BinAcc 0.717`**, `A↔U 10` (runner-up: `B2 Calibrated VLM` `BinAcc 0.707`, `A↔U 7`)
-  - **Best Binary `Lens vs Unsuccess` ROC-AUC**: `Exp C2b GrayZone Cascade` (46% VLM) — **`ROC-AUC 0.642`**, **`A-F1 0.611`**, `BinAcc 0.685`, `A↔U 10`
-  - **Lowest Catastrophic `A↔U` Flips**: `Exp C1 3_DualHead_Monotone_CatBoost` (**`5/92`**, -74% vs Baseline 19); zero-API best: `Exp A+ 3_DualHead_Monotone_CatBoost` (**`7/92`**, `U-F1 0.392`)
-  - **Best Hard Gray-Zone Discrimination (Train OOF `n=152`)**: `C3c MultiScale 12f Joint (14" v1 + 6" v6_zoom)` — GZ AUC **`0.584`** vs Physics-only `0.504` (+8.0%); `C3a` Train CV 4-Acc **`0.497`**
-- **Collaborator Review Archive**: `outputs/collaborator_review_v10_vs_b/` (archived & verified: 4/5 `unsuccess` cases were spiral/ring/companion structures caught by VLM `v1`, 1/5 was a satellite streak addressed by `linear_streak_score` + `v6_zoom`)
+- **Plan & Synthesis Status**: `ST-001..ST-007`, `WP-001..WP-013` all `done` (`ST-002`/`WP-007` future DL `proposed`); `SYN-002` (`endorsed`, superseded `SYN-001`).
+- **Official Zenodo `15025832` Dual-Supervision Benchmark (Train=367 `A:178, B:172, C:17` -> Frozen Test=92 `A:47, B:42, C:3`)**:
+  - Official Euclid Q1 formula verified: `C: score < 1.5`, `B: 1.5 <= score < 2.0`, `A: score >= 2.0`.
+  - **Regime 1 (Discrete `A/B/C` Supervision Best)**:
+    - `Ordinal_Monotone_GAM_38Phys` (0% VLM): `CV 59.9%`, **`Test 59.8%`**, `A-F1 0.653`, `B-F1 0.550`, `Acc(Succ) 63.1%`, `Acc(Unsucc) 51.9%`
+    - `Direct_3Class_CatBoost_44Fusion` (38f+6VLM): **`Test 59.8%`**, `A-F1 0.653`, `B-F1 0.554`, `Acc(Succ) 63.1%`, `Acc(Unsucc) 51.9%`
+  - **Regime 2 (Continuous `expert_score` Soft-Label Supervision Best)**:
+    - **`Monotone_EBM_Reg_44Fusion` (38f+6VLM)**: `CV 59.7%`, **`Test 3-Acc 63.0%` (58/92)**, **`A` Recall `72.3%` / Prec `65.4%` / `A-F1 0.687`**, **`B` Recall `57.1%` / Prec `60.0%` / `B-F1 0.585`**, **`A-AUC 0.624`**, **Spearman `+0.383`**, **`Acc(Succ) 69.2%`**, `Acc(Unsucc) 48.1%`, `0` A↔C flips!
+    - `Monotone_EBM_Reg_38Phys` (0% VLM): `CV 60.8%`, **`Test 3-Acc 59.8%`**, `B-F1 0.602`, `Acc(Succ) 67.7%`.
+- **Unified Production Pipeline (`WP-013`)**:
+  - Exported exact glass-box lookup tables (`ebm_44Fusion` & `ebm_38Phys`) to `src/sl_vision/models/zenodo_gam_v1.json`.
+  - Integrated `score_unified_zenodo_grade()` in `src/sl_vision/grader.py` and VLM Morphological Audit (`spiral_arm` / `ring_galaxy` / `companion_or_field` / `satellite_streak` warnings) in `src/sl_vision/reporter.py`.

@@ -4,8 +4,10 @@ from __future__ import annotations
 from pathlib import Path
 import numpy as np
 
+from sl_vision.grader import score_unified_zenodo_grade
 from sl_vision.io_utils import LoadedSample
 from sl_vision.morphology_features import compute_extended_morphology_features
+from sl_vision.reporter import _build_report_payload
 from sl_vision.vlm_veto import (
     VLM_FEATURE_KEYS,
     VLM_VETO_PROMPTS,
@@ -99,3 +101,49 @@ def test_vlm_veto_normalization_and_prompts():
     summary_v3 = build_compact_physics_summary({"fg_vis_minus_h": 7.55, "max_blue_excess_snr": 12.3456}, prompt_version="v3")
     assert "fg_redness_vs_typical_lens" in summary_v3
     assert abs(summary_v3["fg_redness_vs_typical_lens"] - 0.3) < 1e-3
+
+
+def test_unified_zenodo_grader_and_reporter_audit():
+    # Zero-VLM mode (ebm_38Phys)
+    r_phys = score_unified_zenodo_grade({"total_angular_span_deg": 240.0, "max_blue_excess_snr": 22.0, "annulus_res_p98_p50": 5.0})
+    assert r_phys["model_key"] == "ebm_38Phys"
+    assert r_phys["pred_grade"] in ("A", "B", "C")
+    assert r_phys["morphological_audit"] is None
+
+    # Fusion mode with VLM spiral-arm warning (ebm_44Fusion)
+    vlm_spiral = {
+        "fg_is_red_elliptical": 0.0,
+        "is_spiral_or_tidal_arm": 2.0,
+        "arc_detached_from_fg": 0.0,
+        "is_ring_or_companion_impostor": 1.0,
+        "lensing_geometry_plausibility": 0.0,
+        "lens_authenticity_score": 2.0,
+        "impostor_type": "spiral_arm",
+        "reason": "前景为蓝盘旋涡星系，亮带沿旋臂连续延伸",
+    }
+    r_fus = score_unified_zenodo_grade({"total_angular_span_deg": 90.0, "max_blue_excess_snr": 6.0}, vlm_audit=vlm_spiral)
+    assert r_fus["model_key"] == "ebm_44Fusion"
+    assert r_fus["pred_grade"] in ("A", "B", "C")
+    assert r_fus["morphological_audit"]["has_galaxy_structure_warning"] is True
+    assert r_fus["morphological_audit"]["impostor_type"] == "spiral_arm"
+
+    # Verify reporter payload preserves VLM morphological audit summary
+    payload = _build_report_payload({
+        "split": "test",
+        "strategy": "v10",
+        "total_samples": 1,
+        "succeeded": 1,
+        "failed": 0,
+        "samples": [{
+            "sample_id": "102045468_NEG536440857272232644",
+            "category": "B",
+            "pred_grade": r_fus["pred_grade"],
+            "predicted_expert_score": r_fus["predicted_expert_score"],
+            "morphological_audit": r_fus["morphological_audit"],
+        }],
+    })
+    audit_sum = payload["vlm_morphological_audit_summary"]
+    assert audit_sum["audited_samples"] == 1
+    assert audit_sum["flagged_warning_count"] == 1
+    assert audit_sum["impostor_type_counts"]["spiral_arm"] == 1
+

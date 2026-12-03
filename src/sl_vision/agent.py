@@ -8,10 +8,12 @@ from pathlib import Path
 from typing import Any
 
 from .evaluator import DeepSeekFlashEvaluator
-from .grader import compute_grading_features, score_lens_grade
+from .grader import compute_grading_features, score_lens_grade, score_unified_zenodo_grade
 from .io_utils import load_sample
+from .morphology_features import compute_extended_morphology_features
 from .render import render_iteration_panel
 from .tools import LensToolbox
+from .vlm_veto import VLMRedFlagScorer
 
 
 @dataclass
@@ -31,6 +33,8 @@ class StrategyConfig:
     stop_score_threshold: float = 8.4
     pass_eval_feedback: bool = True
     rollback_on_regression: bool = False
+    use_unified_zenodo_grader: bool = False
+    use_vlm_morphological_audit: bool = False
     prompt_addendum: str = ""
 
 
@@ -263,6 +267,29 @@ class IterativeLensAgent:
         grading_features = compute_grading_features(tb)
         grading_scorecard = score_lens_grade(grading_features)
 
+        grading_block: dict[str, Any] = {
+            "pred_grade": grading_scorecard["scorecard_grade"],
+            "scorecard": grading_scorecard,
+            "features": grading_features,
+        }
+        if self.config.use_unified_zenodo_grader:
+            ext_feats = compute_extended_morphology_features(
+                sample,
+                best["state"],
+                {"best_overall_score": best["evaluation"]["overall_score"]},
+            )
+            grading_features.update(ext_feats)
+            vlm_audit = None
+            if self.config.use_vlm_morphological_audit:
+                scorer = VLMRedFlagScorer(self.client, prompt_version="v1")
+                vlm_audit = scorer.score_sample(final_outline, grading_features)
+                total_tokens += int((vlm_audit.get("usage") or {}).get("total_tokens", 0))
+            unified = score_unified_zenodo_grade(grading_features, vlm_audit=vlm_audit)
+            grading_block["pred_grade"] = unified["pred_grade"]
+            grading_block["predicted_expert_score"] = unified["predicted_expert_score"]
+            grading_block["unified_model"] = unified["model_key"]
+            grading_block["morphological_audit"] = unified["morphological_audit"]
+
         result = {
             "sample_id": sample.sample_id,
             "category": category,
@@ -273,11 +300,7 @@ class IterativeLensAgent:
             "best_overall_score": best["evaluation"]["overall_score"],
             "score_gain": round(best["evaluation"]["overall_score"] - iterations[0]["evaluation"]["overall_score"], 2),
             "best_evaluation": best["evaluation"],
-            "grading": {
-                "pred_grade": grading_scorecard["scorecard_grade"],
-                "scorecard": grading_scorecard,
-                "features": grading_features,
-            },
+            "grading": grading_block,
             "final_outline_path": str(final_outline),
             "total_tokens": total_tokens,
             "iterations": iterations,
