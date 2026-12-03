@@ -1,5 +1,5 @@
 {
-  "edge_count": 31,
+  "edge_count": 37,
   "edges": [
     {
       "declared_on": "MT-001",
@@ -49,6 +49,13 @@
       "relationship": "decomposes_to",
       "source_field": "parent",
       "to": "ST-005"
+    },
+    {
+      "declared_on": "ST-006",
+      "from": "MT-002",
+      "relationship": "decomposes_to",
+      "source_field": "parent",
+      "to": "ST-006"
     },
     {
       "declared_on": "WP-001",
@@ -121,6 +128,20 @@
       "to": "WP-010"
     },
     {
+      "declared_on": "WP-011",
+      "from": "ST-006",
+      "relationship": "decomposes_to",
+      "source_field": "parent",
+      "to": "WP-011"
+    },
+    {
+      "declared_on": "WP-012",
+      "from": "ST-006",
+      "relationship": "decomposes_to",
+      "source_field": "parent",
+      "to": "WP-012"
+    },
+    {
       "declared_on": "MT-002",
       "from": "MT-001",
       "relationship": "prerequisite_for",
@@ -154,6 +175,13 @@
       "relationship": "prerequisite_for",
       "source_field": "depends_on",
       "to": "ST-005"
+    },
+    {
+      "declared_on": "ST-006",
+      "from": "ST-005",
+      "relationship": "prerequisite_for",
+      "source_field": "depends_on",
+      "to": "ST-006"
     },
     {
       "declared_on": "WP-002",
@@ -217,6 +245,20 @@
       "relationship": "prerequisite_for",
       "source_field": "depends_on",
       "to": "WP-010"
+    },
+    {
+      "declared_on": "WP-011",
+      "from": "WP-010",
+      "relationship": "prerequisite_for",
+      "source_field": "depends_on",
+      "to": "WP-011"
+    },
+    {
+      "declared_on": "WP-012",
+      "from": "WP-011",
+      "relationship": "prerequisite_for",
+      "source_field": "depends_on",
+      "to": "WP-012"
     }
   ],
   "levels": [
@@ -225,7 +267,7 @@
     "short-term",
     "work-package"
   ],
-  "node_count": 18,
+  "node_count": 21,
   "nodes": [
     {
       "acceptance": [
@@ -534,6 +576,54 @@
       "supersedes": [],
       "title": "关闭神经网络 + WCS 物理角半径阈值（3.5″ 虚线圆与外圈星系 Flag）迭代（v7）",
       "updated": "2026-11-30",
+      "validates": []
+    },
+    {
+      "acceptance": [
+        "16/16 单元测试通过且 SPEC-001 严格训练/测试隔离",
+        "全部算法可复现并形成论文级 Benchmark 对照表",
+        "完成三条高价值路径的训练集 CV 调优与冻结测试集验证"
+      ],
+      "conflicts_with": [],
+      "deliverables": [
+        "data_splits/full_splits_4class.json 与 splits_4class.json",
+        "WP-011 四档多算法 Benchmark 代码与对照表",
+        "WP-012 三条高价值路径精细迭代与最终论文对照结果"
+      ],
+      "depends_on": [
+        "ST-005"
+      ],
+      "enables": [],
+      "evidence": [
+        "tests/test_morphology_and_vlm_veto.py"
+      ],
+      "id": "ST-006",
+      "level": "short-term",
+      "links": {
+        "code": [
+          "src/sl_vision/morphology_features.py",
+          "src/sl_vision/vlm_veto.py",
+          "scripts/benchmark_4class_graders.py",
+          "scripts/run_exp_a_physics.py",
+          "scripts/run_exp_bc_fusion.py"
+        ],
+        "plan": [
+          "_aiHumanInteract/plan/short-term/ST-006.md"
+        ],
+        "spec": [
+          "_aiHumanInteract/specs/nodes/SPEC-001.md"
+        ],
+        "tests": [
+          "tests/test_morphology_and_vlm_veto.py"
+        ]
+      },
+      "objective": "补充 Euclid Q1 建模失败案例（unsuccess），在严格零泄漏的 368 Train / 92 Frozen Test 四档切分上保留并系统评测全部非神经 ML 与 VLM 多模态算法（Dual-Head Monotone GAM / EBM / CatBoost / Direct 4-Class CatBoost / VLM 结构化红旗 / 特征融合 / 灰区级联），形成论文级 Benchmark，并挑出最高价值路径做精细迭代。",
+      "parent": "MT-002",
+      "source": "_aiHumanInteract/plan/short-term/ST-006.md",
+      "status": "in_progress",
+      "supersedes": [],
+      "title": "A/B/C/unsuccess 四档强透镜论文级多算法 Benchmark 与精细迭代",
+      "updated": "2026-12-03",
       "validates": []
     },
     {
@@ -1010,6 +1100,106 @@
       "supersedes": [],
       "title": "实现 WCS 物理角半径与 3.5″ 阈值圈/Flag 并完成 v7（无神经网络）训练与测试",
       "updated": "2026-11-30",
+      "validates": []
+    },
+    {
+      "acceptance": [
+        "全量 368 Train + 92 Test 完成 v10 圈选与 v1 VLM 红旗打分",
+        "全部 16 项单元测试通过且零测试集泄漏",
+        "输出完整 14 组模型/策略对照表并保留全部算法用于论文 Benchmark"
+      ],
+      "conflicts_with": [],
+      "deliverables": [
+        "scripts/prepare_4class_dataset.py",
+        "data_splits/full_splits_4class.json",
+        "src/sl_vision/morphology_features.py",
+        "src/sl_vision/vlm_veto.py",
+        "scripts/benchmark_4class_graders.py",
+        "scripts/extract_extended_features.py",
+        "scripts/run_exp_a_physics.py",
+        "scripts/tune_vlm_veto.py",
+        "scripts/run_vlm_veto_full.py",
+        "scripts/run_exp_bc_fusion.py",
+        "tests/test_morphology_and_vlm_veto.py"
+      ],
+      "depends_on": [
+        "WP-010"
+      ],
+      "enables": [],
+      "evidence": [
+        "tests/test_morphology_and_vlm_veto.py"
+      ],
+      "id": "WP-011",
+      "level": "work-package",
+      "links": {
+        "code": [
+          "src/sl_vision/morphology_features.py",
+          "src/sl_vision/vlm_veto.py",
+          "scripts/prepare_4class_dataset.py",
+          "scripts/benchmark_4class_graders.py",
+          "scripts/run_exp_a_physics.py",
+          "scripts/run_exp_bc_fusion.py",
+          "scripts/tune_vlm_veto.py",
+          "scripts/run_vlm_veto_full.py"
+        ],
+        "plan": [
+          "_aiHumanInteract/plan/work-package/WP-011.md"
+        ],
+        "spec": [
+          "_aiHumanInteract/specs/nodes/SPEC-001.md"
+        ],
+        "tests": [
+          "tests/test_morphology_and_vlm_veto.py"
+        ]
+      },
+      "objective": "整合 Euclid Q1 unsuccess 建模失败数据（剔除 4 例重叠后保留 137 例纯 unsuccess），补齐全量 460 例（368 Train / 92 Test）v10 LLM 圈选；构建 32 维升级物理特征与经 v1–v5 训练集调优冻结的 VLM 结构化红旗评分器，在 92 例冻结测试集上完成全算法 Benchmark。",
+      "parent": "ST-006",
+      "source": "_aiHumanInteract/plan/work-package/WP-011.md",
+      "status": "done",
+      "supersedes": [],
+      "title": "完成 A/B/C/unsuccess 四档全量圈选与 Baseline / Exp A / Exp B / Exp C 论文级 Benchmark",
+      "updated": "2026-12-03",
+      "validates": []
+    },
+    {
+      "acceptance": [
+        "所有调优严格在 368 Train 5-Fold CV 上完成，冻结测试集仅一次性评估",
+        "产出论文可用的帕累托工作点曲线与消融增量表",
+        "全部单元测试通过且 PtM 图谱新鲜"
+      ],
+      "conflicts_with": [],
+      "deliverables": [
+        "升级版灰区级联与双工作点校准脚本",
+        "SIE 建模可行性代理特征（多波段 Sérsic 残差 χ²_ν + 180° 预测反像点位蓝超 SNR）",
+        "6″×6″ 核区高倍特写 VLM 视觉对照验证"
+      ],
+      "depends_on": [
+        "WP-011"
+      ],
+      "enables": [],
+      "evidence": [],
+      "id": "WP-012",
+      "level": "work-package",
+      "links": {
+        "code": [
+          "src/sl_vision/morphology_features.py",
+          "src/sl_vision/vlm_veto.py",
+          "scripts/run_exp_bc_fusion.py"
+        ],
+        "plan": [
+          "_aiHumanInteract/plan/work-package/WP-012.md"
+        ],
+        "spec": [
+          "_aiHumanInteract/specs/nodes/SPEC-001.md"
+        ]
+      },
+      "objective": "在保留 WP-011 全部论文 Benchmark 算法的基础上，针对三条最高价值瓶颈开展严格训练集 CV 调优的精细迭代，力争将 Test 4-Acc 推过 50%+、Lens vs Unsuccess ROC-AUC 推向 0.70+、并同时兼顾高 Unsuccess F1 与低 A↔U 严重翻转。",
+      "parent": "ST-006",
+      "source": "_aiHumanInteract/plan/work-package/WP-012.md",
+      "status": "in_progress",
+      "supersedes": [],
+      "title": "三条高价值路径精细迭代（灰区级联工作点 + SIE 建模可行性特征 + 6″核区特写 VLM）",
+      "updated": "2026-12-03",
       "validates": []
     }
   ],

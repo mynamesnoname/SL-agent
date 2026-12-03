@@ -347,7 +347,7 @@ def run_split(
         ],
     }
 
-    for cat in ("A", "B", "C"):
+    for cat in ("A", "B", "C", "unsuccess"):
         sub = [r for r in ok if r["category"] == cat]
         if sub:
             summary["per_category"][cat] = {

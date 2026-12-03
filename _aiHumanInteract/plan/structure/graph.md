@@ -13,6 +13,7 @@ flowchart TB
     ST_003["ST-003<br/>椭圆伴星系形态/对称/颜色检测与 Flag 提醒（v5）<br/>short-term · done"]
     ST_004["ST-004<br/>3D 等高线切片山峰/山谷提取 + VIS/NIR 多波段颜色验身（v6）<br/>short-term · done"]
     ST_005["ST-005<br/>关闭神经网络 + WCS 物理角半径阈值（3.5″ 虚线圆与外圈星系 Flag）迭代（v7）<br/>short-term · done"]
+    ST_006["ST-006<br/>A/B/C/unsuccess 四档强透镜论文级多算法 Benchmark 与精细迭代<br/>short-term · in_progress"]
     WP_001["WP-001<br/>构建 conda 环境 sl-agent 与分层训练/测试集（24/12）<br/>work-package · done"]
     WP_002["WP-002<br/>实现天文视觉工具链（FITS/RGB、SEP前景拟合、测光与多像提取）<br/>work-package · done"]
     WP_003["WP-003<br/>实现 LLM 视觉迭代圈选 Agent 与 deepseek-flash 自动评估器<br/>work-package · done"]
@@ -23,6 +24,8 @@ flowchart TB
     WP_008["WP-008<br/>实现椭圆伴星系 Flag 检测器（ellipse_iou/solidity/180°对称/RGB颜色）并跑 v5 迭代<br/>work-package · done"]
     WP_009["WP-009<br/>集成 3D 等高线切片（topo_peaks）+ VIS/NIR 颜色测光与 v6 调优测试<br/>work-package · done"]
     WP_010["WP-010<br/>实现 WCS 物理角半径与 3.5″ 阈值圈/Flag 并完成 v7（无神经网络）训练与测试<br/>work-package · done"]
+    WP_011["WP-011<br/>完成 A/B/C/unsuccess 四档全量圈选与 Baseline / Exp A / Exp B / Exp C 论文级 Benchmark<br/>work-package · done"]
+    WP_012["WP-012<br/>三条高价值路径精细迭代（灰区级联工作点 + SIE 建模可行性特征 + 6″核区特写 VLM）<br/>work-package · in_progress"]
     LT_001 -->|decomposes_to| MT_001
     LT_001 -->|decomposes_to| MT_002
     MT_001 -->|decomposes_to| ST_001
@@ -30,6 +33,7 @@ flowchart TB
     MT_002 -->|decomposes_to| ST_003
     MT_002 -->|decomposes_to| ST_004
     MT_002 -->|decomposes_to| ST_005
+    MT_002 -->|decomposes_to| ST_006
     ST_001 -->|decomposes_to| WP_001
     ST_001 -->|decomposes_to| WP_002
     ST_001 -->|decomposes_to| WP_003
@@ -40,11 +44,14 @@ flowchart TB
     ST_003 -->|decomposes_to| WP_008
     ST_004 -->|decomposes_to| WP_009
     ST_005 -->|decomposes_to| WP_010
+    ST_006 -->|decomposes_to| WP_011
+    ST_006 -->|decomposes_to| WP_012
     MT_001 -.->|prerequisite_for| MT_002
     ST_001 -.->|prerequisite_for| ST_002
     ST_001 -.->|prerequisite_for| ST_003
     ST_003 -.->|prerequisite_for| ST_004
     ST_004 -.->|prerequisite_for| ST_005
+    ST_005 -.->|prerequisite_for| ST_006
     WP_001 -.->|prerequisite_for| WP_002
     WP_002 -.->|prerequisite_for| WP_003
     WP_003 -.->|prerequisite_for| WP_004
@@ -54,14 +61,16 @@ flowchart TB
     WP_006 -.->|prerequisite_for| WP_008
     WP_008 -.->|prerequisite_for| WP_009
     WP_009 -.->|prerequisite_for| WP_010
+    WP_010 -.->|prerequisite_for| WP_011
+    WP_011 -.->|prerequisite_for| WP_012
     classDef proposed fill:#dcecff,stroke:#28649a,color:#10283d;
     class ST_002,WP_007 proposed;
     classDef ready fill:#d9eff2,stroke:#23727a,color:#10282b;
     classDef in_progress fill:#fff1bf,stroke:#9a6b00,color:#332400;
-    class LT_001,MT_002 in_progress;
+    class LT_001,MT_002,ST_006,WP_012 in_progress;
     classDef blocked fill:#ffd9d9,stroke:#a12b2b,color:#3d1010;
     classDef done fill:#d9f2df,stroke:#237a3b,color:#102814;
-    class MT_001,ST_001,ST_003,ST_004,ST_005,WP_001,WP_002,WP_003,WP_004,WP_005,WP_006,WP_008,WP_009,WP_010 done;
+    class MT_001,ST_001,ST_003,ST_004,ST_005,WP_001,WP_002,WP_003,WP_004,WP_005,WP_006,WP_008,WP_009,WP_010,WP_011 done;
     classDef superseded fill:#eeeeee,stroke:#777777,color:#333333;
 ```
 
@@ -89,6 +98,7 @@ flowchart TB
 | `ST-003` | [椭圆伴星系形态/对称/颜色检测与 Flag 提醒（v5）](../short-term/ST-003.md) | `done` | MT-002 | — | ST-001 | 2026-11-29 |
 | `ST-004` | [3D 等高线切片山峰/山谷提取 + VIS/NIR 多波段颜色验身（v6）](../short-term/ST-004.md) | `done` | MT-002 | — | ST-003 | 2026-11-30 |
 | `ST-005` | [关闭神经网络 + WCS 物理角半径阈值（3.5″ 虚线圆与外圈星系 Flag）迭代（v7）](../short-term/ST-005.md) | `done` | MT-002 | — | ST-004 | 2026-11-30 |
+| `ST-006` | [A/B/C/unsuccess 四档强透镜论文级多算法 Benchmark 与精细迭代](../short-term/ST-006.md) | `in_progress` | MT-002 | — | ST-005 | 2026-12-03 |
 
 ### work-package
 
@@ -104,10 +114,12 @@ flowchart TB
 | `WP-008` | [实现椭圆伴星系 Flag 检测器（ellipse_iou/solidity/180°对称/RGB颜色）并跑 v5 迭代](../work-package/WP-008.md) | `done` | ST-003 | — | WP-006 | 2026-11-29 |
 | `WP-009` | [集成 3D 等高线切片（topo_peaks）+ VIS/NIR 颜色测光与 v6 调优测试](../work-package/WP-009.md) | `done` | ST-004 | — | WP-008 | 2026-11-30 |
 | `WP-010` | [实现 WCS 物理角半径与 3.5″ 阈值圈/Flag 并完成 v7（无神经网络）训练与测试](../work-package/WP-010.md) | `done` | ST-005 | — | WP-009 | 2026-11-30 |
+| `WP-011` | [完成 A/B/C/unsuccess 四档全量圈选与 Baseline / Exp A / Exp B / Exp C 论文级 Benchmark](../work-package/WP-011.md) | `done` | ST-006 | — | WP-010 | 2026-12-03 |
+| `WP-012` | [三条高价值路径精细迭代（灰区级联工作点 + SIE 建模可行性特征 + 6″核区特写 VLM）](../work-package/WP-012.md) | `in_progress` | ST-006 | — | WP-011 | 2026-12-03 |
 
 ## Typed edge summary
 
 | Relationship | Count |
 |---|---:|
-| `decomposes_to` | 17 |
-| `prerequisite_for` | 14 |
+| `decomposes_to` | 20 |
+| `prerequisite_for` | 17 |

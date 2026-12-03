@@ -8,3 +8,4 @@ outputs/
 *.egg-info/
 .DS_Store
 _aiHumanInteract/.cache/
+catboost_info/

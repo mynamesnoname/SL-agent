@@ -1,0 +1,1869 @@
+{
+  "seed": 20261203,
+  "excluded_overlap_with_abc": [
+    "102159486_2691200739666476860",
+    "102159489_2730705167663624037",
+    "102160058_2684023754674529862",
+    "102160338_2720592793680584236"
+  ],
+  "train": [
+    {
+      "sample_id": "102018665_NEG570040238507752998",
+      "category": "A"
+    },
+    {
+      "sample_id": "102018666_NEG579859279508531437",
+      "category": "A"
+    },
+    {
+      "sample_id": "102018667_NEG587746535508057234",
+      "category": "A"
+    },
+    {
+      "sample_id": "102018668_NEG595646727509469177",
+      "category": "A"
+    },
+    {
+      "sample_id": "102019123_NEG564667438505382529",
+      "category": "A"
+    },
+    {
+      "sample_id": "102019123_NEG567245233502945885",
+      "category": "A"
+    },
+    {
+      "sample_id": "102019127_NEG598523367504401932",
+      "category": "A"
+    },
+    {
+      "sample_id": "102019128_NEG607555025503027911",
+      "category": "A"
+    },
+    {
+      "sample_id": "102019128_NEG608928997504779012",
+      "category": "A"
+    },
+    {
+      "sample_id": "102019588_NEG579781735502176069",
+      "category": "A"
+    },
+    {
+      "sample_id": "102019588_NEG581189290502362418",
+      "category": "A"
+    },
+    {
+      "sample_id": "102019592_NEG606434619500983922",
+      "category": "A"
+    },
+    {
+      "sample_id": "102019594_NEG620978815501656388",
+      "category": "A"
+    },
+    {
+      "sample_id": "102019595_NEG630246532498667881",
+      "category": "A"
+    },
+    {
+      "sample_id": "102020055_NEG563894315496088157",
+      "category": "A"
+    },
+    {
+      "sample_id": "102020055_NEG564676209494509344",
+      "category": "A"
+    },
+    {
+      "sample_id": "102020056_NEG568919155497446978",
+      "category": "A"
+    },
+    {
+      "sample_id": "102020059_NEG595972740496354540",
+      "category": "A"
+    },
+    {
+      "sample_id": "102020060_NEG598920538496078263",
+      "category": "A"
+    },
+    {
+      "sample_id": "102020061_NEG607087127495633316",
+      "category": "A"
+    },
+    {
+      "sample_id": "102020061_NEG612388468493726389",
+      "category": "A"
+    },
+    {
+      "sample_id": "102020062_NEG617330086494647877",
+      "category": "A"
+    },
+    {
+      "sample_id": "102020064_NEG630441470494718517",
+      "category": "A"
+    },
+    {
+      "sample_id": "102020064_NEG635872258496841682",
+      "category": "A"
+    },
+    {
+      "sample_id": "102020066_NEG645419324493086283",
+      "category": "A"
+    },
+    {
+      "sample_id": "102020528_NEG554976975487853956",
+      "category": "A"
+    },
+    {
+      "sample_id": "102020532_NEG584961967491933103",
+      "category": "A"
+    },
+    {
+      "sample_id": "102020532_NEG589257492489565961",
+      "category": "A"
+    },
+    {
+      "sample_id": "102020532_NEG591117402487550021",
+      "category": "A"
+    },
+    {
+      "sample_id": "102020533_NEG596261344490617547",
+      "category": "A"
+    },
+    {
+      "sample_id": "102020534_NEG600985388487893328",
+      "category": "A"
+    },
+    {
+      "sample_id": "102020534_NEG604836154490669092",
+      "category": "A"
+    },
+    {
+      "sample_id": "102020536_NEG621645331488224037",
+      "category": "A"
+    },
+    {
+      "sample_id": "102020538_NEG631689440492354239",
+      "category": "A"
+    },
+    {
+      "sample_id": "102020539_NEG639239120489296299",
+      "category": "A"
+    },
+    {
+      "sample_id": "102020539_NEG641383802490968352",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021006_NEG554672577486973111",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021008_NEG569571426487440793",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021009_NEG577024787484062221",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021012_NEG594963796484947260",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021014_NEG610047486487275523",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021014_NEG612545150486042170",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021014_NEG616133820483754774",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021016_NEG627891706482718950",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021017_NEG637928660482715254",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021018_NEG640120110483854165",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021019_NEG651956451483599583",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021492_NEG580553783482399812",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021497_NEG615658160478755691",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021499_NEG630283151478334717",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021499_NEG631323422479949628",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021501_NEG642870048480955813",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021503_NEG655073934479995542",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021504_NEG663164014479278882",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021504_NEG666846889481107505",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021980_NEG576667803474825283",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021981_NEG586493481476452509",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021984_NEG609678648473892045",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021986_NEG619535738476339304",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021988_NEG640289253474412348",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021990_NEG651246796473086761",
+      "category": "A"
+    },
+    {
+      "sample_id": "102022474_NEG591186165469192016",
+      "category": "A"
+    },
+    {
+      "sample_id": "102022484_NEG657584203469449092",
+      "category": "A"
+    },
+    {
+      "sample_id": "102022978_NEG639856435467273842",
+      "category": "A"
+    },
+    {
+      "sample_id": "102022980_NEG657553777465731159",
+      "category": "A"
+    },
+    {
+      "sample_id": "102023476_NEG610025395461180513",
+      "category": "A"
+    },
+    {
+      "sample_id": "102023479_NEG631968882458727056",
+      "category": "A"
+    },
+    {
+      "sample_id": "102023479_NEG633382827461467539",
+      "category": "A"
+    },
+    {
+      "sample_id": "102023984_NEG627804838454213106",
+      "category": "A"
+    },
+    {
+      "sample_id": "102041657_NEG527925237298894414",
+      "category": "A"
+    },
+    {
+      "sample_id": "102042283_NEG518770667295125494",
+      "category": "A"
+    },
+    {
+      "sample_id": "102042913_NEG515847139291141021",
+      "category": "A"
+    },
+    {
+      "sample_id": "102042914_NEG522625262291125533",
+      "category": "A"
+    },
+    {
+      "sample_id": "102042914_NEG523479785291521247",
+      "category": "A"
+    },
+    {
+      "sample_id": "102042915_NEG527574180288799276",
+      "category": "A"
+    },
+    {
+      "sample_id": "102042916_NEG533251142291509670",
+      "category": "A"
+    },
+    {
+      "sample_id": "102042917_NEG539279061291936993",
+      "category": "A"
+    },
+    {
+      "sample_id": "102042919_NEG549525883291619345",
+      "category": "A"
+    },
+    {
+      "sample_id": "102042919_NEG550683279289700727",
+      "category": "A"
+    },
+    {
+      "sample_id": "102043549_NEG530257443283430270",
+      "category": "A"
+    },
+    {
+      "sample_id": "102043551_NEG546245791286829440",
+      "category": "A"
+    },
+    {
+      "sample_id": "102044182_NEG512061540278527911",
+      "category": "A"
+    },
+    {
+      "sample_id": "102044183_NEG515787441281897369",
+      "category": "A"
+    },
+    {
+      "sample_id": "102044185_NEG529514172281460834",
+      "category": "A"
+    },
+    {
+      "sample_id": "102044187_NEG538575988280255664",
+      "category": "A"
+    },
+    {
+      "sample_id": "102044188_NEG548070624278595332",
+      "category": "A"
+    },
+    {
+      "sample_id": "102044823_NEG519633334274259646",
+      "category": "A"
+    },
+    {
+      "sample_id": "102044824_NEG528789191276364582",
+      "category": "A"
+    },
+    {
+      "sample_id": "102044825_NEG534081174272937149",
+      "category": "A"
+    },
+    {
+      "sample_id": "102044826_NEG537893681272621987",
+      "category": "A"
+    },
+    {
+      "sample_id": "102045463_NEG510363299272415391",
+      "category": "A"
+    },
+    {
+      "sample_id": "102045468_NEG534525411271636586",
+      "category": "A"
+    },
+    {
+      "sample_id": "102157630_2665772836637102014",
+      "category": "A"
+    },
+    {
+      "sample_id": "102157952_2658211530641487553",
+      "category": "A"
+    },
+    {
+      "sample_id": "102157953_2670994480641865653",
+      "category": "A"
+    },
+    {
+      "sample_id": "102157955_2685490710638126805",
+      "category": "A"
+    },
+    {
+      "sample_id": "102157955_2689800257639551890",
+      "category": "A"
+    },
+    {
+      "sample_id": "102157956_2700546205640397835",
+      "category": "A"
+    },
+    {
+      "sample_id": "102157958_2719195933641972975",
+      "category": "A"
+    },
+    {
+      "sample_id": "102157958_2727137773639721420",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158270_2654337786643538414",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158270_2656815066646473630",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158271_2672343829643151429",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158272_2678087036644598709",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158272_2683555203642954376",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158274_2704723597642696271",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158275_2709777393645726835",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158276_2727570223645896962",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158277_2738945549646397299",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158584_2688149271647967093",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158585_2690666515648268601",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158589_2738592709648339236",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158886_2641867744653343162",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158887_2646461630654930628",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158887_2654129070655512593",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158887_2655306065654633189",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158887_2655528906655835262",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158889_2677624236654538082",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158890_2683357136652678772",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158891_2700857611652676803",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158892_2704470582654415692",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158893_2720583810655664894",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158894_2730612507653143373",
+      "category": "A"
+    },
+    {
+      "sample_id": "102159186_2631794504660304436",
+      "category": "A"
+    },
+    {
+      "sample_id": "102159186_2632387939662408264",
+      "category": "A"
+    },
+    {
+      "sample_id": "102159189_2663231466659368059",
+      "category": "A"
+    },
+    {
+      "sample_id": "102159189_2669674055661286334",
+      "category": "A"
+    },
+    {
+      "sample_id": "102159192_2695197869661844158",
+      "category": "A"
+    },
+    {
+      "sample_id": "102159196_2750719383660442039",
+      "category": "A"
+    },
+    {
+      "sample_id": "102159481_2634849207665073829",
+      "category": "A"
+    },
+    {
+      "sample_id": "102159486_2691200739666476860",
+      "category": "A"
+    },
+    {
+      "sample_id": "102159486_2695397736666928563",
+      "category": "A"
+    },
+    {
+      "sample_id": "102159487_2702648437664620342",
+      "category": "A"
+    },
+    {
+      "sample_id": "102159488_2715904729665064695",
+      "category": "A"
+    },
+    {
+      "sample_id": "102159488_2717571775663564534",
+      "category": "A"
+    },
+    {
+      "sample_id": "102159489_2730705167663624037",
+      "category": "A"
+    },
+    {
+      "sample_id": "102159772_2657244795670716163",
+      "category": "A"
+    },
+    {
+      "sample_id": "102159773_2677079122669151496",
+      "category": "A"
+    },
+    {
+      "sample_id": "102159776_2707047371671953097",
+      "category": "A"
+    },
+    {
+      "sample_id": "102159777_2716319161668542331",
+      "category": "A"
+    },
+    {
+      "sample_id": "102159778_2733418388668044661",
+      "category": "A"
+    },
+    {
+      "sample_id": "102159778_2735946368671378903",
+      "category": "A"
+    },
+    {
+      "sample_id": "102160336_2694549514678142483",
+      "category": "A"
+    },
+    {
+      "sample_id": "102160336_2695945753681853613",
+      "category": "A"
+    },
+    {
+      "sample_id": "102160337_2701254133678933511",
+      "category": "A"
+    },
+    {
+      "sample_id": "102160340_2740784519677600444",
+      "category": "A"
+    },
+    {
+      "sample_id": "102160610_2725640304686403990",
+      "category": "A"
+    },
+    {
+      "sample_id": "102160610_2729256016684457774",
+      "category": "A"
+    },
+    {
+      "sample_id": "102160611_2740328687682808789",
+      "category": "A"
+    },
+    {
+      "sample_id": "102160612_2743600657683668805",
+      "category": "A"
+    },
+    {
+      "sample_id": "102018665_NEG576731213511114485",
+      "category": "B"
+    },
+    {
+      "sample_id": "102019126_NEG589666030505609975",
+      "category": "B"
+    },
+    {
+      "sample_id": "102019127_NEG596525941504553950",
+      "category": "B"
+    },
+    {
+      "sample_id": "102019129_NEG617672661504204895",
+      "category": "B"
+    },
+    {
+      "sample_id": "102019131_NEG626148898503257561",
+      "category": "B"
+    },
+    {
+      "sample_id": "102019591_NEG601417531499600002",
+      "category": "B"
+    },
+    {
+      "sample_id": "102019593_NEG612269334502356628",
+      "category": "B"
+    },
+    {
+      "sample_id": "102020054_NEG556215936492901652",
+      "category": "B"
+    },
+    {
+      "sample_id": "102020056_NEG571928631495947554",
+      "category": "B"
+    },
+    {
+      "sample_id": "102020056_NEG573379534495223440",
+      "category": "B"
+    },
+    {
+      "sample_id": "102020061_NEG608203827493491303",
+      "category": "B"
+    },
+    {
+      "sample_id": "102020063_NEG625857431494380658",
+      "category": "B"
+    },
+    {
+      "sample_id": "102020528_NEG557780503491374019",
+      "category": "B"
+    },
+    {
+      "sample_id": "102020530_NEG572303674490459976",
+      "category": "B"
+    },
+    {
+      "sample_id": "102020530_NEG572378924491097026",
+      "category": "B"
+    },
+    {
+      "sample_id": "102020532_NEG592320863488461402",
+      "category": "B"
+    },
+    {
+      "sample_id": "102020534_NEG604929086489066527",
+      "category": "B"
+    },
+    {
+      "sample_id": "102020535_NEG608150353491434608",
+      "category": "B"
+    },
+    {
+      "sample_id": "102020539_NEG640534948489252606",
+      "category": "B"
+    },
+    {
+      "sample_id": "102021010_NEG581199679484613010",
+      "category": "B"
+    },
+    {
+      "sample_id": "102021013_NEG602940269483238112",
+      "category": "B"
+    },
+    {
+      "sample_id": "102021013_NEG606090281487314103",
+      "category": "B"
+    },
+    {
+      "sample_id": "102021014_NEG614981615482506340",
+      "category": "B"
+    },
+    {
+      "sample_id": "102021017_NEG633207820486535571",
+      "category": "B"
+    },
+    {
+      "sample_id": "102021020_NEG656951229482999258",
+      "category": "B"
+    },
+    {
+      "sample_id": "102021492_NEG579460447477747720",
+      "category": "B"
+    },
+    {
+      "sample_id": "102021493_NEG583380599480841946",
+      "category": "B"
+    },
+    {
+      "sample_id": "102021493_NEG584317889477816598",
+      "category": "B"
+    },
+    {
+      "sample_id": "102021496_NEG603335199478099381",
+      "category": "B"
+    },
+    {
+      "sample_id": "102021497_NEG611694459481354870",
+      "category": "B"
+    },
+    {
+      "sample_id": "102021498_NEG620710751479897662",
+      "category": "B"
+    },
+    {
+      "sample_id": "102021499_NEG628042951482285714",
+      "category": "B"
+    },
+    {
+      "sample_id": "102021504_NEG664270221479670737",
+      "category": "B"
+    },
+    {
+      "sample_id": "102021504_NEG669028748480810029",
+      "category": "B"
+    },
+    {
+      "sample_id": "102021978_NEG565786336477092595",
+      "category": "B"
+    },
+    {
+      "sample_id": "102021982_NEG593574657477168830",
+      "category": "B"
+    },
+    {
+      "sample_id": "102021982_NEG594333174476368664",
+      "category": "B"
+    },
+    {
+      "sample_id": "102021985_NEG615462575476067577",
+      "category": "B"
+    },
+    {
+      "sample_id": "102021985_NEG616063813472801324",
+      "category": "B"
+    },
+    {
+      "sample_id": "102021986_NEG621796804473410288",
+      "category": "B"
+    },
+    {
+      "sample_id": "102021988_NEG636381546474267847",
+      "category": "B"
+    },
+    {
+      "sample_id": "102022477_NEG611759342471748630",
+      "category": "B"
+    },
+    {
+      "sample_id": "102022479_NEG621145334471255869",
+      "category": "B"
+    },
+    {
+      "sample_id": "102022479_NEG623150693471748758",
+      "category": "B"
+    },
+    {
+      "sample_id": "102022480_NEG630160205470193218",
+      "category": "B"
+    },
+    {
+      "sample_id": "102022481_NEG641874067471349140",
+      "category": "B"
+    },
+    {
+      "sample_id": "102022974_NEG610978759464405134",
+      "category": "B"
+    },
+    {
+      "sample_id": "102022977_NEG631763965463618343",
+      "category": "B"
+    },
+    {
+      "sample_id": "102023480_NEG640021734460830824",
+      "category": "B"
+    },
+    {
+      "sample_id": "102023480_NEG640270096460844048",
+      "category": "B"
+    },
+    {
+      "sample_id": "102023480_NEG642201006461096820",
+      "category": "B"
+    },
+    {
+      "sample_id": "102023482_NEG655179432459165110",
+      "category": "B"
+    },
+    {
+      "sample_id": "102023482_NEG657383017460972594",
+      "category": "B"
+    },
+    {
+      "sample_id": "102023986_NEG643189719456460589",
+      "category": "B"
+    },
+    {
+      "sample_id": "102041657_NEG527330118300603942",
+      "category": "B"
+    },
+    {
+      "sample_id": "102042283_NEG520608563295081214",
+      "category": "B"
+    },
+    {
+      "sample_id": "102042284_NEG523902104295926900",
+      "category": "B"
+    },
+    {
+      "sample_id": "102042913_NEG515596854290228591",
+      "category": "B"
+    },
+    {
+      "sample_id": "102042915_NEG528545016288651034",
+      "category": "B"
+    },
+    {
+      "sample_id": "102042919_NEG550105155291238806",
+      "category": "B"
+    },
+    {
+      "sample_id": "102043551_NEG542774461286906112",
+      "category": "B"
+    },
+    {
+      "sample_id": "102043551_NEG544735665285502399",
+      "category": "B"
+    },
+    {
+      "sample_id": "102045464_NEG514418387268262939",
+      "category": "B"
+    },
+    {
+      "sample_id": "102045464_NEG515803462270682480",
+      "category": "B"
+    },
+    {
+      "sample_id": "102045467_NEG529760884271850076",
+      "category": "B"
+    },
+    {
+      "sample_id": "102045468_NEG537581789271144818",
+      "category": "B"
+    },
+    {
+      "sample_id": "102045470_NEG546481364271947360",
+      "category": "B"
+    },
+    {
+      "sample_id": "102046111_NEG522631915266742195",
+      "category": "B"
+    },
+    {
+      "sample_id": "102046111_NEG524535231263409554",
+      "category": "B"
+    },
+    {
+      "sample_id": "102046111_NEG525674252262710433",
+      "category": "B"
+    },
+    {
+      "sample_id": "102046114_NEG537352034266671160",
+      "category": "B"
+    },
+    {
+      "sample_id": "102157952_2658616879639330994",
+      "category": "B"
+    },
+    {
+      "sample_id": "102157953_2668203348640973901",
+      "category": "B"
+    },
+    {
+      "sample_id": "102157954_2677725526640039676",
+      "category": "B"
+    },
+    {
+      "sample_id": "102157956_2695046853638479184",
+      "category": "B"
+    },
+    {
+      "sample_id": "102158270_2662527621645054682",
+      "category": "B"
+    },
+    {
+      "sample_id": "102158272_2685730342643470690",
+      "category": "B"
+    },
+    {
+      "sample_id": "102158274_2706060111645234144",
+      "category": "B"
+    },
+    {
+      "sample_id": "102158275_2713231622643632503",
+      "category": "B"
+    },
+    {
+      "sample_id": "102158276_2727435595645547639",
+      "category": "B"
+    },
+    {
+      "sample_id": "102158277_2733524648645511387",
+      "category": "B"
+    },
+    {
+      "sample_id": "102158582_2655753387652324244",
+      "category": "B"
+    },
+    {
+      "sample_id": "102158584_2688054361648826754",
+      "category": "B"
+    },
+    {
+      "sample_id": "102158886_2639435536653600933",
+      "category": "B"
+    },
+    {
+      "sample_id": "102158888_2659467460657407372",
+      "category": "B"
+    },
+    {
+      "sample_id": "102158890_2680242082656735280",
+      "category": "B"
+    },
+    {
+      "sample_id": "102158896_2752149841653729649",
+      "category": "B"
+    },
+    {
+      "sample_id": "102158896_2759717332653541075",
+      "category": "B"
+    },
+    {
+      "sample_id": "102159482_2642474434666614156",
+      "category": "B"
+    },
+    {
+      "sample_id": "102159485_2681289316665353959",
+      "category": "B"
+    },
+    {
+      "sample_id": "102159489_2725731664662876609",
+      "category": "B"
+    },
+    {
+      "sample_id": "102159489_2728201578663264671",
+      "category": "B"
+    },
+    {
+      "sample_id": "102159772_2662654897671699728",
+      "category": "B"
+    },
+    {
+      "sample_id": "102160055_2646891602674889078",
+      "category": "B"
+    },
+    {
+      "sample_id": "102160057_2669613885677463506",
+      "category": "B"
+    },
+    {
+      "sample_id": "102160058_2684023754674529862",
+      "category": "B"
+    },
+    {
+      "sample_id": "102160058_2689874038672725438",
+      "category": "B"
+    },
+    {
+      "sample_id": "102160058_2690177088672937227",
+      "category": "B"
+    },
+    {
+      "sample_id": "102160059_2697821071675011270",
+      "category": "B"
+    },
+    {
+      "sample_id": "102160060_2714236250676150798",
+      "category": "B"
+    },
+    {
+      "sample_id": "102160334_2661812445678287733",
+      "category": "B"
+    },
+    {
+      "sample_id": "102160334_2665945112680410578",
+      "category": "B"
+    },
+    {
+      "sample_id": "102160337_2700171490680496942",
+      "category": "B"
+    },
+    {
+      "sample_id": "102160337_2703837081680486960",
+      "category": "B"
+    },
+    {
+      "sample_id": "102160338_2720592793680584236",
+      "category": "B"
+    },
+    {
+      "sample_id": "102160607_2685509147685729039",
+      "category": "B"
+    },
+    {
+      "sample_id": "102020059_NEG591341887496138046",
+      "category": "C"
+    },
+    {
+      "sample_id": "102021501_NEG641175215482169059",
+      "category": "C"
+    },
+    {
+      "sample_id": "102044188_NEG544517310278613198",
+      "category": "C"
+    },
+    {
+      "sample_id": "102044823_NEG519310575275844311",
+      "category": "C"
+    },
+    {
+      "sample_id": "102158590_2749972211650622428",
+      "category": "C"
+    },
+    {
+      "sample_id": "102159771_2645005552671976577",
+      "category": "C"
+    },
+    {
+      "sample_id": "102019124_NEG572893989502570421",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102019126_NEG589597149505340169",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102019127_NEG600585702506652323",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102019128_NEG609723701504645522",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102019590_NEG590843564499562054",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102020056_NEG570002701495855213",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102020056_NEG572366304493015831",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102020057_NEG582019329494705421",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102020062_NEG618346672492559568",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102020064_NEG635823575494037615",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102020528_NEG558800896491551043",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102020528_NEG561683562487885174",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102020528_NEG562073760492316605",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102020529_NEG566452754492393104",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102020530_NEG571638103490331545",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102020530_NEG575336420489680805",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102020532_NEG585131565488109327",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102020537_NEG623663816492513043",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102020537_NEG626913533487999205",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102021011_NEG589107956487132598",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102021012_NEG595807815483116843",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102021014_NEG613552795482722691",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102021015_NEG616932997484302318",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102021016_NEG626678160486839020",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102021016_NEG627937046483290884",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102021016_NEG629139696484887212",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102021499_NEG632503018480736583",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102021500_NEG636862073478549953",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102021502_NEG651338380481989567",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102021502_NEG653108030479223468",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102021503_NEG656130209478570072",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102021980_NEG580387113476956642",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102021982_NEG590483847476549202",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102021982_NEG597271535474325465",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102021986_NEG622189376472948583",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102021986_NEG622483671477358161",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102021986_NEG624049517477067447",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102022474_NEG590266584471556814",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102022476_NEG601657296470027378",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102022477_NEG613081088467583327",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102022479_NEG623367075470669448",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102022481_NEG640261052470604135",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102022482_NEG644534872469264836",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102022972_NEG599491896465629208",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102023479_NEG633491501461458871",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102023984_NEG628683592457046709",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102041657_NEG528301123298298693",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102042282_NEG517070963297124785",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102042283_NEG521070591294671601",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102042284_NEG528356577292866317",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102042287_NEG540365671293205439",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102042287_NEG543727111293847771",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102042913_NEG516249178292373011",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102042915_NEG531310919292142818",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102043546_NEG516559001286493665",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102043552_NEG547756940286644821",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102044185_NEG527087067278561642",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102044186_NEG536764250280439031",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102044186_NEG537484692277631702",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102044187_NEG542891812279697972",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102044188_NEG546373168281614642",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102044821_NEG508798294276486404",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102044823_NEG523091195273907574",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102045464_NEG512422645270221464",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102045466_NEG522784531269221616",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102045466_NEG526398502270513535",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102045466_NEG526735767268568130",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102045468_NEG536440857272232644",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102045468_NEG537583612271140672",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102046111_NEG525445060265211534",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102046114_NEG540908760267374976",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102046761_NEG530547438262401689",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102046761_NEG531782867262094267",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102046761_NEG532020950261969455",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102157633_2702499990636559109",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102157954_2678629431639725549",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102157954_2679576312639125362",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102158270_2659458922642761404",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102158270_2660101090644460436",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102158580_2631644629651693582",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102158583_2672803654649962203",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102158584_2687970439648743491",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102158586_2702895131649963474",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102158586_2710017972652457457",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102158590_2751102237648287695",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102158887_2648223419654261880",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102158889_2668443415653707960",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102158889_2674118174654422285",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102158892_2703681011657269406",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102158892_2703838311654309323",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102159187_2639230520659765010",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102159187_2645580164662468179",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102159188_2652763834658560044",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102159194_2720218468661752478",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102159484_2663190959666793114",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102159484_2665581065664778853",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102159485_2680932712664697516",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102159491_2750401520665356534",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102159771_2643073721671053537",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102159772_2654573101671251576",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102159777_2718673262669682284",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102160056_2659573102672729854",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102160060_2712298158674755917",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102160062_2744829103676743969",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102160335_2672690861681717566",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102160335_2672720281680709434",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102160335_2673678625680739495",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102160339_2732965773681844839",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102160610_2716284966682861360",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102160610_2728596478683519590",
+      "category": "unsuccess"
+    }
+  ],
+  "test": [
+    {
+      "sample_id": "102019586_NEG564463213499964061",
+      "category": "A"
+    },
+    {
+      "sample_id": "102020056_NEG569381219495998178",
+      "category": "A"
+    },
+    {
+      "sample_id": "102020538_NEG637045736489835935",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021017_NEG634146279486865014",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021493_NEG586398445479765591",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021493_NEG587807121477852004",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021500_NEG636294430480333264",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021980_NEG577646036477033395",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021984_NEG610367881474644147",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021987_NEG632575884473969454",
+      "category": "A"
+    },
+    {
+      "sample_id": "102021989_NEG644172618476134973",
+      "category": "A"
+    },
+    {
+      "sample_id": "102022483_NEG653290299470260264",
+      "category": "A"
+    },
+    {
+      "sample_id": "102022975_NEG617890913466103850",
+      "category": "A"
+    },
+    {
+      "sample_id": "102023478_NEG628457640459296313",
+      "category": "A"
+    },
+    {
+      "sample_id": "102023481_NEG647245161459048846",
+      "category": "A"
+    },
+    {
+      "sample_id": "102041657_NEG529209996299100136",
+      "category": "A"
+    },
+    {
+      "sample_id": "102042917_NEG540132584291926297",
+      "category": "A"
+    },
+    {
+      "sample_id": "102042918_NEG544805259289548872",
+      "category": "A"
+    },
+    {
+      "sample_id": "102043552_NEG548209510282510524",
+      "category": "A"
+    },
+    {
+      "sample_id": "102044182_NEG514435270280350833",
+      "category": "A"
+    },
+    {
+      "sample_id": "102044186_NEG535621262280129063",
+      "category": "A"
+    },
+    {
+      "sample_id": "102044821_NEG509449559274572380",
+      "category": "A"
+    },
+    {
+      "sample_id": "102044826_NEG537879168275630474",
+      "category": "A"
+    },
+    {
+      "sample_id": "102046759_NEG522096295262136465",
+      "category": "A"
+    },
+    {
+      "sample_id": "102157953_2668288172639391107",
+      "category": "A"
+    },
+    {
+      "sample_id": "102157953_2669397021640472384",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158273_2697192667642722765",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158584_2687900321650859511",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158586_2710834800648486342",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158891_2699896914654311553",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158894_2733212462655784384",
+      "category": "A"
+    },
+    {
+      "sample_id": "102158896_2755778332656876880",
+      "category": "A"
+    },
+    {
+      "sample_id": "102159189_2667596748662187959",
+      "category": "A"
+    },
+    {
+      "sample_id": "102159192_2699004780662092340",
+      "category": "A"
+    },
+    {
+      "sample_id": "102159194_2723464956661228420",
+      "category": "A"
+    },
+    {
+      "sample_id": "102159195_2734094103661424333",
+      "category": "A"
+    },
+    {
+      "sample_id": "102160335_2682061397679348286",
+      "category": "A"
+    },
+    {
+      "sample_id": "102019125_NEG586359480506090347",
+      "category": "B"
+    },
+    {
+      "sample_id": "102019588_NEG576940500501085311",
+      "category": "B"
+    },
+    {
+      "sample_id": "102020059_NEG590814898493650143",
+      "category": "B"
+    },
+    {
+      "sample_id": "102020063_NEG626156743494681651",
+      "category": "B"
+    },
+    {
+      "sample_id": "102020529_NEG564427129491602014",
+      "category": "B"
+    },
+    {
+      "sample_id": "102021016_NEG629685198482852633",
+      "category": "B"
+    },
+    {
+      "sample_id": "102021981_NEG583343318473770500",
+      "category": "B"
+    },
+    {
+      "sample_id": "102021982_NEG594322234473727139",
+      "category": "B"
+    },
+    {
+      "sample_id": "102021984_NEG605671540476154903",
+      "category": "B"
+    },
+    {
+      "sample_id": "102022477_NEG612993633468010321",
+      "category": "B"
+    },
+    {
+      "sample_id": "102022980_NEG657082285467450951",
+      "category": "B"
+    },
+    {
+      "sample_id": "102041656_NEG523359673301396466",
+      "category": "B"
+    },
+    {
+      "sample_id": "102042917_NEG540926519290733004",
+      "category": "B"
+    },
+    {
+      "sample_id": "102044187_NEG538533000282255459",
+      "category": "B"
+    },
+    {
+      "sample_id": "102044824_NEG525230483273308137",
+      "category": "B"
+    },
+    {
+      "sample_id": "102045468_NEG535850797268396974",
+      "category": "B"
+    },
+    {
+      "sample_id": "102157629_2659727733636823810",
+      "category": "B"
+    },
+    {
+      "sample_id": "102157957_2711813162637737494",
+      "category": "B"
+    },
+    {
+      "sample_id": "102158270_2656382386643695481",
+      "category": "B"
+    },
+    {
+      "sample_id": "102158888_2657819747657129186",
+      "category": "B"
+    },
+    {
+      "sample_id": "102158888_2659753895653871052",
+      "category": "B"
+    },
+    {
+      "sample_id": "102158896_2760272555655712464",
+      "category": "B"
+    },
+    {
+      "sample_id": "102159773_2671366170672094055",
+      "category": "B"
+    },
+    {
+      "sample_id": "102160335_2680788986678866937",
+      "category": "B"
+    },
+    {
+      "sample_id": "102160337_2702871940682411776",
+      "category": "B"
+    },
+    {
+      "sample_id": "102160607_2684058176685650370",
+      "category": "B"
+    },
+    {
+      "sample_id": "102020060_NEG604835509496532268",
+      "category": "C"
+    },
+    {
+      "sample_id": "102021500_NEG636868197478599642",
+      "category": "C"
+    },
+    {
+      "sample_id": "102019125_NEG583028233504223644",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102020054_NEG556581375495426520",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102020531_NEG579471354491627648",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102021491_NEG571345829477653406",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102021492_NEG575201344482287786",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102021493_NEG584908045481892408",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102021498_NEG622697531480704134",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102022478_NEG615325075470840323",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102022973_NEG606454307466806991",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102022980_NEG653069109465982282",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102023984_NEG631043463457052623",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102042284_NEG526888815294982643",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102042913_NEG518198793288220397",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102044182_NEG510181483277803809",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102046110_NEG518495362266147268",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102046761_NEG534264558260612632",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102157632_2691754663635937458",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102157958_2722285786638229999",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102158276_2722561985645255526",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102158887_2651714354654861084",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102158891_2698899135652599785",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102159187_2638806679660192602",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102159189_2669116606659806362",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102159771_2645195528669074866",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102159779_2743381563669492033",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102160057_2679227916675153944",
+      "category": "unsuccess"
+    },
+    {
+      "sample_id": "102160060_2716552208674838777",
+      "category": "unsuccess"
+    }
+  ]
+}

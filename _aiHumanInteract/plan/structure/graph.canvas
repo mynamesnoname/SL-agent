@@ -43,7 +43,7 @@
     {
       "id": "plan-ST-001",
       "type": "text",
-      "x": -1250,
+      "x": -1510,
       "y": 840,
       "width": 420,
       "height": 240,
@@ -53,7 +53,7 @@
     {
       "id": "plan-ST-002",
       "type": "text",
-      "x": -730,
+      "x": -990,
       "y": 840,
       "width": 420,
       "height": 240,
@@ -63,7 +63,7 @@
     {
       "id": "plan-ST-003",
       "type": "text",
-      "x": -210,
+      "x": -470,
       "y": 840,
       "width": 420,
       "height": 240,
@@ -73,7 +73,7 @@
     {
       "id": "plan-ST-004",
       "type": "text",
-      "x": 310,
+      "x": 50,
       "y": 840,
       "width": 420,
       "height": 240,
@@ -83,7 +83,7 @@
     {
       "id": "plan-ST-005",
       "type": "text",
-      "x": 830,
+      "x": 570,
       "y": 840,
       "width": 420,
       "height": 240,
@@ -91,9 +91,19 @@
       "text": "## [[_aiHumanInteract/plan/short-term/ST-005.md|ST-005 · 关闭神经网络 + WCS 物理角半径阈值（3.5″ 虚线圆与外圈星系 Flag）迭代（v7）]]\n\n**Level:** `short-term` · **Status:** `done`\n**Updated:** 2026-11-30\n\n关闭原 MLP16 神经网络预选，仅用 VIS 3D 等高线切片 + FITS WCS 物理角半径（阈值 3.5″，超出直接 flag 为其他星系并在图上绘制 3.5″ 虚线圆）+ 弧心/椭圆/VIS-NIR 颜色校验，在 24 训练 / 12 测试集上完成 v7 迭代验证。"
     },
     {
+      "id": "plan-ST-006",
+      "type": "text",
+      "x": 1090,
+      "y": 840,
+      "width": 420,
+      "height": 240,
+      "color": "3",
+      "text": "## [[_aiHumanInteract/plan/short-term/ST-006.md|ST-006 · A/B/C/unsuccess 四档强透镜论文级多算法 Benchmark 与精细迭代]]\n\n**Level:** `short-term` · **Status:** `in_progress`\n**Updated:** 2026-12-03\n\n补充 Euclid Q1 建模失败案例（unsuccess），在严格零泄漏的 368 Train / 92 Frozen Test 四档切分上保留并系统评测全部非神经 ML 与 VLM 多模态算法（Dual-Head Monotone GAM / EBM / CatBoost / Direct 4-Class CatBoost / VLM 结构化红旗 / 特征融合 / 灰区级联），形成论文级 Benchmark，并挑出最高价值路径做精细迭代。"
+    },
+    {
       "id": "plan-WP-001",
       "type": "text",
-      "x": -2550,
+      "x": -3070,
       "y": 1260,
       "width": 420,
       "height": 240,
@@ -103,7 +113,7 @@
     {
       "id": "plan-WP-002",
       "type": "text",
-      "x": -2030,
+      "x": -2550,
       "y": 1260,
       "width": 420,
       "height": 240,
@@ -113,7 +123,7 @@
     {
       "id": "plan-WP-003",
       "type": "text",
-      "x": -1510,
+      "x": -2030,
       "y": 1260,
       "width": 420,
       "height": 240,
@@ -123,7 +133,7 @@
     {
       "id": "plan-WP-004",
       "type": "text",
-      "x": -990,
+      "x": -1510,
       "y": 1260,
       "width": 420,
       "height": 240,
@@ -133,7 +143,7 @@
     {
       "id": "plan-WP-005",
       "type": "text",
-      "x": -470,
+      "x": -990,
       "y": 1260,
       "width": 420,
       "height": 240,
@@ -143,7 +153,7 @@
     {
       "id": "plan-WP-006",
       "type": "text",
-      "x": 50,
+      "x": -470,
       "y": 1260,
       "width": 420,
       "height": 240,
@@ -153,7 +163,7 @@
     {
       "id": "plan-WP-007",
       "type": "text",
-      "x": 570,
+      "x": 50,
       "y": 1260,
       "width": 420,
       "height": 240,
@@ -163,7 +173,7 @@
     {
       "id": "plan-WP-008",
       "type": "text",
-      "x": 1090,
+      "x": 570,
       "y": 1260,
       "width": 420,
       "height": 240,
@@ -173,7 +183,7 @@
     {
       "id": "plan-WP-009",
       "type": "text",
-      "x": 1610,
+      "x": 1090,
       "y": 1260,
       "width": 420,
       "height": 240,
@@ -183,12 +193,32 @@
     {
       "id": "plan-WP-010",
       "type": "text",
-      "x": 2130,
+      "x": 1610,
       "y": 1260,
       "width": 420,
       "height": 240,
       "color": "4",
       "text": "## [[_aiHumanInteract/plan/work-package/WP-010.md|WP-010 · 实现 WCS 物理角半径与 3.5″ 阈值圈/Flag 并完成 v7（无神经网络）训练与测试]]\n\n**Level:** `work-package` · **Status:** `done`\n**Updated:** 2026-11-30\n\n从 FITS WCS 读取像素尺度并计算各目标物理角半径 radius_arcsec，对 >3.5″ 目标直接 flag 为外围其他星系并在 Panel 2/4 绘制 3.5″ 琥珀色虚线圆；关闭原 MLP16 神经网络，跑完 train_v7（24例）与 test_v7（12例）。"
+    },
+    {
+      "id": "plan-WP-011",
+      "type": "text",
+      "x": 2130,
+      "y": 1260,
+      "width": 420,
+      "height": 240,
+      "color": "4",
+      "text": "## [[_aiHumanInteract/plan/work-package/WP-011.md|WP-011 · 完成 A/B/C/unsuccess 四档全量圈选与 Baseline / Exp A / Exp B / Exp C 论文级 Benchmark]]\n\n**Level:** `work-package` · **Status:** `done`\n**Updated:** 2026-12-03\n\n整合 Euclid Q1 unsuccess 建模失败数据（剔除 4 例重叠后保留 137 例纯 unsuccess），补齐全量 460 例（368 Train / 92 Test）v10 LLM 圈选；构建 32 维升级物理特征与经 v1–v5 训练集调优冻结的 VLM 结构化红旗评分器，在 92 例冻结测试集上完成全算法 Benchmark。"
+    },
+    {
+      "id": "plan-WP-012",
+      "type": "text",
+      "x": 2650,
+      "y": 1260,
+      "width": 420,
+      "height": 240,
+      "color": "3",
+      "text": "## [[_aiHumanInteract/plan/work-package/WP-012.md|WP-012 · 三条高价值路径精细迭代（灰区级联工作点 + SIE 建模可行性特征 + 6″核区特写 VLM）]]\n\n**Level:** `work-package` · **Status:** `in_progress`\n**Updated:** 2026-12-03\n\n在保留 WP-011 全部论文 Benchmark 算法的基础上，针对三条最高价值瓶颈开展严格训练集 CV 调优的精细迭代，力争将 Test 4-Acc 推过 50%+、Lens vs Unsuccess ROC-AUC 推向 0.70+、并同时兼顾高 Unsuccess F1 与低 A↔U 严重翻转。"
     }
   ],
   "edges": [
@@ -288,6 +318,21 @@
       "fromSide": "bottom",
       "fromFloating": false,
       "toNode": "plan-ST-005",
+      "toSide": "top",
+      "toFloating": false,
+      "label": "decomposes_to",
+      "color": "6",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "solid"
+      }
+    },
+    {
+      "id": "decomposes_to-MT-002--ST-006--ST-006",
+      "fromNode": "plan-MT-002",
+      "fromSide": "bottom",
+      "fromFloating": false,
+      "toNode": "plan-ST-006",
       "toSide": "top",
       "toFloating": false,
       "label": "decomposes_to",
@@ -448,6 +493,36 @@
       }
     },
     {
+      "id": "decomposes_to-ST-006--WP-011--WP-011",
+      "fromNode": "plan-ST-006",
+      "fromSide": "bottom",
+      "fromFloating": false,
+      "toNode": "plan-WP-011",
+      "toSide": "top",
+      "toFloating": false,
+      "label": "decomposes_to",
+      "color": "6",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "solid"
+      }
+    },
+    {
+      "id": "decomposes_to-ST-006--WP-012--WP-012",
+      "fromNode": "plan-ST-006",
+      "fromSide": "bottom",
+      "fromFloating": false,
+      "toNode": "plan-WP-012",
+      "toSide": "top",
+      "toFloating": false,
+      "label": "decomposes_to",
+      "color": "6",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "solid"
+      }
+    },
+    {
       "id": "prerequisite_for-MT-001--MT-002--MT-002",
       "fromNode": "plan-MT-001",
       "fromSide": "right",
@@ -513,6 +588,21 @@
       "fromSide": "right",
       "fromFloating": false,
       "toNode": "plan-ST-005",
+      "toSide": "left",
+      "toFloating": false,
+      "label": "prerequisite_for",
+      "color": "5",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "dashed"
+      }
+    },
+    {
+      "id": "prerequisite_for-ST-005--ST-006--ST-006",
+      "fromNode": "plan-ST-005",
+      "fromSide": "right",
+      "fromFloating": false,
+      "toNode": "plan-ST-006",
       "toSide": "left",
       "toFloating": false,
       "label": "prerequisite_for",
@@ -648,6 +738,36 @@
       "fromSide": "right",
       "fromFloating": false,
       "toNode": "plan-WP-010",
+      "toSide": "left",
+      "toFloating": false,
+      "label": "prerequisite_for",
+      "color": "5",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "dashed"
+      }
+    },
+    {
+      "id": "prerequisite_for-WP-010--WP-011--WP-011",
+      "fromNode": "plan-WP-010",
+      "fromSide": "right",
+      "fromFloating": false,
+      "toNode": "plan-WP-011",
+      "toSide": "left",
+      "toFloating": false,
+      "label": "prerequisite_for",
+      "color": "5",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "strokeStyle": "dashed"
+      }
+    },
+    {
+      "id": "prerequisite_for-WP-011--WP-012--WP-012",
+      "fromNode": "plan-WP-011",
+      "fromSide": "right",
+      "fromFloating": false,
+      "toNode": "plan-WP-012",
       "toSide": "left",
       "toFloating": false,
       "label": "prerequisite_for",
