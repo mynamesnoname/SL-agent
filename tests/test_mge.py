@@ -179,4 +179,117 @@ def test_lens_hypothesis_separates_true_quad_from_random_interloper():
     assert "R4_interloper" in outlier_ids
 
 
+def test_init_seeding_scoped_to_inner_core_when_uncapped():
+    """With angular_radius_threshold_arcsec=0 (No R-Cap), iter_0 auto-seeding stays within 3.0\"
+    while explicit Agent extract_region remains uncapped for outer 3.5\"-5.0\" group-scale arcs."""
+    from pathlib import Path
+    from sl_vision.io_utils import LoadedSample
+    from sl_vision.tools import LensToolbox
+
+    h, w = 151, 151
+    yy, xx = np.mgrid[0:h, 0:w]
+    cx, cy = 75.0, 75.0
+    # Smooth FG + one inner arc at r=14 px (1.4") + one outer bright field source at r=44 px (4.4")
+    fg = 40.0 * np.exp(-0.5 * ((xx - cx) ** 2 + (yy - cy) ** 2) / (5.5 ** 2))
+    inner_arc = 12.0 * np.exp(-0.5 * ((xx - cx) ** 2 / 4.0 ** 2 + (yy - (cy + 14.0)) ** 2 / 1.5 ** 2))
+    outer_src = 15.0 * np.exp(-0.5 * ((xx - (cx + 44.0)) ** 2 + (yy - cy) ** 2) / (2.5 ** 2))
+    img = fg + inner_arc + outer_src
+    rms = np.full((h, w), 0.3, dtype=np.float64)
+    psf = np.exp(-0.5 * ((np.arange(15) - 7)[:, None] ** 2 + (np.arange(15) - 7)[None, :] ** 2) / 1.1 ** 2)
+    psf /= psf.sum()
+
+    sample = LoadedSample(
+        sample_id="synth_init_scope",
+        category="A",
+        sample_dir=Path("."),
+        fits_path=Path("synth.fits"),
+        rgb_paths={},
+        data=img,
+        rms=rms,
+        psf=psf,
+        pixel_scale_arcsec=0.1,
+    )
+    tb = LensToolbox(sample, angular_radius_threshold_arcsec=0.0, init_seed_max_radius_arcsec=3.0)
+    tb.auto_init(use_nn_preselector=False, use_topo_peaks=True, use_color_ellipse=False)
+
+    # All iter_0 auto-seeded detections must stay within 3.0" (30 px)
+    assert len(tb.detections) >= 1
+    for det in tb.detections.values():
+        assert det.metrics["radius_arcsec"] <= 3.1, f"Unexpected outer auto-seed: {det.metrics['radius_arcsec']}"
+
+    # Agent can still explicitly extract the 4.4" outer source without any radius cap
+    ext = tb.extract_region(bounds=[112, 68, 126, 82], snr_thresh=2.5, plane="residual", kind="arc")
+    assert ext["status"] == "ok"
+    outer_id = ext["created"][0]["id"]
+    outer_det = tb.detections[outer_id]
+    assert outer_det.metrics["radius_arcsec"] >= 4.0
+    assert outer_det.metrics["outside_lens_radius_flag"] is False
+
+    # Contours export produces closed native (x, y) pixel trajectories
+    contours = tb.export_contours()
+    assert contours["coordinate_frame"] == "native_pixel_xy_origin_lower_left"
+    assert len(contours["foreground"]["contours_xy"]) >= 1
+    det_contours = {d["id"]: d["contours_xy"] for d in contours["detections"]}
+    assert outer_id in det_contours and len(det_contours[outer_id]) >= 1
+    pts = det_contours[outer_id][0]
+    assert len(pts) >= 4 and len(pts[0]) == 2
+
+
+def test_outer_blue_excess_advisory_and_sample_system_summary(tmp_path):
+    """Advisory scan surfaces >=6sigma outer blue-excess knots without auto-outlining,
+    and generate_sample_system_summary writes a 4-section Markdown report."""
+    from pathlib import Path
+    from sl_vision.io_utils import LoadedSample
+    from sl_vision.reporter import generate_sample_system_summary
+    from sl_vision.tools import LensToolbox
+
+    h, w = 151, 151
+    yy, xx = np.mgrid[0:h, 0:w]
+    cx, cy = 75.0, 75.0
+    fg = 40.0 * np.exp(-0.5 * ((xx - cx) ** 2 + (yy - cy) ** 2) / (5.5 ** 2))
+    rms = np.full((h, w), 0.3, dtype=np.float64)
+    psf = np.exp(-0.5 * ((np.arange(15) - 7)[:, None] ** 2 + (np.arange(15) - 7)[None, :] ** 2) / 1.1 ** 2)
+    psf /= psf.sum()
+    sample = LoadedSample(
+        sample_id="synth_outer_bex",
+        category="A",
+        sample_dir=Path("."),
+        fits_path=Path("synth.fits"),
+        rgb_paths={},
+        data=fg,
+        rms=rms,
+        psf=psf,
+        pixel_scale_arcsec=0.1,
+    )
+    tb = LensToolbox(sample, angular_radius_threshold_arcsec=0.0, init_seed_max_radius_arcsec=3.0)
+    tb.auto_init(use_nn_preselector=False, use_topo_peaks=False, use_color_ellipse=False)
+
+    # Inject a synthetic +9.5sigma blue-excess knot at r=42 px (4.2")
+    bex = np.zeros((h, w), dtype=np.float64)
+    bex[np.hypot(xx - cx, yy - (cy + 42.0)) <= 2.5] = 9.5
+    tb.blue_excess_snr = bex
+    summ = tb.summary()
+    alerts = summ.get("outer_blue_excess_alerts", [])
+    assert len(alerts) == 1
+    assert 4.0 <= alerts[0]["radius_arcsec"] <= 4.4
+    assert alerts[0]["peak_bex_snr"] >= 9.0
+    assert len(alerts[0]["suggested_bounds"]) == 4
+
+    out_md = tmp_path / "system_summary.md"
+    text, toks = generate_sample_system_summary(
+        client=None,
+        sample_id="synth_outer_bex",
+        best_state=summ,
+        grading={"pred_grade": "A", "rule_trace": {"rule_path": "A1_COUNTER_IMAGE_CONFIRMED", "explanation": "ok"}},
+        mge_audit={"final_verdict": {"counter_image_verdict": "confirmed", "residual_quality": "clean", "reasoning": "ok"}},
+        out_path=out_md,
+    )
+    assert toks == 0
+    assert out_md.exists()
+    assert "### 1. 系统总评与分级依据" in text
+    assert "### 4. 不确定性与建模建议" in text
+
+
+
+
 

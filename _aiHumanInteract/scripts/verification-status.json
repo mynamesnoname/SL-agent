@@ -1,41 +1,41 @@
 {
   "schema_version": "paths-to-modernity-verification-receipt-v1",
-  "timestamp": "2026-12-04T14:33:22",
+  "timestamp": "2026-12-04T18:11:38",
   "runner_command": "conda run -n sl-agent pytest -v tests",
   "overall_status": "passed",
   "exit_code": 0,
-  "total_tests": 24,
-  "passed_tests": 24,
+  "total_tests": 26,
+  "passed_tests": 26,
   "failed_tests": 0,
   "duration_sec": 0.0,
   "test_scripts": {
     "tests/test_agent_loop.py": {
       "status": "passed",
-      "passed": 24,
+      "passed": 26,
       "failed": 0,
       "cases": []
     },
     "tests/test_dataset.py": {
       "status": "passed",
-      "passed": 24,
+      "passed": 26,
       "failed": 0,
       "cases": []
     },
     "tests/test_mge.py": {
       "status": "passed",
-      "passed": 24,
+      "passed": 26,
       "failed": 0,
       "cases": []
     },
     "tests/test_morphology_and_vlm_veto.py": {
       "status": "passed",
-      "passed": 24,
+      "passed": 26,
       "failed": 0,
       "cases": []
     },
     "tests/test_tools.py": {
       "status": "passed",
-      "passed": 24,
+      "passed": 26,
       "failed": 0,
       "cases": []
     }
@@ -62,7 +62,7 @@
     "scripts/topo_3d_slice_demo.py": "21f1290c19c97434e56135471fc51f9ce03a8701139ac7d5d17267a56675fffd",
     "scripts/tune_vlm_veto.py": "8145b5da922b2b67b8b63b7b8a68ebe991215d0748f21c50521e358093201ff3",
     "src/sl_vision/__init__.py": "73073f2c396970bbba2e39ce04d164c6d732c1bed019e53eab083b7611ba9d2b",
-    "src/sl_vision/agent.py": "5cc189dc5f5256d2721f017748211df8b26069805b509cf7f6056b2cf1d6fe54",
+    "src/sl_vision/agent.py": "1c6dea8d195df821f1cc4a18f36870ffd0f55c9f9d6c795e4214b135aeef1bb8",
     "src/sl_vision/arc_geometry.py": "7fb46bd65095fd8e8dc85c6609e6c7654f3c39220aa60e3ca2fde45f209273f2",
     "src/sl_vision/color_photometry.py": "8393cfa42c26e58ca631b6933295a224ad817d2a7879d39ffb21700e65a95ace",
     "src/sl_vision/dataset.py": "7025049158d34b67acd0870666cb51f15d84bf010a3f8a0784586eb6cc045c12",
@@ -75,15 +75,15 @@
     "src/sl_vision/morphology_features.py": "ec699091d0b340bb406cb6625cbbdfc61527ee766d0a46087a745d5920903bcc",
     "src/sl_vision/nn_preselector.py": "b354906bf576576d769cf03c054914b9324f49d8a19ef04abf899781f648648d",
     "src/sl_vision/render.py": "e435d25f554770e8203725a29344d40b376a8c86a98a80266e0681a241865a04",
-    "src/sl_vision/reporter.py": "bb7693afc347884da62726958da05e87feca7afaf26260eb441b2ed7461a0b12",
-    "src/sl_vision/tools.py": "8a528b142e1f432dcc51e5c77877f435e21ffad77979260def1dc52646e9062e",
+    "src/sl_vision/reporter.py": "287daad050e86479f73915b22f51b08236c297e9616824dce396030c8edb64cb",
+    "src/sl_vision/tools.py": "438ec142b1f995aec37a287cda282afa9c75a0a750173303446e5e90d8b8080a",
     "src/sl_vision/topo_peaks.py": "8b73689919a5005ec4c88cd4a374d1c212cce577292b2ae3e4fa821560ca72fb",
     "src/sl_vision/vlm_veto.py": "9f42f59cceba015f59516c8134dad4190e9e9f0b611093b12bd26da629a89ba6",
     "tests/test_agent_loop.py": "56f064dd951124d627574f21523c99046a23bdd9f2564cb597842f0fc5d3e4e9",
     "tests/test_dataset.py": "30c7079fc2eb46a48e8a3b05de1ffd5a26e5fb71b99f013296943394b3a65d07",
-    "tests/test_mge.py": "15d92a8d8f24ae511bd83102ed6f2d3bcb07d032dd9fa0c3005f0572e985e612",
+    "tests/test_mge.py": "ee5784fbdb1805ec243c4a17d16f033ff2eae9fd3921b5fed443772a1620281a",
     "tests/test_morphology_and_vlm_veto.py": "484fc996dd202390a75e5355182408451f10244a4f45eaaed55d17f10f755491",
     "tests/test_tools.py": "b8d2397ca4dfeddf85ef50980ba6d58ad9154c6b140863b29cf081baa081fd7c"
   },
-  "output_tail": "tests/test_mge.py::test_physics_rule_grader_auditable_gates PASSED       [ 37%]\ntests/test_mge.py::test_lens_hypothesis_separates_true_quad_from_random_interloper PASSED [ 41%]\ntests/test_morphology_and_vlm_veto.py::test_extended_morphology_features_detached_blue_arc PASSED [ 45%]\ntests/test_morphology_and_vlm_veto.py::test_vlm_veto_normalization_and_prompts PASSED [ 50%]\ntests/test_morphology_and_vlm_veto.py::test_unified_zenodo_grader_and_reporter_audit PASSED [ 54%]\ntests/test_tools.py::test_toolbox_foreground_arc_and_render PASSED       [ 58%]\ntests/test_tools.py::test_arc_center_on_foreground_geometry PASSED       [ 62%]\ntests/test_tools.py::test_nn_preselector_mlp16 PASSED                    [ 66%]\ntests/test_tools.py::test_ellipse_interloper_flag PASSED                 [ 70%]\ntests/test_tools.py::test_topo_peaks_and_multiband_color PASSED          [ 75%]\ntests/test_tools.py::test_angular_radius_threshold_flag PASSED           [ 79%]\ntests/test_tools.py::test_tight_core_mask_preserves_inner_arc PASSED     [ 83%]\ntests/test_tools.py::test_psf_matched_color_and_yattalens_consistency PASSED [ 87%]\ntests/test_tools.py::test_color_space_elliptical_trajectory_recovery PASSED [ 91%]\ntests/test_tools.py::test_four_band_weighted_blue_excess_outlier_guard PASSED [ 95%]\ntests/test_tools.py::test_post_outlining_grading_scorecard PASSED        [100%]\n\n============================= 24 passed in 20.49s =============================="
+  "output_tail": "tests/test_mge.py::test_init_seeding_scoped_to_inner_core_when_uncapped PASSED [ 42%]\ntests/test_mge.py::test_outer_blue_excess_advisory_and_sample_system_summary PASSED [ 46%]\ntests/test_morphology_and_vlm_veto.py::test_extended_morphology_features_detached_blue_arc PASSED [ 50%]\ntests/test_morphology_and_vlm_veto.py::test_vlm_veto_normalization_and_prompts PASSED [ 53%]\ntests/test_morphology_and_vlm_veto.py::test_unified_zenodo_grader_and_reporter_audit PASSED [ 57%]\ntests/test_tools.py::test_toolbox_foreground_arc_and_render PASSED       [ 61%]\ntests/test_tools.py::test_arc_center_on_foreground_geometry PASSED       [ 65%]\ntests/test_tools.py::test_nn_preselector_mlp16 PASSED                    [ 69%]\ntests/test_tools.py::test_ellipse_interloper_flag PASSED                 [ 73%]\ntests/test_tools.py::test_topo_peaks_and_multiband_color PASSED          [ 76%]\ntests/test_tools.py::test_angular_radius_threshold_flag PASSED           [ 80%]\ntests/test_tools.py::test_tight_core_mask_preserves_inner_arc PASSED     [ 84%]\ntests/test_tools.py::test_psf_matched_color_and_yattalens_consistency PASSED [ 88%]\ntests/test_tools.py::test_color_space_elliptical_trajectory_recovery PASSED [ 92%]\ntests/test_tools.py::test_four_band_weighted_blue_excess_outlier_guard PASSED [ 96%]\ntests/test_tools.py::test_post_outlining_grading_scorecard PASSED        [100%]\n\n============================= 26 passed in 14.37s =============================="
 }

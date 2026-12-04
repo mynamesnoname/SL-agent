@@ -180,3 +180,165 @@ def generate_llm_markdown_report(
             )
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return out_path
+
+
+SAMPLE_SUMMARY_SYSTEM_PROMPT = """你是一位强引力透镜天体物理研究员。请基于给定单个候选系统的最终圈选状态、多波段测光、MGE 减除结果、SIE 假设检验记录与确定性分级轨迹，撰写一份简洁、严谨、可直接供天文学家审阅的中文 **Markdown 单系统科学总结**（250–450 字）。
+
+写作要求：
+1. 严格基于输入 JSON 中的实测数据撰写，严禁编造任何未给出的数值、坐标或结论。
+2. 必须包含以下 4 个简明小节：
+   - `### 1. 系统总评与分级依据`（给出预测等级、规则路径与核心判据）
+   - `### 2. 前景星系与 MGE 残差质量`（前景位置、有效半径 `fg_reff_arcsec`、轴比、MGE 反像判决与偶极子状态）
+   - `### 3. 透镜弧/多像几何与多波段颜色特征`（概述最终保留区域的半径分布、切向对齐/弧心收敛、蓝超量与颜色一致性，以及 SIE 假设检验结论若有）
+   - `### 4. 不确定性与建模建议`（指出触发的护栏/疑似干扰源或待进一步建模验证的要点）
+3. 直接输出纯 Markdown 正文，不要用 ```markdown 代码块包裹。
+"""
+
+
+def _build_sample_summary_payload(
+    sample_id: str,
+    best_state: dict[str, Any],
+    grading: dict[str, Any],
+    mge_audit: dict[str, Any] | None = None,
+    hypothesis_logs: list[dict[str, Any]] | None = None,
+    best_evaluation: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    fg = best_state.get("foreground") or {}
+    dets = []
+    for d in best_state.get("detections") or []:
+        dets.append({
+            "id": d.get("id"),
+            "kind": d.get("kind"),
+            "radius_arcsec": d.get("radius_arcsec"),
+            "azimuth_deg": d.get("azimuth_deg"),
+            "pixels": d.get("pixels"),
+            "peak_snr": d.get("peak_snr"),
+            "diagonal_snr": d.get("diagonal_snr"),
+            "axis_ratio": d.get("axis_ratio"),
+            "tangential_alignment": d.get("tangential_alignment"),
+            "arc_center_on_fg": d.get("arc_center_on_fg"),
+            "dmag_vis_h": d.get("dmag_vis_h"),
+            "blue_excess_vs_fg": d.get("blue_excess_vs_fg"),
+            "color_verdict": d.get("color_verdict"),
+            "interloper_galaxy_flag": d.get("interloper_galaxy_flag"),
+        })
+    return {
+        "sample_id": sample_id,
+        "foreground": {
+            "center_xy": fg.get("center_xy"),
+            "fg_reff_arcsec": fg.get("fg_reff_arcsec"),
+            "axis_ratio_q": fg.get("axis_ratio_q"),
+            "pa_deg": fg.get("pa_deg"),
+            "method": fg.get("method"),
+            "core_dipole_score": fg.get("core_dipole_score"),
+        },
+        "detections": dets,
+        "mge_summary": best_state.get("mge_summary"),
+        "mge_verdict": (mge_audit or {}).get("final_verdict"),
+        "hypothesis_tests": (hypothesis_logs or [])[-3:],
+        "outlining_evaluation": {
+            "overall_score": (best_evaluation or {}).get("overall_score"),
+            "summary": (best_evaluation or {}).get("summary"),
+        },
+        "grading": {
+            "pred_grade": grading.get("pred_grade"),
+            "rule_trace": grading.get("rule_trace"),
+            "scorecard_total": (grading.get("scorecard") or {}).get("scorecard_total"),
+            "morphological_audit": grading.get("morphological_audit"),
+        },
+    }
+
+
+def _deterministic_sample_summary(payload: dict[str, Any]) -> str:
+    sid = payload["sample_id"]
+    fg = payload.get("foreground") or {}
+    dets = payload.get("detections") or []
+    gr = payload.get("grading") or {}
+    rt = gr.get("rule_trace") or {}
+    mv = payload.get("mge_verdict") or {}
+    lines = [
+        f"## 强引力透镜系统科学总结：`{sid}`",
+        "",
+        "### 1. 系统总评与分级依据",
+        f"- 最终预测等级：**{gr.get('pred_grade', 'N/A')}**（规则路径：`{rt.get('rule_path', 'scorecard')}`，评分卡总分：`{gr.get('scorecard_total', 'N/A')}`）。",
+        f"- 判定说明：{rt.get('explanation') or (payload.get('outlining_evaluation') or {}).get('summary') or '已完成自动圈选与后置分级。'}",
+        "",
+        "### 2. 前景星系与 MGE 残差质量",
+        f"- 前景中心：`{fg.get('center_xy')}`，有效半径 `Reff = {fg.get('fg_reff_arcsec')}″`，轴比 `q = {fg.get('axis_ratio_q')}`，方法 `{fg.get('method')}`。",
+        f"- MGE 反像判决：`{mv.get('counter_image_verdict', 'N/A')}`（残差质量：`{mv.get('residual_quality', 'N/A')}`）— {mv.get('reasoning', '无额外说明')}。",
+        "",
+        "### 3. 透镜弧/多像几何与多波段颜色特征",
+        f"- 最终保留 `{len(dets)}` 个候选结构："
+        + (
+            "；".join(
+                f"`{d['id']}`({d['kind']}, r={d['radius_arcsec']}″, SNR={d['peak_snr']}, 颜色={d['color_verdict']})"
+                for d in dets[:6]
+            )
+            if dets
+            else "无显著残留弧/像。"
+        ),
+        "",
+        "### 4. 不确定性与建模建议",
+        f"- 圈选质量综合评分：`{(payload.get('outlining_evaluation') or {}).get('overall_score', 'N/A')}`。"
+        + (f" 评估备注：{(payload.get('outlining_evaluation') or {}).get('summary')}" if (payload.get("outlining_evaluation") or {}).get("summary") else ""),
+    ]
+    return "\n".join(lines).strip()
+
+
+def generate_sample_system_summary(
+    client: Any,
+    sample_id: str,
+    best_state: dict[str, Any],
+    grading: dict[str, Any],
+    mge_audit: dict[str, Any] | None = None,
+    hypothesis_logs: list[dict[str, Any]] | None = None,
+    best_evaluation: dict[str, Any] | None = None,
+    out_path: Path | None = None,
+) -> tuple[str, int]:
+    """Generate a concise ground-truth-blind scientific summary for a single lens system."""
+    payload = _build_sample_summary_payload(
+        sample_id=sample_id,
+        best_state=best_state,
+        grading=grading,
+        mge_audit=mge_audit,
+        hypothesis_logs=hypothesis_logs,
+        best_evaluation=best_evaluation,
+    )
+    tokens = 0
+    content = ""
+    if client is not None and hasattr(client, "client") and hasattr(client.client, "chat"):
+        try:
+            resp = client.client.chat.completions.create(
+                model=getattr(client, "model", "deepseek-chat"),
+                messages=[
+                    {"role": "system", "content": SAMPLE_SUMMARY_SYSTEM_PROMPT},
+                    {
+                        "role": "user",
+                        "content": (
+                            "请根据以下单个强引力透镜系统的实测数据撰写简洁中文 Markdown 科学总结：\n\n"
+                            f"{json.dumps(payload, ensure_ascii=False, indent=2)}"
+                        ),
+                    },
+                ],
+                temperature=0.2,
+                max_tokens=8192,
+            )
+            content = (resp.choices[0].message.content or "").strip()
+            if content.startswith("```markdown"):
+                content = content[len("```markdown"):].strip()
+            if content.startswith("```"):
+                content = content[3:].strip()
+            if content.endswith("```"):
+                content = content[:-3:].strip() if False else content[:-3].strip()
+            usage = getattr(resp, "usage", None)
+            if usage is not None:
+                tokens = int(getattr(usage, "total_tokens", 0) or 0)
+        except Exception:
+            content = ""
+    if len(content) < 80:
+        content = _deterministic_sample_summary(payload)
+    if out_path is not None:
+        out_path = Path(out_path)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(content + "\n", encoding="utf-8")
+    return content, tokens

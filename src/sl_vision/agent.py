@@ -14,6 +14,7 @@ from .io_utils import load_sample
 from .mge import render_mge_diagnostic
 from .morphology_features import compute_extended_morphology_features
 from .render import render_iteration_panel
+from .reporter import generate_sample_system_summary
 from .tools import LensToolbox
 from .vlm_veto import VLMRedFlagScorer
 
@@ -40,6 +41,7 @@ class StrategyConfig:
     use_vlm_morphological_audit: bool = False
     mge_mode: str = "none"           # "none" | "integrated" (Mode A) | "integrated_plus" (Mode A+) | "post_audit" (Mode B)
     mge_max_audit_rounds: int = 2    # Mode B post-outlining MGE audit rounds
+    generate_system_summary: bool = True
     prompt_addendum: str = ""
 
 
@@ -169,7 +171,7 @@ MGE_MODE_A_ADDENDUM = """【模式 A · MGE 前景光减除与反像协同迭代
 - 你还拥有【强透镜物理假设检验工具】`test_lens_hypothesis`（用于把真多像/真弧与随机闯入视场的场星系彻底分开）：
   11. {"tool": "test_lens_hypothesis", "args": {"region_ids": ["R1", "R2", "R3"]}}
   它会同时计算：无量纲半径 `r / fg_reff_arcsec`、椭圆共环一致性、Liouville 表面亮度守恒差（mag）、径向极薄度（相对 PSF）以及 **解析 SIE 源平面反投重合度（`sie_normalized_scatter`）**，并明确点出破坏共源一致性的 `outlier_regions`。
-- 【反锚定外圈主动巡检（重要！）】：不要只盯着 Iter 0 核区最亮的单个种子打转！每轮请主动扫视 Panel 3 蓝超量图与 10″×10″ MGE 残差图（覆盖至 `5.0″` / `1.0–5.0 × fg_reff_arcsec`）：若在外圈（如 `3.0″–4.8″`）看到多段同半径、切向拉长的深蓝弧段尚未被圈出，务必先用 `extract_region` 将它们提取出来，再调用 `test_lens_hypothesis` 检验不同组合的 SIE 源平面重合度，根据 `outlier_regions` 剔除随机闯入的远场星系（通常 `r/Reff > 5.5` 或不满足共源反投）！
+- 【反锚定外圈主动巡检（重要！）】：不要只盯着 Iter 0 核区最亮的单个种子打转！由于 Iter 0 自动种子仅覆盖内环 `<=3.0″`（避免远场杂星系干扰），每轮请务必检查 `state.outer_blue_excess_alerts`（程序在 `3.0″–5.5″` 外圈扫描到的强蓝超量候选提示）并扫视 Panel 3 蓝超量图与 10″×10″ MGE 残差图：若外圈存在多段同半径、切向拉长的深蓝弧段尚未被圈出，务必先用 `extract_region`（可直接参考 `suggested_bounds`）提取，再调用 `test_lens_hypothesis` 检验不同组合的 SIE 源平面重合度，根据 `outlier_regions` 剔除随机闯入的远场星系（通常 `r/Reff > 5.5` 或不满足共源反投）！
 """
 
 MGE_MODE_A_PLUS_EXTRA = """【模式 A+ · 同步输出结构化 MGE 反像判决（零额外轮次）】
@@ -450,6 +452,45 @@ class IterativeLensAgent:
             grading_block["unified_model"] = unified["model_key"]
             grading_block["morphological_audit"] = unified["morphological_audit"]
 
+        # Export ordered closed contour pixel trajectories (native xy) for best state
+        final_contours = tb.export_contours()
+        contours_path = out_dir / "contours.json"
+        contours_path.write_text(json.dumps(final_contours, ensure_ascii=False, indent=2), encoding="utf-8")
+
+        # Collect any test_lens_hypothesis results from iterations for the system summary
+        hypothesis_logs: list[dict[str, Any]] = []
+        for it_rec in iterations:
+            for ar in it_rec.get("action_results") or []:
+                act = ar.get("action")
+                if isinstance(act, dict) and act.get("tool") == "test_lens_hypothesis":
+                    res_obj = ar.get("result")
+                    if isinstance(res_obj, dict):
+                        hypothesis_logs.append({
+                            "iteration": it_rec.get("iteration"),
+                            "region_ids": res_obj.get("region_ids"),
+                            "hypothesis_verdict": res_obj.get("hypothesis_verdict"),
+                            "sie_fitted_theta_e_arcsec": res_obj.get("sie_fitted_theta_e_arcsec"),
+                            "sie_normalized_scatter": res_obj.get("sie_normalized_scatter"),
+                            "liouville_sb_spread_mag": res_obj.get("liouville_sb_spread_mag"),
+                            "outlier_regions": res_obj.get("outlier_regions"),
+                        })
+
+        system_summary_text: str | None = None
+        system_summary_path: Path | None = None
+        if self.config.generate_system_summary:
+            system_summary_path = out_dir / "system_summary.md"
+            system_summary_text, summ_tokens = generate_sample_system_summary(
+                self.client,
+                sample_id=sample.sample_id,
+                best_state=best["state"],
+                grading=grading_block,
+                mge_audit=mge_audit_block,
+                hypothesis_logs=hypothesis_logs,
+                best_evaluation=best["evaluation"],
+                out_path=system_summary_path,
+            )
+            total_tokens += summ_tokens
+
         result = {
             "sample_id": sample.sample_id,
             "category": category,
@@ -464,6 +505,10 @@ class IterativeLensAgent:
             "mge_audit": mge_audit_block,
             "grading": grading_block,
             "final_outline_path": str(final_outline),
+            "contours_path": str(contours_path),
+            "final_contours": final_contours,
+            "system_summary_path": str(system_summary_path) if system_summary_path is not None else None,
+            "system_summary": system_summary_text,
             "total_tokens": total_tokens,
             "iterations": iterations,
         }

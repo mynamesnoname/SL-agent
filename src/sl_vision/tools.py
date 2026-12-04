@@ -37,6 +37,7 @@ class LensToolbox:
         sample: LoadedSample,
         psf_fwhm_px: float = 2.0,
         angular_radius_threshold_arcsec: float = 3.0,
+        init_seed_max_radius_arcsec: float = 3.0,
         core_mask_radius_arcsec: float = 0.45,
         core_mask_mode: str = "gaussian_3sigma",
         core_mask_n_sigma: float = 3.0,
@@ -48,6 +49,7 @@ class LensToolbox:
         self.psf_fwhm_px = float(psf_fwhm_px)
         self.pixel_scale_arcsec = float(getattr(sample, "pixel_scale_arcsec", 0.10))
         self.angular_radius_threshold_arcsec = float(angular_radius_threshold_arcsec)
+        self.init_seed_max_radius_arcsec = max(0.5, float(init_seed_max_radius_arcsec))
         self.core_mask_radius_arcsec = max(0.0, float(core_mask_radius_arcsec))
         self.core_mask_mode = str(core_mask_mode)
         self.core_mask_n_sigma = max(0.0, float(core_mask_n_sigma))
@@ -269,7 +271,16 @@ class LensToolbox:
             self.fg_mask = r_from_fg <= 6.0
         self._update_fg_core_mask()
 
-        # Initial candidate extraction: bundled MLP16 NN pre-selector, optionally augmented by 3D topo peaks
+        # Initial candidate extraction: keep automatic iter_0 seeding inside the high-confidence inner core zone
+        # (init_seed_max_radius_arcsec, default 3.0") so unverified 3"-6" field sources do not clutter iter_0.
+        # Outer group-scale arcs (3"-5.5") remain fully visible in Panels 1-4 and uncapped for Agent tools.
+        init_max_r_arcsec = (
+            self.init_seed_max_radius_arcsec
+            if self.angular_radius_threshold_arcsec <= 0
+            else min(self.init_seed_max_radius_arcsec, self.angular_radius_threshold_arcsec)
+        )
+        init_max_r_px = init_max_r_arcsec / max(self.pixel_scale_arcsec, 1e-4)
+
         self.detections.clear()
         self._next_id = 1
         if use_nn_preselector:
@@ -277,17 +288,30 @@ class LensToolbox:
                 exclude_mask=exclude,
                 prob_thresh=nn_prob_thresh,
                 max_candidates=max_init_candidates,
+                max_radius_px=init_max_r_px,
             )
             if use_topo_peaks:
-                self._augment_with_topo_peaks(max_extra=3)
+                self._augment_with_topo_peaks(max_extra=3, max_radius_px=init_max_r_px)
             if not self.detections:
-                self._seed_initial_candidates(snr_thresh=init_snr_thresh, max_candidates=max_init_candidates)
+                self._seed_initial_candidates(
+                    snr_thresh=init_snr_thresh,
+                    max_candidates=max_init_candidates,
+                    max_radius_px=init_max_r_px,
+                )
         elif use_topo_peaks:
-            self._augment_with_topo_peaks(max_extra=max_init_candidates)
+            self._augment_with_topo_peaks(max_extra=max_init_candidates, max_radius_px=init_max_r_px)
             if not self.detections:
-                self._seed_initial_candidates(snr_thresh=init_snr_thresh, max_candidates=max_init_candidates)
+                self._seed_initial_candidates(
+                    snr_thresh=init_snr_thresh,
+                    max_candidates=max_init_candidates,
+                    max_radius_px=init_max_r_px,
+                )
         else:
-            self._seed_initial_candidates(snr_thresh=init_snr_thresh, max_candidates=max_init_candidates)
+            self._seed_initial_candidates(
+                snr_thresh=init_snr_thresh,
+                max_candidates=max_init_candidates,
+                max_radius_px=init_max_r_px,
+            )
         self._refresh_color_workbench(exclude_mask=exclude)
         for det in self.detections.values():
             pers = det.metrics.get("topo_persistence_snr")
@@ -296,7 +320,7 @@ class LensToolbox:
                 det.metrics["topo_persistence_snr"] = pers
         self._refresh_color_consistency()
         if use_color_ellipse and self.blue_excess_snr is not None:
-            self.trace_color_ellipse()
+            self.trace_color_ellipse(max_radius_arcsec=init_max_r_arcsec)
         return self.summary()
 
     def trace_color_ellipse(
@@ -304,16 +328,27 @@ class LensToolbox:
         min_blue_excess: float = 1.6,
         min_res_snr: float = 1.0,
         max_trajectories: int = 2,
+        max_radius_arcsec: float | None = None,
     ) -> dict[str, Any]:
         """Trace elliptical trajectories in RingFinder color space to bridge broken arcs & recover missed images."""
         if self.blue_excess_snr is None:
             return {"status": "skipped", "message": "No multi-band RingFinder blue-excess map available."}
         self._refresh_color_consistency()
+        eff_max_r = (
+            float(max_radius_arcsec)
+            if max_radius_arcsec is not None
+            else (
+                self.angular_radius_threshold_arcsec
+                if self.angular_radius_threshold_arcsec > 0
+                else 6.0
+            )
+        )
         seed_masks = [
             (rid, det.mask)
             for rid, det in self.detections.items()
             if (not det.metrics.get("outside_lens_radius_flag"))
             and det.metrics.get("color_verdict") != "FG_COLOR_COMP"
+            and float(det.metrics.get("radius_arcsec", 0.0)) <= eff_max_r
         ]
         res = trace_color_ellipses(
             blue_excess_snr=self.blue_excess_snr,
@@ -322,11 +357,7 @@ class LensToolbox:
             fg_core_mask=self.fg_core_mask,
             seed_masks=seed_masks,
             pixel_scale_arcsec=self.pixel_scale_arcsec,
-            max_radius_arcsec=(
-                self.angular_radius_threshold_arcsec
-                if self.angular_radius_threshold_arcsec > 0
-                else 6.0
-            ),
+            max_radius_arcsec=eff_max_r,
             min_blue_excess=float(min_blue_excess),
             min_res_snr=float(min_res_snr),
             max_trajectories=int(max_trajectories),
@@ -499,7 +530,7 @@ class LensToolbox:
             "pixels": int(self.fg_core_mask.sum()),
         }
 
-    def _augment_with_topo_peaks(self, max_extra: int = 3) -> None:
+    def _augment_with_topo_peaks(self, max_extra: int = 3, max_radius_px: float = 30.0) -> None:
         """Add high-persistence 3D contour-slicing VIS residual peaks missed by initial seeding."""
         basins = extract_topo_basins(
             self.residual_snr,
@@ -509,7 +540,7 @@ class LensToolbox:
             min_persistence=1.8,
             foot_snr=1.5,
             min_radius=4.5,
-            max_radius=50.0,
+            max_radius=float(max_radius_px),
             min_pixels=5,
             max_basins=8,
         )
@@ -582,6 +613,7 @@ class LensToolbox:
         exclude_mask: np.ndarray,
         prob_thresh: float | None = None,
         max_candidates: int = 8,
+        max_radius_px: float = 30.0,
     ) -> None:
         """Seed initial detections using the bundled MLP16 pixel-level neural network."""
         preselector = MLP16PixelPreselector()
@@ -602,8 +634,9 @@ class LensToolbox:
         cx, cy = self.fg_center_xy
         yy, xx = np.indices(self.shape)
         r = np.hypot(xx - cx, yy - cy)
-        # Keep structures in lens search annulus [3.0, 62.0] px
-        cand_mask = nn_mask & (r >= 3.0) & (r <= 62.0)
+        r_hi = float(max_radius_px)
+        # Keep initial auto-seed structures in the inner core lens annulus [3.0, r_hi] px
+        cand_mask = nn_mask & (r >= 3.0) & (r <= r_hi)
         labels, n_comp = ndi.label(cand_mask, structure=np.ones((3, 3)))
 
         scored: list[tuple[float, np.ndarray]] = []
@@ -618,7 +651,7 @@ class LensToolbox:
 
         # Adaptive lower-threshold pass for very faint lenses if default 0.777 finds < 2 candidates
         if len(scored) < 2 and prob_thresh is None:
-            cand_low = np.isfinite(prob_map) & (prob_map >= 0.58) & (r >= 3.0) & (r <= 62.0)
+            cand_low = np.isfinite(prob_map) & (prob_map >= 0.58) & (r >= 3.0) & (r <= r_hi)
             labels_low, n_low = ndi.label(cand_low, structure=np.ones((3, 3)))
             scored_low: list[tuple[float, np.ndarray]] = []
             for idx in range(1, n_low + 1):
@@ -646,11 +679,17 @@ class LensToolbox:
             rid = self._alloc_id()
             self.detections[rid] = Detection(id=rid, kind=kind, mask=m, metrics=metrics, notes="nn_mlp16_seed")
 
-    def _seed_initial_candidates(self, snr_thresh: float = 2.8, max_candidates: int = 8) -> None:
+    def _seed_initial_candidates(
+        self,
+        snr_thresh: float = 2.8,
+        max_candidates: int = 8,
+        max_radius_px: float = 30.0,
+    ) -> None:
         cx, cy = self.fg_center_xy
         yy, xx = np.indices(self.shape)
         r = np.hypot(xx - cx, yy - cy)
-        annulus = (r >= 3.5) & (r <= 65.0)
+        r_hi = float(max_radius_px)
+        annulus = (r >= 3.5) & (r <= r_hi)
 
         smooth_snr = ndi.gaussian_filter(self.residual_snr, sigma=0.8)
         cand_mask = annulus & (smooth_snr >= snr_thresh)
@@ -663,7 +702,7 @@ class LensToolbox:
                 continue
             # Ignore very far field galaxies with huge radius unless close
             med_r = float(np.median(r[m]))
-            if med_r > 55.0:
+            if med_r > r_hi:
                 continue
             diag_snr = float(self.residual[m].sum() / np.sqrt(np.maximum(np.square(self.rms[m]).sum(), 1e-12)))
             if diag_snr < 4.5:
@@ -1245,8 +1284,97 @@ class LensToolbox:
                 out[rid] = {"kind": det.kind, **det.metrics}
         return {"status": "ok", "measurements": out}
 
+    def _find_outer_blue_excess_alerts(
+        self,
+        min_r_arcsec: float = 3.0,
+        max_r_arcsec: float = 5.5,
+        min_peak_bex_snr: float = 6.0,
+        max_alerts: int = 3,
+    ) -> list[dict[str, Any]]:
+        """Advisory-only scan for high-SNR blue-excess knots/arcs in the 3.0\"-5.5\" outer ring.
+
+        Never auto-outlines them (preventing iter_0 field-galaxy clutter); instead surfaces
+        compact coordinates in summary() so the Agent can inspect and test_lens_hypothesis.
+        """
+        if self.blue_excess_snr is None or self.angular_radius_threshold_arcsec > 0:
+            return []
+        px_scale = max(self.pixel_scale_arcsec, 1e-4)
+        r_lo = min_r_arcsec / px_scale
+        r_hi = max_r_arcsec / px_scale
+        cx, cy = self.fg_center_xy
+        yy, xx = np.indices(self.shape)
+        r = np.hypot(xx - cx, yy - cy)
+        bex = self.blue_excess_snr
+        cand = np.isfinite(bex) & (bex >= 3.0) & (r >= r_lo) & (r <= r_hi)
+        if not cand.any():
+            return []
+        existing = np.zeros(self.shape, dtype=bool)
+        for det in self.detections.values():
+            existing |= det.mask
+        labels, n_comp = ndi.label(cand, structure=np.ones((3, 3)))
+        alerts: list[tuple[float, dict[str, Any]]] = []
+        for idx in range(1, n_comp + 1):
+            m = labels == idx
+            n_px = int(m.sum())
+            if n_px < 4:
+                continue
+            if int((m & existing).sum()) / max(n_px, 1) > 0.35:
+                continue
+            peak = float(np.nanmax(bex[m]))
+            if peak < min_peak_bex_snr:
+                continue
+            ys, xs = np.where(m)
+            w = np.maximum(bex[m], 0.1)
+            mx = float(np.sum(xs * w) / np.sum(w))
+            my = float(np.sum(ys * w) / np.sum(w))
+            rad_arcsec = float(np.hypot(mx - cx, my - cy) * px_scale)
+            alerts.append((
+                peak,
+                {
+                    "xy": [round(mx, 1), round(my, 1)],
+                    "radius_arcsec": round(rad_arcsec, 2),
+                    "peak_bex_snr": round(peak, 2),
+                    "pixels": n_px,
+                    "suggested_bounds": [
+                        max(0, int(xs.min()) - 4),
+                        max(0, int(ys.min()) - 4),
+                        min(self.shape[1], int(xs.max()) + 5),
+                        min(self.shape[0], int(ys.max()) + 5),
+                    ],
+                },
+            ))
+        alerts.sort(key=lambda t: -t[0])
+        return [a for _, a in alerts[:max_alerts]]
+
+    def export_contours(self) -> dict[str, Any]:
+        """Export ordered closed contour pixel trajectories (native xy) for foreground and all detections."""
+        return {
+            "sample_id": self.sample.sample_id,
+            "image_shape_hw": [int(self.shape[0]), int(self.shape[1])],
+            "pixel_scale_arcsec": round(self.pixel_scale_arcsec, 4),
+            "coordinate_frame": "native_pixel_xy_origin_lower_left",
+            "foreground": {
+                "center_xy": [round(self.fg_center_xy[0], 2), round(self.fg_center_xy[1], 2)],
+                "pixels": int(self.fg_mask.sum()),
+                "contours_xy": extract_mask_contours_xy(self.fg_mask),
+            },
+            "detections": [
+                {
+                    "id": det.id,
+                    "kind": det.kind,
+                    "notes": det.notes,
+                    "pixels": int(det.mask.sum()),
+                    "centroid_xy": det.metrics.get("centroid_xy"),
+                    "radius_arcsec": det.metrics.get("radius_arcsec"),
+                    "contours_xy": extract_mask_contours_xy(det.mask),
+                }
+                for det in self.detections.values()
+            ],
+        }
+
     def summary(self) -> dict[str, Any]:
         self._refresh_color_consistency()
+        outer_alerts = self._find_outer_blue_excess_alerts()
         return {
             "sample_id": self.sample.sample_id,
             "image_shape_hw": list(self.shape),
@@ -1265,5 +1393,24 @@ class LensToolbox:
                 {"id": det.id, "kind": det.kind, "notes": det.notes, **det.metrics}
                 for det in self.detections.values()
             ],
+            **({"outer_blue_excess_alerts": outer_alerts} if outer_alerts else {}),
             **({"mge_summary": self.last_mge_result.to_summary_dict()} if self.last_mge_result is not None else {}),
         }
+
+
+def extract_mask_contours_xy(mask: np.ndarray) -> list[list[list[float]]]:
+    """Extract ordered closed iso-contour trajectories in native pixel (x, y) coordinates."""
+    arr = np.asarray(mask, dtype=bool)
+    if not arr.any():
+        return []
+    from skimage.measure import find_contours
+
+    padded = np.pad(arr.astype(np.float64), pad_width=1, mode="constant", constant_values=0.0)
+    raw_contours = find_contours(padded, level=0.5)
+    out: list[list[list[float]]] = []
+    for c in raw_contours:
+        if len(c) < 3:
+            continue
+        pts = [[round(float(col - 1.0), 2), round(float(row - 1.0), 2)] for row, col in c]
+        out.append(pts)
+    return out

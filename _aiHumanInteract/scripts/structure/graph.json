@@ -1,7 +1,7 @@
 {
   "schema_version": "paths-to-modernity-scripts-graph-v1",
   "node_count": 43,
-  "edge_count": 81,
+  "edge_count": 83,
   "cyclic_dependency": null,
   "nodes": [
     {
@@ -214,7 +214,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "modified",
+      "status": "clean",
       "loc": 491,
       "summary": "Batch runner for training-set tuning and frozen test-set evaluation using deepseek-flash.",
       "inferred_note": null,
@@ -550,7 +550,7 @@
       "language": "python",
       "role": "module",
       "status": "modified",
-      "loc": 567,
+      "loc": 612,
       "summary": "Iterative LLM-vision + deterministic astronomical tools outlining agent.",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -602,7 +602,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.2105
+      "centrality": 0.21
     },
     {
       "id": "SCR:src/sl_vision/color_photometry.py",
@@ -611,7 +611,7 @@
       "directory": "src/sl_vision",
       "language": "python",
       "role": "module",
-      "status": "modified",
+      "status": "clean",
       "loc": 508,
       "summary": "RingFinder-style PSF cross-convolution color photometry and YattaLens multi-image color consistency.",
       "inferred_note": null,
@@ -630,7 +630,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.2105
+      "centrality": 0.21
     },
     {
       "id": "SCR:src/sl_vision/dataset.py",
@@ -669,7 +669,7 @@
       "directory": "src/sl_vision",
       "language": "python",
       "role": "module",
-      "status": "modified",
+      "status": "clean",
       "loc": 74,
       "summary": "Independent stateless deepseek-flash visual evaluator for every outlining iteration.",
       "inferred_note": null,
@@ -687,7 +687,7 @@
         "SPEC-001"
       ],
       "verifies_specs": [],
-      "centrality": 0.181
+      "centrality": 0.179
     },
     {
       "id": "SCR:src/sl_vision/grader.py",
@@ -696,7 +696,7 @@
       "directory": "src/sl_vision",
       "language": "python",
       "role": "module",
-      "status": "modified",
+      "status": "clean",
       "loc": 567,
       "summary": "Post-outlining A/B/C strong-lens grading: 5-dimension physical+image scorecard + deepseek-flash visual grader.",
       "inferred_note": null,
@@ -717,7 +717,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.181
+      "centrality": 0.179
     },
     {
       "id": "SCR:src/sl_vision/io_utils.py",
@@ -747,7 +747,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.4842
+      "centrality": 0.479
     },
     {
       "id": "SCR:src/sl_vision/lens_hypothesis.py",
@@ -756,7 +756,7 @@
       "directory": "src/sl_vision",
       "language": "python",
       "role": "module",
-      "status": "untracked",
+      "status": "clean",
       "loc": 283,
       "summary": "Analytical SIE source-plane convergence, Liouville surface-brightness conservation,",
       "inferred_note": null,
@@ -772,7 +772,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.2105
+      "centrality": 0.21
     },
     {
       "id": "SCR:src/sl_vision/llm_client.py",
@@ -808,7 +808,7 @@
       "directory": "src/sl_vision",
       "language": "python",
       "role": "module",
-      "status": "modified",
+      "status": "clean",
       "loc": 772,
       "summary": "PSF-convolved Multi-Gaussian Expansion (MGE) foreground subtraction,",
       "inferred_note": null,
@@ -831,7 +831,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.4067
+      "centrality": 0.4039
     },
     {
       "id": "SCR:src/sl_vision/morphology_features.py",
@@ -864,7 +864,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.181
+      "centrality": 0.179
     },
     {
       "id": "SCR:src/sl_vision/nn_preselector.py",
@@ -894,7 +894,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.2105
+      "centrality": 0.21
     },
     {
       "id": "SCR:src/sl_vision/render.py",
@@ -903,7 +903,7 @@
       "directory": "src/sl_vision",
       "language": "python",
       "role": "module",
-      "status": "modified",
+      "status": "clean",
       "loc": 230,
       "summary": "Diagnostic and final outline visualization rendering for LLM vision and human presentation.",
       "inferred_note": null,
@@ -924,7 +924,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.181
+      "centrality": 0.179
     },
     {
       "id": "SCR:src/sl_vision/reporter.py",
@@ -933,8 +933,8 @@
       "directory": "src/sl_vision",
       "language": "python",
       "role": "module",
-      "status": "clean",
-      "loc": 182,
+      "status": "modified",
+      "loc": 344,
       "summary": "LLM-powered Markdown report generator summarizing outlining quality and deterministic A/B/C grading results.",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -942,7 +942,10 @@
       "functions": [
         "_slim_sample",
         "_build_report_payload",
-        "generate_llm_markdown_report"
+        "generate_llm_markdown_report",
+        "_build_sample_summary_payload",
+        "_deterministic_sample_summary",
+        "generate_sample_system_summary"
       ],
       "is_entrypoint": false,
       "governed_by_plans": [
@@ -951,7 +954,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.1636
+      "centrality": 0.179
     },
     {
       "id": "SCR:src/sl_vision/tools.py",
@@ -961,7 +964,7 @@
       "language": "python",
       "role": "module",
       "status": "modified",
-      "loc": 1269,
+      "loc": 1416,
       "summary": "Deterministic astronomical tools for foreground subtraction, arc/multi-image extraction, and photometry.",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -969,7 +972,9 @@
         "Detection",
         "LensToolbox"
       ],
-      "functions": [],
+      "functions": [
+        "extract_mask_contours_xy"
+      ],
       "is_entrypoint": false,
       "governed_by_plans": [
         "WP-002",
@@ -983,7 +988,7 @@
         "SPEC-001"
       ],
       "verifies_specs": [],
-      "centrality": 0.386
+      "centrality": 0.3819
     },
     {
       "id": "SCR:src/sl_vision/topo_peaks.py",
@@ -1008,7 +1013,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.2105
+      "centrality": 0.21
     },
     {
       "id": "SCR:src/sl_vision/vlm_veto.py",
@@ -1037,7 +1042,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.181
+      "centrality": 0.179
     },
     {
       "id": "SCR:tests/test_agent_loop.py",
@@ -1102,7 +1107,7 @@
       "language": "python",
       "role": "test",
       "status": "modified",
-      "loc": 182,
+      "loc": 295,
       "summary": "Unit tests for PSF-convolved MGE foreground subtraction, centroid refinement, and dipole veto.",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -1115,7 +1120,9 @@
         "test_mge_prefers_elongated_tangential_arc_over_bright_round_knot",
         "test_mge_color_workbench_no_fake_blue_blob_for_red_companion",
         "test_physics_rule_grader_auditable_gates",
-        "test_lens_hypothesis_separates_true_quad_from_random_interloper"
+        "test_lens_hypothesis_separates_true_quad_from_random_interloper",
+        "test_init_seeding_scoped_to_inner_core_when_uncapped",
+        "test_outer_blue_excess_advisory_and_sample_system_summary"
       ],
       "is_entrypoint": false,
       "governed_by_plans": [],
@@ -1515,6 +1522,17 @@
       "provenance": "observed",
       "details": [
         "render"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/agent.py",
+      "to": "SCR:src/sl_vision/reporter.py",
+      "from_path": "src/sl_vision/agent.py",
+      "to_path": "src/sl_vision/reporter.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "reporter"
       ]
     },
     {
@@ -1981,6 +1999,17 @@
       "provenance": "observed",
       "details": [
         "render_iteration_panel()"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/agent.py",
+      "to": "SCR:src/sl_vision/reporter.py",
+      "from_path": "src/sl_vision/agent.py",
+      "to_path": "src/sl_vision/reporter.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "generate_sample_system_summary()"
       ]
     },
     {
