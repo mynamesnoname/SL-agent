@@ -114,10 +114,11 @@ def render_iteration_panel(
         if has_core_mask:
             _draw_contours(axes[1], core_mask, x0, y0, x1, y1, color=FG_COLOR, lw=0.9, ls=":")
         axes[1].plot(cx, cy, "+", color=FG_COLOR, ms=7, mew=1.2)
-        axes[1].plot(cx_circ, cy_circ, color="#ffb703", lw=1.0, ls="--", alpha=0.8)
-        axes[1].text(cx + r_thr_px * 0.72, cy + r_thr_px * 0.72, f"{r_thr_arcsec:.1f}\"",
-                     color="#ffb703", fontsize=7.5, fontweight="bold",
-                     bbox=dict(facecolor="#000000", alpha=0.5, edgecolor="none", pad=0.6))
+        if r_thr_arcsec > 0:
+            axes[1].plot(cx_circ, cy_circ, color="#ffb703", lw=1.0, ls="--", alpha=0.8)
+            axes[1].text(cx + r_thr_px * 0.72, cy + r_thr_px * 0.72, f"{r_thr_arcsec:.1f}\"",
+                         color="#ffb703", fontsize=7.5, fontweight="bold",
+                         bbox=dict(facecolor="#000000", alpha=0.5, edgecolor="none", pad=0.6))
         axes[1].grid(color="#666c7a", alpha=0.4, linestyle=":")
         core_params = getattr(toolbox, "fg_core_params", None) or {}
         if has_core_mask and core_params.get("mode") == "gaussian_3sigma":
@@ -128,14 +129,16 @@ def render_iteration_panel(
         else:
             r_core_arcsec = float(getattr(toolbox, "core_mask_radius_arcsec", 0.0))
             core_tag = f", Core<={r_core_arcsec:.2f}\"" if has_core_mask and r_core_arcsec > 0 else ""
-        axes[1].set_title(f"2. Residual (Dashed={r_thr_arcsec:.1f}\"{core_tag})", color="white", fontsize=8.5)
+        thr_tag = f"Dashed={r_thr_arcsec:.1f}\"" if r_thr_arcsec > 0 else "No R-Cap"
+        axes[1].set_title(f"2. Residual ({thr_tag}{core_tag})", color="white", fontsize=8.5)
 
         if has_bex:
             # Panel 3: RingFinder PSF-Matched Blue Excess (4-band VIS-YJH weighted or VIS-αH)
             bex_sub = np.clip(toolbox.blue_excess_snr[y0:y1, x0:x1], -4.0, 12.0)
             axes[2].imshow(bex_sub, origin="lower", cmap="RdBu", extent=extent, vmin=-4.0, vmax=8.0)
             axes[2].plot(cx, cy, "+", color="black", ms=7, mew=1.2)
-            axes[2].plot(cx_circ, cy_circ, color="#ffb703", lw=1.0, ls="--", alpha=0.85)
+            if r_thr_arcsec > 0:
+                axes[2].plot(cx_circ, cy_circ, color="#ffb703", lw=1.0, ls="--", alpha=0.85)
             axes[2].grid(color="#4a5060", alpha=0.35, linestyle=":")
             cw = getattr(toolbox, "color_workbench", None)
             bex_bands = getattr(cw, "blue_excess_bands", []) if cw is not None else []
@@ -165,10 +168,11 @@ def render_iteration_panel(
         # Outlined Overlay (FG + Arc + Other Images)
         ax_ov.imshow(raw_disp[y0:y1, x0:x1], origin="lower", cmap="gray", extent=extent, alpha=0.75)
         ax_ov.imshow(res_sub, origin="lower", cmap=cmap_ov, extent=extent, alpha=0.35)
-        ax_ov.plot(cx_circ, cy_circ, color="#ffb703", lw=1.1, ls="--", alpha=0.85)
-        ax_ov.text(cx + r_thr_px * 0.72, cy + r_thr_px * 0.72, f"{r_thr_arcsec:.1f}\"",
-                   color="#ffb703", fontsize=7.5, fontweight="bold",
-                   bbox=dict(facecolor="#000000", alpha=0.55, edgecolor="none", pad=0.6))
+        if r_thr_arcsec > 0:
+            ax_ov.plot(cx_circ, cy_circ, color="#ffb703", lw=1.1, ls="--", alpha=0.85)
+            ax_ov.text(cx + r_thr_px * 0.72, cy + r_thr_px * 0.72, f"{r_thr_arcsec:.1f}\"",
+                       color="#ffb703", fontsize=7.5, fontweight="bold",
+                       bbox=dict(facecolor="#000000", alpha=0.55, edgecolor="none", pad=0.6))
         _draw_contours(ax_ov, toolbox.fg_mask, x0, y0, x1, y1, color=FG_COLOR, lw=1.4, ls="--")
         ax_ov.plot(cx, cy, "+", color=FG_COLOR, ms=8, mew=1.5)
         ax_ov.text(cx + 2, cy + 2, "FG", color=FG_COLOR, fontsize=7.5, fontweight="bold",

@@ -1,7 +1,7 @@
 {
   "schema_version": "paths-to-modernity-synthesis-v1",
-  "node_count": 5,
-  "endorsed_count": 4,
+  "node_count": 8,
+  "endorsed_count": 7,
   "draft_count": 0,
   "superseded_count": 1,
   "source_of_truth": [
@@ -330,6 +330,187 @@
       "supersedes": [],
       "source": "_aiHumanInteract/syntheses/SYN-005.md",
       "body": "# SYN-005 · 文献方法论结晶：Euclid Q1 早期强透镜普查、污染源分类与训练集构建（arXiv:2503.15325v1）\n\n- **类型 (Kind):** `topic_synthesis` · **触发方式 (Trigger):** `user_directed` · **状态 (Status):** `draft`\n- **用户指定总结范围 (User Prompt):** “先将两篇文章分别固定为两个syn材料，同时对syn-003的内容做改进”\n\n## 1. 原初问题与语境 (Origin & Urstiftung)\n\nEuclid Q1 先导论文（arXiv:2503.15325v1, Rojas et al.）是如何基于光谱高速度弥散星系开展视觉普查、定义非透镜污染源并为 Paper A 构造机器学习训练集的？\n\n## 2. 认知转折与探针印证 (Sinnesgenesis & Pivotal Shifts)\n\n- 确认了本系统 VLM 形态审计红旗类别（旋臂、星系环、并合潮汐尾、前景 LRG/伴星系）与 Euclid 官方 Stage 1 形态分类体系一一对应。\n- 厘清了 Paper A（四档 0/1/2/3，切分 2.0/1.5）与 Rojas et al.（三档 0/1/3，切分 1.20/0.70）两套专家评分体系的本质区别，防止跨文献引用时发生刻度混淆。\n\n## 3. 固化结论与常驻规范 (Crystallized Knowledge)\n\n- 显式确立了 Euclid 高速度弥散星系样本中的四大非透镜/污染源形态分类（Stage 1，25–28 名专家分 6 组标注，>=3 票且 0 透镜票）：干净 LRGs（2,798 例）、Spirals 旋臂（2,578 例）、Mergers 并合/潮汐尾（250 例）、Rings 环状星系（61 例）及 Others（2,477 例），为 VLM 红旗审计类别提供了官方形态学对照基准。\n- 构建了 Paper A 深度学习冠军模型（Zoobot 2.0）的真实训练底座（Sect. 3.2）：基于 2,798 个真实 Euclid 干净 LRG（在 J_E 波段用 Nelder-Mead 做 Sérsic 拟合）+ Lenstronomy SIE + 真实 HST/HSC 背景源（θ_E > 0.5″）合成半实测 painted lenses，并将专家标注的真实 Spirals / Mergers / Rings / LRGs 作为硬负样本（hard negatives）。\n- 明确区分两篇论文的专家评分刻度不可混用：Rojas et al. Stage 2 采用三档投票公式 VI_score = (3·N_L + 1·N_PL) / N_votes ∈ [0, 3]（无 2 分档），A/B 切分线为 >1.20（38 例 A）与 0.70–1.20（40 例 B）；而 Zenodo 15025832（Paper A）采用四档 0/1/2/3 + 去偏置，切分线为 >2.0 与 >1.5。\n\n## 4. 知识债对账单与未决地平线 (Debt Reckoning & Open Horizons)\n\n- **已清偿知识债 (`resolved_kd_refs`):** 无\n- **仍开放边界 (`open_kd_refs`):** 无\n- 后续若扩展训练数据或微调视觉骨干模型（如 Zoobot / ConvNeXt），可借鉴 Rojas et al. 的半实测 painted lenses + 真实 Spirals/Mergers/Rings 硬负样本构造范式。\n\n## 5. 补充叙事与复盘手记 (Narrative Notes)\n\n### 文献来源与本地归档\n- **论文**：Rojas et al. (2025), *Euclid Quick Data Release (Q1): Early strong lens candidates*, `arXiv:2503.15325v1`（Q1-SP052，Paper A 的先导基石论文）。\n- **本地源码**：`outputs/euclid_q1_papers/2503.15325v1/main.tex`（受 `.gitignore` 保护）。\n\n### 方法论主线（光谱先验 + 两阶段视觉检查）\n1. **初始样本（Sect. 2）**：从 DESI EDR 与 SDSS DR18 中筛选高速度弥散星系（$\\sigma_v > 180\\text{ km s}^{-1}$），共计 `11,660` 个目标，在 Euclid `VIS` + `I-Y-H` + `Y-J-H` MTF 彩色合成图上人工检查。\n2. **Stage 1（全量形态与污染源标注，Sect. 2.3）**：25–28 位专家分为 6 组（每组 4–5 人），筛出初选候选体同时标注无争议非透镜形态（`2,798` LRG、`2,578` Spiral、`250` Merger、`61` Ring、`2,477` Other）。\n3. **Stage 2（候选体精评与 PyAutoLens 复核，Sect. 3.1）**：对 `1,076` 例初选候选体按三档公式 `VI = (3*N_L + 1*N_PL) / N_votes` 打分，得到 `38` 例 Grade A（`> 1.20`）与 `40` 例 Grade B（`0.70–1.20`）；`PyAutoLens` 建模 `53` 例（`38` 例确认、`9` 例拟合失败 `N/-`、`6` 例 Grade B 否决为非透镜 `Y/N`）。\n4. **半实测透镜训练集构建（Sect. 3.2）**：将真实 Euclid LRG 前景、Lenstronomy 模拟弧与真实硬负样本（旋臂/并合/星系环）打包提供给 Paper A 的 `Zoobot 2.0` 等模型训练。\n\n### 对 SL-agent 的直接启发\n- **硬负样本红旗体系验证**：我们在 `src/sl_vision/vlm_veto.py` 中设计的 `spiral_arm`、`ring_galaxy`、`merger_tidal`、`companion_or_field` 与 Rojas et al. 官方四大污染源高度吻合。\n- **跨星表刻度隔离警戒**：后续若引入早筛星表或跨论文对比，绝不可将 Rojas et al. 的 `1.20 / 0.70` 三档刻度与 Paper A / Zenodo `15025832` 的 `2.0 / 1.5` 四档去偏置刻度混用。\n\n## 主体确证与签注 (Human Endorsement · 2026-12-04)\n\n- **Status:** `draft` → `endorsed`\n- **Owner Endorsement Note:** 用户明确批准 endorse SYN-005（Euclid Q1 先导论文 / arXiv:2503.15325v1 文献结晶）。",
+      "superseded_by": [],
+      "debt_reckoning": {
+        "resolved_count": 0,
+        "open_count": 0,
+        "resolved_debts": [],
+        "open_debts": [],
+        "drift_warnings": []
+      }
+    },
+    {
+      "schema_version": "paths-to-modernity-synthesis-v1",
+      "id": "SYN-006",
+      "title": "文献方法论结晶：Euclid Q1 机器学习强透镜寻源对比与盲区分析（arXiv:2503.15326v2 / Paper C）",
+      "kind": "topic_synthesis",
+      "status": "endorsed",
+      "trigger_mode": "user_directed",
+      "user_prompt": "每篇文章固化成独立的SYN。",
+      "updated": "2026-12-04",
+      "endorsed_date": "2026-12-04",
+      "endorsement_note": "用户明确批准 endorse SYN-006（Euclid Q1 Paper C / arXiv:2503.15326v2）。",
+      "summary": "固化 Euclid Q1 Paper C（arXiv:2503.15326v2, Lines et al.）核心方法与结论：对比 5 个 ML 模型在 100 万张切图上的表现（Zoobot 2.0 Top-1000 检出 122 A + 41 B 断层第一，Model 1 4 层 CNN 69 A + 34 B 次之）；揭示所有 5 个最优 CNN 均退回单波段 I_E 灰度图、侧视盘前景透镜普遍被低估，且官方结论明确承认人类专家分级存在主观可错性。",
+      "origin_question": "Euclid Q1 Discovery Engine Paper C（arXiv:2503.15326v2, Lines et al.）中 5 个机器学习模型的性能对比、多波段颜色失效原因及罕见透镜盲区有哪些关键结论？",
+      "pivotal_shifts": [
+        "发现所有 5 支 ML 团队最优模型均退回单波段 I_E 灰度图，反而印证了我们显式构建 PSF 匹配 MGE 蓝超量 Color Map 的不可替代性。",
+        "从 Paper C 结论节获得官方亲口承认“人类专家打分存在主观可错性”的权威引文，直接强化了我们转向零训练可审计四门控物理规则（v12_rule）的科研立场。"
+      ],
+      "crystallized_conclusions": [
+        "5 模型在 100 万张 Q1 切图 Top-1000 战绩（Table 1）：Model 4（Zoobot 预训练星系形态基础模型）断层第一（122 A + 41 B + 67 C，Top 20,000 覆盖 224/250 A 与 182/247 B，A100 全量推理 <1 小时）；Model 1（4 层 CNN）次之（69 A + 34 B，且在 DSPL 上排第 1，4 例全进 Top 500）；Model 2（24 A+12 B）、Model 3（8 A+5 B）、Model 5（对比学习 ViT，3 A+4 B）。",
+        "纯 CNN 难以利用多波段颜色（Sect. 5.1）：所有 5 支团队的最优模型最终全部退回单波段 I_E 灰度图，加入彩色图像反而无增益；作者指出人类视觉高度依赖红-蓝颜色梯度，这凸显了 SL-agent 的 PSF 匹配 MGE 蓝超量 Color Map + VLM 视觉相比黑盒 CNN 的独特互补优势。",
+        "侧视盘前景透镜是常规 ML 盲区（Sect. 5.3.2）：Q1 约有 20–30 个侧视盘前景透镜，Zoobot 等常规网络普遍打低分；SL-agent 原生内置的 MGE edge_on 模式直接面向该类稀缺科学样本。",
+        "官方正文明确承认人类专家打分存在主观误判（Sect. 6 Conclusions）：指出人类专家在强透镜识别中并非无误（fallibility of expert humans, Rojas et al. 2023），部分真透镜会被人类评低分、部分非透镜会被误评为候选体——为 SL-agent 采用透明可审计的四门控物理规则（v12_rule）替代黑盒拟合专家噪声提供直接文献背书。"
+      ],
+      "open_horizons": [
+        "在论文讨论节引用 Paper C Sect. 5.1 与 Sect. 6，阐明多波段 MGE Color Map 相对单波段灰度 CNN 的优势，以及透明物理规则对人类专家主观误差的审计价值。"
+      ],
+      "intent_refs": [
+        "INT-001",
+        "INT-002",
+        "INT-003"
+      ],
+      "spec_refs": [
+        "SPEC-001"
+      ],
+      "plan_refs": [
+        "ST-007",
+        "WP-013"
+      ],
+      "resolved_kd_refs": [],
+      "open_kd_refs": [],
+      "eval_refs": [
+        "EVAL-001"
+      ],
+      "script_refs": [
+        "src/sl_vision/color_photometry.py",
+        "src/sl_vision/grader.py",
+        "src/sl_vision/mge.py"
+      ],
+      "thread_refs": [
+        "THR-001"
+      ],
+      "supersedes": [],
+      "source": "_aiHumanInteract/syntheses/SYN-006.md",
+      "body": "# SYN-006 · 文献方法论结晶：Euclid Q1 机器学习强透镜寻源对比与盲区分析（arXiv:2503.15326v2 / Paper C）\n\n- **类型 (Kind):** `topic_synthesis` · **触发方式 (Trigger):** `user_directed` · **状态 (Status):** `draft`\n- **用户指定总结范围 (User Prompt):** “每篇文章固化成独立的SYN。”\n\n## 1. 原初问题与语境 (Origin & Urstiftung)\n\nEuclid Q1 Discovery Engine Paper C（arXiv:2503.15326v2, Lines et al.）中 5 个机器学习模型的性能对比、多波段颜色失效原因及罕见透镜盲区有哪些关键结论？\n\n## 2. 认知转折与探针印证 (Sinnesgenesis & Pivotal Shifts)\n\n- 发现所有 5 支 ML 团队最优模型均退回单波段 I_E 灰度图，反而印证了我们显式构建 PSF 匹配 MGE 蓝超量 Color Map 的不可替代性。\n- 从 Paper C 结论节获得官方亲口承认“人类专家打分存在主观可错性”的权威引文，直接强化了我们转向零训练可审计四门控物理规则（v12_rule）的科研立场。\n\n## 3. 固化结论与常驻规范 (Crystallized Knowledge)\n\n- 5 模型在 100 万张 Q1 切图 Top-1000 战绩（Table 1）：Model 4（Zoobot 预训练星系形态基础模型）断层第一（122 A + 41 B + 67 C，Top 20,000 覆盖 224/250 A 与 182/247 B，A100 全量推理 <1 小时）；Model 1（4 层 CNN）次之（69 A + 34 B，且在 DSPL 上排第 1，4 例全进 Top 500）；Model 2（24 A+12 B）、Model 3（8 A+5 B）、Model 5（对比学习 ViT，3 A+4 B）。\n- 纯 CNN 难以利用多波段颜色（Sect. 5.1）：所有 5 支团队的最优模型最终全部退回单波段 I_E 灰度图，加入彩色图像反而无增益；作者指出人类视觉高度依赖红-蓝颜色梯度，这凸显了 SL-agent 的 PSF 匹配 MGE 蓝超量 Color Map + VLM 视觉相比黑盒 CNN 的独特互补优势。\n- 侧视盘前景透镜是常规 ML 盲区（Sect. 5.3.2）：Q1 约有 20–30 个侧视盘前景透镜，Zoobot 等常规网络普遍打低分；SL-agent 原生内置的 MGE edge_on 模式直接面向该类稀缺科学样本。\n- 官方正文明确承认人类专家打分存在主观误判（Sect. 6 Conclusions）：指出人类专家在强透镜识别中并非无误（fallibility of expert humans, Rojas et al. 2023），部分真透镜会被人类评低分、部分非透镜会被误评为候选体——为 SL-agent 采用透明可审计的四门控物理规则（v12_rule）替代黑盒拟合专家噪声提供直接文献背书。\n\n## 4. 知识债对账单与未决地平线 (Debt Reckoning & Open Horizons)\n\n- **已清偿知识债 (`resolved_kd_refs`):** 无\n- **仍开放边界 (`open_kd_refs`):** 无\n- 在论文讨论节引用 Paper C Sect. 5.1 与 Sect. 6，阐明多波段 MGE Color Map 相对单波段灰度 CNN 的优势，以及透明物理规则对人类专家主观误差的审计价值。\n\n## 5. 补充叙事与复盘手记 (Narrative Notes)\n\n### 文献来源与本地归档\n- **论文**：Lines et al. (2025), *Euclid Quick Data Release (Q1): The Strong Lensing Discovery Engine C: Finding lenses with machine learning*, `arXiv:2503.15326v2`（Zenodo `15003116` / `15025832` 系列伴生论文）。\n- **本地源码**：`outputs/euclid_q1_papers/2503.15326v2/aa54542-25.tex`（受 `.gitignore` 保护）。\n\n### 核心方法与对 SL-agent 的论文定位价值\n- **预训练迁移效率**：`Zoobot` 仅需约 $10^3$ 级高质量训练图即可完成强透镜微调，在全巡天 6 年期 Top 100 万候选中预计可捞出 `75,000` 个 A+B 透镜。\n- **完备度贝叶斯推断（Sect. 4.3）**：基于 40,000 张随机对照切图（含 9 A + 22 B），推断 Q1 总计有 $240^{+90}_{-70}$ 个 A 类（已发现 250，接近完备）与 $540^{+130}_{-120}$ 个 B 类（已发现 247）。\n- **SL-agent 差异化切入点**：弥补纯灰度 CNN 对多波段色梯度不敏感、对侧视盘前景打分偏低、以及缺少可审计物理逻辑的三大短板。\n\n## 主体确证与签注 (Human Endorsement · 2026-12-04)\n\n- **Status:** `draft` → `endorsed`\n- **Owner Endorsement Note:** 用户明确批准 endorse SYN-006（Euclid Q1 Paper C / arXiv:2503.15326v2）。",
+      "superseded_by": [],
+      "debt_reckoning": {
+        "resolved_count": 0,
+        "open_count": 0,
+        "resolved_debts": [],
+        "open_debts": [],
+        "drift_warnings": []
+      }
+    },
+    {
+      "schema_version": "paths-to-modernity-synthesis-v1",
+      "id": "SYN-007",
+      "title": "文献方法论结晶：Euclid Q1 双源平面强透镜发现与多高斯建模（arXiv:2503.15327v1 / Paper D）",
+      "kind": "topic_synthesis",
+      "status": "endorsed",
+      "trigger_mode": "user_directed",
+      "user_prompt": "每篇文章固化成独立的SYN。",
+      "updated": "2026-12-04",
+      "endorsed_date": "2026-12-04",
+      "endorsement_note": "用户明确批准 endorse SYN-007（Euclid Q1 Paper D / arXiv:2503.15327v1）。",
+      "summary": "固化 Euclid Q1 Paper D（arXiv:2503.15327v1, Li et al.）核心方法与发现：在 Q1 中发现并建模验证 4 例高可信度双源平面透镜（DSPL，全进专家 Top 250，预计全巡天 1,700 例）；确立“不同爱因斯坦半径双弧 + 跨波段颜色区分源平面”判据，并采用 Herculens（JAX/SVI）配合 5 个可调中心椭圆高斯（轻量级 MGE）剥离前景光与内弧。",
+      "origin_question": "Euclid Q1 Discovery Engine Paper D（arXiv:2503.15327v1, Li et al.）是如何搜寻并建模验证双源平面强透镜（DSPL）的？其前景光剥离与颜色判据对 SL-agent 有何启发？",
+      "pivotal_shifts": [
+        "确认在极端紧邻核心的内弧场景下，多椭圆高斯（可调中心）MGE 剥离前景光 + 跨波段颜色区分不同源平面是 Euclid 官方建模团队的共识范式。"
+      ],
+      "crystallized_conclusions": [
+        "在 Q1 63 deg² 中由约 10 名资深专家复核 Top 10,000 候选体，发现 4 例高可信度星系尺度双源平面透镜（DSPL：Teapot Lens, Cosmic Dartboard, Galileo's Lens, Cosmic Ammonite，全部位列专家总榜 Top 250）及 4 例候选，与 LensPop 预测的 6±3 例吻合，推算全巡天 Euclid 可发现约 1,700 例 DSPL。",
+        "DSPL 识别与确认的两大物理核心（Sect. 2）：不同爱因斯坦半径上的两对弧 + 跨波段颜色差异（即使 NIR 分辨率较低，颜色信息依然是区分不同红移源平面的关键依据），与 SL-agent 的多波段测色与多像颜色一致性校验（INT-002）高度一致。",
+        "前景光与内弧分离建模方法（Sect. 3.2）：采用基于 JAX 的 Herculens + Numpyro SVI（AdaBelief），前景透镜光使用 5 个中心可调的二维椭圆高斯叠加（轻量级多高斯展开 MGE），背景源在像素化网格上用 Matérn 功率谱重建，从物理上直接背书了 SL-agent 的亚像素中心微调 MGE 扣前景路线。"
+      ],
+      "open_horizons": [
+        "未来若在 SL-agent 中支持 DSPL 专项发现，可在 MGE 残差 + MGE 净化 Color Map 中显式检测“双半径 + 异色”双环结构。"
+      ],
+      "intent_refs": [
+        "INT-001",
+        "INT-002"
+      ],
+      "spec_refs": [
+        "SPEC-001"
+      ],
+      "plan_refs": [
+        "ST-007",
+        "WP-013"
+      ],
+      "resolved_kd_refs": [],
+      "open_kd_refs": [],
+      "eval_refs": [
+        "EVAL-001"
+      ],
+      "script_refs": [
+        "src/sl_vision/mge.py",
+        "src/sl_vision/color_photometry.py"
+      ],
+      "thread_refs": [
+        "THR-001"
+      ],
+      "supersedes": [],
+      "source": "_aiHumanInteract/syntheses/SYN-007.md",
+      "body": "# SYN-007 · 文献方法论结晶：Euclid Q1 双源平面强透镜发现与多高斯建模（arXiv:2503.15327v1 / Paper D）\n\n- **类型 (Kind):** `topic_synthesis` · **触发方式 (Trigger):** `user_directed` · **状态 (Status):** `draft`\n- **用户指定总结范围 (User Prompt):** “每篇文章固化成独立的SYN。”\n\n## 1. 原初问题与语境 (Origin & Urstiftung)\n\nEuclid Q1 Discovery Engine Paper D（arXiv:2503.15327v1, Li et al.）是如何搜寻并建模验证双源平面强透镜（DSPL）的？其前景光剥离与颜色判据对 SL-agent 有何启发？\n\n## 2. 认知转折与探针印证 (Sinnesgenesis & Pivotal Shifts)\n\n- 确认在极端紧邻核心的内弧场景下，多椭圆高斯（可调中心）MGE 剥离前景光 + 跨波段颜色区分不同源平面是 Euclid 官方建模团队的共识范式。\n\n## 3. 固化结论与常驻规范 (Crystallized Knowledge)\n\n- 在 Q1 63 deg² 中由约 10 名资深专家复核 Top 10,000 候选体，发现 4 例高可信度星系尺度双源平面透镜（DSPL：Teapot Lens, Cosmic Dartboard, Galileo's Lens, Cosmic Ammonite，全部位列专家总榜 Top 250）及 4 例候选，与 LensPop 预测的 6±3 例吻合，推算全巡天 Euclid 可发现约 1,700 例 DSPL。\n- DSPL 识别与确认的两大物理核心（Sect. 2）：不同爱因斯坦半径上的两对弧 + 跨波段颜色差异（即使 NIR 分辨率较低，颜色信息依然是区分不同红移源平面的关键依据），与 SL-agent 的多波段测色与多像颜色一致性校验（INT-002）高度一致。\n- 前景光与内弧分离建模方法（Sect. 3.2）：采用基于 JAX 的 Herculens + Numpyro SVI（AdaBelief），前景透镜光使用 5 个中心可调的二维椭圆高斯叠加（轻量级多高斯展开 MGE），背景源在像素化网格上用 Matérn 功率谱重建，从物理上直接背书了 SL-agent 的亚像素中心微调 MGE 扣前景路线。\n\n## 4. 知识债对账单与未决地平线 (Debt Reckoning & Open Horizons)\n\n- **已清偿知识债 (`resolved_kd_refs`):** 无\n- **仍开放边界 (`open_kd_refs`):** 无\n- 未来若在 SL-agent 中支持 DSPL 专项发现，可在 MGE 残差 + MGE 净化 Color Map 中显式检测“双半径 + 异色”双环结构。\n\n## 5. 补充叙事与复盘手记 (Narrative Notes)\n\n### 文献来源与本地归档\n- **论文**：Li et al. (2025), *Euclid Quick Data Release (Q1): The Strong Lensing Discovery Engine D -- Double-source-plane lens candidates*, `arXiv:2503.15327v1`。\n- **本地源码**：`outputs/euclid_q1_papers/2503.15327v1/DSPLinQ1.tex`（受 `.gitignore` 保护）。\n\n### 核心方法与对 SL-agent 的直接启发\n- **宇宙学缩放因子 $\\beta = (D_{\\rm ls1} D_{\\rm s2}) / (D_{\\rm s1} D_{\\rm ls2})$**：通过两个不同半径的爱因斯坦环打破 mass-sheet 简并（MST），约束暗能量状态方程。\n- **前景光多高斯减除背书**：Paper D 面对内弧与前景星光严重混叠的极端场景，直接采用 5 椭圆高斯（可调中心）的轻量级 MGE 方案；同时指出宽带 `I_E`（550–900 nm）中不同颜色弧的 PSF 存在色差效应。\n\n## 主体确证与签注 (Human Endorsement · 2026-12-04)\n\n- **Status:** `draft` → `endorsed`\n- **Owner Endorsement Note:** 用户明确批准 endorse SYN-007（Euclid Q1 Paper D / arXiv:2503.15327v1）。",
+      "superseded_by": [],
+      "debt_reckoning": {
+        "resolved_count": 0,
+        "open_count": 0,
+        "resolved_debts": [],
+        "open_debts": [],
+        "drift_warnings": []
+      }
+    },
+    {
+      "schema_version": "paths-to-modernity-synthesis-v1",
+      "id": "SYN-008",
+      "title": "文献方法论结晶：Euclid Q1 多模型贝叶斯集成校准与 DR1 规模化启示（arXiv:2503.15328v1 / Paper E）",
+      "kind": "topic_synthesis",
+      "status": "endorsed",
+      "trigger_mode": "user_directed",
+      "user_prompt": "每篇文章固化成独立的SYN。",
+      "updated": "2026-12-04",
+      "endorsed_date": "2026-12-04",
+      "endorsement_note": "用户明确批准 endorse SYN-008（Euclid Q1 Paper E / arXiv:2503.15328v1）。",
+      "summary": "固化 Euclid Q1 Paper E（arXiv:2503.15328v1, Holloway et al.）核心方法与结论：基于等渗回归校准与贝叶斯后验融合 8 个 ML 网络与 Space Warps 公众科学（50% 完备度下纯度 52±2%，去 C 后 61%）；实测证明集成分数与放大后源亮度（ρ=0.50）及总信噪比 Total SNR（ρ=0.47）相关性最强，并揭示 DR1 3 亿星系时代人工目视复核的规模化瓶颈。",
+      "origin_question": "Euclid Q1 Discovery Engine Paper E（arXiv:2503.15328v1, Holloway et al.）如何将多模型与公众科学集成校准？其物理相关性与 DR1 规模化启示是什么？",
+      "pivotal_shifts": [
+        "从 Paper E 实测相关性（Total SNR ρ=0.47、放大后源亮度 ρ=0.50）获得对 SL-agent 四门控物理规则 Gate 1（total_lensed_snr）的独立外部验证。"
+      ],
+      "crystallized_conclusions": [
+        "等渗回归（Isotonic Regression）概率校准 + 独立贝叶斯后验融合（Eq. 1）是跨模型集成的关键：将 8 个 ML 网络与 Space Warps 公众科学融合后，在 50% 完备度下达到 52±2% 纯度（剔除 Grade C 后达 61%，远超随机纯度 0.05%）；未经校准直接平均输出表现显著更差（Appendix）。",
+        "PyAutoLens 成功建模样本的物理相关性验证（Sect. 4.2）：ML + Space Warps 集成打分相关性最强的两个物理量正是放大后源亮度（ρ = 0.50）与总信噪比 Total SNR（ρ = 0.47），而人类审稿人最偏好大爱因斯坦半径（ρ = 0.30）——直接印证 SL-agent 在 MGE 中将单块弧 SNR 升级为整环总信噪比 total_lensed_snr 的物理合理性。",
+        "面向 Euclid DR1（~3 亿星系，Q1 面积的 40 倍）的规模化瓶颈（Sect. 5）：单靠人类专家与公众科学人力完全无法线性扩展，亟需低误报（FPR ≲ 10^-3）、高可解释性的自动化精细筛查与复核系统，这为 SL-agent（v12_rule）提供了清晰的科研应用定位。"
+      ],
+      "open_horizons": [
+        "在 SL-agent 论文引言与讨论中引用 Paper E 对 DR1 三亿星系规模化瓶颈及 Total SNR 物理相关性的定量结论。"
+      ],
+      "intent_refs": [
+        "INT-001",
+        "INT-003"
+      ],
+      "spec_refs": [
+        "SPEC-001"
+      ],
+      "plan_refs": [
+        "ST-007",
+        "WP-013"
+      ],
+      "resolved_kd_refs": [],
+      "open_kd_refs": [],
+      "eval_refs": [
+        "EVAL-001"
+      ],
+      "script_refs": [
+        "src/sl_vision/grader.py",
+        "src/sl_vision/mge.py"
+      ],
+      "thread_refs": [
+        "THR-001"
+      ],
+      "supersedes": [],
+      "source": "_aiHumanInteract/syntheses/SYN-008.md",
+      "body": "# SYN-008 · 文献方法论结晶：Euclid Q1 多模型贝叶斯集成校准与 DR1 规模化启示（arXiv:2503.15328v1 / Paper E）\n\n- **类型 (Kind):** `topic_synthesis` · **触发方式 (Trigger):** `user_directed` · **状态 (Status):** `draft`\n- **用户指定总结范围 (User Prompt):** “每篇文章固化成独立的SYN。”\n\n## 1. 原初问题与语境 (Origin & Urstiftung)\n\nEuclid Q1 Discovery Engine Paper E（arXiv:2503.15328v1, Holloway et al.）如何将多模型与公众科学集成校准？其物理相关性与 DR1 规模化启示是什么？\n\n## 2. 认知转折与探针印证 (Sinnesgenesis & Pivotal Shifts)\n\n- 从 Paper E 实测相关性（Total SNR ρ=0.47、放大后源亮度 ρ=0.50）获得对 SL-agent 四门控物理规则 Gate 1（total_lensed_snr）的独立外部验证。\n\n## 3. 固化结论与常驻规范 (Crystallized Knowledge)\n\n- 等渗回归（Isotonic Regression）概率校准 + 独立贝叶斯后验融合（Eq. 1）是跨模型集成的关键：将 8 个 ML 网络与 Space Warps 公众科学融合后，在 50% 完备度下达到 52±2% 纯度（剔除 Grade C 后达 61%，远超随机纯度 0.05%）；未经校准直接平均输出表现显著更差（Appendix）。\n- PyAutoLens 成功建模样本的物理相关性验证（Sect. 4.2）：ML + Space Warps 集成打分相关性最强的两个物理量正是放大后源亮度（ρ = 0.50）与总信噪比 Total SNR（ρ = 0.47），而人类审稿人最偏好大爱因斯坦半径（ρ = 0.30）——直接印证 SL-agent 在 MGE 中将单块弧 SNR 升级为整环总信噪比 total_lensed_snr 的物理合理性。\n- 面向 Euclid DR1（~3 亿星系，Q1 面积的 40 倍）的规模化瓶颈（Sect. 5）：单靠人类专家与公众科学人力完全无法线性扩展，亟需低误报（FPR ≲ 10^-3）、高可解释性的自动化精细筛查与复核系统，这为 SL-agent（v12_rule）提供了清晰的科研应用定位。\n\n## 4. 知识债对账单与未决地平线 (Debt Reckoning & Open Horizons)\n\n- **已清偿知识债 (`resolved_kd_refs`):** 无\n- **仍开放边界 (`open_kd_refs`):** 无\n- 在 SL-agent 论文引言与讨论中引用 Paper E 对 DR1 三亿星系规模化瓶颈及 Total SNR 物理相关性的定量结论。\n\n## 5. 补充叙事与复盘手记 (Narrative Notes)\n\n### 文献来源与本地归档\n- **论文**：Holloway et al. (2025), *Euclid Quick Data Release (Q1): The Strong Lensing Discovery Engine E -- Ensemble classification of strong gravitational lenses: lessons for Data Release 1*, `arXiv:2503.15328v1`。\n- **本地源码**：`outputs/euclid_q1_papers/2503.15328v1/main.tex`（受 `.gitignore` 保护）。\n\n### 核心方法与对 SL-agent 的启发\n- **8 ML + Space Warps 协同**：纯 ML 最优子集为 Models 1 + 2a + 4；公众科学在剔除旋臂、亮星伪影及检出偏心/拥挤视场透镜方面与 ML 高度互补。\n- **物理相关性背书**：Total SNR（$\\rho=0.47$）作为排名前二的核心物理变量，直接支撑我们四门控物理规则中 Gate 1（`total_lensed_snr`）的设立。\n\n## 主体确证与签注 (Human Endorsement · 2026-12-04)\n\n- **Status:** `draft` → `endorsed`\n- **Owner Endorsement Note:** 用户明确批准 endorse SYN-008（Euclid Q1 Paper E / arXiv:2503.15328v1）。",
       "superseded_by": [],
       "debt_reckoning": {
         "resolved_count": 0,

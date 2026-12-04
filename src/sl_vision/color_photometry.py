@@ -149,13 +149,11 @@ class PSFColorWorkbench:
                 continue
             fg_ratio = f_vis_fg / f_nir_fg
 
-            # When MGE foreground subtraction is active in both VIS and NIR, compute the
-            # cross-PSF-matched Blue-Excess map directly on MGE residuals to eliminate
-            # foreground radial color-gradient artifacts while preserving PSF matching!
-            if self.use_mge_foreground:
-                bex_map = vis_res_m - fg_ratio * nir_res_m
-            else:
-                bex_map = vis_raw_m - fg_ratio * nir_raw_m
+            # Always compute RingFinder Blue-Excess map via exact cross-PSF-matched raw cancellation
+            # (vis_raw_m - fg_ratio * nir_raw_m). Subtracting independently-fitted VIS vs NIR MGE
+            # residuals creates fake blue blobs whenever wide-PSF NIR MGE absorbs a near-core red
+            # companion that sharp-PSF VIS MGE leaves in its residual!
+            bex_map = vis_raw_m - fg_ratio * nir_raw_m
             bex_rms = np.hypot(vis_eff_rms, fg_ratio * nir_eff_rms)
             bex_snr = bex_map / np.maximum(bex_rms, 1e-8)
 

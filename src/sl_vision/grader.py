@@ -132,7 +132,8 @@ def compute_grading_features(toolbox: LensToolbox) -> dict[str, Any]:
             mean_radial_width = min(rwidths)
 
     # PS Histogram metric: skewness & upper tail (p98 - p50) of 4-band blue-excess in the 0.5"-3.0" Einstein annulus
-    annulus = (r_arcsec >= 0.5) & (r_arcsec <= toolbox.angular_radius_threshold_arcsec) & (~toolbox.fg_core_mask)
+    r_hi = toolbox.angular_radius_threshold_arcsec if toolbox.angular_radius_threshold_arcsec > 0 else 5.0
+    annulus = (r_arcsec >= 0.5) & (r_arcsec <= r_hi) & (~toolbox.fg_core_mask)
     annulus_bex_skew = 0.0
     annulus_bex_tail = 0.0
     if bex is not None and int(annulus.sum()) >= 30:

@@ -5,6 +5,7 @@ import numpy as np
 
 from sl_vision.color_photometry import PSFColorWorkbench
 from sl_vision.grader import score_physics_rule_grade
+from sl_vision.lens_hypothesis import evaluate_lens_hypothesis
 from sl_vision.mge import fit_mge_fixed_geometry, render_mge_diagnostic, run_mge_subtraction
 
 
@@ -86,37 +87,31 @@ def test_mge_prefers_elongated_tangential_arc_over_bright_round_knot():
     assert res.ci_clean_peak_snr > 15.0
 
 
-def test_mge_color_workbench_strips_foreground_radial_color_gradient():
+def test_mge_color_workbench_no_fake_blue_blob_for_red_companion():
+    """Regression test (102019125): a near-core companion with the SAME red color as the FG
+    must cancel cleanly in RingFinder Blue-Excess Color Map even when use_mge_foreground=True!"""
     rng = np.random.default_rng(11)
     h, w = 81, 81
     yy, xx = np.mgrid[0:h, 0:w]
     x0, y0 = 40.0, 40.0
     rr = np.hypot(xx - x0, yy - y0)
-    # Foreground with strong radial color gradient: core redder (higher NIR), outer wing bluer (higher VIS)
-    vis_fg = 60.0 * np.exp(-0.5 * (rr / 2.2) ** 2) + 22.0 * np.exp(-0.5 * (rr / 7.5) ** 2)
-    nir_fg = 90.0 * np.exp(-0.5 * (rr / 2.2) ** 2) + 12.0 * np.exp(-0.5 * (rr / 7.5) ** 2)
+    # FG + near-core red companion with identical VIS/NIR flux ratio (0.5)
+    fg = 70.0 * np.exp(-0.5 * (rr / 2.4) ** 2) + 15.0 * np.exp(-0.5 * (rr / 8.0) ** 2)
+    comp = 25.0 * np.exp(-0.5 * ((xx - x0) ** 2 + (yy - (y0 - 7.0)) ** 2) / (1.8 ** 2))
     rms = np.full((h, w), 0.3, dtype=np.float64)
-    vis = vis_fg + rng.normal(0.0, 0.3, size=(h, w))
-    nir = nir_fg + rng.normal(0.0, 0.3, size=(h, w))
+    vis = 0.5 * (fg + comp) + rng.normal(0.0, 0.3, size=(h, w))
+    nir = 1.0 * (fg + comp) + rng.normal(0.0, 0.3, size=(h, w))
 
     mge_v = run_mge_subtraction(vis, rms, psf=None, refine_centroid=True)
-    wb_raw = PSFColorWorkbench(
-        vis_bgsub=vis, vis_res=mge_v.residual, vis_rms=rms, vis_psf=None,
-        nir_bgsub={"NIR_J": nir}, nir_psfs={}, nir_rms={"NIR_J": rms},
-        fg_center_xy=(mge_v.x0, mge_v.y0), fg_q=mge_v.q, fg_pa_rad=np.deg2rad(mge_v.pa_deg),
-        exclude_mask=np.zeros((h, w), dtype=bool), use_mge_foreground=False,
-    )
     wb_mge = PSFColorWorkbench(
         vis_bgsub=vis, vis_res=mge_v.residual, vis_rms=rms, vis_psf=None,
         nir_bgsub={"NIR_J": nir}, nir_psfs={}, nir_rms={"NIR_J": rms},
         fg_center_xy=(mge_v.x0, mge_v.y0), fg_q=mge_v.q, fg_pa_rad=np.deg2rad(mge_v.pa_deg),
         exclude_mask=np.zeros((h, w), dtype=bool), use_mge_foreground=True,
     )
-    # In the foreground halo (4 <= r <= 12 px), MGE color map should dramatically suppress the radial color-gradient bias!
-    halo = (rr >= 4.0) & (rr <= 12.0)
-    raw_bias = float(np.mean(np.abs(wb_raw.blue_excess_snr[halo])))
-    mge_bias = float(np.mean(np.abs(wb_mge.blue_excess_snr[halo])))
-    assert mge_bias < raw_bias * 0.25
+    comp_zone = np.hypot(xx - x0, yy - (y0 - 7.0)) <= 3.0
+    # Red companion must NOT produce a fake blue excess (>3 sigma)
+    assert float(np.mean(wb_mge.blue_excess_snr[comp_zone])) < 2.0
 
 
 def test_physics_rule_grader_auditable_gates():
@@ -144,5 +139,44 @@ def test_physics_rule_grader_auditable_gates():
     )
     assert res_c["rule_grade"] == "C"
     assert res_c["rule_path"] == "C_LOW_SNR"
+
+
+def test_lens_hypothesis_separates_true_quad_from_random_interloper():
+    from types import SimpleNamespace
+    h, w = 121, 121
+    yy, xx = np.mgrid[0:h, 0:w]
+    x0, y0 = 60.0, 60.0
+    res = np.zeros((h, w), dtype=np.float64)
+    rms = np.full((h, w), 0.2, dtype=np.float64)
+
+    # 3 true co-source SIS/SIE images at r=15 px with matching surface brightness (~5.0)
+    coords = [("R1", 60.0, 75.0, 5.0), ("R2", 75.0, 60.0, 4.8), ("R3", 60.0, 45.0, 5.2)]
+    # 1 random far-field interloper at r=48 px with completely different SB (~22.0)
+    coords.append(("R4_interloper", 18.0, 35.0, 22.0))
+
+    dets = {}
+    for rid, cx, cy, amp in coords:
+        m = np.hypot(xx - cx, yy - cy) <= 2.2
+        res[m] = amp
+        dets[rid] = SimpleNamespace(id=rid, kind="arc", mask=m)
+
+    # Pure true system -> STRONG_CO_SOURCE_SYSTEM with tiny SIE scatter
+    ok_res = evaluate_lens_hypothesis(
+        dets, ["R1", "R2", "R3"], res, rms,
+        x0=x0, y0=y0, q_fg=0.95, pa_rad=0.0, fg_reff_px=8.0,
+    )
+    assert ok_res["hypothesis_verdict"] == "STRONG_CO_SOURCE_SYSTEM"
+    assert ok_res["sie_normalized_scatter"] < 0.15
+    assert ok_res["outlier_regions"] == []
+
+    # Including the random far-field interloper -> explicitly flags R4_interloper!
+    mix_res = evaluate_lens_hypothesis(
+        dets, ["R1", "R2", "R3", "R4_interloper"], res, rms,
+        x0=x0, y0=y0, q_fg=0.95, pa_rad=0.0, fg_reff_px=8.0,
+    )
+    assert mix_res["hypothesis_verdict"] in ("MIXED_WITH_INTERLOPER", "LIKELY_RANDOM_INTERLOPERS")
+    outlier_ids = [o["id"] for o in mix_res["outlier_regions"]]
+    assert "R4_interloper" in outlier_ids
+
 
 

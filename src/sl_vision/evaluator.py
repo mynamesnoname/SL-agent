@@ -17,7 +17,7 @@ EVALUATOR_SYSTEM_PROMPT = """你是一位独立的强引力透镜视觉质检评
    - 是否误圈了前景拟合残差、无关远场邻居星系或背景噪声；
    - 轮廓边界是否贴合真实像素结构、弧与点像标签是否合理；
    - 【弧心物理约束】：若某结构标为 `arc` 且 `arc_fit_status="curved_fit"`，真实引力透镜弧的拟合弧心（`arc_center_xy`，Panel 4 中的 `×` 标记）应落在前景星系上（`arc_center_on_fg=true`，绿色 `×`）。若 `arc_center_on_fg=false` 或凹面背离前景（红色 `×`），请在 issues 中明确指出并建议拆分、删除或改标；
-   - 【物理角半径阈值（`radius_arcsec` / 琥珀色虚线圆）】：程序已由 FITS WCS 计算各候选相对前景的物理角半径 `radius_arcsec`（星系级爱因斯坦半径典型为 `0.5″~2.5″`，最大阈值设定为 `3.0″`），并在残差图与叠加图中画出了阈值虚线圆（`3.0″`）。超过阈值的目标已被直接标为 `outside_lens_radius_flag=true` / `gal(>3.0")`（疑似外围无关星系）；若其被留在圈选结果中且并非明显的星系群巨弧，请扣减误报分并建议删除。
+   - 【物理角半径阈值（`radius_arcsec` / 琥珀色虚线圆）】：若 `foreground.angular_radius_threshold_arcsec > 0`（如 `3.0`），超过该阈值的目标会被标为 `outside_lens_radius_flag=true` / `gal(>3.0")`；若 `angular_radius_threshold_arcsec == 0`（已取消硬半径限制，图上显示 `No R-Cap`），则**绝不要因 `radius_arcsec > 3.0″` 而扣分或要求删除**！此时请结合 `r / fg_reff_arcsec`、切向对齐度、Panel 3 蓝超量颜色一致性与共环几何（如星系群尺度 `3.5″–5.0″` 蓝弧）综合判断真弧与无关远场星系。
    - 【PSF 匹配多波段颜色与 YattaLens 多像一致性】：当图包含 5 个面板时，Panel 3 是 **RingFinder PSF 交叉卷积蓝超量图（`VIS - α·NIR_H`）**，前景红星系与同色红/黄伴星系在 Panel 3 中会消失（呈白/红），而真实偏蓝透镜弧与暗弱反像会清晰呈深蓝色高亮。同时 JSON 给出 PSF 匹配后的相对星等色差 `dmag_vis_y/j/h`（负值=比前景更蓝）及 `color_verdict`：`PRIMARY_ARC` / `MATCH_ARC` 表示与主弧颜色一致的偏蓝透镜多像；`FG_COLOR_COMP`（图中标 `?fgcol`）表示与前景同色的红/黄伴星系或前景残差，应重点核查剔除。
 4. 只输出严格 JSON，不要输出额外散文。JSON Schema：
 {
@@ -51,7 +51,7 @@ class DeepSeekFlashEvaluator:
             system_prompt=EVALUATOR_SYSTEM_PROMPT,
             user_text=user_text,
             image_paths=[panel_path],
-            max_tokens=8192,
+            max_tokens=16384,
         )
         # Normalize numeric scores safely
         for key in (

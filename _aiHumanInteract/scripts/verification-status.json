@@ -1,41 +1,41 @@
 {
   "schema_version": "paths-to-modernity-verification-receipt-v1",
-  "timestamp": "2026-12-04T12:32:23",
+  "timestamp": "2026-12-04T14:33:22",
   "runner_command": "conda run -n sl-agent pytest -v tests",
   "overall_status": "passed",
   "exit_code": 0,
-  "total_tests": 23,
-  "passed_tests": 23,
+  "total_tests": 24,
+  "passed_tests": 24,
   "failed_tests": 0,
   "duration_sec": 0.0,
   "test_scripts": {
     "tests/test_agent_loop.py": {
       "status": "passed",
-      "passed": 23,
+      "passed": 24,
       "failed": 0,
       "cases": []
     },
     "tests/test_dataset.py": {
       "status": "passed",
-      "passed": 23,
+      "passed": 24,
       "failed": 0,
       "cases": []
     },
     "tests/test_mge.py": {
       "status": "passed",
-      "passed": 23,
+      "passed": 24,
       "failed": 0,
       "cases": []
     },
     "tests/test_morphology_and_vlm_veto.py": {
       "status": "passed",
-      "passed": 23,
+      "passed": 24,
       "failed": 0,
       "cases": []
     },
     "tests/test_tools.py": {
       "status": "passed",
-      "passed": 23,
+      "passed": 24,
       "failed": 0,
       "cases": []
     }
@@ -49,7 +49,7 @@
     "scripts/prepare_full_dataset.py": "4f802ccd54e8483b25b0485887e084aacec18f41b8a5c7d4ae3c066f66b4f0eb",
     "scripts/run_exp_a_physics.py": "664df30b4836f51a733c6a4092eb25f386f2ddd23c1d8b199d0bab97f33eecb4",
     "scripts/run_exp_bc_fusion.py": "cb39fc8113686446e453a9ee02398c51d0945c89a568a97a3ef353b5df877726",
-    "scripts/run_experiment.py": "ea37cd99610c4ce6b1c7b663cf983d26ea01a1d252600e133ed4834cf6afa1cc",
+    "scripts/run_experiment.py": "dd28affb49ad74f7b8928460426f809694f2e26e50b660674f19f34107196ae5",
     "scripts/run_grading.py": "34be1a8e1e193f80e1346cec1aace82554dce4758662858825068d06e7f4fb31",
     "scripts/run_twostage_sl_abc.py": "42ac42e1166e9df856cc9a7a5c6582b623f5e6a565dc19f59071cd99fcc2f055",
     "scripts/run_vlm_veto_full.py": "c1da4327f753b0c5f8b5d6c2ac14bff8fb6f761ca85526fe7057fa69365cb9d4",
@@ -62,27 +62,28 @@
     "scripts/topo_3d_slice_demo.py": "21f1290c19c97434e56135471fc51f9ce03a8701139ac7d5d17267a56675fffd",
     "scripts/tune_vlm_veto.py": "8145b5da922b2b67b8b63b7b8a68ebe991215d0748f21c50521e358093201ff3",
     "src/sl_vision/__init__.py": "73073f2c396970bbba2e39ce04d164c6d732c1bed019e53eab083b7611ba9d2b",
-    "src/sl_vision/agent.py": "7c21cf27baaac04df0093d21ae3d30d745ceae99144b07da7a1a7e72d6ce667b",
+    "src/sl_vision/agent.py": "5cc189dc5f5256d2721f017748211df8b26069805b509cf7f6056b2cf1d6fe54",
     "src/sl_vision/arc_geometry.py": "7fb46bd65095fd8e8dc85c6609e6c7654f3c39220aa60e3ca2fde45f209273f2",
-    "src/sl_vision/color_photometry.py": "412d7ee8a2a70f8aac2beecc77c2679351f1f0a670505991d0a8df2c7e6db45a",
+    "src/sl_vision/color_photometry.py": "8393cfa42c26e58ca631b6933295a224ad817d2a7879d39ffb21700e65a95ace",
     "src/sl_vision/dataset.py": "7025049158d34b67acd0870666cb51f15d84bf010a3f8a0784586eb6cc045c12",
-    "src/sl_vision/evaluator.py": "27ccfbb4dd7e4905236e01d546b6a540b0e37623329aa1c98981462ca4804b94",
-    "src/sl_vision/grader.py": "50b42866ccbf125fe507cbdeb9b8ef27f056d42efc06ec9d6535c9f74dcaffdd",
+    "src/sl_vision/evaluator.py": "f0d8433b9d9ea4b9c5828a3864a8f0c1290095dbc126bff2ef1fca6eeff7014b",
+    "src/sl_vision/grader.py": "34824bad98ad77d1ae56c6795aa7d56c339c00281852af94a3e88ce5f819ab12",
     "src/sl_vision/io_utils.py": "0617144549080ffbd4c738b67a85a737fa05807c221e02c9276b65147388aeab",
+    "src/sl_vision/lens_hypothesis.py": "7be85d9e12d3ca60ffbf867ee50fbafde509c65ad38c06ec3f03e6ca0e4f3d39",
     "src/sl_vision/llm_client.py": "7578a12b6ca64b80a4eaf34048047efa5fc7f05dedb90c7b516d5edcf809cc87",
-    "src/sl_vision/mge.py": "42038baa4b41d15b3f337122291e610a2c752bab30a175310596554ec8269ba8",
+    "src/sl_vision/mge.py": "3de6546afc6200c7890014d3ceef195781755f08004112b8946ae6311e07105c",
     "src/sl_vision/morphology_features.py": "ec699091d0b340bb406cb6625cbbdfc61527ee766d0a46087a745d5920903bcc",
     "src/sl_vision/nn_preselector.py": "b354906bf576576d769cf03c054914b9324f49d8a19ef04abf899781f648648d",
-    "src/sl_vision/render.py": "e4325c923f7f8e4b1c4ce1a7c02106f590adf2e9243c46c5a9aa1d0ba49b049f",
+    "src/sl_vision/render.py": "e435d25f554770e8203725a29344d40b376a8c86a98a80266e0681a241865a04",
     "src/sl_vision/reporter.py": "bb7693afc347884da62726958da05e87feca7afaf26260eb441b2ed7461a0b12",
-    "src/sl_vision/tools.py": "027755f07c980cc44d8fbc2ec100e76dd600cc6815988710ccfa2d90c99055f1",
+    "src/sl_vision/tools.py": "8a528b142e1f432dcc51e5c77877f435e21ffad77979260def1dc52646e9062e",
     "src/sl_vision/topo_peaks.py": "8b73689919a5005ec4c88cd4a374d1c212cce577292b2ae3e4fa821560ca72fb",
     "src/sl_vision/vlm_veto.py": "9f42f59cceba015f59516c8134dad4190e9e9f0b611093b12bd26da629a89ba6",
     "tests/test_agent_loop.py": "56f064dd951124d627574f21523c99046a23bdd9f2564cb597842f0fc5d3e4e9",
     "tests/test_dataset.py": "30c7079fc2eb46a48e8a3b05de1ffd5a26e5fb71b99f013296943394b3a65d07",
-    "tests/test_mge.py": "0c376ccd5e78599ff8ba43bde38188f6ca05c56cdb82a0fc12a6d8c39eb225b7",
+    "tests/test_mge.py": "15d92a8d8f24ae511bd83102ed6f2d3bcb07d032dd9fa0c3005f0572e985e612",
     "tests/test_morphology_and_vlm_veto.py": "484fc996dd202390a75e5355182408451f10244a4f45eaaed55d17f10f755491",
     "tests/test_tools.py": "b8d2397ca4dfeddf85ef50980ba6d58ad9154c6b140863b29cf081baa081fd7c"
   },
-  "output_tail": "tests/test_mge.py::test_mge_color_workbench_strips_foreground_radial_color_gradient PASSED [ 34%]\ntests/test_mge.py::test_physics_rule_grader_auditable_gates PASSED       [ 39%]\ntests/test_morphology_and_vlm_veto.py::test_extended_morphology_features_detached_blue_arc PASSED [ 43%]\ntests/test_morphology_and_vlm_veto.py::test_vlm_veto_normalization_and_prompts PASSED [ 47%]\ntests/test_morphology_and_vlm_veto.py::test_unified_zenodo_grader_and_reporter_audit PASSED [ 52%]\ntests/test_tools.py::test_toolbox_foreground_arc_and_render PASSED       [ 56%]\ntests/test_tools.py::test_arc_center_on_foreground_geometry PASSED       [ 60%]\ntests/test_tools.py::test_nn_preselector_mlp16 PASSED                    [ 65%]\ntests/test_tools.py::test_ellipse_interloper_flag PASSED                 [ 69%]\ntests/test_tools.py::test_topo_peaks_and_multiband_color PASSED          [ 73%]\ntests/test_tools.py::test_angular_radius_threshold_flag PASSED           [ 78%]\ntests/test_tools.py::test_tight_core_mask_preserves_inner_arc PASSED     [ 82%]\ntests/test_tools.py::test_psf_matched_color_and_yattalens_consistency PASSED [ 86%]\ntests/test_tools.py::test_color_space_elliptical_trajectory_recovery PASSED [ 91%]\ntests/test_tools.py::test_four_band_weighted_blue_excess_outlier_guard PASSED [ 95%]\ntests/test_tools.py::test_post_outlining_grading_scorecard PASSED        [100%]\n\n============================= 23 passed in 38.34s =============================="
+  "output_tail": "tests/test_mge.py::test_physics_rule_grader_auditable_gates PASSED       [ 37%]\ntests/test_mge.py::test_lens_hypothesis_separates_true_quad_from_random_interloper PASSED [ 41%]\ntests/test_morphology_and_vlm_veto.py::test_extended_morphology_features_detached_blue_arc PASSED [ 45%]\ntests/test_morphology_and_vlm_veto.py::test_vlm_veto_normalization_and_prompts PASSED [ 50%]\ntests/test_morphology_and_vlm_veto.py::test_unified_zenodo_grader_and_reporter_audit PASSED [ 54%]\ntests/test_tools.py::test_toolbox_foreground_arc_and_render PASSED       [ 58%]\ntests/test_tools.py::test_arc_center_on_foreground_geometry PASSED       [ 62%]\ntests/test_tools.py::test_nn_preselector_mlp16 PASSED                    [ 66%]\ntests/test_tools.py::test_ellipse_interloper_flag PASSED                 [ 70%]\ntests/test_tools.py::test_topo_peaks_and_multiband_color PASSED          [ 75%]\ntests/test_tools.py::test_angular_radius_threshold_flag PASSED           [ 79%]\ntests/test_tools.py::test_tight_core_mask_preserves_inner_arc PASSED     [ 83%]\ntests/test_tools.py::test_psf_matched_color_and_yattalens_consistency PASSED [ 87%]\ntests/test_tools.py::test_color_space_elliptical_trajectory_recovery PASSED [ 91%]\ntests/test_tools.py::test_four_band_weighted_blue_excess_outlier_guard PASSED [ 95%]\ntests/test_tools.py::test_post_outlining_grading_scorecard PASSED        [100%]\n\n============================= 24 passed in 20.49s =============================="
 }

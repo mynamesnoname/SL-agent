@@ -12,6 +12,7 @@ from skimage.segmentation import watershed
 from .arc_geometry import analyze_arc_center, analyze_ellipse_interloper, measure_curved_geometry
 from .color_photometry import PSFColorWorkbench, classify_color_consistency, trace_color_ellipses
 from .io_utils import LoadedSample, load_rgb_array, robust_rms
+from .lens_hypothesis import estimate_fg_reff_px, evaluate_lens_hypothesis
 from .mge import MGEResult, run_mge_subtraction
 from .nn_preselector import MLP16PixelPreselector
 from .topo_peaks import extract_topo_basins
@@ -321,7 +322,11 @@ class LensToolbox:
             fg_core_mask=self.fg_core_mask,
             seed_masks=seed_masks,
             pixel_scale_arcsec=self.pixel_scale_arcsec,
-            max_radius_arcsec=self.angular_radius_threshold_arcsec,
+            max_radius_arcsec=(
+                self.angular_radius_threshold_arcsec
+                if self.angular_radius_threshold_arcsec > 0
+                else 6.0
+            ),
             min_blue_excess=float(min_blue_excess),
             min_res_snr=float(min_res_snr),
             max_trajectories=int(max_trajectories),
@@ -504,9 +509,9 @@ class LensToolbox:
             min_persistence=1.8,
             foot_snr=1.5,
             min_radius=4.5,
-            max_radius=38.0,
+            max_radius=50.0,
             min_pixels=5,
-            max_basins=6,
+            max_basins=8,
         )
         added = 0
         for b in basins:
@@ -822,6 +827,28 @@ class LensToolbox:
             self._refresh_color_consistency()
 
         return {"status": "ok", "applied_to_residual": apply_to_residual, "mge": mge_res.to_summary_dict()}
+
+    def test_lens_hypothesis(self, region_ids: list[str] | None = None) -> dict[str, Any]:
+        """Run analytical SIE source-plane convergence, Liouville surface-brightness conservation,
+        ring coherence, and radial thinness tests to separate true lensed images from field interlopers."""
+        cx, cy = self.fg_center_xy
+        q_fg = float(self.fg_params.get("axis_ratio_q", 0.8))
+        pa_rad = math.radians(float(self.fg_params.get("pa_deg", 0.0)))
+        fg_reff_px = estimate_fg_reff_px(self.fg_model, cx, cy)
+        return evaluate_lens_hypothesis(
+            self.detections,
+            region_ids,
+            self.residual,
+            self.rms,
+            x0=cx,
+            y0=cy,
+            q_fg=q_fg,
+            pa_rad=pa_rad,
+            fg_reff_px=fg_reff_px,
+            psf_fwhm_px=self.psf_fwhm_px,
+            blue_excess_snr=self.blue_excess_snr,
+            pixel_scale_arcsec=self.pixel_scale_arcsec,
+        )
 
     def _core_residual_max_snr(self) -> float:
         cx, cy = self.fg_center_xy
@@ -1158,7 +1185,9 @@ class LensToolbox:
             vis_to_nirh_vs_fg=vis_to_nirh_vs_fg,
         )
         radius_arcsec = round(float(med_r * self.pixel_scale_arcsec), 2)
-        outside_lens_radius_flag = bool(radius_arcsec > self.angular_radius_threshold_arcsec)
+        outside_lens_radius_flag = bool(
+            self.angular_radius_threshold_arcsec > 0 and radius_arcsec > self.angular_radius_threshold_arcsec
+        )
         if outside_lens_radius_flag:
             interloper["interloper_galaxy_flag"] = True
             interloper["interloper_reasons"] = list(interloper.get("interloper_reasons") or []) + [
@@ -1224,6 +1253,7 @@ class LensToolbox:
             "foreground": {
                 "center_xy": [round(self.fg_center_xy[0], 1), round(self.fg_center_xy[1], 1)],
                 "pixels": int(self.fg_mask.sum()),
+                "fg_reff_arcsec": round(estimate_fg_reff_px(self.fg_model, self.fg_center_xy[0], self.fg_center_xy[1]) * self.pixel_scale_arcsec, 2),
                 "core_residual_max_snr": self._core_residual_max_snr(),
                 "pixel_scale_arcsec": round(self.pixel_scale_arcsec, 4),
                 "angular_radius_threshold_arcsec": round(self.angular_radius_threshold_arcsec, 2),

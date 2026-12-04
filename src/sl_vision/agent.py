@@ -150,6 +150,9 @@ def _execute_action(toolbox: LensToolbox, action: dict[str, Any]) -> dict[str, A
                 refine_centroid=bool(args.get("refine_centroid", True)),
                 apply_to_residual=bool(args.get("apply_to_residual", True)),
             )
+        if tool == "test_lens_hypothesis":
+            rids = args.get("region_ids")
+            return toolbox.test_lens_hypothesis(region_ids=list(rids) if rids is not None else None)
         return {"status": "error", "message": f"Unknown tool: {tool}"}
     except Exception as exc:
         return {"status": "error", "message": f"{type(exc).__name__}: {exc}"}
@@ -163,7 +166,10 @@ MGE_MODE_A_ADDENDUM = """【模式 A · MGE 前景光减除与反像协同迭代
 - 若你在 MGE 残差图中看到前景中心 `+` 两侧紧邻**一黑（负残差）一亮（正残差）偶极子**（或 `mge_summary.core_dipole_alert=true`），说明质心或核心半径受主弧/伴星系干扰——请先调小 `core_radius_px`（如 `2.5–3.0`）、把干扰弧或伴星系坐标放入 `exclude_boxes` 并开启 `refine_centroid: true` 重跑 `mge_subtract`，**切勿将偶极子假象误圈为 `counter_image`**！
 - 若前景为侧视盘导致残差留有长条盘面，切换 `fit_mode: "edge_on"` 重跑；若下方/邻近存在大星系外晕干扰，可尝试 `fit_mode: "multi_core"` 或将其框入 `exclude_boxes`。
 - 当 MGE 残差干净无偶极子且在主弧 180° 对侧显露出独立暗反像时，直接用 `add_point_source` / `extract_region` 将该反像精准圈出（`kind="counter_image"`）！
-- `mge_subtract` 同时会对 `NIR_Y/J/H` 复用精修几何做 PSF-MGE 前景扣减，自动净化 Panel 3 蓝超量 Color Map（消除前景径向色梯度伪影）。
+- 你还拥有【强透镜物理假设检验工具】`test_lens_hypothesis`（用于把真多像/真弧与随机闯入视场的场星系彻底分开）：
+  11. {"tool": "test_lens_hypothesis", "args": {"region_ids": ["R1", "R2", "R3"]}}
+  它会同时计算：无量纲半径 `r / fg_reff_arcsec`、椭圆共环一致性、Liouville 表面亮度守恒差（mag）、径向极薄度（相对 PSF）以及 **解析 SIE 源平面反投重合度（`sie_normalized_scatter`）**，并明确点出破坏共源一致性的 `outlier_regions`。
+- 【反锚定外圈主动巡检（重要！）】：不要只盯着 Iter 0 核区最亮的单个种子打转！每轮请主动扫视 Panel 3 蓝超量图与 10″×10″ MGE 残差图（覆盖至 `5.0″` / `1.0–5.0 × fg_reff_arcsec`）：若在外圈（如 `3.0″–4.8″`）看到多段同半径、切向拉长的深蓝弧段尚未被圈出，务必先用 `extract_region` 将它们提取出来，再调用 `test_lens_hypothesis` 检验不同组合的 SIE 源平面重合度，根据 `outlier_regions` 剔除随机闯入的远场星系（通常 `r/Reff > 5.5` 或不满足共源反投）！
 """
 
 MGE_MODE_A_PLUS_EXTRA = """【模式 A+ · 同步输出结构化 MGE 反像判决（零额外轮次）】

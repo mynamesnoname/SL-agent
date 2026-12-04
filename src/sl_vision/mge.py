@@ -554,7 +554,7 @@ def run_mge_subtraction(
     if not best_arc_mask.any():
         # 2) Auto-detect via hysteresis (2.5σ seed -> 1.5σ wings) + morphology-weighted score
         # (favors elongated tangential arcs over bright round compact knots!)
-        arc_annulus = (rr_full >= 4.0) & (rr_full <= 30.0)
+        arc_annulus = (rr_full >= 4.0) & (rr_full <= 50.0)
         lbl, n_lbl = _hysteresis_components(snr_full, arc_annulus, seed_thresh=2.5, grow_thresh=1.5)
         best_score = 0.0
         for k in range(1, n_lbl + 1):
@@ -593,7 +593,7 @@ def run_mge_subtraction(
         # Einstein-ring total lensed SNR: combine all positive ring/arc/quad components in [0.55*r_arc, 1.35*r_arc]
         # (matches Euclid Paper A total lensed source S/N rather than a single fragmented piece!)
         r_ring_in = max(3.5, 0.55 * arc_r_px)
-        r_ring_out = min(28.0, max(1.35 * arc_r_px, arc_r_px + 4.5))
+        r_ring_out = min(50.0, max(1.35 * arc_r_px, arc_r_px + 4.5))
         ring_zone = (rr_full >= r_ring_in) & (rr_full <= r_ring_out)
         r_lbl, r_n = _hysteresis_components(snr_full, ring_zone, seed_thresh=2.2, grow_thresh=1.5)
         ring_union = best_arc_mask.copy()
@@ -616,7 +616,7 @@ def run_mge_subtraction(
         ang_map = np.arctan2(yy - y0, xx - x0)
         d_ang = np.abs(np.arctan2(np.sin(ang_map - opp_ang), np.cos(ang_map - opp_ang)))
         r_min_ci = max(2.5, 0.25 * arc_r_px)
-        r_max_ci = min(30.0, max(arc_r_px * 1.35, r_min_ci + 6.0))
+        r_max_ci = min(50.0, max(arc_r_px * 1.35, r_min_ci + 6.0))
         ci_sector = (d_ang <= math.radians(40.0)) & (rr_full >= r_min_ci) & (rr_full <= r_max_ci) & (~best_arc_mask)
 
         if ci_sector.any():
@@ -703,7 +703,7 @@ def render_mge_diagnostic(
     out_path.parent.mkdir(parents=True, exist_ok=True)
     h, w = data.shape
     cx, cy = int(round(mge_res.x0)), int(round(mge_res.y0))
-    half = 32
+    half = 50  # ±5.0" (10"×10" FOV, matching Euclid Paper A modeling aperture so group-scale arcs stay in view!)
     x1, x2 = max(0, cx - half), min(w, cx + half)
     y1, y2 = max(0, cy - half), min(h, cy + half)
     med_rms = max(float(np.median(rms)), 1e-8)
