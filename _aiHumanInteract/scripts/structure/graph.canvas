@@ -21,9 +21,19 @@
       "text": "## `scripts/benchmark_mge_modes.py`\n\n**Role:** `entrypoint` · **LOC:** 152 · **Hub:** 0.16\n\nLive comparative benchmark of Mode A (integrated MGE) vs Mode B (post-audit MGE)"
     },
     {
-      "id": "SCR-scripts_extract_extended_features.py",
+      "id": "SCR-scripts_benchmark_physics_rules.py",
       "type": "text",
       "x": 800,
+      "y": 0,
+      "width": 350,
+      "height": 190,
+      "color": "5",
+      "text": "## `scripts/benchmark_physics_rules.py`\n\n**Role:** `entrypoint` · **LOC:** 198 · **Hub:** 0.16\n\nZero-training evaluation of the 4-Gate Auditable Physics Rule Grader (with multi-band PSF-MGE)"
+    },
+    {
+      "id": "SCR-scripts_extract_extended_features.py",
+      "type": "text",
+      "x": 1200,
       "y": 0,
       "width": 350,
       "height": 190,
@@ -33,8 +43,8 @@
     {
       "id": "SCR-scripts_prepare_4class_dataset.py",
       "type": "text",
-      "x": 1200,
-      "y": 0,
+      "x": 0,
+      "y": 240,
       "width": 350,
       "height": 190,
       "color": "5",
@@ -43,7 +53,7 @@
     {
       "id": "SCR-scripts_prepare_full_dataset.py",
       "type": "text",
-      "x": 0,
+      "x": 400,
       "y": 240,
       "width": 350,
       "height": 190,
@@ -53,7 +63,7 @@
     {
       "id": "SCR-scripts_run_exp_a_physics.py",
       "type": "text",
-      "x": 400,
+      "x": 800,
       "y": 240,
       "width": 350,
       "height": 190,
@@ -63,7 +73,7 @@
     {
       "id": "SCR-scripts_run_exp_bc_fusion.py",
       "type": "text",
-      "x": 800,
+      "x": 1200,
       "y": 240,
       "width": 350,
       "height": 190,
@@ -73,17 +83,17 @@
     {
       "id": "SCR-scripts_run_experiment.py",
       "type": "text",
-      "x": 1200,
-      "y": 240,
+      "x": 0,
+      "y": 480,
       "width": 350,
       "height": 190,
       "color": "5",
-      "text": "## `scripts/run_experiment.py`\n\n**Role:** `entrypoint` · **LOC:** 464 · **Hub:** 0.16\n\nBatch runner for training-set tuning and frozen test-set evaluation using deepseek-flash."
+      "text": "## `scripts/run_experiment.py`\n\n**Role:** `entrypoint` · **LOC:** 491 · **Hub:** 0.16\n\nBatch runner for training-set tuning and frozen test-set evaluation using deepseek-flash."
     },
     {
       "id": "SCR-scripts_run_grading.py",
       "type": "text",
-      "x": 0,
+      "x": 400,
       "y": 480,
       "width": 350,
       "height": 190,
@@ -93,7 +103,7 @@
     {
       "id": "SCR-scripts_run_twostage_sl_abc.py",
       "type": "text",
-      "x": 400,
+      "x": 800,
       "y": 480,
       "width": 350,
       "height": 190,
@@ -103,7 +113,7 @@
     {
       "id": "SCR-scripts_run_vlm_veto_full.py",
       "type": "text",
-      "x": 800,
+      "x": 1200,
       "y": 480,
       "width": 350,
       "height": 190,
@@ -113,8 +123,8 @@
     {
       "id": "SCR-scripts_run_wp012_iter1.py",
       "type": "text",
-      "x": 1200,
-      "y": 480,
+      "x": 0,
+      "y": 720,
       "width": 350,
       "height": 190,
       "color": "5",
@@ -123,7 +133,7 @@
     {
       "id": "SCR-scripts_run_wp012_multiscale_cascade.py",
       "type": "text",
-      "x": 0,
+      "x": 400,
       "y": 720,
       "width": 350,
       "height": 190,
@@ -133,7 +143,7 @@
     {
       "id": "SCR-scripts_run_zenodo_dual_supervision.py",
       "type": "text",
-      "x": 400,
+      "x": 800,
       "y": 720,
       "width": 350,
       "height": 190,
@@ -143,7 +153,7 @@
     {
       "id": "SCR-scripts_run_zenodo_official_benchmark.py",
       "type": "text",
-      "x": 800,
+      "x": 1200,
       "y": 720,
       "width": 350,
       "height": 190,
@@ -153,8 +163,8 @@
     {
       "id": "SCR-scripts_test_zoomed_vlm_dev.py",
       "type": "text",
-      "x": 1200,
-      "y": 720,
+      "x": 0,
+      "y": 960,
       "width": 350,
       "height": 190,
       "color": "5",
@@ -163,7 +173,7 @@
     {
       "id": "SCR-scripts_topo_3d_diff_demo.py",
       "type": "text",
-      "x": 0,
+      "x": 400,
       "y": 960,
       "width": 350,
       "height": 190,
@@ -173,7 +183,7 @@
     {
       "id": "SCR-scripts_topo_3d_slice_demo.py",
       "type": "text",
-      "x": 400,
+      "x": 800,
       "y": 960,
       "width": 350,
       "height": 190,
@@ -183,7 +193,7 @@
     {
       "id": "SCR-scripts_tune_vlm_veto.py",
       "type": "text",
-      "x": 800,
+      "x": 1200,
       "y": 960,
       "width": 350,
       "height": 190,
@@ -193,8 +203,8 @@
     {
       "id": "SCR-src_sl_vision___init__.py",
       "type": "text",
-      "x": 1200,
-      "y": 960,
+      "x": 0,
+      "y": 1200,
       "width": 350,
       "height": 190,
       "color": "6",
@@ -203,17 +213,17 @@
     {
       "id": "SCR-src_sl_vision_agent.py",
       "type": "text",
-      "x": 0,
+      "x": 400,
       "y": 1200,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/agent.py`\n\n**Role:** `module` · **LOC:** 525 · **Hub:** 0.16\n\nIterative LLM-vision + deterministic astronomical tools outlining agent."
+      "text": "## `src/sl_vision/agent.py`\n\n**Role:** `module` · **LOC:** 561 · **Hub:** 0.16\n\nIterative LLM-vision + deterministic astronomical tools outlining agent."
     },
     {
       "id": "SCR-src_sl_vision_arc_geometry.py",
       "type": "text",
-      "x": 400,
+      "x": 800,
       "y": 1200,
       "width": 350,
       "height": 190,
@@ -223,7 +233,7 @@
     {
       "id": "SCR-src_sl_vision_color_photometry.py",
       "type": "text",
-      "x": 800,
+      "x": 1200,
       "y": 1200,
       "width": 350,
       "height": 190,
@@ -233,8 +243,8 @@
     {
       "id": "SCR-src_sl_vision_dataset.py",
       "type": "text",
-      "x": 1200,
-      "y": 1200,
+      "x": 0,
+      "y": 1440,
       "width": 350,
       "height": 190,
       "color": "6",
@@ -243,7 +253,7 @@
     {
       "id": "SCR-src_sl_vision_evaluator.py",
       "type": "text",
-      "x": 0,
+      "x": 400,
       "y": 1440,
       "width": 350,
       "height": 190,
@@ -253,17 +263,17 @@
     {
       "id": "SCR-src_sl_vision_grader.py",
       "type": "text",
-      "x": 400,
+      "x": 800,
       "y": 1440,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/grader.py`\n\n**Role:** `module` · **LOC:** 422 · **Hub:** 0.18\n\nPost-outlining A/B/C strong-lens grading: 5-dimension physical+image scorecard + deepseek-flash visual grader."
+      "text": "## `src/sl_vision/grader.py`\n\n**Role:** `module` · **LOC:** 566 · **Hub:** 0.18\n\nPost-outlining A/B/C strong-lens grading: 5-dimension physical+image scorecard + deepseek-flash visual grader."
     },
     {
       "id": "SCR-src_sl_vision_io_utils.py",
       "type": "text",
-      "x": 800,
+      "x": 1200,
       "y": 1440,
       "width": 350,
       "height": 190,
@@ -273,8 +283,8 @@
     {
       "id": "SCR-src_sl_vision_llm_client.py",
       "type": "text",
-      "x": 1200,
-      "y": 1440,
+      "x": 0,
+      "y": 1680,
       "width": 350,
       "height": 190,
       "color": "6",
@@ -283,17 +293,17 @@
     {
       "id": "SCR-src_sl_vision_mge.py",
       "type": "text",
-      "x": 0,
+      "x": 400,
       "y": 1680,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/mge.py`\n\n**Role:** `module` · **LOC:** 742 · **Hub:** 0.42\n\nPSF-convolved Multi-Gaussian Expansion (MGE) foreground subtraction,"
+      "text": "## `src/sl_vision/mge.py`\n\n**Role:** `module` · **LOC:** 772 · **Hub:** 0.42\n\nPSF-convolved Multi-Gaussian Expansion (MGE) foreground subtraction,"
     },
     {
       "id": "SCR-src_sl_vision_morphology_features.py",
       "type": "text",
-      "x": 400,
+      "x": 800,
       "y": 1680,
       "width": 350,
       "height": 190,
@@ -303,7 +313,7 @@
     {
       "id": "SCR-src_sl_vision_nn_preselector.py",
       "type": "text",
-      "x": 800,
+      "x": 1200,
       "y": 1680,
       "width": 350,
       "height": 190,
@@ -313,8 +323,8 @@
     {
       "id": "SCR-src_sl_vision_render.py",
       "type": "text",
-      "x": 1200,
-      "y": 1680,
+      "x": 0,
+      "y": 1920,
       "width": 350,
       "height": 190,
       "color": "6",
@@ -323,27 +333,27 @@
     {
       "id": "SCR-src_sl_vision_reporter.py",
       "type": "text",
-      "x": 0,
-      "y": 1920,
-      "width": 350,
-      "height": 190,
-      "color": "6",
-      "text": "## `src/sl_vision/reporter.py`\n\n**Role:** `module` · **LOC:** 167 · **Hub:** 0.16\n\nLLM-powered Markdown report generator summarizing outlining quality and deterministic A/B/C grading results."
-    },
-    {
-      "id": "SCR-src_sl_vision_tools.py",
-      "type": "text",
       "x": 400,
       "y": 1920,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/tools.py`\n\n**Role:** `module` · **LOC:** 1233 · **Hub:** 0.39\n\nDeterministic astronomical tools for foreground subtraction, arc/multi-image extraction, and photometry."
+      "text": "## `src/sl_vision/reporter.py`\n\n**Role:** `module` · **LOC:** 182 · **Hub:** 0.16\n\nLLM-powered Markdown report generator summarizing outlining quality and deterministic A/B/C grading results."
+    },
+    {
+      "id": "SCR-src_sl_vision_tools.py",
+      "type": "text",
+      "x": 800,
+      "y": 1920,
+      "width": 350,
+      "height": 190,
+      "color": "6",
+      "text": "## `src/sl_vision/tools.py`\n\n**Role:** `module` · **LOC:** 1239 · **Hub:** 0.39\n\nDeterministic astronomical tools for foreground subtraction, arc/multi-image extraction, and photometry."
     },
     {
       "id": "SCR-src_sl_vision_topo_peaks.py",
       "type": "text",
-      "x": 800,
+      "x": 1200,
       "y": 1920,
       "width": 350,
       "height": 190,
@@ -353,8 +363,8 @@
     {
       "id": "SCR-src_sl_vision_vlm_veto.py",
       "type": "text",
-      "x": 1200,
-      "y": 1920,
+      "x": 0,
+      "y": 2160,
       "width": 350,
       "height": 190,
       "color": "6",
@@ -363,7 +373,7 @@
     {
       "id": "SCR-tests_test_agent_loop.py",
       "type": "text",
-      "x": 0,
+      "x": 400,
       "y": 2160,
       "width": 350,
       "height": 190,
@@ -373,7 +383,7 @@
     {
       "id": "SCR-tests_test_dataset.py",
       "type": "text",
-      "x": 400,
+      "x": 800,
       "y": 2160,
       "width": 350,
       "height": 190,
@@ -383,18 +393,18 @@
     {
       "id": "SCR-tests_test_mge.py",
       "type": "text",
-      "x": 800,
+      "x": 1200,
       "y": 2160,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `tests/test_mge.py`\n\n**Role:** `test` · **LOC:** 118 · **Hub:** 0.16\n\nUnit tests for PSF-convolved MGE foreground subtraction, centroid refinement, and dipole veto."
+      "text": "## `tests/test_mge.py`\n\n**Role:** `test` · **LOC:** 148 · **Hub:** 0.16\n\nUnit tests for PSF-convolved MGE foreground subtraction, centroid refinement, and dipole veto."
     },
     {
       "id": "SCR-tests_test_morphology_and_vlm_veto.py",
       "type": "text",
-      "x": 1200,
-      "y": 2160,
+      "x": 0,
+      "y": 2400,
       "width": 350,
       "height": 190,
       "color": "6",
@@ -403,7 +413,7 @@
     {
       "id": "SCR-tests_test_tools.py",
       "type": "text",
-      "x": 0,
+      "x": 400,
       "y": 2400,
       "width": 350,
       "height": 190,

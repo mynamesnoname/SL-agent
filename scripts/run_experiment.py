@@ -235,6 +235,30 @@ STRATEGIES: dict[str, StrategyConfig] = {
             "2. 结合【YattaLens 颜色判定（`color_verdict`）】与【弧心落于前景（× 标记）】：`FG_COLOR_COMP`（`?fgcol`）重点核查剔除；`PRIMARY_ARC`/`MATCH_ARC` 优先保留并精准标注为 `arc`/`counter_image`/`einstein_cross_component`。"
         ),
     ),
+    "v12_rule": StrategyConfig(
+        version="v12_rule",
+        max_iterations=3,
+        init_snr_thresh=2.6,
+        max_init_candidates=8,
+        use_nn_preselector=False,
+        use_topo_peaks=True,
+        use_color_ellipse=True,
+        angular_radius_threshold_arcsec=3.0,
+        core_mask_radius_arcsec=0.45,
+        core_mask_mode="gaussian_3sigma",
+        core_mask_n_sigma=3.0,
+        stop_score_threshold=8.5,
+        pass_eval_feedback=True,
+        rollback_on_regression=True,
+        mge_mode="integrated_plus",
+        use_physics_rule_grader=True,
+        use_vlm_morphological_audit=False,
+        prompt_addendum=(
+            "0. 本轮采用【Mode A+ 多波段 PSF-MGE 前景扣减 + 净化蓝超量 Color Map + 爱因斯坦环总信噪比 + 四门控透明物理规则分级】协同策略。\n"
+            "1. 严格执行【3.0″ 物理角半径阈值】：凡 outside_lens_radius_flag=true（`gal(>3.0\")`）的目标，默认视为外围其他星系，直接 remove_region。\n"
+            "2. 结合 MGE 残差图、MGE 净化后的 Panel 3 蓝超量 Color Map 与【弧心落于前景（× 标记）】：`FG_COLOR_COMP` 重点核查剔除；`PRIMARY_ARC`/`MATCH_ARC` 与 MGE 确证对侧反像优先保留并精准标注。"
+        ),
+    ),
 }
 
 
@@ -373,6 +397,9 @@ def run_split(
                 "scorecard_total": ((r.get("grading") or {}).get("scorecard") or {}).get("scorecard_total"),
                 "final_outline_path": r.get("final_outline_path"),
                 "issues": r.get("best_evaluation", {}).get("issues", []),
+                "rule_path": ((r.get("grading") or {}).get("rule_trace") or {}).get("rule_path"),
+                "rule_explanation": ((r.get("grading") or {}).get("rule_trace") or {}).get("explanation"),
+                "mge_verdict": ((r.get("mge_audit") or {}).get("final_verdict") or {}).get("counter_image_verdict"),
                 "error": r.get("error"),
             }
             for r in results

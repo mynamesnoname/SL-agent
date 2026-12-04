@@ -6,9 +6,10 @@ import json
 import shutil
 from pathlib import Path
 from typing import Any
+import numpy as np
 
 from .evaluator import DeepSeekFlashEvaluator
-from .grader import compute_grading_features, score_lens_grade, score_unified_zenodo_grade
+from .grader import compute_grading_features, score_lens_grade, score_physics_rule_grade, score_unified_zenodo_grade
 from .io_utils import load_sample
 from .mge import render_mge_diagnostic
 from .morphology_features import compute_extended_morphology_features
@@ -35,6 +36,7 @@ class StrategyConfig:
     pass_eval_feedback: bool = True
     rollback_on_regression: bool = False
     use_unified_zenodo_grader: bool = False
+    use_physics_rule_grader: bool = False
     use_vlm_morphological_audit: bool = False
     mge_mode: str = "none"           # "none" | "integrated" (Mode A) | "integrated_plus" (Mode A+) | "post_audit" (Mode B)
     mge_max_audit_rounds: int = 2    # Mode B post-outlining MGE audit rounds
@@ -390,7 +392,41 @@ class IterativeLensAgent:
             "scorecard": grading_scorecard,
             "features": grading_features,
         }
-        if self.config.use_unified_zenodo_grader:
+        if self.config.use_physics_rule_grader:
+            ext_feats = compute_extended_morphology_features(
+                sample,
+                best["state"],
+                {"best_overall_score": best["evaluation"]["overall_score"]},
+            )
+            grading_features.update(ext_feats)
+            if (
+                tb.color_workbench is not None
+                and tb.color_workbench.blue_excess_snr is not None
+                and tb.last_mge_result is not None
+                and tb.last_mge_result.arc_mask.any()
+            ):
+                bvals = tb.color_workbench.blue_excess_snr[tb.last_mge_result.arc_mask]
+                bvals = bvals[np.isfinite(bvals)]
+                if bvals.size:
+                    grading_features["mge_bex_arc_p90"] = float(np.percentile(bvals, 90))
+            vlm_audit = None
+            if self.config.use_vlm_morphological_audit:
+                scorer = VLMRedFlagScorer(self.client, prompt_version="v1")
+                vlm_audit = scorer.score_sample(final_outline, grading_features)
+                total_tokens += int((vlm_audit.get("usage") or {}).get("total_tokens", 0))
+            mge_summ = (mge_audit_block or {}).get("final_mge")
+            mge_verd = (mge_audit_block or {}).get("final_verdict")
+            rule_res = score_physics_rule_grade(
+                grading_features,
+                mge_summary=mge_summ,
+                mge_verdict=mge_verd,
+                vlm_audit=vlm_audit,
+            )
+            grading_block["pred_grade"] = rule_res["rule_grade"]
+            grading_block["rule_trace"] = rule_res
+            if vlm_audit is not None:
+                grading_block["morphological_audit"] = vlm_audit
+        elif self.config.use_unified_zenodo_grader:
             ext_feats = compute_extended_morphology_features(
                 sample,
                 best["state"],

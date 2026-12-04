@@ -420,3 +420,147 @@ class DeepSeekFlashGrader:
             "rationale": str(parsed.get("rationale", "")),
             "usage": usage,
         }
+
+
+def score_physics_rule_grade(
+    features: dict[str, Any],
+    *,
+    mge_summary: dict[str, Any] | None = None,
+    mge_verdict: dict[str, Any] | None = None,
+    vlm_audit: dict[str, Any] | None = None,
+    snr_strong_thresh: float = 30.0,
+    snr_weak_thresh: float = 15.0,
+) -> dict[str, Any]:
+    """Zero-training, 100% auditable 4-gate astronomical physics-rule grader (A / B / C).
+
+    Grounded directly in Euclid Q1 Paper A (arXiv:2503.15324v1 / SYN-004):
+      - Gate 1 (G1_ARC_SNR): Integrated arc S/N vs Paper A's S/N≈30 human expert threshold.
+      - Gate 2 (G2_COUNTER_IMAGE): MGE 180-deg counter-image & multi-image confirmation (dipole-vetoed).
+      - Gate 3 (G3_GEOM_COLOR): Tangential lensing geometry + MGE-cleaned multi-band color separation.
+      - Gate 4 (G4_CONTAMINANT_GUARD): Spiral / ring / merger / streak / companion impostor guardrail.
+    """
+    mge = mge_summary or {}
+    verd = mge_verdict or {}
+    vlm = vlm_audit or {}
+
+    # --- Gate 1: Total Lensed Arc/Ring Integrated SNR (Paper A S/N ≈ 30 benchmark) ---
+    mge_arc_snr = float(mge.get("arc_integrated_snr", features.get("mge_arc_integrated_snr", 0.0)) or 0.0)
+    mge_total_snr = float(mge.get("total_lensed_snr", features.get("mge_total_lensed_snr", 0.0)) or 0.0)
+    diag_snr = float(features.get("max_diag_snr", 0.0) or 0.0)
+    arc_snr = max(mge_total_snr, mge_arc_snr, diag_snr)
+    if arc_snr >= snr_strong_thresh:
+        g1_status = "strong"
+    elif arc_snr >= snr_weak_thresh:
+        g1_status = "moderate"
+    else:
+        g1_status = "weak"
+
+    # --- Gate 2: MGE Counter-Image & Multi-Image Evidence ---
+    ci_clean_pk = float(mge.get("ci_clean_peak_snr", features.get("mge_ci_clean_peak_snr", 0.0)) or 0.0)
+    ci_int_snr = float(mge.get("ci_integrated_snr", features.get("mge_ci_integrated_snr", 0.0)) or 0.0)
+    ci_vetoed = bool(mge.get("ci_dipole_vetoed", features.get("mge_ci_dipole_vetoed", False)))
+    ci_verdict = str(verd.get("counter_image_verdict") or "").strip().lower()
+    has_ci_180 = bool(features.get("has_counter_image_180", False))
+    n_quad = int(features.get("n_quadrants", 0) or 0)
+    ring_comps = int(mge.get("ring_component_count", features.get("mge_ring_component_count", 0)) or 0)
+    n_blue_imgs = int(features.get("n_matched_blue_images", 0) or 0)
+
+    if ci_verdict == "confirmed" or (
+        (not ci_vetoed) and ci_clean_pk >= 5.0 and ci_int_snr >= 12.0
+    ) or (has_ci_180 and n_blue_imgs >= 2) or (n_quad >= 3) or (ring_comps >= 3 and mge_total_snr >= 22.0):
+        g2_status = "confirmed"
+    elif ci_verdict == "tentative" or ((not ci_vetoed) and ci_clean_pk >= 3.0) or has_ci_180 or n_quad >= 2 or ring_comps >= 2:
+        g2_status = "tentative"
+    else:
+        g2_status = "absent_or_dipole"
+
+    # --- Gate 3: Tangential Lensing Geometry & Multi-Band Color Separation ---
+    arc_on_fg = bool(features.get("has_arc_center_on_fg", False))
+    tang = float(features.get("max_tangential_alignment", 0.0) or 0.0)
+    span = float(features.get("total_angular_span_deg", 0.0) or 0.0)
+    mge_elong = float(mge.get("arc_elongation", features.get("mge_arc_elongation", 1.0)) or 1.0)
+    geom_ok = bool(arc_on_fg or tang >= 0.55 or span >= 35.0 or mge_elong >= 1.8)
+
+    bex_p98 = float(features.get("annulus_bex_p98_p50", 0.0) or 0.0)
+    max_bex = float(features.get("max_blue_excess_snr", 0.0) or 0.0)
+    mge_bex_arc = float(features.get("mge_bex_arc_p90", 0.0) or 0.0)
+    col_dist = float(features.get("max_color_dist_to_fg", 0.0) or 0.0)
+    color_ok = bool(mge_bex_arc >= 2.0 or bex_p98 >= 3.0 or max_bex >= 3.5 or col_dist >= 0.35)
+
+    if (geom_ok and color_ok) or (span >= 60.0 and tang >= 0.65):
+        g3_status = "strong"
+    elif geom_ok or color_ok:
+        g3_status = "partial"
+    else:
+        g3_status = "fail"
+
+    # --- Gate 4: Contaminant Guardrail ---
+    flags: list[str] = []
+    imp = str(vlm.get("impostor_type") or "none").strip().lower()
+    auth_val = float(vlm.get("lens_authenticity_score", 5.0) or 5.0) if "lens_authenticity_score" in vlm else 5.0
+    if auth_val <= 2.5:
+        flags.append(f"vlm_strong_impostor:{imp}(auth={auth_val:.1f})")
+    elif imp not in ("", "none", "lens", "unknown") and auth_val <= 3.0:
+        flags.append(f"vlm_impostor:{imp}(auth={auth_val:.1f})")
+    if float(features.get("linear_streak_score", 0.0) or 0.0) >= 4.0:
+        flags.append("linear_streak")
+    if float(features.get("fg_companion_frac", 0.0) or 0.0) >= 0.99 and (not arc_on_fg):
+        flags.append("fg_colored_companion_only")
+    if bool(mge.get("core_dipole_alert", features.get("mge_core_dipole_alert", False))) and ci_verdict == "dipole_artifact":
+        flags.append("mge_core_dipole_artifact")
+    g4_status = "flagged" if flags else "clean"
+
+    # --- Deterministic Decision Table ---
+    if g1_status == "weak":
+        grade = "C"
+        path = "C_LOW_SNR"
+        reason = f"弧积分总 S/N={arc_snr:.1f} < {snr_weak_thresh:.0f}（低于 Euclid 专家可辨门槛），判为 C。"
+    elif g3_status == "fail" and g2_status == "absent_or_dipole":
+        grade = "C"
+        path = "C_FAILED_GEOM_COLOR"
+        reason = "缺少切向透镜几何与前景色差，且无有效对侧反像，判为 C。"
+    elif g4_status == "flagged" and g1_status != "strong":
+        grade = "C"
+        path = "C_CONTAMINANT_LOW_SNR"
+        reason = f"触发污染源护栏（{', '.join(flags)}）且弧信噪比不足（S/N={arc_snr:.1f}），判为 C。"
+    elif g4_status == "clean" and g3_status == "strong" and g2_status == "confirmed":
+        grade = "A"
+        path = "A1_COUNTER_IMAGE_CONFIRMED"
+        reason = f"弧 S/N={arc_snr:.1f}、几何与色差清晰、且 MGE/多像反像确证（CI={ci_clean_pk:.1f}σ），无污染源告警，判为 A。"
+    elif (
+        g4_status == "clean"
+        and g3_status == "strong"
+        and g1_status == "strong"
+        and arc_snr >= 40.0
+        and g2_status == "tentative"
+        and (span >= 45.0 or mge_elong >= 2.2)
+    ):
+        grade = "A"
+        path = "A2_HIGH_SNR_GIANT_ARC"
+        reason = f"高信噪比切向巨弧（S/N={arc_snr:.1f}、张角={span:.0f}°/伸长={mge_elong:.1f}）配疑似对侧反像且无污染源告警，判为 A。"
+    else:
+        grade = "B"
+        if g4_status == "flagged":
+            path = "B_CAPPED_BY_CONTAMINANT"
+            reason = f"弧信号显著（S/N={arc_snr:.1f}），但触发污染源护栏（{', '.join(flags)}）封顶限为 B。"
+        else:
+            path = "B_TENTATIVE_OR_SINGLE_IMAGE"
+            reason = f"具备一定弧信号（S/N={arc_snr:.1f}），但反像为 {g2_status} 或几何/色差为 {g3_status}，按 Paper A 口径需进一步确认，判为 B。"
+
+    return {
+        "rule_grade": grade,
+        "rule_path": path,
+        "gates": {
+            "G1_ARC_SNR": {"status": g1_status, "arc_snr": round(arc_snr, 2), "mge_arc_snr": round(mge_arc_snr, 2)},
+            "G2_COUNTER_IMAGE": {
+                "status": g2_status,
+                "ci_clean_peak_snr": round(ci_clean_pk, 2),
+                "ci_integrated_snr": round(ci_int_snr, 2),
+                "ci_dipole_vetoed": ci_vetoed,
+                "verdict": ci_verdict or None,
+            },
+            "G3_GEOM_COLOR": {"status": g3_status, "geom_ok": geom_ok, "color_ok": color_ok},
+            "G4_CONTAMINANT_GUARD": {"status": g4_status, "flags": flags},
+        },
+        "explanation": reason,
+    }

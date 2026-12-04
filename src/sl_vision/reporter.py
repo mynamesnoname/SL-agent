@@ -31,6 +31,8 @@ def _slim_sample(s: dict[str, Any]) -> dict[str, Any]:
         "score_gain": s.get("score_gain"),
         "pred_grade": s.get("pred_grade"),
         "predicted_expert_score": s.get("predicted_expert_score"),
+        "rule_path": s.get("rule_path"),
+        "mge_verdict": s.get("mge_verdict"),
         "issues": (s.get("issues") or [])[:2],
     }
 
@@ -74,6 +76,19 @@ def _build_report_payload(summary: dict[str, Any]) -> dict[str, Any]:
         "impostor_type_counts": impostor_counts,
         "sample_flagged_warnings": flagged_cases[:10],
     }
+    rule_path_counts: dict[str, int] = {}
+    mge_verdict_counts: dict[str, int] = {}
+    for s in samples:
+        rp = s.get("rule_path")
+        if rp:
+            rule_path_counts[str(rp)] = rule_path_counts.get(str(rp), 0) + 1
+        mv = s.get("mge_verdict")
+        if mv:
+            mge_verdict_counts[str(mv)] = mge_verdict_counts.get(str(mv), 0) + 1
+    if rule_path_counts:
+        audit_summary["physics_rule_path_counts"] = rule_path_counts
+    if mge_verdict_counts:
+        audit_summary["mge_counter_image_verdict_counts"] = mge_verdict_counts
 
     return {
         "split": summary.get("split"),

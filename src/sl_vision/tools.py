@@ -762,12 +762,18 @@ class LensToolbox:
             for det in self.detections.values():
                 exclude |= ndi.binary_dilation(det.mask, iterations=1)
 
-        # Prefer Agent's outlined arc detections as main-arc anchor for 180-deg counter-image search
-        arc_union = np.zeros(self.shape, dtype=bool)
-        for det in self.detections.values():
-            if det.kind == "arc":
-                arc_union |= det.mask
-        preferred_arc_mask = arc_union if arc_union.any() else None
+        # Prefer Agent's single strongest outlined arc detection as main-arc anchor
+        # (avoiding unioning two opposite arcs which would average their angles toward center!)
+        arc_dets = [det for det in self.detections.values() if det.kind == "arc"]
+        preferred_arc_mask = None
+        if arc_dets:
+            def _arc_rank(det: Detection) -> float:
+                diag = float(det.metrics.get("diagonal_snr", 0.0) or 0.0)
+                ar = float(det.metrics.get("axis_ratio", 1.0) or 1.0)
+                tang = float(det.metrics.get("tangential_alignment", 0.5) or 0.5)
+                return diag * (1.0 + 0.5 * max(ar - 1.3, 0.0)) * (0.5 + tang)
+            best_arc_det = max(arc_dets, key=_arc_rank)
+            preferred_arc_mask = best_arc_det.mask
 
         mge_res = run_mge_subtraction(
             self.sample.data,

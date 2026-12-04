@@ -1,6 +1,6 @@
 {
   "schema_version": "paths-to-modernity-scripts-graph-v1",
-  "node_count": 41,
+  "node_count": 42,
   "edge_count": 79,
   "cyclic_dependency": null,
   "nodes": [
@@ -43,7 +43,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "untracked",
+      "status": "clean",
       "loc": 152,
       "summary": "Live comparative benchmark of Mode A (integrated MGE) vs Mode B (post-audit MGE)",
       "inferred_note": null,
@@ -52,6 +52,31 @@
       "functions": [
         "find_train_sample_dir",
         "make_mode_config",
+        "main"
+      ],
+      "is_entrypoint": true,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.1636
+    },
+    {
+      "id": "SCR:scripts/benchmark_physics_rules.py",
+      "path": "scripts/benchmark_physics_rules.py",
+      "name": "benchmark_physics_rules.py",
+      "directory": "scripts",
+      "language": "python",
+      "role": "entrypoint",
+      "status": "untracked",
+      "loc": 198,
+      "summary": "Zero-training evaluation of the 4-Gate Auditable Physics Rule Grader (with multi-band PSF-MGE)",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "_find_train_dir",
+        "_extract_one_mge",
+        "_eval_preds",
         "main"
       ],
       "is_entrypoint": true,
@@ -189,8 +214,8 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "clean",
-      "loc": 464,
+      "status": "modified",
+      "loc": 491,
       "summary": "Batch runner for training-set tuning and frozen test-set evaluation using deepseek-flash.",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -525,7 +550,7 @@
       "language": "python",
       "role": "module",
       "status": "modified",
-      "loc": 525,
+      "loc": 561,
       "summary": "Iterative LLM-vision + deterministic astronomical tools outlining agent.",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -586,7 +611,7 @@
       "directory": "src/sl_vision",
       "language": "python",
       "role": "module",
-      "status": "modified",
+      "status": "clean",
       "loc": 510,
       "summary": "RingFinder-style PSF cross-convolution color photometry and YattaLens multi-image color consistency.",
       "inferred_note": null,
@@ -671,8 +696,8 @@
       "directory": "src/sl_vision",
       "language": "python",
       "role": "module",
-      "status": "clean",
-      "loc": 422,
+      "status": "modified",
+      "loc": 566,
       "summary": "Post-outlining A/B/C strong-lens grading: 5-dimension physical+image scorecard + deepseek-flash visual grader.",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -682,7 +707,8 @@
       "functions": [
         "compute_grading_features",
         "score_lens_grade",
-        "score_unified_zenodo_grade"
+        "score_unified_zenodo_grade",
+        "score_physics_rule_grade"
       ],
       "is_entrypoint": false,
       "governed_by_plans": [
@@ -757,8 +783,8 @@
       "directory": "src/sl_vision",
       "language": "python",
       "role": "module",
-      "status": "untracked",
-      "loc": 742,
+      "status": "modified",
+      "loc": 772,
       "summary": "PSF-convolved Multi-Gaussian Expansion (MGE) foreground subtraction,",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -883,7 +909,7 @@
       "language": "python",
       "role": "module",
       "status": "modified",
-      "loc": 167,
+      "loc": 182,
       "summary": "LLM-powered Markdown report generator summarizing outlining quality and deterministic A/B/C grading results.",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -910,7 +936,7 @@
       "language": "python",
       "role": "module",
       "status": "modified",
-      "loc": 1233,
+      "loc": 1239,
       "summary": "Deterministic astronomical tools for foreground subtraction, arc/multi-image extraction, and photometry.",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -1050,8 +1076,8 @@
       "directory": "tests",
       "language": "python",
       "role": "test",
-      "status": "untracked",
-      "loc": 118,
+      "status": "modified",
+      "loc": 148,
       "summary": "Unit tests for PSF-convolved MGE foreground subtraction, centroid refinement, and dipole veto.",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -1062,7 +1088,8 @@
         "test_mge_no_false_counter_image_when_absent",
         "test_mge_edge_on_mode_handles_thin_disk",
         "test_mge_prefers_elongated_tangential_arc_over_bright_round_knot",
-        "test_mge_color_workbench_strips_foreground_radial_color_gradient"
+        "test_mge_color_workbench_strips_foreground_radial_color_gradient",
+        "test_physics_rule_grader_auditable_gates"
       ],
       "is_entrypoint": false,
       "governed_by_plans": [],
@@ -1871,6 +1898,7 @@
       "details": [
         "compute_grading_features()",
         "score_lens_grade()",
+        "score_physics_rule_grade()",
         "score_unified_zenodo_grade()"
       ]
     },

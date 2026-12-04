@@ -4,6 +4,7 @@ from __future__ import annotations
 import numpy as np
 
 from sl_vision.color_photometry import PSFColorWorkbench
+from sl_vision.grader import score_physics_rule_grade
 from sl_vision.mge import fit_mge_fixed_geometry, render_mge_diagnostic, run_mge_subtraction
 
 
@@ -41,6 +42,7 @@ def test_mge_recovers_arc_and_counter_image_without_dipole(tmp_path):
     assert abs(res.y0 - ty) < 0.25
     assert not res.core_dipole_alert
     assert res.arc_integrated_snr > 40.0
+    assert res.total_lensed_snr >= res.arc_integrated_snr
     assert res.ci_clean_peak_snr > 6.0
     assert not res.ci_dipole_vetoed
     out = render_mge_diagnostic(data, rms, res, tmp_path / "mge_test.png")
@@ -115,4 +117,32 @@ def test_mge_color_workbench_strips_foreground_radial_color_gradient():
     raw_bias = float(np.mean(np.abs(wb_raw.blue_excess_snr[halo])))
     mge_bias = float(np.mean(np.abs(wb_mge.blue_excess_snr[halo])))
     assert mge_bias < raw_bias * 0.25
+
+
+def test_physics_rule_grader_auditable_gates():
+    # 1. Clear Grade A: strong arc + confirmed MGE counter-image + clean geometry/color + no contaminant
+    res_a = score_physics_rule_grade(
+        {"has_arc_center_on_fg": True, "max_tangential_alignment": 0.85, "annulus_bex_p98_p50": 5.5},
+        mge_summary={"arc_integrated_snr": 55.0, "ci_clean_peak_snr": 7.5, "ci_integrated_snr": 18.0, "ci_dipole_vetoed": False},
+    )
+    assert res_a["rule_grade"] == "A"
+    assert res_a["rule_path"] == "A1_COUNTER_IMAGE_CONFIRMED"
+
+    # 2. Capped to Grade B when contaminant guardrail triggers
+    res_b_cap = score_physics_rule_grade(
+        {"has_arc_center_on_fg": True, "max_tangential_alignment": 0.85, "annulus_bex_p98_p50": 5.5},
+        mge_summary={"arc_integrated_snr": 55.0, "ci_clean_peak_snr": 7.5, "ci_integrated_snr": 18.0, "ci_dipole_vetoed": False},
+        vlm_audit={"impostor_type": "spiral_arm", "lens_authenticity_score": 2.5},
+    )
+    assert res_b_cap["rule_grade"] == "B"
+    assert res_b_cap["rule_path"] == "B_CAPPED_BY_CONTAMINANT"
+
+    # 3. Grade C when arc S/N < 15 (Paper A low-SNR regime)
+    res_c = score_physics_rule_grade(
+        {"has_arc_center_on_fg": False, "annulus_bex_p98_p50": 1.0},
+        mge_summary={"arc_integrated_snr": 11.2, "ci_clean_peak_snr": 0.0, "ci_integrated_snr": 0.0},
+    )
+    assert res_c["rule_grade"] == "C"
+    assert res_c["rule_path"] == "C_LOW_SNR"
+
 

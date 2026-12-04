@@ -43,6 +43,8 @@ class MGEResult:
     core_dipole_alert: bool
     arc_mask: np.ndarray
     arc_integrated_snr: float
+    total_lensed_snr: float
+    ring_component_count: int
     arc_radius_arcsec: float
     arc_angle_deg: float
     arc_source: str
@@ -70,6 +72,8 @@ class MGEResult:
             "core_dipole_alert": self.core_dipole_alert,
             "arc_source": self.arc_source,
             "arc_integrated_snr": round(self.arc_integrated_snr, 2),
+            "total_lensed_snr": round(self.total_lensed_snr, 2),
+            "ring_component_count": self.ring_component_count,
             "arc_radius_arcsec": round(self.arc_radius_arcsec, 2),
             "arc_angle_deg": round(self.arc_angle_deg, 1),
             "ci_peak_snr": round(self.ci_peak_snr, 2),
@@ -569,6 +573,8 @@ def run_mge_subtraction(
 
     arc_r_px = 12.0
     arc_ang = 0.0
+    total_lensed_snr = best_arc_snr
+    ring_comp_count = 1 if best_arc_mask.any() else 0
     ci_mask = np.zeros((h, w), dtype=bool)
     ci_peak_snr = 0.0
     ci_int_snr = 0.0
@@ -583,6 +589,28 @@ def run_mge_subtraction(
         ay = float(np.sum(yy[best_arc_mask] * wt_a) / wsa)
         arc_r_px = float(math.hypot(ax - x0, ay - y0))
         arc_ang = float(math.atan2(ay - y0, ax - x0))
+
+        # Einstein-ring total lensed SNR: combine all positive ring/arc/quad components in [0.55*r_arc, 1.35*r_arc]
+        # (matches Euclid Paper A total lensed source S/N rather than a single fragmented piece!)
+        r_ring_in = max(3.5, 0.55 * arc_r_px)
+        r_ring_out = min(28.0, max(1.35 * arc_r_px, arc_r_px + 4.5))
+        ring_zone = (rr_full >= r_ring_in) & (rr_full <= r_ring_out)
+        r_lbl, r_n = _hysteresis_components(snr_full, ring_zone, seed_thresh=2.2, grow_thresh=1.5)
+        ring_union = best_arc_mask.copy()
+        ring_comp_count = 1
+        for k in range(1, r_n + 1):
+            comp = r_lbl == k
+            if int(comp.sum()) < 5:
+                continue
+            if (comp & best_arc_mask).any():
+                ring_union |= comp
+                continue
+            # Keep distinct ring segments / counter-arcs / Einstein-cross knots in the Einstein annulus
+            ring_union |= comp
+            ring_comp_count += 1
+        total_lensed_snr = float(
+            np.sum(resid_full[ring_union]) / math.sqrt(max(float(np.sum(rms_safe[ring_union] ** 2)), 1e-12))
+        )
 
         opp_ang = arc_ang + math.pi
         ang_map = np.arctan2(yy - y0, xx - x0)
@@ -648,6 +676,8 @@ def run_mge_subtraction(
         core_dipole_alert=dipole_alert,
         arc_mask=best_arc_mask,
         arc_integrated_snr=best_arc_snr,
+        total_lensed_snr=total_lensed_snr,
+        ring_component_count=ring_comp_count,
         arc_radius_arcsec=arc_r_px * pixel_scale_arcsec,
         arc_angle_deg=math.degrees(arc_ang),
         arc_source=arc_source,
