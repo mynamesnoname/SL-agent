@@ -33,7 +33,7 @@ flowchart LR
     S_26["src/sl_vision/grader.py<br/>module · 569 LOC"]
     S_27["src/sl_vision/io_utils.py<br/>module · 137 LOC"]
     S_28["src/sl_vision/lens_hypothesis.py<br/>module · 283 LOC"]
-    S_29["src/sl_vision/llm_client.py<br/>module · 127 LOC"]
+    S_29["src/sl_vision/llm_client.py<br/>module · 132 LOC"]
     S_30["src/sl_vision/mge.py<br/>module · 868 LOC"]
     S_31["src/sl_vision/morphology_features.py<br/>module · 419 LOC"]
     S_32["src/sl_vision/nn_preselector.py<br/>module · 244 LOC"]
@@ -145,19 +145,19 @@ flowchart LR
 | `scripts/tune_vlm_veto.py` | `python` | `entrypoint` | `clean` | 117 | 0.326 | WP-011 | Iterative Train-dev tuning harness for the VLM Red-Flag Scorer (strictly Train-only, SPEC-001). |
 | `scripts/topo_3d_slice_demo.py` | `python` | `entrypoint` | `clean` | 273 | 0.303 | — | 3D contour-slicing (0D persistent homology + watershed) across all 4 Euclid FITS bands vs PSD ground truth. |
 | `scripts/run_wp012_iter1.py` | `python` | `entrypoint` | `clean` | 196 | 0.292 | WP-012 | WP-012 Path 1 & Path 2: |
-| `src/sl_vision/arc_geometry.py` | `python` | `module` | `modified` | 326 | 0.210 | WP-005, WP-008 | Arc curvature and arc-center-on-foreground geometric analysis. |
+| `src/sl_vision/arc_geometry.py` | `python` | `module` | `clean` | 326 | 0.210 | WP-005, WP-008 | Arc curvature and arc-center-on-foreground geometric analysis. |
 | `src/sl_vision/color_photometry.py` | `python` | `module` | `clean` | 540 | 0.210 | — | RingFinder-style PSF cross-convolution color photometry and YattaLens multi-image color consistency. |
 | `src/sl_vision/lens_hypothesis.py` | `python` | `module` | `clean` | 283 | 0.210 | — | Analytical SIE source-plane convergence, Liouville surface-brightness conservation, |
 | `src/sl_vision/nn_preselector.py` | `python` | `module` | `clean` | 244 | 0.210 | WP-006, WP-007 | Bundled MLP16 pixel-level neural network pre-selector ported from SL-agent hybrid-b. |
 | `src/sl_vision/topo_peaks.py` | `python` | `module` | `clean` | 158 | 0.210 | WP-009 | 3D contour-slicing (0D superlevel-set persistent homology + watershed) for VIS peak/valley extraction. |
 | `scripts/run_zenodo_official_benchmark.py` | `python` | `entrypoint` | `clean` | 295 | 0.203 | WP-013 | Corrected Official Benchmark using Zenodo 15025832 (q1_discovery_engine_lens_catalog.csv) TRUE labels. |
 | `scripts/test_zoomed_vlm_dev.py` | `python` | `entrypoint` | `clean` | 192 | 0.191 | WP-012 | WP-012 Path 3: Render 6"x6" zoomed core-crop 4-panel images and evaluate v6_zoom on 24 Train-dev samples. |
-| `src/sl_vision/evaluator.py` | `python` | `module` | `modified` | 75 | 0.179 | WP-003, WP-005 | Independent stateless deepseek-flash visual evaluator for every outlining iteration. |
-| `src/sl_vision/grader.py` | `python` | `module` | `modified` | 569 | 0.179 | ST-007, WP-013 | Post-outlining A/B/C strong-lens grading: 5-dimension physical+image scorecard + deepseek-flash visual grader. |
+| `src/sl_vision/evaluator.py` | `python` | `module` | `clean` | 75 | 0.179 | WP-003, WP-005 | Independent stateless deepseek-flash visual evaluator for every outlining iteration. |
+| `src/sl_vision/grader.py` | `python` | `module` | `clean` | 569 | 0.179 | ST-007, WP-013 | Post-outlining A/B/C strong-lens grading: 5-dimension physical+image scorecard + deepseek-flash visual grader. |
 | `src/sl_vision/morphology_features.py` | `python` | `module` | `clean` | 419 | 0.179 | ST-006, WP-011, WP-012 | Upgraded foreground-morphology, NIR-band structure, and arc-detachment physics features. |
-| `src/sl_vision/render.py` | `python` | `module` | `modified` | 231 | 0.179 | WP-002, WP-005, WP-008, WP-010 | Diagnostic and final outline visualization rendering for LLM vision and human presentation. |
+| `src/sl_vision/render.py` | `python` | `module` | `clean` | 231 | 0.179 | WP-002, WP-005, WP-008, WP-010 | Diagnostic and final outline visualization rendering for LLM vision and human presentation. |
 | `src/sl_vision/reporter.py` | `python` | `module` | `clean` | 344 | 0.179 | ST-007, WP-013 | LLM-powered Markdown report generator summarizing outlining quality and deterministic A/B/C grading results. |
-| `src/sl_vision/vlm_veto.py` | `python` | `module` | `modified` | 357 | 0.179 | ST-006, WP-011, WP-012 | Structured VLM Physical Red-Flag Scorer for Euclid Q1 Strong-Lens Authenticity (Lens vs Unsuccess). |
+| `src/sl_vision/vlm_veto.py` | `python` | `module` | `clean` | 357 | 0.179 | ST-006, WP-011, WP-012 | Structured VLM Physical Red-Flag Scorer for Euclid Q1 Strong-Lens Authenticity (Lens vs Unsuccess). |
 | `scripts/benchmark_mge_modes.py` | `python` | `entrypoint` | `clean` | 152 | 0.164 | — | Live comparative benchmark of Mode A (integrated MGE) vs Mode B (post-audit MGE) |
 | `scripts/benchmark_physics_rules.py` | `python` | `entrypoint` | `clean` | 198 | 0.164 | — | Zero-training evaluation of the 4-Gate Auditable Physics Rule Grader (with multi-band PSF-MGE) |
 | `scripts/extract_extended_features.py` | `python` | `entrypoint` | `clean` | 91 | 0.164 | — | Extract & cache extended foreground/morphology/detachment features for all 4-class Train & Test samples. |
@@ -171,9 +171,9 @@ flowchart LR
 | `scripts/run_zenodo_dual_supervision.py` | `python` | `entrypoint` | `clean` | 349 | 0.164 | ST-007, WP-013 | Benchmark Regime 1 (Discrete A/B/C Supervision) vs Regime 2 (Continuous expert_score Soft-Label Supervision) |
 | `scripts/topo_3d_diff_demo.py` | `python` | `entrypoint` | `clean` | 181 | 0.164 | — | Compare 3D contour-slicing (0D persistence + watershed) on: |
 | `src/sl_vision/__init__.py` | `python` | `module` | `clean` | 3 | 0.164 | — | SL Vision Iterative: LLM-vision + deterministic astronomical tools for strong lens outlining. |
-| `src/sl_vision/agent.py` | `python` | `module` | `modified` | 613 | 0.164 | WP-003, WP-005, WP-006, WP-009 | Iterative LLM-vision + deterministic astronomical tools outlining agent. |
+| `src/sl_vision/agent.py` | `python` | `module` | `clean` | 613 | 0.164 | WP-003, WP-005, WP-006, WP-009 | Iterative LLM-vision + deterministic astronomical tools outlining agent. |
 | `src/sl_vision/dataset.py` | `python` | `module` | `clean` | 162 | 0.164 | WP-001 | Stratified train/test dataset split and on-demand extraction from newdata.tar.gz. |
-| `src/sl_vision/llm_client.py` | `python` | `module` | `modified` | 127 | 0.164 | WP-003 | OpenAI-compatible multimodal client for deepseek-flash loaded from .env. |
+| `src/sl_vision/llm_client.py` | `python` | `module` | `modified` | 132 | 0.164 | WP-003 | OpenAI-compatible multimodal client for deepseek-flash loaded from .env. |
 | `tests/test_agent_loop.py` | `python` | `test` | `clean` | 128 | 0.164 | WP-003 |  |
 | `tests/test_dataset.py` | `python` | `test` | `clean` | 20 | 0.164 | WP-001 |  |
 | `tests/test_mge.py` | `python` | `test` | `clean` | 374 | 0.164 | — | Unit tests for PSF-convolved MGE foreground subtraction, centroid refinement, and dipole veto. |

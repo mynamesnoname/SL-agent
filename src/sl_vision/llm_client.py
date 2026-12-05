@@ -33,15 +33,22 @@ def _encode_image_b64(path: Path) -> str:
     return base64.b64encode(Path(path).read_bytes()).decode("ascii")
 
 
+DEFAULT_MODEL_REASONING_EFFORT: dict[str, str] = {
+    "step-5": "medium",
+    "deepseek-flash": "high",
+}
+
+
 class DeepSeekVisionClient:
-    """Thin wrapper around deepseek-flash multimodal chat completions."""
+    """Thin wrapper around multimodal chat completions with per-model reasoning_effort defaults."""
 
     def __init__(self, env_path: Path = DEFAULT_ENV_PATH, timeout: float = 120.0):
         load_dotenv(env_path)
         api_key = os.environ.get("API_KEY")
         base_url = os.environ.get("BASE_URL")
         model = os.environ.get("MODEL", "deepseek-flash")
-        reasoning_effort = (os.environ.get("REASONING_EFFORT") or "").strip().lower() or None
+        env_effort = (os.environ.get("REASONING_EFFORT") or "").strip().lower()
+        reasoning_effort = env_effort or DEFAULT_MODEL_REASONING_EFFORT.get(model.strip().lower())
         if not api_key or not base_url:
             raise RuntimeError(f"Missing API_KEY or BASE_URL in {env_path}")
         self.model = model
@@ -88,9 +95,7 @@ class DeepSeekVisionClient:
                 "messages": messages,
                 "max_tokens": cur_max_tokens,
             }
-            eff = self.reasoning_effort
-            if eff is None and hit_length_truncation:
-                eff = "low"
+            eff = "low" if hit_length_truncation else self.reasoning_effort
             if eff:
                 req_kwargs["reasoning_effort"] = eff
 

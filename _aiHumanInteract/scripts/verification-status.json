@@ -1,6 +1,6 @@
 {
   "schema_version": "paths-to-modernity-verification-receipt-v1",
-  "timestamp": "2026-12-06T01:21:55",
+  "timestamp": "2026-12-06T01:27:21",
   "runner_command": "conda run -n sl-agent pytest -v tests",
   "overall_status": "passed",
   "exit_code": 0,
@@ -70,7 +70,7 @@
     "src/sl_vision/grader.py": "08a9e25a135a9480f6e66bc5a0f4f976c6a0bc4bf72109c8aa79ca0702050076",
     "src/sl_vision/io_utils.py": "0617144549080ffbd4c738b67a85a737fa05807c221e02c9276b65147388aeab",
     "src/sl_vision/lens_hypothesis.py": "7be85d9e12d3ca60ffbf867ee50fbafde509c65ad38c06ec3f03e6ca0e4f3d39",
-    "src/sl_vision/llm_client.py": "6c2d65651507519a68160473ca8c6d6b8f184cf73843c362980f780cfacf7e84",
+    "src/sl_vision/llm_client.py": "c4b1fe45cc6568a8246e133b7b709fa26faa98d5b63b26507739db7f8789d5a9",
     "src/sl_vision/mge.py": "e2df1f6199a260a0899f61cf139fbe929ac0420424a9e4d357d99d0c996a6d34",
     "src/sl_vision/morphology_features.py": "ec699091d0b340bb406cb6625cbbdfc61527ee766d0a46087a745d5920903bcc",
     "src/sl_vision/nn_preselector.py": "b354906bf576576d769cf03c054914b9324f49d8a19ef04abf899781f648648d",
@@ -85,5 +85,5 @@
     "tests/test_morphology_and_vlm_veto.py": "484fc996dd202390a75e5355182408451f10244a4f45eaaed55d17f10f755491",
     "tests/test_tools.py": "b8d2397ca4dfeddf85ef50980ba6d58ad9154c6b140863b29cf081baa081fd7c"
   },
-  "output_tail": "tests/test_mge.py::test_red_source_strong_lens_color_consistency_and_g4_guard PASSED [ 46%]\ntests/test_mge.py::test_mge_bulge_plus_twisted_thin_disk_with_irls PASSED [ 50%]\ntests/test_morphology_and_vlm_veto.py::test_extended_morphology_features_detached_blue_arc PASSED [ 53%]\ntests/test_morphology_and_vlm_veto.py::test_vlm_veto_normalization_and_prompts PASSED [ 57%]\ntests/test_morphology_and_vlm_veto.py::test_unified_zenodo_grader_and_reporter_audit PASSED [ 60%]\ntests/test_tools.py::test_toolbox_foreground_arc_and_render PASSED       [ 64%]\ntests/test_tools.py::test_arc_center_on_foreground_geometry PASSED       [ 67%]\ntests/test_tools.py::test_nn_preselector_mlp16 PASSED                    [ 71%]\ntests/test_tools.py::test_ellipse_interloper_flag PASSED                 [ 75%]\ntests/test_tools.py::test_topo_peaks_and_multiband_color PASSED          [ 78%]\ntests/test_tools.py::test_angular_radius_threshold_flag PASSED           [ 82%]\ntests/test_tools.py::test_tight_core_mask_preserves_inner_arc PASSED     [ 85%]\ntests/test_tools.py::test_psf_matched_color_and_yattalens_consistency PASSED [ 89%]\ntests/test_tools.py::test_color_space_elliptical_trajectory_recovery PASSED [ 92%]\ntests/test_tools.py::test_four_band_weighted_blue_excess_outlier_guard PASSED [ 96%]\ntests/test_tools.py::test_post_outlining_grading_scorecard PASSED        [100%]\n\n============================= 28 passed in 21.45s =============================="
+  "output_tail": "tests/test_mge.py::test_red_source_strong_lens_color_consistency_and_g4_guard PASSED [ 46%]\ntests/test_mge.py::test_mge_bulge_plus_twisted_thin_disk_with_irls PASSED [ 50%]\ntests/test_morphology_and_vlm_veto.py::test_extended_morphology_features_detached_blue_arc PASSED [ 53%]\ntests/test_morphology_and_vlm_veto.py::test_vlm_veto_normalization_and_prompts PASSED [ 57%]\ntests/test_morphology_and_vlm_veto.py::test_unified_zenodo_grader_and_reporter_audit PASSED [ 60%]\ntests/test_tools.py::test_toolbox_foreground_arc_and_render PASSED       [ 64%]\ntests/test_tools.py::test_arc_center_on_foreground_geometry PASSED       [ 67%]\ntests/test_tools.py::test_nn_preselector_mlp16 PASSED                    [ 71%]\ntests/test_tools.py::test_ellipse_interloper_flag PASSED                 [ 75%]\ntests/test_tools.py::test_topo_peaks_and_multiband_color PASSED          [ 78%]\ntests/test_tools.py::test_angular_radius_threshold_flag PASSED           [ 82%]\ntests/test_tools.py::test_tight_core_mask_preserves_inner_arc PASSED     [ 85%]\ntests/test_tools.py::test_psf_matched_color_and_yattalens_consistency PASSED [ 89%]\ntests/test_tools.py::test_color_space_elliptical_trajectory_recovery PASSED [ 92%]\ntests/test_tools.py::test_four_band_weighted_blue_excess_outlier_guard PASSED [ 96%]\ntests/test_tools.py::test_post_outlining_grading_scorecard PASSED        [100%]\n\n============================= 28 passed in 21.39s =============================="
 }

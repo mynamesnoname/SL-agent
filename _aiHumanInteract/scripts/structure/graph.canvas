@@ -298,7 +298,7 @@
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/llm_client.py`\n\n**Role:** `module` · **LOC:** 127 · **Hub:** 0.16\n\nOpenAI-compatible multimodal client for deepseek-flash loaded from .env."
+      "text": "## `src/sl_vision/llm_client.py`\n\n**Role:** `module` · **LOC:** 132 · **Hub:** 0.16\n\nOpenAI-compatible multimodal client for deepseek-flash loaded from .env."
     },
     {
       "id": "SCR-src_sl_vision_mge.py",
