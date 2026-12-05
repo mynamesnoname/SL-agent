@@ -56,7 +56,7 @@ AGENT_BASE_PROMPT = """你是一位强引力透镜视觉分析与迭代圈选智
 - 不要盲目信任初始 SEP 种子：
   * 如果中心残差呈正负偶极/四极且与 FG 高度重合（fg_overlap_frac 高、radius_px < 5），很可能是前景拟合泄漏，应考虑删除误报或先用 refit_foreground 排除真实弧再重拟合。
   * 远离主透镜环带（如 radius_px > 45）的孤立场星系通常不是透镜多像，结合 RGB 颜色与切向对齐度判断是否移除。
-  * 如果 RGB 彩色图或残差图中存在蓝色/切向弧段或对称位置的小点像（如爱因斯坦十字的 4 个像或双像的对侧反像）尚未被圈出，请使用 extract_region 或 add_point_source 精准提取。
+  * 如果 RGB 彩色图、Panel 3 色差图或残差图中存在异色（偏蓝或显著比前景更红）/切向弧段或对称位置的小点像（如爱因斯坦十字的 4 个像或双像的对侧反像）尚未被圈出，请使用 extract_region 或 add_point_source 精准提取。
 - 【强物理几何约束——弧心必在前景上】：程序已对每个候选结构自动执行鲁棒圆弧拟合，给出 `arc_center_xy`（拟合弧心）、`arc_radius_px`（拟合弧半径）、`arc_span_deg`（弧度跨角）、`arc_center_offset_from_fg_px`（弧心距前景中心偏移）、`arc_center_on_fg`（弧心是否落在前景上）与 `concavity_toward_fg`（凹面是否朝向前景）。同时在 Panel 4 上绘制了拟合弧心标记 `×`（绿色 `×` = 弧心在前景上，红色 `×` = 弧心偏离前景）。
   * 若一个标为 `arc` 的结构（`arc_fit_status="curved_fit"`）出现 `arc_center_on_fg=false` 或 `concavity_toward_fg=false`（图中呈红色 `×`），说明它向外弯曲、偏离前景或混入了伴星系/场星系：应考虑 `split_region` 剥离粘连污染物、`remove_region` 剔除假弧，或若其本为紧致点像则 `relabel_region` 为 `counter_image`/`other_lensed_image`。
   * 若多段紧邻碎片合并后能形成更完整、弧心更稳健落于前景的弧，使用 `merge_regions` 合并并观察新弧心是否收敛到前景中心。
@@ -353,7 +353,7 @@ class IterativeLensAgent:
                 system_prompt=system_prompt,
                 user_text=f"当前状态与反馈：\n{json.dumps(user_payload, ensure_ascii=False)}\n请结合诊断图输出本轮迭代工具动作 JSON。",
                 image_paths=img_list,
-                max_tokens=8192,
+                max_tokens=16384,
             )
             total_tokens += usage.get("total_tokens", 0)
             iter_record["agent_decision"] = {**decision, "usage": usage}

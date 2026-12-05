@@ -133,9 +133,10 @@ def render_iteration_panel(
         axes[1].set_title(f"2. Residual ({thr_tag}{core_tag})", color="white", fontsize=8.5)
 
         if has_bex:
-            # Panel 3: RingFinder PSF-Matched Blue Excess (4-band VIS-YJH weighted or VIS-αH)
-            bex_sub = np.clip(toolbox.blue_excess_snr[y0:y1, x0:x1], -4.0, 12.0)
-            axes[2].imshow(bex_sub, origin="lower", cmap="RdBu", extent=extent, vmin=-4.0, vmax=8.0)
+            # Panel 3: RingFinder PSF-Matched Color Excess (symmetric [-8, +8] centered at 0=white
+            # so both blue star-forming arcs [+SNR] and high-z red lensed sources [-SNR] pop cleanly)
+            bex_sub = np.clip(toolbox.blue_excess_snr[y0:y1, x0:x1], -8.0, 8.0)
+            axes[2].imshow(bex_sub, origin="lower", cmap="RdBu", extent=extent, vmin=-8.0, vmax=8.0)
             axes[2].plot(cx, cy, "+", color="black", ms=7, mew=1.2)
             if r_thr_arcsec > 0:
                 axes[2].plot(cx_circ, cy_circ, color="#ffb703", lw=1.0, ls="--", alpha=0.85)

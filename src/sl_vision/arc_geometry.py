@@ -307,9 +307,13 @@ def analyze_ellipse_interloper(
 
     is_ellipse_like = (ellipse_iou >= 0.78) and (solidity >= 0.80)
     supports_galaxy = (self_sym >= 0.68) or (rgb_dist is not None and rgb_dist <= 0.06 and (blue_excess is not None and blue_excess <= 0.03))
-    # Do not flag if clearly foreground-centered curved arc OR clearly bluer than foreground in RGB/FITS!
+    # Do not flag if clearly foreground-centered curved arc OR clearly distinct color from foreground
+    # (either clearly bluer star-forming source OR clearly redder high-z/dusty source in FITS/RGB)!
     clearly_bluer = (blue_excess is not None and blue_excess > 0.05) or (vis_to_nirh_vs_fg is not None and vis_to_nirh_vs_fg >= 1.35)
-    flag = bool(is_ellipse_like and supports_galaxy and (arc_center_on_fg is not True) and (not clearly_bluer))
+    clearly_redder = (vis_to_nirh_vs_fg is not None and vis_to_nirh_vs_fg <= 0.65) or (
+        rgb_dist is not None and rgb_dist > 0.08 and blue_excess is not None and blue_excess < -0.05
+    )
+    flag = bool(is_ellipse_like and supports_galaxy and (arc_center_on_fg is not True) and (not clearly_bluer) and (not clearly_redder))
 
     return {
         "ellipse_iou": round(ellipse_iou, 3),

@@ -228,7 +228,7 @@
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/arc_geometry.py`\n\n**Role:** `module` · **LOC:** 322 · **Hub:** 0.21\n\nArc curvature and arc-center-on-foreground geometric analysis."
+      "text": "## `src/sl_vision/arc_geometry.py`\n\n**Role:** `module` · **LOC:** 326 · **Hub:** 0.21\n\nArc curvature and arc-center-on-foreground geometric analysis."
     },
     {
       "id": "SCR-src_sl_vision_color_photometry.py",
@@ -258,7 +258,7 @@
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/evaluator.py`\n\n**Role:** `module` · **LOC:** 74 · **Hub:** 0.18\n\nIndependent stateless deepseek-flash visual evaluator for every outlining iteration."
+      "text": "## `src/sl_vision/evaluator.py`\n\n**Role:** `module` · **LOC:** 75 · **Hub:** 0.18\n\nIndependent stateless deepseek-flash visual evaluator for every outlining iteration."
     },
     {
       "id": "SCR-src_sl_vision_grader.py",
@@ -298,7 +298,7 @@
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/llm_client.py`\n\n**Role:** `module` · **LOC:** 96 · **Hub:** 0.16\n\nOpenAI-compatible multimodal client for deepseek-flash loaded from .env."
+      "text": "## `src/sl_vision/llm_client.py`\n\n**Role:** `module` · **LOC:** 127 · **Hub:** 0.16\n\nOpenAI-compatible multimodal client for deepseek-flash loaded from .env."
     },
     {
       "id": "SCR-src_sl_vision_mge.py",
@@ -338,7 +338,7 @@
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/render.py`\n\n**Role:** `module` · **LOC:** 230 · **Hub:** 0.18\n\nDiagnostic and final outline visualization rendering for LLM vision and human presentation."
+      "text": "## `src/sl_vision/render.py`\n\n**Role:** `module` · **LOC:** 231 · **Hub:** 0.18\n\nDiagnostic and final outline visualization rendering for LLM vision and human presentation."
     },
     {
       "id": "SCR-src_sl_vision_reporter.py",
