@@ -500,7 +500,7 @@ class LensToolbox:
             g = self._fit_2d_gaussian_core(cx, cy, win_r=6.0)
             if g is not None:
                 min_px = 0.25 / px_scale
-                max_px = 0.90 / px_scale
+                max_px = 0.40 / px_scale
                 a_px = float(np.clip(self.core_mask_n_sigma * g["sigma_major_px"], min_px, max_px))
                 b_px = float(np.clip(self.core_mask_n_sigma * g["sigma_minor_px"], min_px, max_px))
                 ct, st = math.cos(g["theta_rad"]), math.sin(g["theta_rad"])
@@ -1262,6 +1262,8 @@ class LensToolbox:
             "net_flux": round(net_flux, 2),
             "diagonal_snr": round(diag_snr, 2),
             "peak_snr": round(peak_snr, 2),
+            "mean_pixel_snr": round(diag_snr / math.sqrt(max(n_px, 1)), 2),
+            "diffuse_halo_flag": bool(n_px >= 45 and (diag_snr / math.sqrt(max(n_px, 1))) < 1.8 and peak_snr < 4.5),
             "local_contrast_raw": round(ctrl_raw, 3),
             "local_contrast_residual": round(ctrl_res, 3),
             "local_contrast_fg": round(ctrl_fg, 3),

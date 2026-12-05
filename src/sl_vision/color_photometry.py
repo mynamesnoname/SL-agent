@@ -323,7 +323,15 @@ def classify_color_consistency(det_metrics_map: dict[str, dict[str, Any]]) -> di
         elif rid == primary_id:
             verdict = "PRIMARY_ARC"
         elif d_fg <= 0.45 and abs(dh) < 0.35:
-            verdict = "FG_COLOR_COMP"
+            # Ultra-near-core bright VIS arcs (r <= 0.80", peak_snr >= 10) sit inside the wide NIR PSF
+            # (FWHM ~ 4.5 px) of the bright foreground galaxy, so NIR leakage artificially shrinks d_fg.
+            # Label as NEAR_CORE_BLENDED instead of FG_COLOR_COMP so VIS MGE morphology decides!
+            rad_arcsec = float(m.get("radius_arcsec", 9.9) or 9.9)
+            pk_snr = float(m.get("peak_snr", 0.0) or 0.0)
+            if rad_arcsec <= 0.80 and pk_snr >= 10.0:
+                verdict = "NEAR_CORE_BLENDED"
+            else:
+                verdict = "FG_COLOR_COMP"
         elif primary_regime == "red" and dh >= 0.35 and d_fg > 0.45:
             if d_arc is not None and d_arc <= 0.65:
                 verdict = "MATCH_ARC"
