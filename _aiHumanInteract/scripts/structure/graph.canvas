@@ -218,7 +218,7 @@
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/agent.py`\n\n**Role:** `module` · **LOC:** 612 · **Hub:** 0.16\n\nIterative LLM-vision + deterministic astronomical tools outlining agent."
+      "text": "## `src/sl_vision/agent.py`\n\n**Role:** `module` · **LOC:** 613 · **Hub:** 0.16\n\nIterative LLM-vision + deterministic astronomical tools outlining agent."
     },
     {
       "id": "SCR-src_sl_vision_arc_geometry.py",
@@ -238,7 +238,7 @@
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/color_photometry.py`\n\n**Role:** `module` · **LOC:** 508 · **Hub:** 0.21\n\nRingFinder-style PSF cross-convolution color photometry and YattaLens multi-image color consistency."
+      "text": "## `src/sl_vision/color_photometry.py`\n\n**Role:** `module` · **LOC:** 540 · **Hub:** 0.21\n\nRingFinder-style PSF cross-convolution color photometry and YattaLens multi-image color consistency."
     },
     {
       "id": "SCR-src_sl_vision_dataset.py",
@@ -268,7 +268,7 @@
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/grader.py`\n\n**Role:** `module` · **LOC:** 567 · **Hub:** 0.18\n\nPost-outlining A/B/C strong-lens grading: 5-dimension physical+image scorecard + deepseek-flash visual grader."
+      "text": "## `src/sl_vision/grader.py`\n\n**Role:** `module` · **LOC:** 569 · **Hub:** 0.18\n\nPost-outlining A/B/C strong-lens grading: 5-dimension physical+image scorecard + deepseek-flash visual grader."
     },
     {
       "id": "SCR-src_sl_vision_io_utils.py",
@@ -308,7 +308,7 @@
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/mge.py`\n\n**Role:** `module` · **LOC:** 772 · **Hub:** 0.40\n\nPSF-convolved Multi-Gaussian Expansion (MGE) foreground subtraction,"
+      "text": "## `src/sl_vision/mge.py`\n\n**Role:** `module` · **LOC:** 868 · **Hub:** 0.40\n\nPSF-convolved Multi-Gaussian Expansion (MGE) foreground subtraction,"
     },
     {
       "id": "SCR-src_sl_vision_morphology_features.py",
@@ -408,7 +408,7 @@
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `tests/test_mge.py`\n\n**Role:** `test` · **LOC:** 295 · **Hub:** 0.16\n\nUnit tests for PSF-convolved MGE foreground subtraction, centroid refinement, and dipole veto."
+      "text": "## `tests/test_mge.py`\n\n**Role:** `test` · **LOC:** 374 · **Hub:** 0.16\n\nUnit tests for PSF-convolved MGE foreground subtraction, centroid refinement, and dipole veto."
     },
     {
       "id": "SCR-tests_test_morphology_and_vlm_veto.py",

@@ -172,6 +172,7 @@ MGE_MODE_A_ADDENDUM = """【模式 A · MGE 前景光减除与反像协同迭代
   11. {"tool": "test_lens_hypothesis", "args": {"region_ids": ["R1", "R2", "R3"]}}
   它会同时计算：无量纲半径 `r / fg_reff_arcsec`、椭圆共环一致性、Liouville 表面亮度守恒差（mag）、径向极薄度（相对 PSF）以及 **解析 SIE 源平面反投重合度（`sie_normalized_scatter`）**，并明确点出破坏共源一致性的 `outlier_regions`。
 - 【反锚定外圈主动巡检（重要！）】：不要只盯着 Iter 0 核区最亮的单个种子打转！由于 Iter 0 自动种子仅覆盖内环 `<=3.0″`（避免远场杂星系干扰），每轮请务必检查 `state.outer_blue_excess_alerts`（程序在 `3.0″–5.5″` 外圈扫描到的强蓝超量候选提示）并扫视 Panel 3 蓝超量图与 10″×10″ MGE 残差图：若外圈存在多段同半径、切向拉长的深蓝弧段尚未被圈出，务必先用 `extract_region`（可直接参考 `suggested_bounds`）提取，再调用 `test_lens_hypothesis` 检验不同组合的 SIE 源平面重合度，根据 `outlier_regions` 剔除随机闯入的远场星系（通常 `r/Reff > 5.5` 或不满足共源反投）！
+- 【高红移红源强透镜（Red-Red Strong Lenses）排查（避免蓝源偏置！）】：Panel 3 展示的是相对前景的 4 波段色差：深蓝 = 比前景更蓝，**深红（强负蓝超量，`dmag_vis_h >= +0.35` 且 `color_dist_to_fg > 0.45`）= 显著比前景更红的高红移/尘埃红化源**，白/淡色 = 与前景同色。若在前景近旁（`r ≈ 0.5″–2.5″`）看到**位于 180° 对侧的一对紧凑深红亮团（或深红切向弧 + 对侧深红反像）**，切勿因它不是蓝色就漏圈！应先用 `extract_region` / `add_point_source` 把这对红像圈出，再调用 `mge_subtract`（开启 `mask_existing_detections: true`）避免未掩膜红主像拉偏前景质心产生假偶极子！
 """
 
 MGE_MODE_A_PLUS_EXTRA = """【模式 A+ · 同步输出结构化 MGE 反像判决（零额外轮次）】

@@ -290,6 +290,85 @@ def test_outer_blue_excess_advisory_and_sample_system_summary(tmp_path):
     assert "### 4. 不确定性与建模建议" in text
 
 
+def test_red_source_strong_lens_color_consistency_and_g4_guard():
+    """High-z/dusty red-red strong lens pairs (dmag_vis_h >= +0.35, d_fg > 0.45) are recognized
+    as PRIMARY_ARC + MATCH_ARC (regime='red'), while FG-colored companions stay FG_COLOR_COMP,
+    and G4 no longer falsely caps curved bright Grade-A arcs via linear_streak=5.5."""
+    from sl_vision.color_photometry import classify_color_consistency
+
+    det_map = {
+        "R1_red_main": {
+            "dmag_vis_y": 0.60, "dmag_vis_j": 0.65, "dmag_vis_h": 0.78,
+            "radius_arcsec": 1.14, "peak_snr": 18.0, "arc_center_on_fg": True,
+        },
+        "R2_red_ci": {
+            "dmag_vis_y": 0.45, "dmag_vis_j": 0.52, "dmag_vis_h": 0.58,
+            "radius_arcsec": 0.58, "peak_snr": 10.0, "arc_center_on_fg": False,
+        },
+        "R3_fg_comp": {
+            "dmag_vis_y": 0.05, "dmag_vis_j": 0.08, "dmag_vis_h": 0.10,
+            "radius_arcsec": 1.50, "peak_snr": 9.0, "arc_center_on_fg": False,
+        },
+        "R4_outer_blue_gal": {
+            "dmag_vis_y": -0.55, "dmag_vis_j": -0.60, "dmag_vis_h": -0.80,
+            "radius_arcsec": 3.40, "peak_snr": 12.0, "arc_center_on_fg": False,
+        },
+    }
+    res = classify_color_consistency(det_map)
+    assert res["R1_red_main"]["color_verdict"] == "PRIMARY_ARC"
+    assert res["R1_red_main"]["source_color_regime"] == "red"
+    assert res["R2_red_ci"]["color_verdict"] == "MATCH_ARC"
+    assert res["R3_fg_comp"]["color_verdict"] == "FG_COLOR_COMP"
+    assert res["R4_outer_blue_gal"]["color_verdict"] == "BLUE_OTHER"
+
+    # G4 should NOT cap a strong curved Grade-A arc just because linear_streak_score=5.5
+    feats = {
+        "max_diag_snr": 45.0,
+        "has_arc_center_on_fg": True,
+        "max_tangential_alignment": 0.85,
+        "total_angular_span_deg": 70.0,
+        "max_color_dist_to_fg": 1.10,
+        "mge_bex_arc_p90": -8.0,  # Red source (negative blue excess)
+        "linear_streak_score": 5.5,
+    }
+    g = score_physics_rule_grade(
+        feats,
+        mge_summary={"arc_integrated_snr": 55.0, "total_lensed_snr": 60.0, "ci_clean_peak_snr": 6.5, "ci_integrated_snr": 15.0, "ci_dipole_vetoed": False},
+        mge_verdict={"counter_image_verdict": "confirmed"},
+    )
+    assert g["rule_grade"] == "A"
+    assert g["gates"]["G4_CONTAMINANT_GUARD"]["status"] == "clean"
+
+
+def test_mge_bulge_plus_twisted_thin_disk_with_irls():
+    """Bulge (q=0.50, PA=0) + thin edge-on disk (q=0.14, PA=3 deg) + off-axis lensed knot:
+    MGE should cleanly subtract the thin disk spine (|mean|<1.5 sigma) while preserving the knot."""
+    import math
+    h, w = 121, 121
+    yy, xx = np.mgrid[0:h, 0:w]
+    x0, y0 = 60.0, 60.0
+    dx, dy = xx - x0, yy - y0
+    bulge = 25.0 * np.exp(-0.5 * (dx * dx + (dy / 0.50) ** 2) / (4.5 ** 2))
+    ang = math.radians(3.0)
+    xp = dx * math.cos(ang) + dy * math.sin(ang)
+    yp = -dx * math.sin(ang) + dy * math.cos(ang)
+    thin_disk = 18.0 * np.exp(-0.5 * (xp * xp + (yp / 0.14) ** 2) / (15.0 ** 2))
+    knot = 10.0 * np.exp(-0.5 * ((xx - 60.0) ** 2 + (yy - 78.0) ** 2) / (1.8 ** 2))
+    img = bulge + thin_disk + knot
+    rms = np.full((h, w), 0.25, dtype=np.float64)
+    psf = np.exp(-0.5 * ((np.arange(15) - 7)[:, None] ** 2 + (np.arange(15) - 7)[None, :] ** 2) / 1.0 ** 2)
+    psf /= psf.sum()
+
+    res = run_mge_subtraction(img, rms, psf, fit_mode="elliptical", center_xy=(x0, y0))
+    snr = res.residual / rms
+    spine = (np.abs(yp) <= 2.5) & (np.abs(xp) >= 8.0) & (np.abs(xp) <= 24.0)
+    assert float(np.mean(np.abs(snr[spine]))) < 1.5
+    # Off-axis lensed knot at (60, 78) must be preserved at high SNR
+    assert float(snr[78, 60]) > 25.0
+
+
+
+
 
 
 

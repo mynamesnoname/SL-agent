@@ -169,6 +169,7 @@ def _build_gaussian_bank(
     psf_norm: np.ndarray | None,
     sigmas: np.ndarray,
     q_sets: list[float],
+    a4: float = 0.0,
 ) -> np.ndarray:
     h, w = shape
     yy, xx = np.mgrid[0:h, 0:w]
@@ -180,7 +181,14 @@ def _build_gaussian_bank(
 
     basis = []
     for qi in q_sets:
-        r_ell2 = xp * xp + (yp / qi) ** 2
+        y_s = yp / qi
+        if abs(a4) > 1e-6:
+            r_ell = np.hypot(xp, y_s)
+            theta = np.arctan2(y_s, xp)
+            r_eff = r_ell * np.maximum(1.0 - a4 * np.cos(4.0 * theta), 0.7)
+            r_ell2 = r_eff * r_eff
+        else:
+            r_ell2 = xp * xp + y_s * y_s
         for sig in sigmas:
             g = np.exp(-0.5 * r_ell2 / (sig * sig))
             gs = float(g.sum())
@@ -190,6 +198,71 @@ def _build_gaussian_bank(
                 g = fftconvolve(g, psf_norm, mode="same")
             basis.append(g)
     return np.stack(basis, axis=0)
+
+
+def _estimate_outer_disk_pa_rad(
+    roi_d: np.ndarray,
+    roi_r: np.ndarray,
+    lx0: float,
+    ly0: float,
+    pa_bulge_rad: float,
+    exclude_roi: np.ndarray | None = None,
+) -> float:
+    """Estimate outer thin-disk position angle from outer major-axis strip (6<=|xp|<=28, |yp|<=8)."""
+    rh, rw = roi_d.shape
+    ryy, rxx = np.mgrid[0:rh, 0:rw]
+    dx = rxx - lx0
+    dy = ryy - ly0
+    c, s = math.cos(pa_bulge_rad), math.sin(pa_bulge_rad)
+    xp = dx * c + dy * s
+    yp = -dx * s + dy * c
+    snr = roi_d / np.maximum(roi_r, 1e-8)
+    m = (np.abs(xp) >= 6.0) & (np.abs(xp) <= 28.0) & (np.abs(yp) <= 8.0) & (snr >= 3.0)
+    if exclude_roi is not None:
+        m = m & (~exclude_roi)
+    if int(m.sum()) < 12:
+        return pa_bulge_rad
+    wt = np.maximum(roi_d[m], 0.0)
+    wsum = float(wt.sum())
+    if wsum <= 1e-12:
+        return pa_bulge_rad
+    mxx = float(np.sum(wt * dx[m] * dx[m]) / wsum)
+    myy = float(np.sum(wt * dy[m] * dy[m]) / wsum)
+    mxy = float(np.sum(wt * dx[m] * dy[m]) / wsum)
+    pa_disk = 0.5 * math.atan2(2.0 * mxy, mxx - myy)
+    # Angular difference modulo pi; guard against huge jumps from unrelated side sources
+    diff = (pa_disk - pa_bulge_rad + 0.5 * math.pi) % math.pi - 0.5 * math.pi
+    if abs(math.degrees(diff)) > 15.0:
+        return pa_bulge_rad
+    return pa_bulge_rad + diff
+
+
+def _solve_asymmetric_irls_nnls(
+    B_all: np.ndarray,
+    d_all: np.ndarray,
+    r_all: np.ndarray,
+    m_flat: np.ndarray,
+    n_irls: int = 4,
+) -> np.ndarray:
+    """Asymmetric Huber-style IRLS negative-feedback NNLS:
+    - Downweights large POSITIVE residuals (>3 sigma, e.g. lensed arcs/companions) so foreground won't absorb them;
+    - Upweights NEGATIVE residuals (<-1.5 sigma, over-subtraction troughs) to pull troughs back toward zero.
+    """
+    B_m = B_all[m_flat]
+    d_m = d_all[m_flat]
+    r_m = r_all[m_flat]
+    w_irls = 1.0 / r_m
+    weights = np.zeros(B_all.shape[1], dtype=np.float64)
+    for _ in range(max(1, n_irls)):
+        weights, _ = nnls(B_m * w_irls[:, None], d_m * w_irls)
+        z = (d_m - (B_m @ weights)) / r_m
+        mult = np.ones_like(z)
+        pos = z > 3.0
+        mult[pos] = np.clip(3.0 / z[pos], 0.15, 1.0)
+        neg = z < -1.5
+        mult[neg] = np.clip(1.0 + 0.35 * (np.abs(z[neg]) - 1.5), 1.0, 1.8)
+        w_irls = mult / r_m
+    return weights
 
 
 def _refine_core_geometry(
@@ -306,40 +379,51 @@ def fit_mge_fixed_geometry(
     rrr = np.hypot(rxx - lx0, ryy - ly0)
 
     q_clamped = float(np.clip(q, 0.14 if fit_mode == "edge_on" else 0.25, 1.0))
-    if fit_mode == "edge_on":
-        sigmas = np.geomspace(0.5, 28.0, 11)
-        q_sets = sorted({q_clamped, min(1.0, q_clamped + 0.22), max(0.14, q_clamped - 0.10)})
+    use_thin_disk = (fit_mode == "edge_on") or (q_clamped < 0.55)
+    ex_roi = exclude_mask[ry1:ry2, rx1:rx2] if exclude_mask is not None else None
+    if use_thin_disk:
+        pa_disk_rad = _estimate_outer_disk_pa_rad(roi_d, roi_r, lx0, ly0, pa_rad, exclude_roi=ex_roi)
+        sig_disk = np.geomspace(0.5, 32.0, 11)
+        sig_bulge = np.geomspace(0.5, 28.0, 11)
+        b_disk = _build_gaussian_bank((rh, rw), lx0, ly0, 0.12, pa_disk_rad, psf_norm, sig_disk, [0.12, 0.20], a4=0.04)
+        b_bulge = _build_gaussian_bank((rh, rw), lx0, ly0, q_clamped, pa_rad, psf_norm, sig_bulge, [q_clamped, min(1.0, q_clamped + 0.25)])
+        basis = np.concatenate([b_disk, b_bulge], axis=0)
     else:
         sigmas = np.geomspace(0.5, 28.0, 12)
         q_sets = [q_clamped, min(1.0, q_clamped + 0.25)] if q_clamped < 0.88 else [q_clamped, max(0.60, q_clamped - 0.18)]
-
-    basis = _build_gaussian_bank((rh, rw), lx0, ly0, q_clamped, pa_rad, psf_norm, sigmas, q_sets)
+        basis = _build_gaussian_bank((rh, rw), lx0, ly0, q_clamped, pa_rad, psf_norm, sigmas, q_sets)
     n_comp = basis.shape[0]
     B_all = basis.reshape(n_comp, -1).T
     d_all = roi_d.ravel()
-    w_all = 1.0 / roi_r.ravel()
+    r_all = roi_r.ravel()
+    w_all = 1.0 / r_all
 
     fit_ap = rrr <= ap_r
     cur_mask = fit_ap.copy()
-    if exclude_mask is not None:
-        ex_roi = exclude_mask[ry1:ry2, rx1:rx2]
+    if ex_roi is not None:
         cur_mask = cur_mask & ((~ex_roi) | (rrr <= 2.5))
 
-    # 2-pass weighted NNLS (2nd pass clips unmasked >3 sigma outer positive residuals)
-    weights = np.zeros(n_comp, dtype=np.float64)
-    for it in range(2):
+    if use_thin_disk:
         m_flat = cur_mask.ravel()
         if int(m_flat.sum()) < n_comp:
             m_flat = fit_ap.ravel()
-        A = B_all[m_flat] * w_all[m_flat, None]
-        b = d_all[m_flat] * w_all[m_flat]
-        weights, _ = nnls(A, b)
-        if it == 0:
-            roi_mod = (B_all @ weights).reshape(rh, rw)
-            roi_snr = (roi_d - roi_mod) / roi_r
-            pos_out = (roi_snr > 3.0) & (rrr > 3.5) & fit_ap
-            pos_out = ndi.binary_dilation(pos_out, iterations=2)
-            cur_mask = cur_mask & (~pos_out)
+        weights = _solve_asymmetric_irls_nnls(B_all, d_all, r_all, m_flat, n_irls=4)
+    else:
+        # 2-pass weighted NNLS (2nd pass clips unmasked >3 sigma outer positive residuals)
+        weights = np.zeros(n_comp, dtype=np.float64)
+        for it in range(2):
+            m_flat = cur_mask.ravel()
+            if int(m_flat.sum()) < n_comp:
+                m_flat = fit_ap.ravel()
+            A = B_all[m_flat] * w_all[m_flat, None]
+            b = d_all[m_flat] * w_all[m_flat]
+            weights, _ = nnls(A, b)
+            if it == 0:
+                roi_mod = (B_all @ weights).reshape(rh, rw)
+                roi_snr = (roi_d - roi_mod) / roi_r
+                pos_out = (roi_snr > 3.0) & (rrr > 3.5) & fit_ap
+                pos_out = ndi.binary_dilation(pos_out, iterations=2)
+                cur_mask = cur_mask & (~pos_out)
 
     roi_mod = (B_all @ weights).reshape(rh, rw)
     model_full = np.zeros((h, w), dtype=np.float64)
@@ -463,20 +547,26 @@ def run_mge_subtraction(
     ryy, rxx = np.mgrid[0:rh, 0:rw]
     rrr = np.hypot(rxx - lx0, ryy - ly0)
 
-    if mode == "edge_on":
-        sigmas = np.geomspace(0.4, 28.0, 12)
-        q_sets = sorted({q, min(1.0, q + 0.22), max(0.14, q - 0.10)})
+    ex_roi = exclude_mask[ry1:ry2, rx1:rx2] if exclude_mask is not None else None
+    use_thin_disk = (mode == "edge_on") or (q < 0.55)
+    if use_thin_disk:
+        pa_disk_rad = _estimate_outer_disk_pa_rad(roi_d, roi_r, lx0, ly0, pa_rad, exclude_roi=ex_roi)
+        sig_disk = np.geomspace(0.5, 32.0, 11)
+        sig_bulge = np.geomspace(0.4, 28.0, 11)
+        basis_list = [
+            _build_gaussian_bank((rh, rw), lx0, ly0, 0.12, pa_disk_rad, psf_norm, sig_disk, [0.12, 0.20], a4=0.04),
+            _build_gaussian_bank((rh, rw), lx0, ly0, q, pa_rad, psf_norm, sig_bulge, [q, min(1.0, q + 0.25)]),
+        ]
     else:
         sigmas = np.geomspace(0.4, 28.0, 14)
         q_sets = [q, min(1.0, q + 0.25)] if q < 0.88 else [q, max(0.60, q - 0.18)]
-
-    basis_list = [_build_gaussian_bank((rh, rw), lx0, ly0, q, pa_rad, psf_norm, sigmas, q_sets)]
+        basis_list = [_build_gaussian_bank((rh, rw), lx0, ly0, q, pa_rad, psf_norm, sigmas, q_sets)]
 
     # Optional secondary core in multi_core mode (e.g., nearby bright BCG / group companion)
     if mode == "multi_core":
         comp_zone = (rrr >= 12.0) & (rrr <= ap_r - 4.0)
-        if exclude_mask is not None:
-            comp_zone = comp_zone & (~exclude_mask[ry1:ry2, rx1:rx2])
+        if ex_roi is not None:
+            comp_zone = comp_zone & (~ex_roi)
         if comp_zone.any():
             c_snr = roi_d / roi_r
             pk_c = int(np.argmax(np.where(comp_zone, c_snr, -np.inf)))
@@ -489,31 +579,37 @@ def run_mge_subtraction(
     n_comp = basis.shape[0]
     B_all = basis.reshape(n_comp, -1).T
     d_all = roi_d.ravel()
-    w_all = 1.0 / roi_r.ravel()
+    r_all = roi_r.ravel()
+    w_all = 1.0 / r_all
 
     fit_ap = rrr <= ap_r
     base_mask = fit_ap.copy()
-    if exclude_mask is not None:
-        ex_roi = exclude_mask[ry1:ry2, rx1:rx2]
+    if ex_roi is not None:
         # Never mask inner 2.2 px of core
         base_mask = base_mask & ((~ex_roi) | (rrr <= 2.2))
 
     cur_mask = base_mask.copy()
-    weights = np.zeros(n_comp, dtype=np.float64)
-    for it in range(max(1, n_iter)):
+    if use_thin_disk:
         m_flat = cur_mask.ravel()
         if int(m_flat.sum()) < n_comp:
             m_flat = fit_ap.ravel()
-        A = B_all[m_flat] * w_all[m_flat, None]
-        b = d_all[m_flat] * w_all[m_flat]
-        weights, _ = nnls(A, b)
-        roi_mod = (B_all @ weights).reshape(rh, rw)
-        roi_res = roi_d - roi_mod
-        roi_snr = roi_res / roi_r
-        if it < n_iter - 1:
-            pos_out = (roi_snr > 2.5) & (rrr > max(2.8, core_radius_px * 0.85)) & fit_ap
-            pos_out = ndi.binary_dilation(pos_out, iterations=2)
-            cur_mask = base_mask & (~pos_out)
+        weights = _solve_asymmetric_irls_nnls(B_all, d_all, r_all, m_flat, n_irls=max(4, n_iter))
+    else:
+        weights = np.zeros(n_comp, dtype=np.float64)
+        for it in range(max(1, n_iter)):
+            m_flat = cur_mask.ravel()
+            if int(m_flat.sum()) < n_comp:
+                m_flat = fit_ap.ravel()
+            A = B_all[m_flat] * w_all[m_flat, None]
+            b = d_all[m_flat] * w_all[m_flat]
+            weights, _ = nnls(A, b)
+            roi_mod = (B_all @ weights).reshape(rh, rw)
+            roi_res = roi_d - roi_mod
+            roi_snr = roi_res / roi_r
+            if it < n_iter - 1:
+                pos_out = (roi_snr > 2.5) & (rrr > max(2.8, core_radius_px * 0.85)) & fit_ap
+                pos_out = ndi.binary_dilation(pos_out, iterations=2)
+                cur_mask = base_mask & (~pos_out)
 
     roi_mod = (B_all @ weights).reshape(rh, rw)
     model_full = np.zeros((h, w), dtype=np.float64)

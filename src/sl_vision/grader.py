@@ -486,7 +486,8 @@ def score_physics_rule_grade(
     max_bex = float(features.get("max_blue_excess_snr", 0.0) or 0.0)
     mge_bex_arc = float(features.get("mge_bex_arc_p90", 0.0) or 0.0)
     col_dist = float(features.get("max_color_dist_to_fg", 0.0) or 0.0)
-    color_ok = bool(mge_bex_arc >= 2.0 or bex_p98 >= 3.0 or max_bex >= 3.5 or col_dist >= 0.35)
+    # Symmetric color separation: supports both blue star-forming arcs AND red high-z/dusty lensed sources
+    color_ok = bool(abs(mge_bex_arc) >= 2.0 or bex_p98 >= 3.0 or max_bex >= 3.5 or col_dist >= 0.35)
 
     if (geom_ok and color_ok) or (span >= 60.0 and tang >= 0.65):
         g3_status = "strong"
@@ -496,6 +497,9 @@ def score_physics_rule_grade(
         g3_status = "fail"
 
     # --- Gate 4: Contaminant Guardrail ---
+    # Only flag true non-lens contaminants (VLM impostors, FG-colored-only companions, or extreme
+    # achromatic straight streaks with no curved arc). Core subtraction dipoles are already handled
+    # by Gate 2's ci_dipole_vetoed without double-penalizing bright near-core Grade-A lenses.
     flags: list[str] = []
     imp = str(vlm.get("impostor_type") or "none").strip().lower()
     auth_val = float(vlm.get("lens_authenticity_score", 5.0) or 5.0) if "lens_authenticity_score" in vlm else 5.0
@@ -503,12 +507,10 @@ def score_physics_rule_grade(
         flags.append(f"vlm_strong_impostor:{imp}(auth={auth_val:.1f})")
     elif imp not in ("", "none", "lens", "unknown") and auth_val <= 3.0:
         flags.append(f"vlm_impostor:{imp}(auth={auth_val:.1f})")
-    if float(features.get("linear_streak_score", 0.0) or 0.0) >= 4.0:
+    if float(features.get("linear_streak_score", 0.0) or 0.0) >= 12.0 and (not arc_on_fg) and (not color_ok):
         flags.append("linear_streak")
     if float(features.get("fg_companion_frac", 0.0) or 0.0) >= 0.99 and (not arc_on_fg):
         flags.append("fg_colored_companion_only")
-    if bool(mge.get("core_dipole_alert", features.get("mge_core_dipole_alert", False))) and ci_verdict == "dipole_artifact":
-        flags.append("mge_core_dipole_artifact")
     g4_status = "flagged" if flags else "clean"
 
     # --- Deterministic Decision Table ---

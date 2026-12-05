@@ -271,18 +271,42 @@ def classify_color_consistency(det_metrics_map: dict[str, dict[str, Any]]) -> di
     if not vecs:
         return {}
 
-    # Fix 1: Select Primary Arc among inner candidates EXCLUDING foreground-colored companions
+    # Fix 1: Select Primary Arc among inner candidates EXCLUDING foreground-colored companions.
+    # Supports both standard blue star-forming sources (dmag_vis_h <= -0.35) AND high-z / dusty
+    # red-source strong lenses (dmag_vis_h >= +0.35 and d_fg > 0.45, significantly REDDER than FG).
     inner_ids = [rid for rid in vecs if not det_metrics_map[rid].get("outside_lens_radius_flag", False)]
-    blue_inner = [rid for rid in inner_ids if not (d_fgs[rid] <= 0.45 and dh_vals[rid] > -0.35) and dh_vals[rid] <= -0.35]
+    blue_inner = [rid for rid in inner_ids if dh_vals[rid] <= -0.35]
+    red_inner = [rid for rid in inner_ids if dh_vals[rid] >= 0.35 and d_fgs[rid] > 0.45]
+
+    def _has_consistent_pair(cands: list[str]) -> bool:
+        for i in range(len(cands)):
+            for j in range(i + 1, len(cands)):
+                vi, vj = vecs[cands[i]], vecs[cands[j]]
+                if len(vi) == len(vj) and float(np.linalg.norm(vi - vj)) <= 0.65:
+                    return True
+        return False
+
+    def _primary_score(rid: str) -> tuple[float, float]:
+        m = det_metrics_map[rid]
+        on_fg_bonus = 1.0 if m.get("arc_center_on_fg") is True else 0.0
+        pers = float(m.get("topo_persistence_snr", m.get("peak_snr", 0.0)))
+        col_contrast = min(abs(dh_vals[rid]), 2.0)
+        return (on_fg_bonus, pers * (0.6 + 0.4 * col_contrast))
+
     primary_id = None
-    if blue_inner:
-        def _primary_score(rid: str) -> tuple[float, float]:
-            m = det_metrics_map[rid]
-            on_fg_bonus = 1.0 if m.get("arc_center_on_fg") is True else 0.0
-            pers = float(m.get("topo_persistence_snr", m.get("peak_snr", 0.0)))
-            blueness = min(abs(dh_vals[rid]), 2.0)
-            return (on_fg_bonus, pers * (0.6 + 0.4 * blueness))
+    primary_regime = "neutral"
+    blue_has_strong_pair = _has_consistent_pair(blue_inner) and any(
+        det_metrics_map[r].get("radius_arcsec", 9.9) <= 3.0 or det_metrics_map[r].get("arc_center_on_fg") is True
+        for r in blue_inner
+    )
+    red_has_inner_pair = _has_consistent_pair([r for r in red_inner if det_metrics_map[r].get("radius_arcsec", 9.9) <= 2.5])
+
+    if blue_inner and (blue_has_strong_pair or not red_has_inner_pair):
         primary_id = max(blue_inner, key=_primary_score)
+        primary_regime = "blue"
+    elif red_inner:
+        primary_id = max(red_inner, key=_primary_score)
+        primary_regime = "red"
 
     p_vec = vecs[primary_id] if primary_id is not None else None
     results: dict[str, dict[str, Any]] = {}
@@ -298,15 +322,22 @@ def classify_color_consistency(det_metrics_map: dict[str, dict[str, Any]]) -> di
             verdict = "OUTER_GAL"
         elif rid == primary_id:
             verdict = "PRIMARY_ARC"
-        elif d_fg <= 0.45 and dh > -0.35:
+        elif d_fg <= 0.45 and abs(dh) < 0.35:
             verdict = "FG_COLOR_COMP"
+        elif primary_regime == "red" and dh >= 0.35 and d_fg > 0.45:
+            if d_arc is not None and d_arc <= 0.65:
+                verdict = "MATCH_ARC"
+            else:
+                verdict = "RED_OTHER"
         elif dh <= -0.35:
             # Fix 2: If a faint blue counter-image hits 2σ NIR upper limit (even bluer than primary),
             # do not falsely flag it as MISMATCH_BG; treat it as consistent blue multi-image!
-            if primary_id is None or (d_arc is not None and d_arc <= 0.65) or is_lim:
+            if primary_id is None or (primary_regime == "blue" and ((d_arc is not None and d_arc <= 0.65) or is_lim)):
                 verdict = "MATCH_ARC"
             else:
                 verdict = "BLUE_OTHER"
+        elif dh >= 0.35 and d_fg > 0.45:
+            verdict = "RED_OTHER"
         else:
             verdict = "MISMATCH_BG"
 
@@ -315,6 +346,7 @@ def classify_color_consistency(det_metrics_map: dict[str, dict[str, Any]]) -> di
             "color_dist_to_primary_arc": round(d_arc, 2) if d_arc is not None else None,
             "color_verdict": verdict,
             "primary_arc_id": primary_id,
+            "source_color_regime": primary_regime,
         }
     return results
 

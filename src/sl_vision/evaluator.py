@@ -18,7 +18,7 @@ EVALUATOR_SYSTEM_PROMPT = """你是一位独立的强引力透镜视觉质检评
    - 轮廓边界是否贴合真实像素结构、弧与点像标签是否合理；
    - 【弧心物理约束】：若某结构标为 `arc` 且 `arc_fit_status="curved_fit"`，真实引力透镜弧的拟合弧心（`arc_center_xy`，Panel 4 中的 `×` 标记）应落在前景星系上（`arc_center_on_fg=true`，绿色 `×`）。若 `arc_center_on_fg=false` 或凹面背离前景（红色 `×`），请在 issues 中明确指出并建议拆分、删除或改标；
    - 【物理角半径阈值（`radius_arcsec` / 琥珀色虚线圆）】：若 `foreground.angular_radius_threshold_arcsec > 0`（如 `3.0`），超过该阈值的目标会被标为 `outside_lens_radius_flag=true` / `gal(>3.0")`；若 `angular_radius_threshold_arcsec == 0`（已取消硬半径限制，图上显示 `No R-Cap`），则**绝不要因 `radius_arcsec > 3.0″` 而扣分或要求删除**！此时请结合 `r / fg_reff_arcsec`、切向对齐度、Panel 3 蓝超量颜色一致性与共环几何（如星系群尺度 `3.5″–5.0″` 蓝弧）综合判断真弧与无关远场星系。
-   - 【PSF 匹配多波段颜色与 YattaLens 多像一致性】：当图包含 5 个面板时，Panel 3 是 **RingFinder PSF 交叉卷积蓝超量图（`VIS - α·NIR_H`）**，前景红星系与同色红/黄伴星系在 Panel 3 中会消失（呈白/红），而真实偏蓝透镜弧与暗弱反像会清晰呈深蓝色高亮。同时 JSON 给出 PSF 匹配后的相对星等色差 `dmag_vis_y/j/h`（负值=比前景更蓝）及 `color_verdict`：`PRIMARY_ARC` / `MATCH_ARC` 表示与主弧颜色一致的偏蓝透镜多像；`FG_COLOR_COMP`（图中标 `?fgcol`）表示与前景同色的红/黄伴星系或前景残差，应重点核查剔除。
+   - 【PSF 匹配多波段颜色与 YattaLens 多像一致性】：当图包含 5 个面板时，Panel 3 是 **RingFinder PSF 交叉卷积蓝超量图（`VIS - α·NIR`）**，前景红星系与同色伴星系在 Panel 3 中趋于白/淡色，真实偏蓝透镜弧呈深蓝色高亮，而**高红移/尘埃红源强透镜**（`dmag_vis_h >= +0.35` 且 `color_dist_to_fg > 0.45`，显著比前景更红而非同色）则呈**深红**高亮。若前景近旁 180° 对侧存在一对深红且彼此同色的紧凑像/弧（`source_color_regime="red"`，`PRIMARY_ARC`/`MATCH_ARC`），它们属于真实的红源强透镜，不应误判为前景残差；只有与前景同色的 `FG_COLOR_COMP`（`?fgcol`）才应重点核查剔除。
 4. 只输出严格 JSON，不要输出额外散文。JSON Schema：
 {
   "foreground_score": 0.0-10.0,
