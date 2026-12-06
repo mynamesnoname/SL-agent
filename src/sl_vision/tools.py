@@ -1307,6 +1307,24 @@ class LensToolbox:
         """
         if self.blue_excess_snr is None or self.angular_radius_threshold_arcsec > 0:
             return []
+        # Suppress 3.0"-5.5" outer field-galaxy blue alerts when a clear, high-SNR inner blue
+        # arc/ring (r <= 2.5") is already detected, preventing Evaluator/Actor ping-pong on
+        # unrelated 4"-5.5" background blue spirals.
+        has_clear_inner_blue_lens = any(
+            float(d.metrics.get("radius_arcsec", 9.9)) <= 2.5
+            and float(d.metrics.get("peak_snr", 0.0)) >= 6.0
+            and (
+                d.metrics.get("color_verdict") in ("PRIMARY_ARC", "MATCH_ARC", "BLUE_OTHER")
+                or (d.metrics.get("dmag_vis_h") is not None and float(d.metrics["dmag_vis_h"]) <= -0.35)
+            )
+            and (
+                float(d.metrics.get("angular_span_deg", 0.0)) >= 30.0
+                or d.metrics.get("arc_center_on_fg") is True
+            )
+            for d in self.detections.values()
+        )
+        if has_clear_inner_blue_lens:
+            return []
         px_scale = max(self.pixel_scale_arcsec, 1e-4)
         r_lo = min_r_arcsec / px_scale
         r_hi = max_r_arcsec / px_scale
@@ -1389,7 +1407,7 @@ class LensToolbox:
         noise_std = max(1.4826 * mad, 1e-6)
         ridge_snr = (ridge - med) / noise_std
 
-        cand = (ridge_snr >= 3.2) & (tang_smooth >= 1.2)
+        cand = ((ridge_snr >= 3.2) & (tang_smooth >= 1.2)) | ((ridge_snr >= 5.0) & (tang_smooth >= 0.6))
         if not cand.any():
             return []
         lbl, n_comp = ndi.label(cand, structure=np.ones((3, 3)))

@@ -688,11 +688,13 @@ class IterativeLensAgent:
         )
         mge_preview_path: Path | None = None
         if is_integrated_mge:
+            # Stage 0 precedes Agent-verified detections; do not mask unverified auto_init seeds
+            # (which may sit on an unsubtracted thin-disk tip and blind MGE from fitting the disk).
             tb.mge_subtract(
                 center_xy=tb.fg_center_xy,
                 core_radius_px=3.5,
                 fit_mode=fit_mode,
-                mask_existing_detections=True,
+                mask_existing_detections=False,
                 refine_centroid=True,
                 apply_to_residual=True,
             )
@@ -765,7 +767,7 @@ class IterativeLensAgent:
                     core_radius_px=3.5,
                     fit_mode=adj_mode,
                     exclude_boxes=adj_boxes,
-                    mask_existing_detections=True,
+                    mask_existing_detections=False,
                     refine_centroid=True,
                     apply_to_residual=True,
                 )

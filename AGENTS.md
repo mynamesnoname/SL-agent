@@ -41,7 +41,7 @@ authorization still hold, and load only the neighborhood needed for the next ste
 <!-- paths-to-modernity:protocol:end -->
 
 <!-- paths-to-modernity:portrait:start -->
-<!-- generated: 2026-12-06 | synthesizer: deterministic -->
+<!-- generated: 2026-12-07 | synthesizer: deterministic -->
 ### Project Recovery Portrait (Generated — Do Not Hand-Edit)
 
 - **意图画像 (Intent Portrait):** `INT-001` LLM 视觉与天文工具协同迭代圈选强透镜前景与多像 (`crystallized`) · `INT-002` 前景、引力透镜弧与多像的多波段精确颜色测量 (`crystallized`) · `INT-003` 圈选后置的强引力透镜 A/B/C 分级评分与迭代校准 (`crystallized`)；核心体验品质：不牺牲 VIS 原生高分辨率几何轮廓提取精度；分级标准与圈选阶段解耦，不干扰圈选精度；定量指标物理可解释（色差、径向锐度、局部对比度、直方图偏度、弧心与多像对称性）；测色不引入跨波段 PSF 宽度不匹配导致的孔径漏光偏差。

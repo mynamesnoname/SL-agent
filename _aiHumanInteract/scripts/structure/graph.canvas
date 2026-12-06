@@ -218,7 +218,7 @@
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/agent.py`\n\n**Role:** `module` · **LOC:** 879 · **Hub:** 0.16\n\nIterative LLM-vision + deterministic astronomical tools outlining agent."
+      "text": "## `src/sl_vision/agent.py`\n\n**Role:** `module` · **LOC:** 881 · **Hub:** 0.16\n\nIterative LLM-vision + deterministic astronomical tools outlining agent."
     },
     {
       "id": "SCR-src_sl_vision_arc_geometry.py",
@@ -358,7 +358,7 @@
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/tools.py`\n\n**Role:** `module` · **LOC:** 1507 · **Hub:** 0.38\n\nDeterministic astronomical tools for foreground subtraction, arc/multi-image extraction, and photometry."
+      "text": "## `src/sl_vision/tools.py`\n\n**Role:** `module` · **LOC:** 1525 · **Hub:** 0.38\n\nDeterministic astronomical tools for foreground subtraction, arc/multi-image extraction, and photometry."
     },
     {
       "id": "SCR-src_sl_vision_topo_peaks.py",
