@@ -409,6 +409,44 @@ def test_faint_tangential_ridge_alert_detects_thin_low_sb_arc():
     assert alerts[0]["peak_ridge_snr"] >= 5.5
 
 
+def test_auto_init_with_off_center_fg_hint_and_raw_locator(tmp_path):
+    """When Stage 0 provides an off-center fg_center_hint (e.g. cluster BCG at (45, 105)),
+    auto_init locks onto the off-center BCG instead of mistaking a centered arc for FG."""
+    from pathlib import Path
+    from sl_vision.io_utils import LoadedSample
+    from sl_vision.render import render_raw_fg_locator_panel
+    from sl_vision.tools import LensToolbox
+
+    h, w = 151, 151
+    yy, xx = np.mgrid[0:h, 0:w]
+    # Off-center massive BCG at (45, 105) + giant arc right at image center (75, 75)
+    bcg = 80.0 * np.exp(-0.5 * ((xx - 45.0) ** 2 + (yy - 105.0) ** 2) / (8.0 ** 2))
+    arc = 20.0 * np.exp(-0.5 * ((xx - 75.0) ** 2 / 7.0 ** 2 + (yy - 75.0) ** 2 / 1.8 ** 2))
+    img = bcg + arc
+    rms = np.full((h, w), 0.3, dtype=np.float64)
+    psf = np.exp(-0.5 * ((np.arange(15) - 7)[:, None] ** 2 + (np.arange(15) - 7)[None, :] ** 2) / 1.0 ** 2)
+    psf /= psf.sum()
+
+    sample = LoadedSample(
+        sample_id="synth_off_center_bcg",
+        category="A",
+        sample_dir=Path("."),
+        fits_path=Path("synth.fits"),
+        rgb_paths={},
+        data=img,
+        rms=rms,
+        psf=psf,
+        pixel_scale_arcsec=0.1,
+    )
+    out_png = render_raw_fg_locator_panel(sample, tmp_path / "stage0_raw.png", crop_half=60)
+    assert out_png.exists()
+
+    tb = LensToolbox(sample, angular_radius_threshold_arcsec=0.0)
+    tb.auto_init(use_nn_preselector=False, use_topo_peaks=False, use_color_ellipse=False, fg_center_hint=(46.0, 104.0))
+    assert np.hypot(tb.fg_center_xy[0] - 45.0, tb.fg_center_xy[1] - 105.0) < 3.0
+
+
+
 
 
 

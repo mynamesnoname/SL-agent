@@ -229,3 +229,64 @@ def render_iteration_panel(
         fig.savefig(out_path, dpi=130, facecolor=fig.get_facecolor())
         fig.clear()
     return out_path
+
+
+def render_raw_fg_locator_panel(
+    sample: Any,
+    out_path: Path,
+    crop_half: int = 75,
+) -> Path:
+    """Render a clean 2-panel raw VIS + RGB image (no '+' or masks) for Stage-0 FG identification."""
+    out_path = Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    data = np.asarray(sample.data, dtype=np.float64)
+    h, w = data.shape
+    cx, cy = w / 2.0, h / 2.0
+    x0 = max(0, int(round(cx)) - crop_half)
+    x1 = min(w, int(round(cx)) + crop_half)
+    y0 = max(0, int(round(cy)) - crop_half)
+    y1 = min(h, int(round(cy)) + crop_half)
+    extent = [x0, x1, y0, y1]
+    bg = float(np.median(data))
+    rms = np.maximum(np.asarray(sample.rms, dtype=np.float64), 1e-8)
+    raw_disp = _arcsinh_norm(data - bg, rms, lo=-0.4, hi=3.2)
+
+    with _RENDER_LOCK:
+        has_rgb = bool(getattr(sample, "rgb_paths", None))
+        ncols = 2 if has_rgb else 1
+        fig = Figure(figsize=(5.2 * ncols, 5.2), dpi=130, facecolor="#111318")
+        FigureCanvasAgg(fig)
+        axes = fig.subplots(1, ncols)
+        if ncols == 1:
+            axes = [axes]
+        for ax in axes:
+            ax.set_facecolor("#111318")
+            ax.tick_params(colors="#d0d4dc", labelsize=8)
+            for sp in ax.spines.values():
+                sp.set_color("#3a3f4b")
+
+        axes[0].imshow(raw_disp[y0:y1, x0:x1], origin="lower", cmap="gray", extent=extent)
+        axes[0].grid(color="#555b68", alpha=0.4, linestyle=":")
+        axes[0].set_title("1. VIS Raw (arcsinh, native xy grid)", color="white", fontsize=9.5)
+
+        if has_rgb:
+            rgb = load_rgb_array(sample.rgb_paths[0])
+            rh, rw = rgb.shape[:2]
+            if (rh, rw) == (h, w):
+                rgb_sub = rgb[y0:y1, x0:x1]
+                axes[1].imshow(rgb_sub, origin="lower", extent=extent)
+            else:
+                axes[1].imshow(rgb, origin="lower", extent=[0, w, 0, h])
+                axes[1].set_xlim(x0, x1)
+                axes[1].set_ylim(y0, y1)
+            axes[1].grid(color="#555b68", alpha=0.4, linestyle=":")
+            axes[1].set_title("2. RGB Color Context (locate main lens FG)", color="white", fontsize=9.5)
+
+        fig.suptitle(
+            f"{sample.sample_id} | Stage 0: Identify Foreground Lens Galaxy (Unanchored Raw View)",
+            color="white", fontsize=10.5, y=0.98,
+        )
+        fig.tight_layout(rect=[0, 0, 1, 0.94])
+        fig.savefig(out_path, dpi=130, facecolor=fig.get_facecolor())
+        fig.clear()
+    return out_path

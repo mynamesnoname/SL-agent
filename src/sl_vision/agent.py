@@ -13,7 +13,7 @@ from .grader import compute_grading_features, score_lens_grade, score_physics_ru
 from .io_utils import load_sample
 from .mge import render_mge_diagnostic
 from .morphology_features import compute_extended_morphology_features
-from .render import render_iteration_panel
+from .render import render_iteration_panel, render_raw_fg_locator_panel
 from .reporter import generate_sample_system_summary
 from .tools import LensToolbox
 from .vlm_veto import VLMRedFlagScorer
@@ -41,6 +41,7 @@ class StrategyConfig:
     use_vlm_morphological_audit: bool = False
     mge_mode: str = "none"           # "none" | "integrated" (Mode A) | "integrated_plus" (Mode A+) | "post_audit" (Mode B)
     mge_max_audit_rounds: int = 2    # Mode B post-outlining MGE audit rounds
+    fg_confirm_mode: str = "off"     # "off" | "always" (Stage 0 raw FG locate -> MGE preview -> confirm)
     generate_system_summary: bool = True
     prompt_addendum: str = ""
 
@@ -225,6 +226,44 @@ MGE_POST_AUDIT_PROMPT = """你是一位强引力透镜 MGE 前景减除与暗反
 """
 
 
+FG_STAGE0_LOCATE_PROMPT = """你是一位强引力透镜前景定位专家。你看到的是一张干净的 2 联原始图像（1. VIS 原图，2. RGB 彩色图；尚未画任何十字或掩膜，避免锚定偏差），坐标为原生像素 xy（原点左下，x 向右、y 向上）。
+
+你的任务是先准确找出**真正产生引力透镜效应的主前景透镜星系（FG）**：
+1. 常规星系尺度强透镜：主前景星系通常位于视场中央附近（如 `(150, 150)` 附近），呈光滑的黄/红椭圆星系或侧视盘星系。
+2. **重要警惕——偏心星系团/星系群巨弧切图**：有时切图正中央是一条狭长弯曲的**引力透镜巨弧本身**，而真正的大质量前景透镜星系（亮黄/白巨型椭圆 BCG 或星系群主星系）偏在视场的角落（例如左上角或右下角，距图心 `30–75 px`）！此时务必将 `fg_center_xy` 指向那颗真正的大质量前景星系中心，并设 `"is_center_actually_arc": true`！
+3. 同时根据前景星系形态给出初始 MGE 拟合模式 `fit_mode`：
+   - `"elliptical"`：常规椭圆/核球前景；
+   - `"edge_on"`：极扁侧视盘前景；
+   - `"multi_core"`：双核并合或邻近有第二颗大星系晕干扰。
+
+只输出严格 JSON：
+{
+  "fg_center_xy": [x, y],
+  "fit_mode": "elliptical | edge_on | multi_core",
+  "is_center_actually_arc": false,
+  "reasoning": "一句话说明主前景透镜星系位置、形态以及图心目标是否为弧"
+}
+"""
+
+FG_STAGE0_CONFIRM_PROMPT = """你是一位强引力透镜 MGE 前景拟合质检专家。你会看到两张图：
+- 图 1：原始 2 联图（VIS + RGB）；
+- 图 2：MGE 根据你给出的大致方位拟合出的 4 联诊断图（1. Original VIS / 2. MGE Model / 3. MGE Residual / 4. Residual SNR）。
+
+请快速确认 MGE 拟合的前景中心与减除效果是否**基本 OK**（足以进入后续弧/多像迭代圈选）：
+- 若前景中心对准了真正的主透镜星系、主体星光已大致扣掉（即便还有少量细微核残差，后续迭代可继续精修）→ 设 `"confirmed": true`；
+- 只有当 MGE **定心跑偏到了错误的星系/巨弧上**，或者明显需要切换 `fit_mode`（如侧视盘未用 `edge_on`、伴星系未放 `exclude_boxes`）时，才设 `"confirmed": false` 并给出修正参数。
+
+只输出严格 JSON：
+{
+  "confirmed": true,
+  "adjust_center_xy": null,
+  "adjust_fit_mode": null,
+  "exclude_boxes": [],
+  "reasoning": "一句话说明是否基本 OK 或微调理由"
+}
+"""
+
+
 class IterativeLensAgent:
     """Runs multi-round visual outlining with per-iteration deepseek-flash evaluation."""
 
@@ -244,25 +283,30 @@ class IterativeLensAgent:
             core_mask_mode=self.config.core_mask_mode,
             core_mask_n_sigma=self.config.core_mask_n_sigma,
         )
-        tb.auto_init(
-            init_snr_thresh=self.config.init_snr_thresh,
-            max_init_candidates=self.config.max_init_candidates,
-            use_nn_preselector=self.config.use_nn_preselector,
-            nn_prob_thresh=self.config.nn_prob_thresh,
-            use_topo_peaks=self.config.use_topo_peaks,
-            use_color_ellipse=self.config.use_color_ellipse,
-        )
-
-        # Mode A / A+ (integrated / integrated_plus): initialize multi-band MGE foreground subtraction right after auto_init
         is_integrated_mge = self.config.mge_mode in ("integrated", "integrated_plus")
-        if is_integrated_mge:
-            tb.mge_subtract(
-                core_radius_px=3.5,
-                fit_mode="elliptical",
-                mask_existing_detections=True,
-                refine_centroid=True,
-                apply_to_residual=True,
+        total_tokens = 0
+        fg_stage0_record: dict[str, Any] | None = None
+
+        if self.config.fg_confirm_mode == "always":
+            fg_stage0_record, s0_tokens = self._run_fg_stage0(tb, sample, out_dir, is_integrated_mge=is_integrated_mge)
+            total_tokens += s0_tokens
+        else:
+            tb.auto_init(
+                init_snr_thresh=self.config.init_snr_thresh,
+                max_init_candidates=self.config.max_init_candidates,
+                use_nn_preselector=self.config.use_nn_preselector,
+                nn_prob_thresh=self.config.nn_prob_thresh,
+                use_topo_peaks=self.config.use_topo_peaks,
+                use_color_ellipse=self.config.use_color_ellipse,
             )
+            if is_integrated_mge:
+                tb.mge_subtract(
+                    core_radius_px=3.5,
+                    fit_mode="elliptical",
+                    mask_existing_detections=True,
+                    refine_centroid=True,
+                    apply_to_residual=True,
+                )
 
         system_prompt = AGENT_BASE_PROMPT
         if is_integrated_mge:
@@ -273,7 +317,6 @@ class IterativeLensAgent:
             system_prompt = system_prompt + "\n\n补充调优策略：\n" + self.config.prompt_addendum
 
         iterations: list[dict[str, Any]] = []
-        total_tokens = 0
         best_snap: dict[str, Any] | None = None
         best_panel_path: Path | None = None
         best_mge_panel_path: Path | None = None
@@ -282,9 +325,47 @@ class IterativeLensAgent:
         latest_mge_verdict: dict[str, Any] = {}
         prev_action_results: list[dict[str, Any]] = []
 
+        # Adaptive FOV & Stage 0 off-center / giant-arc context injection (only when off-center or center-is-arc)
+        img_h, img_w = sample.data.shape
+        img_cx, img_cy = img_w / 2.0, img_h / 2.0
+        fg_offset_px = float(np.hypot(tb.fg_center_xy[0] - img_cx, tb.fg_center_xy[1] - img_cy))
+        is_center_arc = bool((fg_stage0_record or {}).get("locate", {}).get("is_center_actually_arc", False))
+        panel_half_size = 70
+        stage0_context: dict[str, Any] | None = None
+        if is_center_arc or fg_offset_px >= 25.0:
+            panel_half_size = min(115, max(75, int(round(fg_offset_px + 35.0))))
+            center_arc_bounds = [
+                int(max(0, round(img_cx - 30))),
+                int(max(0, round(img_cy - 30))),
+                int(min(img_w, round(img_cx + 30))),
+                int(min(img_h, round(img_cy + 30))),
+            ]
+            stage0_context = {
+                "fg_offset_from_image_center_arcsec": round(fg_offset_px * tb.pixel_scale_arcsec, 2),
+                "image_center_xy": [round(img_cx, 1), round(img_cy, 1)],
+                "is_center_actually_arc": is_center_arc,
+                "suggested_center_arc_bounds": center_arc_bounds,
+                "note": (
+                    f"【Stage 0 偏心大尺度提示】主前景位于 ({tb.fg_center_xy[0]:.0f}, {tb.fg_center_xy[1]:.0f})，"
+                    f"偏离图心 {fg_offset_px * tb.pixel_scale_arcsec:.1f}\""
+                    + ("，且 Stage 0 已判定图心附近是引力透镜巨弧" if is_center_arc else "")
+                    + f"。视场已放宽至 ±{panel_half_size}px；请**优先**核查图心搜索框 `bounds={center_arc_bounds}` "
+                    "（可能为红色或蓝色外围巨弧，不受 3.0\" 初始播种半径限制）：若 Panel 1/2 中呈清晰弯曲弧脊且凹面朝向当前前景，"
+                    "请立刻用 `extract_region` 将其圈出（并检查同半径其他方位是否存在共环外弧）；同时勿盲目圈选外围致密圆形伴星系。"
+                ),
+            }
+
         for it in range(self.config.max_iterations):
             state = tb.summary()
-            panel_path = render_iteration_panel(tb, out_dir / f"iter_{it}.png", iteration=it, title_suffix=f"[{self.config.version}]")
+            if stage0_context is not None:
+                state["stage0_context"] = stage0_context
+            panel_path = render_iteration_panel(
+                tb,
+                out_dir / f"iter_{it}.png",
+                iteration=it,
+                half_size=panel_half_size,
+                title_suffix=f"[{self.config.version}]",
+            )
             mge_panel_path: Path | None = None
             if is_integrated_mge and tb.last_mge_result is not None:
                 mge_panel_path = render_mge_diagnostic(
@@ -343,6 +424,8 @@ class IterativeLensAgent:
 
             # Ask vision agent for next refinement actions; when rolled back, pass the matching best image & eval!
             active_state = tb.summary() if rolled_back else state
+            if rolled_back and stage0_context is not None:
+                active_state["stage0_context"] = stage0_context
             active_panel = best_panel_path if (rolled_back and best_panel_path is not None) else panel_path
             active_mge_panel = best_mge_panel_path if (rolled_back and best_mge_panel_path is not None) else mge_panel_path
             active_eval = best_eval if (rolled_back and best_eval is not None) else eval_res
@@ -386,9 +469,14 @@ class IterativeLensAgent:
                 }
 
             img_list = [active_panel] + ([active_mge_panel] if active_mge_panel is not None else [])
+            stage0_banner = (
+                f"{stage0_context['note']}\n\n"
+                if stage0_context is not None
+                else ""
+            )
             decision, usage, _ = self.client.chat_json(
                 system_prompt=system_prompt,
-                user_text=f"当前状态与反馈：\n{json.dumps(user_payload, ensure_ascii=False)}\n请结合诊断图输出本轮迭代工具动作 JSON。",
+                user_text=f"{stage0_banner}当前状态与反馈：\n{json.dumps(user_payload, ensure_ascii=False)}\n请结合诊断图输出本轮迭代工具动作 JSON。",
                 image_paths=img_list,
                 max_tokens=16384,
             )
@@ -534,6 +622,7 @@ class IterativeLensAgent:
             "category": category,
             "strategy_version": self.config.version,
             "mge_mode": self.config.mge_mode,
+            "fg_stage0": fg_stage0_record,
             "num_iterations": len(iterations),
             "best_iteration": best["iteration"],
             "initial_overall_score": iterations[0]["evaluation"]["overall_score"],
@@ -552,6 +641,146 @@ class IterativeLensAgent:
         }
         (out_dir / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
         return result
+
+    def _run_fg_stage0(
+        self,
+        tb: LensToolbox,
+        sample: Any,
+        out_dir: Path,
+        *,
+        is_integrated_mge: bool,
+    ) -> tuple[dict[str, Any], int]:
+        """Stage 0: Unanchored Agent FG locate -> MGE preview fit -> Agent confirm (max 1 adjust)."""
+        stage0_tokens = 0
+        raw_panel = render_raw_fg_locator_panel(sample, out_dir / "stage0_raw.png", crop_half=75)
+        h, w = sample.data.shape
+        locate_text = (
+            f"图像尺寸为 {w}×{h}（图心 [{w/2.0:.1f}, {h/2.0:.1f}]，像素尺度 {tb.pixel_scale_arcsec:.3f}\"/px）。\n"
+            "请观察下方 2 联原始图像，判断真正的主前景透镜星系位置 `fg_center_xy` 与 `fit_mode`，输出严格 JSON。"
+        )
+        loc_dec, loc_usage, _ = self.client.chat_json(
+            system_prompt=FG_STAGE0_LOCATE_PROMPT,
+            user_text=locate_text,
+            image_paths=[raw_panel],
+            max_tokens=8192,
+        )
+        stage0_tokens += int(loc_usage.get("total_tokens", 0))
+
+        raw_xy = loc_dec.get("fg_center_xy")
+        fg_hint: tuple[float, float] | None = None
+        if isinstance(raw_xy, (list, tuple)) and len(raw_xy) >= 2:
+            fg_hint = (
+                float(np.clip(float(raw_xy[0]), 5.0, w - 6.0)),
+                float(np.clip(float(raw_xy[1]), 5.0, h - 6.0)),
+            )
+        fit_mode = str(loc_dec.get("fit_mode") or "elliptical").strip().lower()
+        if fit_mode not in ("elliptical", "edge_on", "multi_core"):
+            fit_mode = "elliptical"
+
+        tb.auto_init(
+            init_snr_thresh=self.config.init_snr_thresh,
+            max_init_candidates=self.config.max_init_candidates,
+            use_nn_preselector=self.config.use_nn_preselector,
+            nn_prob_thresh=self.config.nn_prob_thresh,
+            use_topo_peaks=self.config.use_topo_peaks,
+            use_color_ellipse=self.config.use_color_ellipse,
+            fg_center_hint=fg_hint,
+        )
+        mge_preview_path: Path | None = None
+        if is_integrated_mge:
+            tb.mge_subtract(
+                center_xy=tb.fg_center_xy,
+                core_radius_px=3.5,
+                fit_mode=fit_mode,
+                mask_existing_detections=True,
+                refine_centroid=True,
+                apply_to_residual=True,
+            )
+            if tb.last_mge_result is not None:
+                mge_preview_path = render_mge_diagnostic(
+                    sample.data,
+                    tb.rms,
+                    tb.last_mge_result,
+                    out_dir / "stage0_mge_preview.png",
+                    title_prefix="[Stage 0 Preview] ",
+                )
+
+        confirm_dec: dict[str, Any] = {"confirmed": True, "reasoning": "MGE preview skipped"}
+        adjusted = False
+        if mge_preview_path is not None and tb.last_mge_result is not None:
+            mge_summ = tb.last_mge_result.to_summary_dict()
+            confirm_payload = {
+                "stage0_locate": {
+                    "fg_center_xy": list(fg_hint) if fg_hint is not None else None,
+                    "fit_mode": fit_mode,
+                    "is_center_actually_arc": bool(loc_dec.get("is_center_actually_arc", False)),
+                },
+                "mge_fitted": {
+                    "center_xy": mge_summ.get("center_xy"),
+                    "axis_ratio_q": mge_summ.get("axis_ratio_q"),
+                    "pa_deg": mge_summ.get("pa_deg"),
+                    "fit_mode": mge_summ.get("fit_mode"),
+                    "core_dipole_score": mge_summ.get("core_dipole_score"),
+                    "core_dipole_alert": mge_summ.get("core_dipole_alert"),
+                },
+            }
+            confirm_dec, conf_usage, _ = self.client.chat_json(
+                system_prompt=FG_STAGE0_CONFIRM_PROMPT,
+                user_text=(
+                    f"Stage 0 MGE 拟合摘要：\n{json.dumps(confirm_payload, ensure_ascii=False)}\n"
+                    "请对照图 1（原图）与图 2（MGE 预拟合残差）确认前景是否基本 OK，输出严格 JSON。"
+                ),
+                image_paths=[raw_panel, mge_preview_path],
+                max_tokens=8192,
+            )
+            stage0_tokens += int(conf_usage.get("total_tokens", 0))
+
+            if not bool(confirm_dec.get("confirmed", True)):
+                adj_xy_raw = confirm_dec.get("adjust_center_xy")
+                adj_xy = fg_hint
+                moved_far = False
+                if isinstance(adj_xy_raw, (list, tuple)) and len(adj_xy_raw) >= 2:
+                    adj_xy = (
+                        float(np.clip(float(adj_xy_raw[0]), 5.0, w - 6.0)),
+                        float(np.clip(float(adj_xy_raw[1]), 5.0, h - 6.0)),
+                    )
+                    if fg_hint is None or np.hypot(adj_xy[0] - fg_hint[0], adj_xy[1] - fg_hint[1]) > 4.0:
+                        moved_far = True
+                adj_mode = str(confirm_dec.get("adjust_fit_mode") or fit_mode).strip().lower()
+                if adj_mode not in ("elliptical", "edge_on", "multi_core"):
+                    adj_mode = fit_mode
+                adj_boxes = confirm_dec.get("exclude_boxes") or None
+                if moved_far:
+                    tb.auto_init(
+                        init_snr_thresh=self.config.init_snr_thresh,
+                        max_init_candidates=self.config.max_init_candidates,
+                        use_nn_preselector=self.config.use_nn_preselector,
+                        nn_prob_thresh=self.config.nn_prob_thresh,
+                        use_topo_peaks=self.config.use_topo_peaks,
+                        use_color_ellipse=self.config.use_color_ellipse,
+                        fg_center_hint=adj_xy,
+                    )
+                tb.mge_subtract(
+                    center_xy=tb.fg_center_xy if moved_far else adj_xy,
+                    core_radius_px=3.5,
+                    fit_mode=adj_mode,
+                    exclude_boxes=adj_boxes,
+                    mask_existing_detections=True,
+                    refine_centroid=True,
+                    apply_to_residual=True,
+                )
+                adjusted = True
+
+        return {
+            "mode": self.config.fg_confirm_mode,
+            "raw_panel_path": str(raw_panel),
+            "mge_preview_path": str(mge_preview_path) if mge_preview_path is not None else None,
+            "locate": loc_dec,
+            "confirm": confirm_dec,
+            "adjusted": adjusted,
+            "final_fg_center_xy": [round(tb.fg_center_xy[0], 2), round(tb.fg_center_xy[1], 2)],
+            "tokens": stage0_tokens,
+        }, stage0_tokens
 
     def _run_mge_post_audit(
         self,

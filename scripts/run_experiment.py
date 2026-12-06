@@ -251,6 +251,7 @@ STRATEGIES: dict[str, StrategyConfig] = {
         pass_eval_feedback=True,
         rollback_on_regression=True,
         mge_mode="integrated_plus",
+        fg_confirm_mode="always",
         use_physics_rule_grader=True,
         use_vlm_morphological_audit=False,
         prompt_addendum=(

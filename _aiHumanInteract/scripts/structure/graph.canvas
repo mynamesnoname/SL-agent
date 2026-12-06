@@ -88,7 +88,7 @@
       "width": 350,
       "height": 190,
       "color": "5",
-      "text": "## `scripts/run_experiment.py`\n\n**Role:** `entrypoint` · **LOC:** 491 · **Hub:** 0.16\n\nBatch runner for training-set tuning and frozen test-set evaluation using deepseek-flash."
+      "text": "## `scripts/run_experiment.py`\n\n**Role:** `entrypoint` · **LOC:** 492 · **Hub:** 0.16\n\nBatch runner for training-set tuning and frozen test-set evaluation using deepseek-flash."
     },
     {
       "id": "SCR-scripts_run_grading.py",
@@ -218,7 +218,7 @@
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/agent.py`\n\n**Role:** `module` · **LOC:** 650 · **Hub:** 0.16\n\nIterative LLM-vision + deterministic astronomical tools outlining agent."
+      "text": "## `src/sl_vision/agent.py`\n\n**Role:** `module` · **LOC:** 879 · **Hub:** 0.16\n\nIterative LLM-vision + deterministic astronomical tools outlining agent."
     },
     {
       "id": "SCR-src_sl_vision_arc_geometry.py",
@@ -258,7 +258,7 @@
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/evaluator.py`\n\n**Role:** `module` · **LOC:** 76 · **Hub:** 0.18\n\nIndependent stateless deepseek-flash visual evaluator for every outlining iteration."
+      "text": "## `src/sl_vision/evaluator.py`\n\n**Role:** `module` · **LOC:** 84 · **Hub:** 0.18\n\nIndependent stateless deepseek-flash visual evaluator for every outlining iteration."
     },
     {
       "id": "SCR-src_sl_vision_grader.py",
@@ -338,7 +338,7 @@
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/render.py`\n\n**Role:** `module` · **LOC:** 231 · **Hub:** 0.18\n\nDiagnostic and final outline visualization rendering for LLM vision and human presentation."
+      "text": "## `src/sl_vision/render.py`\n\n**Role:** `module` · **LOC:** 292 · **Hub:** 0.18\n\nDiagnostic and final outline visualization rendering for LLM vision and human presentation."
     },
     {
       "id": "SCR-src_sl_vision_reporter.py",
@@ -358,7 +358,7 @@
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `src/sl_vision/tools.py`\n\n**Role:** `module` · **LOC:** 1500 · **Hub:** 0.38\n\nDeterministic astronomical tools for foreground subtraction, arc/multi-image extraction, and photometry."
+      "text": "## `src/sl_vision/tools.py`\n\n**Role:** `module` · **LOC:** 1507 · **Hub:** 0.38\n\nDeterministic astronomical tools for foreground subtraction, arc/multi-image extraction, and photometry."
     },
     {
       "id": "SCR-src_sl_vision_topo_peaks.py",
@@ -408,7 +408,7 @@
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `tests/test_mge.py`\n\n**Role:** `test` · **LOC:** 417 · **Hub:** 0.16\n\nUnit tests for PSF-convolved MGE foreground subtraction, centroid refinement, and dipole veto."
+      "text": "## `tests/test_mge.py`\n\n**Role:** `test` · **LOC:** 455 · **Hub:** 0.16\n\nUnit tests for PSF-convolved MGE foreground subtraction, centroid refinement, and dipole veto."
     },
     {
       "id": "SCR-tests_test_morphology_and_vlm_veto.py",

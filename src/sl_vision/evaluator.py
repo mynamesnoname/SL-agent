@@ -43,8 +43,16 @@ class DeepSeekFlashEvaluator:
         self.client = client
 
     def evaluate(self, panel_path: Path, state_summary: dict[str, Any], iteration: int) -> dict[str, Any]:
+        s0_ctx = state_summary.get("stage0_context")
+        s0_banner = (
+            f"{s0_ctx.get('note', '')}\n"
+            "【评审提醒】请同步检查图心搜索框 `suggested_center_arc_bounds` 内是否存在尚未圈出的红/蓝大尺度巨弧；"
+            "若该巨弧在 Panel 1/2 中清晰弯曲且凹面朝向当前前景但尚未被圈出，请在 `issues` 与 `suggested_fixes` 中明确指出并优先建议 `extract_region`。\n\n"
+            if isinstance(s0_ctx, dict) and s0_ctx.get("note")
+            else ""
+        )
         user_text = (
-            f"请评估以下强透镜样本在第 {iteration} 轮迭代的圈选结果。\n"
+            f"{s0_banner}请评估以下强透镜样本在第 {iteration} 轮迭代的圈选结果。\n"
             f"当前程序测量状态（原生像素坐标 xy，原点左下）：\n"
             f"{json.dumps(state_summary, ensure_ascii=False)}\n\n"
             "请结合 4 联图给出客观评分与可执行的修正建议（严格 JSON）。"

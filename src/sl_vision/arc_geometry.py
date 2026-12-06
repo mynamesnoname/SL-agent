@@ -174,11 +174,11 @@ def analyze_arc_center(
         and fg_mask[iy, ix]
     )
     # Physical "arc center on foreground" criterion:
-    # either directly inside fg_mask, or within foreground body radius (max(fg_equiv_r * 1.25, 9.0) px)
-    on_fg_radius = max(fg_equiv_r * 1.25, 9.0)
+    # either directly inside fg_mask, or within foreground body radius (and proportional tolerance for large cluster arcs)
+    on_fg_radius = max(fg_equiv_r * 1.25, 9.0, 0.35 * med_r_fg)
     arc_center_on_fg = bool(
         concavity_toward_fg
-        and ar <= 120.0
+        and ar <= 150.0
         and (in_fg_mask or (offset_px <= on_fg_radius and offset_ratio <= 0.65))
     )
 

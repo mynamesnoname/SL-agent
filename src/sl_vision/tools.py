@@ -205,11 +205,17 @@ class LensToolbox:
         nn_prob_thresh: float | None = None,
         use_topo_peaks: bool = False,
         use_color_ellipse: bool = False,
+        fg_center_hint: tuple[float, float] | None = None,
     ) -> dict[str, Any]:
         """Run initial SEP source extraction, foreground subtraction, and candidate seeding."""
         self._estimate_background()
         h, w = self.shape
         cx_img, cy_img = w / 2.0, h / 2.0
+        target_x, target_y = (
+            (float(np.clip(fg_center_hint[0], 5.0, w - 6.0)), float(np.clip(fg_center_hint[1], 5.0, h - 6.0)))
+            if fg_center_hint is not None
+            else (cx_img, cy_img)
+        )
 
         sep.set_extract_pixstack(200000)
         objects, seg = sep.extract(
@@ -224,16 +230,17 @@ class LensToolbox:
         self._sep_objects = objects
         self._sep_seg = seg
 
-        # Pick central foreground galaxy
+        # Pick foreground galaxy around fg_center_hint (or image center if no hint)
         best_idx = None
         if len(objects) > 0:
-            dists = np.hypot(objects["x"] - cx_img, objects["y"] - cy_img)
-            near = np.where(dists <= 35.0)[0]
+            dists = np.hypot(objects["x"] - target_x, objects["y"] - target_y)
+            search_r = 22.0 if fg_center_hint is not None else 35.0
+            near = np.where(dists <= search_r)[0]
             if len(near) > 0:
-                # Prefer bright, central object
-                scores = np.log1p(np.maximum(objects["flux"][near], 0.0)) - 0.18 * dists[near]
+                dist_pen = 0.25 if fg_center_hint is not None else 0.18
+                scores = np.log1p(np.maximum(objects["flux"][near], 0.0)) - dist_pen * dists[near]
                 best_idx = int(near[int(np.argmax(scores))])
-            else:
+            elif fg_center_hint is None:
                 best_idx = int(np.argmin(dists))
 
         if best_idx is not None:
@@ -249,7 +256,7 @@ class LensToolbox:
             exclude = (seg > 0) & (seg != (best_idx + 1))
             exclude = ndi.binary_dilation(exclude, iterations=2)
         else:
-            cx, cy, q, pa = cx_img, cy_img, 0.85, 0.0
+            cx, cy, q, pa = target_x, target_y, 0.85, 0.0
             yy, xx = np.indices(self.shape)
             self.fg_mask = np.hypot(xx - cx, yy - cy) <= 8.0
             exclude = np.zeros(self.shape, dtype=bool)
