@@ -237,7 +237,7 @@ STRATEGIES: dict[str, StrategyConfig] = {
     ),
     "v12_rule": StrategyConfig(
         version="v12_rule",
-        max_iterations=3,
+        max_iterations=4,
         init_snr_thresh=2.6,
         max_init_candidates=8,
         use_nn_preselector=False,
@@ -247,16 +247,16 @@ STRATEGIES: dict[str, StrategyConfig] = {
         core_mask_radius_arcsec=0.45,
         core_mask_mode="gaussian_3sigma",
         core_mask_n_sigma=3.0,
-        stop_score_threshold=8.5,
+        stop_score_threshold=8.2,
         pass_eval_feedback=True,
         rollback_on_regression=True,
         mge_mode="integrated_plus",
         use_physics_rule_grader=True,
         use_vlm_morphological_audit=False,
         prompt_addendum=(
-            "0. 本轮采用【Mode A+ 多波段 PSF-MGE 前景扣减 + 严格交叉 PSF 原图蓝超量 Color Map + 爱因斯坦环总信噪比 + 四门控透明物理规则分级】协同策略。\n"
-            "1. 已取消 3.0″ 物理角半径硬限制：允许保留星系群/团尺度的大半径真实蓝弧（如 3.0″–5.5″），请结合 Panel 3 蓝超量颜色与弧心落于前景（× 标记）区分真实大半径透镜弧与无关红/黄场星系。\n"
-            "2. 结合 MGE 残差图、Panel 3 蓝超量 Color Map 与【弧心落于前景（× 标记）】：`FG_COLOR_COMP`（与前景同色伴星系）重点核查剔除；`PRIMARY_ARC`/`MATCH_ARC` 与 MGE 确证对侧反像优先保留并精准标注。"
+            "0. 本轮采用【Mode A+ 多波段 PSF-MGE 前景扣减 + 严格交叉 PSF 原图色差 Color Map + 爱因斯坦环总信噪比 + 四门控透明物理规则分级】协同策略。\n"
+            "1. 已取消 3.0″ 物理角半径硬限制：允许保留星系群/团尺度的大半径真实异色透镜弧（如 3.0″–5.5″），请结合 Panel 3 色差图与弧心落于前景（× 标记）及 `test_lens_hypothesis` 区分真实大半径透镜弧与无关场星系。\n"
+            "2. 结合 MGE 残差图、Panel 3 色差图与【弧心落于前景（× 标记）】：`FG_COLOR_COMP`（与前景同色伴星系）重点核查剔除；`PRIMARY_ARC`/`MATCH_ARC`/`NEAR_CORE_BLENDED` 与 MGE 确证对侧反像优先保留并精准标注。"
         ),
     ),
 }

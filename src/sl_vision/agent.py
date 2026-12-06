@@ -173,6 +173,7 @@ MGE_MODE_A_ADDENDUM = """【模式 A · MGE 前景光减除与反像协同迭代
   它会同时计算：无量纲半径 `r / fg_reff_arcsec`、椭圆共环一致性、Liouville 表面亮度守恒差（mag）、径向极薄度（相对 PSF）以及 **解析 SIE 源平面反投重合度（`sie_normalized_scatter`）**，并明确点出破坏共源一致性的 `outlier_regions`。
 - 【反锚定外圈主动巡检（重要！）】：不要只盯着 Iter 0 核区最亮的单个种子打转！由于 Iter 0 自动种子仅覆盖内环 `<=3.0″`（避免远场杂星系干扰），每轮请务必检查 `state.outer_blue_excess_alerts`（程序在 `3.0″–5.5″` 外圈扫描到的强蓝超量候选提示）并扫视 Panel 3 蓝超量图与 10″×10″ MGE 残差图：若外圈存在多段同半径、切向拉长的深蓝弧段尚未被圈出，务必先用 `extract_region`（可直接参考 `suggested_bounds`）提取，再调用 `test_lens_hypothesis` 检验不同组合的 SIE 源平面重合度，根据 `outlier_regions` 剔除随机闯入的远场星系（通常 `r/Reff > 5.5` 或不满足共源反投）！
 - 【高红移红源强透镜（Red-Red Strong Lenses）排查（避免蓝源偏置！）】：Panel 3 展示的是相对前景的 4 波段色差：深蓝 = 比前景更蓝，**深红（强负蓝超量，`dmag_vis_h >= +0.35` 且 `color_dist_to_fg > 0.45`）= 显著比前景更红的高红移/尘埃红化源**，白/淡色 = 与前景同色。若在前景近旁（`r ≈ 0.5″–2.5″`）看到**位于 180° 对侧的一对紧凑深红亮团（或深红切向弧 + 对侧深红反像）**，切勿因它不是蓝色就漏圈！应先用 `extract_region` / `add_point_source` 把这对红像圈出，再调用 `mge_subtract`（开启 `mask_existing_detections: true`）避免未掩膜红主像拉偏前景质心产生假偶极子！
+- 【极坐标细淡切向弧脊巡检】：若 `state.faint_tangential_ridge_alerts` 非空，说明程序通过极坐标切向平滑 + 径向二阶梯度（`-∂²I/∂r² ≥ 5.5σ`，跨角 `≥ 18°`）在 MGE 残差中发现了单像素较淡（`~2–3σ`）但细长相干的真实切向弧脊！请务必对照 MGE Panel 3 与 VIS Panel 2 核验，若确为围绕前景的细长弯弧，直接用 `extract_region`（参考 `suggested_bounds`，将 `snr_thresh` 设为 `1.6–1.8`）将其完整提取出来！
 - 【区分“锐利真实透镜弧”与“外围弥散蓝晕/尘埃/低面亮度外盘”】：Panel 3 色差图经过较宽的 NIR PSF 平滑，**外围大面积弥散尘埃、低面亮度旋臂或恒星形成外晕在 Panel 3 上也会显蓝，但在原生高分辨 VIS（Panel 1/2 与 MGE Panel 3）里缺乏锐利弧脊**！请重点核查程序给出的 `diffuse_halo_flag` 与 `mean_pixel_snr`：若某区域 `diffuse_halo_flag=true`（`pixels >= 45`、`mean_pixel_snr < 1.8`、`peak_snr < 4.5`、`local_contrast_residual` 极低），极可能是弥散外晕/尘埃噪声而非真实透镜弧，应果断剔除或收缩边界，**切勿被外围大块弥散蓝晕带偏而漏掉前景核边 `r ≈ 0.5″–1.0″` 处 VIS 极锐利（`peak_snr >= 10`、`mean_pixel_snr >= 3.5`、可能因宽 NIR PSF 漏光标为 `NEAR_CORE_BLENDED`）的真正紧凑透镜弧！若 MGE 无偶极且 VIS 残差显示贴核锐利弯弧，应保留并 `merge_regions` 而非删除。**
 """
 
@@ -326,7 +327,18 @@ class IterativeLensAgent:
             # Check stopping criteria
             if it == self.config.max_iterations - 1:
                 break
-            if (not eval_res["needs_more_iteration"]) and (eval_res["overall_score"] >= self.config.stop_score_threshold):
+            if eval_res["overall_score"] >= self.config.stop_score_threshold:
+                break
+            if (not eval_res["needs_more_iteration"]) and (eval_res["overall_score"] >= self.config.stop_score_threshold - 0.4):
+                break
+            # Plateau early-stop: once already high quality (>= 7.8), stop after 2 consecutive non-improving rounds
+            if (
+                it >= 2
+                and best_score >= 7.8
+                and len(iterations) >= 3
+                and eval_res["overall_score"] <= iterations[-2]["evaluation"]["overall_score"]
+                and iterations[-2]["evaluation"]["overall_score"] <= iterations[-3]["evaluation"]["overall_score"]
+            ):
                 break
 
             # Ask vision agent for next refinement actions; when rolled back, pass the matching best image & eval!
@@ -342,6 +354,30 @@ class IterativeLensAgent:
             }
             if prev_action_results:
                 user_payload["previous_action_results"] = prev_action_results[-5:]
+            if len(iterations) > 1:
+                history_brief: list[dict[str, Any]] = []
+                for prev_rec in iterations[:-1]:
+                    prev_dec = prev_rec.get("agent_decision") or {}
+                    prev_acts = []
+                    for ar in prev_rec.get("action_results") or []:
+                        act = ar.get("action")
+                        if isinstance(act, dict):
+                            t = str(act.get("tool", ""))
+                            a = act.get("args") or {}
+                            key_arg = a.get("region_id") or a.get("region_ids") or a.get("fit_mode") or a.get("bounds")
+                            prev_acts.append(f"{t}({key_arg})" if key_arg is not None else t)
+                    history_brief.append({
+                        "iter": prev_rec.get("iteration"),
+                        "overall_score": (prev_rec.get("evaluation") or {}).get("overall_score"),
+                        "rolled_back_next": bool(
+                            iterations[prev_rec["iteration"] + 1].get("rolled_back_after_eval")
+                            if prev_rec["iteration"] + 1 < len(iterations)
+                            else False
+                        ),
+                        "actions": prev_acts,
+                        "agent_note": str(prev_dec.get("observation", ""))[:120],
+                    })
+                user_payload["action_history_brief"] = history_brief
             if self.config.pass_eval_feedback:
                 user_payload["evaluator_feedback"] = {
                     "overall_score": active_eval["overall_score"],

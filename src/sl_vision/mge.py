@@ -200,6 +200,53 @@ def _build_gaussian_bank(
     return np.stack(basis, axis=0)
 
 
+def _estimate_outer_halo_geometry(
+    roi_d: np.ndarray,
+    roi_r: np.ndarray,
+    lx0: float,
+    ly0: float,
+    pa_bulge_rad: float,
+    exclude_roi: np.ndarray | None = None,
+) -> tuple[float, float]:
+    """Estimate outer contiguous galaxy halo (q_outer, pa_outer_rad) in 6 <= r <= 26 px.
+
+    Restricts to the central connected component of (snr >= 3.0) containing (lx0, ly0)
+    so detached arcs or companion galaxies never bias the outer disk axis ratio or PA.
+    """
+    rh, rw = roi_d.shape
+    ryy, rxx = np.mgrid[0:rh, 0:rw]
+    dx = rxx - lx0
+    dy = ryy - ly0
+    rrr = np.hypot(dx, dy)
+    snr = roi_d / np.maximum(roi_r, 1e-8)
+    body = (snr >= 3.0) & (rrr <= 26.0)
+    if exclude_roi is not None:
+        body = body & ((~exclude_roi) | (rrr <= 3.0))
+    cy_i = int(np.clip(round(ly0), 0, rh - 1))
+    cx_i = int(np.clip(round(lx0), 0, rw - 1))
+    lbl, n_comp = ndi.label(body, structure=np.ones((3, 3)))
+    core_lbl = int(lbl[cy_i, cx_i]) if n_comp > 0 else 0
+    if core_lbl == 0:
+        return 1.0, pa_bulge_rad
+    m = (lbl == core_lbl) & (rrr >= 6.0)
+    if int(m.sum()) < 16:
+        return 1.0, pa_bulge_rad
+    wt = np.maximum(roi_d[m], 0.0)
+    wsum = float(wt.sum())
+    if wsum <= 1e-12:
+        return 1.0, pa_bulge_rad
+    mxx = float(np.sum(wt * dx[m] * dx[m]) / wsum)
+    myy = float(np.sum(wt * dy[m] * dy[m]) / wsum)
+    mxy = float(np.sum(wt * dx[m] * dy[m]) / wsum)
+    tr = mxx + myy
+    det = max((mxx - myy) ** 2 + 4.0 * mxy * mxy, 0.0)
+    lam1 = max(0.5 * (tr + math.sqrt(det)), 1e-6)
+    lam2 = max(0.5 * (tr - math.sqrt(det)), 1e-6)
+    q_outer = float(np.clip(math.sqrt(lam2 / lam1), 0.12, 1.0))
+    pa_outer = 0.5 * math.atan2(2.0 * mxy, mxx - myy)
+    return q_outer, pa_outer
+
+
 def _estimate_outer_disk_pa_rad(
     roi_d: np.ndarray,
     roi_r: np.ndarray,
@@ -379,13 +426,15 @@ def fit_mge_fixed_geometry(
     rrr = np.hypot(rxx - lx0, ryy - ly0)
 
     q_clamped = float(np.clip(q, 0.14 if fit_mode == "edge_on" else 0.25, 1.0))
-    use_thin_disk = (fit_mode == "edge_on") or (q_clamped < 0.55)
     ex_roi = exclude_mask[ry1:ry2, rx1:rx2] if exclude_mask is not None else None
+    q_outer, pa_outer_rad = _estimate_outer_halo_geometry(roi_d, roi_r, lx0, ly0, pa_rad, exclude_roi=ex_roi)
+    use_thin_disk = (fit_mode == "edge_on") or (q_clamped < 0.55) or (q_outer < 0.65)
     if use_thin_disk:
-        pa_disk_rad = _estimate_outer_disk_pa_rad(roi_d, roi_r, lx0, ly0, pa_rad, exclude_roi=ex_roi)
+        pa_disk_rad = pa_outer_rad if q_outer < 0.65 else _estimate_outer_disk_pa_rad(roi_d, roi_r, lx0, ly0, pa_rad, exclude_roi=ex_roi)
         sig_disk = np.geomspace(0.5, 32.0, 11)
         sig_bulge = np.geomspace(0.5, 28.0, 11)
-        b_disk = _build_gaussian_bank((rh, rw), lx0, ly0, 0.12, pa_disk_rad, psf_norm, sig_disk, [0.12, 0.20], a4=0.04)
+        q_disk_sets = [0.12, 0.22, 0.42] if q_clamped >= 0.55 else [0.12, 0.20]
+        b_disk = _build_gaussian_bank((rh, rw), lx0, ly0, q_disk_sets[0], pa_disk_rad, psf_norm, sig_disk, q_disk_sets, a4=0.04)
         b_bulge = _build_gaussian_bank((rh, rw), lx0, ly0, q_clamped, pa_rad, psf_norm, sig_bulge, [q_clamped, min(1.0, q_clamped + 0.25)])
         basis = np.concatenate([b_disk, b_bulge], axis=0)
     else:
@@ -548,13 +597,15 @@ def run_mge_subtraction(
     rrr = np.hypot(rxx - lx0, ryy - ly0)
 
     ex_roi = exclude_mask[ry1:ry2, rx1:rx2] if exclude_mask is not None else None
-    use_thin_disk = (mode == "edge_on") or (q < 0.55)
+    q_outer, pa_outer_rad = _estimate_outer_halo_geometry(roi_d, roi_r, lx0, ly0, pa_rad, exclude_roi=ex_roi)
+    use_thin_disk = (mode == "edge_on") or (q < 0.55) or (q_outer < 0.65)
     if use_thin_disk:
-        pa_disk_rad = _estimate_outer_disk_pa_rad(roi_d, roi_r, lx0, ly0, pa_rad, exclude_roi=ex_roi)
+        pa_disk_rad = pa_outer_rad if q_outer < 0.65 else _estimate_outer_disk_pa_rad(roi_d, roi_r, lx0, ly0, pa_rad, exclude_roi=ex_roi)
         sig_disk = np.geomspace(0.5, 32.0, 11)
         sig_bulge = np.geomspace(0.4, 28.0, 11)
+        q_disk_sets = [0.12, 0.22, 0.42] if q >= 0.55 else [0.12, 0.20]
         basis_list = [
-            _build_gaussian_bank((rh, rw), lx0, ly0, 0.12, pa_disk_rad, psf_norm, sig_disk, [0.12, 0.20], a4=0.04),
+            _build_gaussian_bank((rh, rw), lx0, ly0, q_disk_sets[0], pa_disk_rad, psf_norm, sig_disk, q_disk_sets, a4=0.04),
             _build_gaussian_bank((rh, rw), lx0, ly0, q, pa_rad, psf_norm, sig_bulge, [q, min(1.0, q + 0.25)]),
         ]
     else:

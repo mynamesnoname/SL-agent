@@ -1348,6 +1348,86 @@ class LensToolbox:
         alerts.sort(key=lambda t: -t[0])
         return [a for _, a in alerts[:max_alerts]]
 
+    def _find_faint_tangential_ridge_alerts(
+        self,
+        min_r_px: float = 7.0,
+        max_r_px: float = 40.0,
+        min_peak_ridge_snr: float = 5.5,
+        min_span_deg: float = 18.0,
+        max_alerts: int = 2,
+    ) -> list[dict[str, Any]]:
+        """Polar tangential-smoothed radial-ridge (-d2I/dr2) advisory scan for faint, thin arcs.
+
+        Coherently integrates faint (~2-3 sigma/px) long tangential arcs along theta while
+        suppressing compact round field galaxies and diffuse blobs. Never auto-outlines;
+        surfaces suggested_bounds so Agent can extract_region(..., snr_thresh=1.6).
+        """
+        snr = self.residual_snr
+        if snr is None or snr.shape != self.shape:
+            return []
+        cx, cy = self.fg_center_xy
+        px_scale = max(self.pixel_scale_arcsec, 1e-4)
+        n_r = int(round((max_r_px - min_r_px) / 0.5)) + 1
+        r_grid = np.linspace(min_r_px, max_r_px, max(n_r, 10))
+        th_grid = np.linspace(0.0, 2.0 * math.pi, 180, endpoint=False)
+        RR, TT = np.meshgrid(r_grid, th_grid, indexing="ij")
+        XX = cx + RR * np.cos(TT)
+        YY = cy + RR * np.sin(TT)
+        polar_snr = ndi.map_coordinates(np.nan_to_num(snr, nan=0.0), [YY, XX], order=1, mode="constant", cval=0.0)
+        tang_smooth = ndi.gaussian_filter(polar_snr, sigma=(1.2, 3.5), mode=("nearest", "wrap"))
+        ridge = -np.gradient(np.gradient(tang_smooth, axis=0), axis=0)
+        quiet = ridge[r_grid >= max(min_r_px + 10.0, max_r_px - 10.0)]
+        med = float(np.median(quiet)) if quiet.size else 0.0
+        mad = float(np.median(np.abs(quiet - med))) if quiet.size else 1.0
+        noise_std = max(1.4826 * mad, 1e-6)
+        ridge_snr = (ridge - med) / noise_std
+
+        cand = (ridge_snr >= 3.2) & (tang_smooth >= 1.2)
+        if not cand.any():
+            return []
+        lbl, n_comp = ndi.label(cand, structure=np.ones((3, 3)))
+        existing = np.zeros(self.shape, dtype=bool)
+        for det in self.detections.values():
+            existing |= ndi.binary_dilation(det.mask, iterations=2)
+
+        alerts: list[tuple[float, dict[str, Any]]] = []
+        for idx in range(1, n_comp + 1):
+            cm = lbl == idx
+            if int(cm.sum()) < 8:
+                continue
+            th_bins = int(np.unique(np.where(cm)[1]).size)
+            span_deg = th_bins * 2.0
+            if span_deg < min_span_deg:
+                continue
+            pk_ridge = float(np.max(ridge_snr[cm]))
+            if pk_ridge < min_peak_ridge_snr:
+                continue
+            xs = XX[cm]
+            ys = YY[cm]
+            ix = np.clip(np.round(xs).astype(int), 0, self.shape[1] - 1)
+            iy = np.clip(np.round(ys).astype(int), 0, self.shape[0] - 1)
+            covered_frac = float(np.mean(existing[iy, ix]))
+            if covered_frac > 0.35:
+                continue
+            r_med = float(np.median(RR[cm]))
+            alerts.append((
+                pk_ridge,
+                {
+                    "xy": [round(float(np.median(xs)), 1), round(float(np.median(ys)), 1)],
+                    "radius_arcsec": round(r_med * px_scale, 2),
+                    "angular_span_deg": round(span_deg, 1),
+                    "peak_ridge_snr": round(pk_ridge, 2),
+                    "suggested_bounds": [
+                        max(0, int(np.floor(xs.min())) - 4),
+                        max(0, int(np.floor(ys.min())) - 4),
+                        min(self.shape[1], int(np.ceil(xs.max())) + 5),
+                        min(self.shape[0], int(np.ceil(ys.max())) + 5),
+                    ],
+                },
+            ))
+        alerts.sort(key=lambda t: -t[0])
+        return [a for _, a in alerts[:max_alerts]]
+
     def export_contours(self) -> dict[str, Any]:
         """Export ordered closed contour pixel trajectories (native xy) for foreground and all detections."""
         return {
@@ -1377,6 +1457,7 @@ class LensToolbox:
     def summary(self) -> dict[str, Any]:
         self._refresh_color_consistency()
         outer_alerts = self._find_outer_blue_excess_alerts()
+        ridge_alerts = self._find_faint_tangential_ridge_alerts()
         return {
             "sample_id": self.sample.sample_id,
             "image_shape_hw": list(self.shape),
@@ -1396,6 +1477,7 @@ class LensToolbox:
                 for det in self.detections.values()
             ],
             **({"outer_blue_excess_alerts": outer_alerts} if outer_alerts else {}),
+            **({"faint_tangential_ridge_alerts": ridge_alerts} if ridge_alerts else {}),
             **({"mge_summary": self.last_mge_result.to_summary_dict()} if self.last_mge_result is not None else {}),
         }
 

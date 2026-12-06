@@ -2198,7 +2198,7 @@
       "to": "SCR:src/sl_vision/mge.py",
       "weight": 0.3414,
       "coactivations": 2,
-      "similarity": 0.6348,
+      "similarity": 0.6338,
       "origin": "hebbian_coactivation",
       "provenance": "associative"
     },
@@ -3260,7 +3260,7 @@
       "to": "SCR:tests/test_mge.py",
       "weight": 0.2916,
       "coactivations": 0,
-      "similarity": 0.7281,
+      "similarity": 0.7207,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
@@ -4322,7 +4322,7 @@
       "to": "SCR:src/sl_vision/tools.py",
       "weight": 0.224,
       "coactivations": 0,
-      "similarity": 0.6263,
+      "similarity": 0.6319,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
@@ -4547,7 +4547,7 @@
       "to": "SCR:src/sl_vision/morphology_features.py",
       "weight": 0.2074,
       "coactivations": 0,
-      "similarity": 0.6057,
+      "similarity": 0.6059,
       "origin": "semantic_seed",
       "provenance": "associative"
     },

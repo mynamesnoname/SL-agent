@@ -367,6 +367,49 @@ def test_mge_bulge_plus_twisted_thin_disk_with_irls():
     assert float(snr[78, 60]) > 25.0
 
 
+def test_faint_tangential_ridge_alert_detects_thin_low_sb_arc():
+    """Polar tangential-smoothed radial-ridge (-d2I/dr2) detector flags a faint (~2.5 sigma/px)
+    50-deg tangential arc without auto-outlining it."""
+    from pathlib import Path
+    from sl_vision.io_utils import LoadedSample
+    from sl_vision.tools import LensToolbox
+
+    rng = np.random.default_rng(42)
+    h, w = 141, 141
+    yy, xx = np.mgrid[0:h, 0:w]
+    cx, cy = 70.0, 70.0
+    rr = np.hypot(xx - cx, yy - cy)
+    th = np.degrees(np.arctan2(yy - cy, xx - cx))
+    rms = np.full((h, w), 1.0, dtype=np.float64)
+    img = 30.0 * np.exp(-0.5 * (rr / 5.0) ** 2) + rng.normal(0.0, 1.0, size=(h, w))
+    psf = np.exp(-0.5 * ((np.arange(15) - 7)[:, None] ** 2 + (np.arange(15) - 7)[None, :] ** 2) / 1.0 ** 2)
+    psf /= psf.sum()
+
+    sample = LoadedSample(
+        sample_id="synth_faint_ridge",
+        category="A",
+        sample_dir=Path("."),
+        fits_path=Path("synth.fits"),
+        rgb_paths={},
+        data=img,
+        rms=rms,
+        psf=psf,
+        pixel_scale_arcsec=0.1,
+    )
+    tb = LensToolbox(sample, angular_radius_threshold_arcsec=0.0)
+    tb.fg_center_xy = (cx, cy)
+    # Inject faint (~2.6 sigma/px) razor-thin 50-deg tangential arc at r=26 px on right side
+    arc_signal = 2.6 * np.exp(-0.5 * ((rr - 26.0) / 1.0) ** 2) * ((th >= -25.0) & (th <= 25.0))
+    tb.residual_snr = rng.normal(0.0, 0.6, size=(h, w)) + arc_signal
+
+    alerts = tb._find_faint_tangential_ridge_alerts()
+    assert len(alerts) >= 1
+    assert 2.3 <= alerts[0]["radius_arcsec"] <= 2.9
+    assert alerts[0]["angular_span_deg"] >= 20.0
+    assert alerts[0]["peak_ridge_snr"] >= 5.5
+
+
+
 
 
 
