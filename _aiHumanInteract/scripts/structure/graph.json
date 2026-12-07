@@ -214,7 +214,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "modified",
+      "status": "clean",
       "loc": 494,
       "summary": "Batch runner for training-set tuning and frozen test-set evaluation using deepseek-flash.",
       "inferred_note": null,
@@ -550,7 +550,7 @@
       "language": "python",
       "role": "module",
       "status": "modified",
-      "loc": 1118,
+      "loc": 1143,
       "summary": "Iterative LLM-vision + deterministic astronomical tools outlining agent.",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -611,8 +611,8 @@
       "directory": "src/sl_vision",
       "language": "python",
       "role": "module",
-      "status": "untracked",
-      "loc": 388,
+      "status": "modified",
+      "loc": 551,
       "summary": "SL-Graph Lite: Backtrackable hypothesis branch tree and cross-branch VLM adjudicator.",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -624,6 +624,9 @@
         "should_fork_fg_ambiguity",
         "should_fork_mge_mode_ambiguity",
         "find_peripheral_prune_candidates",
+        "should_run_candidate_vetting",
+        "vet_candidates",
+        "build_pruned_branch_specs",
         "_compact_branch_evidence",
         "adjudicate_branches"
       ],
@@ -1113,8 +1116,8 @@
       "directory": "tests",
       "language": "python",
       "role": "test",
-      "status": "untracked",
-      "loc": 150,
+      "status": "modified",
+      "loc": 199,
       "summary": "Unit tests for SL-Graph Lite: HypothesisBranchTree, ambiguity gates, and Cross-Branch Adjudicator.",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -1124,7 +1127,8 @@
       "functions": [
         "test_branch_tree_lineage_and_serialization",
         "test_single_branch_fast_path_zero_extra_tokens",
-        "test_ambiguity_gate_detectors"
+        "test_ambiguity_gate_detectors",
+        "test_candidate_vetting_registry_aggregates_without_2k_explosion"
       ],
       "is_entrypoint": false,
       "governed_by_plans": [],
@@ -2016,9 +2020,10 @@
       "details": [
         "HypothesisBranchTree()",
         "should_fork_mge_mode_ambiguity()",
-        "find_peripheral_prune_candidates()",
         "adjudicate_branches()",
-        "should_fork_fg_ambiguity()"
+        "should_fork_fg_ambiguity()",
+        "should_run_candidate_vetting()",
+        "vet_candidates()"
       ]
     },
     {

@@ -91,6 +91,7 @@ class HypothesisBranchTree:
         self.root_id: str | None = None
         self.winner_node_id: str | None = None
         self.adjudication: dict[str, Any] | None = None
+        self.candidate_registry: dict[str, dict[str, str]] | None = None
         self._seq = 0
 
     def add_node(
@@ -198,6 +199,7 @@ class HypothesisBranchTree:
             "branches": branches,
             "nodes": [n.to_dict() for n in self.nodes.values()],
             "edges": edges,
+            "candidate_registry": self.candidate_registry,
             "adjudication": self.adjudication,
         }
 
@@ -261,6 +263,167 @@ def find_peripheral_prune_candidates(state: dict[str, Any]) -> list[str]:
     if flagged and len(flagged) < len(dets):
         return flagged
     return []
+
+
+# ---------------------------------------------------------------------------
+# Layer-1 Flat Candidate Review Registry (FORMA FA-Style O(k) Vetting)
+# ---------------------------------------------------------------------------
+
+CANDIDATE_VETTING_PROMPT = """你是一位强引力透镜候选目标物理甄别专家（Candidate Vetting Registry）。
+你会看到一张 5 联诊断图（1. VIS Raw / 2. Residual / 3. RingFinder 色差 / 4. RGB / 5. 当前圈选）以及每个已圈出候选 `R#` 的精确物理特征表。
+
+请对表中的**每一个**候选 `R#` 逐一独立判定其物理归属，归入以下三态之一：
+1. `"CONFIRMED_LENS"`：确认为真实引力透镜弧、爱因斯坦环成员或共环对侧反像（切向拉伸或与主弧共环同色、满足 Liouville 表面亮度一致性）。
+2. `"REJECTED_INTERLOPER"`：明确为无关伴星系、远场独立星系、恒星或前景核/盘拟合残差。典型判据：
+   - 当内圈已存在清晰爱因斯坦环/主弧（半径 $R_E$）时，位于 `> 1.9× R_E` 外的孤立紧凑圆形星系（高实心度 `sol >= 0.85`、非切向或无 180° 共环外弧特征）；
+   - 表面亮度（`peak_snr`）与主环相差数倍以上、明显违反 Liouville 表面亮度守恒的浑圆亮星系；
+   - `r >= 2.0″` 且与前景同色（`FG_COLOR_COMP`）的伴星系，或紧贴前景核的同色/红化小残差结（与主弧色差 `d_primary > 1.5 mag`）。
+3. `"AMBIGUOUS"`：物理证据确实存在歧义、介于真像与星系之间（例如颜色接近主弧但略偏径向、或较暗弱的疑似次像），值得分叉留给跨分支裁判做系统级横评。
+
+严格约束：
+- **绝不能**把所有候选都标为 `REJECTED_INTERLOPER`（若存在真实内环/主弧，至少保留主弧为 `CONFIRMED_LENS`）；
+- 若 Panel 3 中央存在 NIR 芯片缺口带（导致 `dmag=10.0`），请完全依据 VIS 形态、半径倍比、实心度与表面亮度对比判别。
+
+只输出严格 JSON：
+{
+  "candidates": {
+    "R#": {
+      "status": "CONFIRMED_LENS | REJECTED_INTERLOPER | AMBIGUOUS",
+      "reason": "一句话物理判据（结合半径倍比、形态切向性、表面亮度或颜色）"
+    }
+  }
+}
+"""
+
+
+def should_run_candidate_vetting(state: dict[str, Any]) -> bool:
+    """Zero-LLM pre-filter: trigger flat per-candidate vetting only when >=2 detections have ambiguity cues."""
+    dets = list((state or {}).get("detections") or [])
+    if len(dets) < 2:
+        return False
+    if len(dets) >= 3:
+        return True
+    radii = [float(d.get("radius_arcsec", 0.0) or 0.0) for d in dets]
+    r_min, r_max = min(radii), max(radii)
+    if r_max / max(r_min, 0.4) >= 1.8:
+        return True
+    for d in dets:
+        if (
+            d.get("far_outside_primary_ring_flag")
+            or d.get("outer_fgcol_companion_flag")
+            or d.get("interloper_galaxy_flag")
+            or d.get("color_verdict") == "FG_COLOR_COMP"
+            or (d.get("arc_fit_status") == "curved_fit" and d.get("arc_center_on_fg") is False)
+        ):
+            return True
+    return False
+
+
+def vet_candidates(
+    client: Any,
+    node: BranchNode,
+    *,
+    sample_id: str,
+) -> tuple[dict[str, dict[str, str]], int]:
+    """Run 1 structured VLM call to classify every candidate R# into CONFIRMED / REJECTED / AMBIGUOUS."""
+    st = node.state or {}
+    dets = list(st.get("detections") or [])
+    if len(dets) < 2:
+        return {}, 0
+
+    radii = [float(d.get("radius_arcsec", 0.0) or 0.0) for d in dets]
+    ref_r = max(min(r for r in radii if r >= 0.35) if any(r >= 0.35 for r in radii) else 0.5, 0.4)
+    table = [
+        {
+            "id": d.get("id"),
+            "kind": d.get("kind"),
+            "r_arcsec": d.get("radius_arcsec"),
+            "r_over_inner_r": round(float(d.get("radius_arcsec", 0.0) or 0.0) / ref_r, 2),
+            "az_deg": d.get("azimuth_deg"),
+            "peak_snr": d.get("peak_snr"),
+            "pixels": d.get("pixels"),
+            "dmag_vis_yjh": [d.get("dmag_vis_y"), d.get("dmag_vis_j"), d.get("dmag_vis_h")],
+            "d_fg": d.get("color_dist_to_fg"),
+            "d_primary": d.get("color_dist_to_primary_arc"),
+            "color_verdict": d.get("color_verdict"),
+            "tang": d.get("tangential_alignment"),
+            "solidity": d.get("solidity"),
+            "on_fg": d.get("arc_center_on_fg"),
+            "interloper_flag": d.get("interloper_galaxy_flag"),
+            **({"far_outside_primary_ring_flag": True} if d.get("far_outside_primary_ring_flag") else {}),
+            **({"outer_fgcol_companion_flag": True} if d.get("outer_fgcol_companion_flag") else {}),
+        }
+        for d in dets
+    ]
+    user_text = (
+        f"样本 `{sample_id}` 当前共有 {len(dets)} 个圈选候选（前景中心 {(st.get('foreground') or {}).get('center_xy')}，"
+        f"内圈参考半径约 {ref_r:.2f}\"）：\n"
+        f"{json.dumps(table, ensure_ascii=False, indent=2)}\n\n"
+        "请结合 5 联诊断图对每个 R# 逐一给出三态物理判定 JSON。"
+    )
+    img_paths = [Path(node.panel_path)] if node.panel_path and Path(node.panel_path).exists() else []
+    try:
+        dec, usage, _ = client.chat_json(
+            system_prompt=CANDIDATE_VETTING_PROMPT,
+            user_text=user_text,
+            image_paths=img_paths,
+            max_tokens=8192,
+        )
+        tokens = int((usage or {}).get("total_tokens", 0))
+        raw_map = dec.get("candidates") if isinstance(dec, dict) else None
+        if not isinstance(raw_map, dict):
+            return {}, tokens
+        registry: dict[str, dict[str, str]] = {}
+        allowed = {"CONFIRMED_LENS", "REJECTED_INTERLOPER", "AMBIGUOUS"}
+        for d in dets:
+            rid = str(d.get("id") or "")
+            if not rid:
+                continue
+            item = raw_map.get(rid) or {}
+            status = str(item.get("status") or "CONFIRMED_LENS").strip().upper()
+            if status not in allowed:
+                status = "CONFIRMED_LENS"
+            registry[rid] = {
+                "status": status,
+                "reason": str(item.get("reason") or ""),
+            }
+        return registry, tokens
+    except Exception:
+        return {}, 0
+
+
+def build_pruned_branch_specs(
+    registry: dict[str, dict[str, str]],
+    all_det_ids: list[str],
+) -> list[tuple[str, str, list[str]]]:
+    """Aggregate flat 3-state candidate registry into at most 2 system-level counterfactual branches.
+
+    Returns list of `(branch_id, fork_reason, remove_ids)` tuples — avoiding O(2^k) explosion!
+    """
+    if not registry or not all_det_ids:
+        return []
+    confirmed = [rid for rid in all_det_ids if (registry.get(rid) or {}).get("status") == "CONFIRMED_LENS"]
+    rejected = [rid for rid in all_det_ids if (registry.get(rid) or {}).get("status") == "REJECTED_INTERLOPER"]
+    ambiguous = [rid for rid in all_det_ids if (registry.get(rid) or {}).get("status") == "AMBIGUOUS"]
+
+    specs: list[tuple[str, str, list[str]]] = []
+    # Branch 1 (strict): keep ONLY CONFIRMED_LENS (removes REJECTED + AMBIGUOUS)
+    strict_remove = rejected + ambiguous
+    if strict_remove and len(confirmed) >= 1:
+        specs.append((
+            "strict_lens_alt",
+            f"candidate_registry_strict_prune:{','.join(strict_remove)}",
+            strict_remove,
+        ))
+    # Branch 2 (inclusive): remove ONLY REJECTED_INTERLOPER, keeping CONFIRMED + AMBIGUOUS
+    # (only create if it differs from both `main` and `strict_lens_alt`!)
+    if rejected and ambiguous and (len(confirmed) + len(ambiguous)) >= 1:
+        specs.append((
+            "inclusive_lens_alt",
+            f"candidate_registry_inclusive_prune:{','.join(rejected)}",
+            rejected,
+        ))
+    return specs
 
 
 # ---------------------------------------------------------------------------

@@ -7,9 +7,11 @@ from typing import Any
 from sl_vision.branch_tree import (
     HypothesisBranchTree,
     adjudicate_branches,
+    build_pruned_branch_specs,
     find_peripheral_prune_candidates,
     should_fork_fg_ambiguity,
     should_fork_mge_mode_ambiguity,
+    should_run_candidate_vetting,
 )
 
 
@@ -148,3 +150,50 @@ def test_ambiguity_gate_detectors():
     # If all detections are flagged, do NOT prune to empty
     all_flagged = {"detections": [{"id": "R2", "radius_arcsec": 3.8, "far_outside_primary_ring_flag": True}]}
     assert find_peripheral_prune_candidates(all_flagged) == []
+
+
+def test_candidate_vetting_registry_aggregates_without_2k_explosion():
+    # Single detection never triggers vetting
+    assert should_run_candidate_vetting({"detections": [{"id": "R1", "radius_arcsec": 1.0}]}) is False
+    # Two co-radial clean detections do not trigger vetting
+    assert should_run_candidate_vetting({
+        "detections": [
+            {"id": "R1", "radius_arcsec": 1.0, "arc_center_on_fg": True},
+            {"id": "R2", "radius_arcsec": 1.1, "arc_center_on_fg": True},
+        ]
+    }) is False
+    # 3+ detections or radius ratio >= 1.8 triggers vetting
+    assert should_run_candidate_vetting({
+        "detections": [
+            {"id": "R1", "radius_arcsec": 1.0},
+            {"id": "R2", "radius_arcsec": 2.3},
+        ]
+    }) is True
+
+    # 5 candidates -> produces at most 2 aggregated branches (NOT 2^5 = 32!)
+    registry = {
+        "R9": {"status": "CONFIRMED_LENS", "reason": "inner arc"},
+        "R10": {"status": "CONFIRMED_LENS", "reason": "primary arc"},
+        "R11": {"status": "REJECTED_INTERLOPER", "reason": "core residual"},
+        "R12": {"status": "AMBIGUOUS", "reason": "radial blue source"},
+        "R13": {"status": "REJECTED_INTERLOPER", "reason": "bright compact star"},
+    }
+    specs = build_pruned_branch_specs(registry, ["R9", "R10", "R11", "R12", "R13"])
+    assert len(specs) == 2
+    assert specs[0][0] == "strict_lens_alt"
+    assert set(specs[0][2]) == {"R11", "R12", "R13"}
+    assert specs[1][0] == "inclusive_lens_alt"
+    assert set(specs[1][2]) == {"R11", "R13"}
+
+    # When no AMBIGUOUS items exist, only 1 clean strict branch is created
+    reg_no_amb = {
+        "R6": {"status": "CONFIRMED_LENS", "reason": "inner ring"},
+        "R7": {"status": "CONFIRMED_LENS", "reason": "inner ring"},
+        "R4": {"status": "REJECTED_INTERLOPER", "reason": "companion wing"},
+        "R5": {"status": "REJECTED_INTERLOPER", "reason": "outer galaxy"},
+    }
+    specs2 = build_pruned_branch_specs(reg_no_amb, ["R4", "R5", "R6", "R7"])
+    assert len(specs2) == 1
+    assert specs2[0][0] == "strict_lens_alt"
+    assert set(specs2[0][2]) == {"R4", "R5"}
+

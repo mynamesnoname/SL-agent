@@ -11,9 +11,12 @@ import numpy as np
 from .branch_tree import (
     HypothesisBranchTree,
     adjudicate_branches,
+    build_pruned_branch_specs,
     find_peripheral_prune_candidates,
     should_fork_fg_ambiguity,
     should_fork_mge_mode_ambiguity,
+    should_run_candidate_vetting,
+    vet_candidates,
 )
 from .evaluator import DeepSeekFlashEvaluator
 from .grader import compute_grading_features, score_lens_grade, score_physics_rule_grade, score_unified_zenodo_grade
@@ -651,31 +654,53 @@ class IterativeLensAgent:
                 )
                 active_branches += 1
 
-            # Gate 3: Peripheral/companion FP conflict -> explore cleanly pruned counterfactual branch
-            prune_ids = find_peripheral_prune_candidates(main_best_node.state)
+            # Gate 3: FORMA-style flat O(k) Candidate Vetting Registry -> up to 2 aggregated counterfactual branches
+            branch_specs: list[tuple[str, str, list[str]]] = []
             if (
                 active_branches < max_b
-                and prune_ids
                 and main_best_node.snapshot is not None
+                and should_run_candidate_vetting(main_best_node.state)
             ):
+                registry, vet_tokens = vet_candidates(
+                    self.client,
+                    main_best_node,
+                    sample_id=sample.sample_id,
+                )
+                total_tokens += vet_tokens
+                if registry:
+                    branch_tree.candidate_registry = registry
+                    all_ids = [str(d.get("id")) for d in (main_best_node.state or {}).get("detections") or [] if d.get("id")]
+                    branch_specs = build_pruned_branch_specs(registry, all_ids)
+            if not branch_specs and active_branches < max_b and main_best_node.snapshot is not None:
+                prune_ids = find_peripheral_prune_candidates(main_best_node.state)
+                if prune_ids:
+                    branch_specs = [(
+                        "pruned_peripheral_alt",
+                        f"peripheral_fp_conflict:{','.join(prune_ids)}",
+                        prune_ids,
+                    )]
+
+            for b_id, f_reason, remove_ids in branch_specs:
+                if active_branches >= max_b or main_best_node.snapshot is None:
+                    break
                 tb.restore(main_best_node.snapshot)
-                for rid in prune_ids:
+                for rid in remove_ids:
                     tb.remove_region(rid)
                 alt_state = tb.summary()
                 alt_panel = render_iteration_panel(
                     tb,
-                    out_dir / "branch_pruned_peripheral.png",
+                    out_dir / f"branch_{b_id}.png",
                     iteration=main_best_node.depth,
                     half_size=panel_half_size,
-                    title_suffix="[branch:pruned]",
+                    title_suffix=f"[branch:{b_id}]",
                 )
                 alt_eval = self.evaluator.evaluate(alt_panel, alt_state, iteration=main_best_node.depth)
                 total_tokens += alt_eval.get("usage", {}).get("total_tokens", 0)
                 branch_tree.add_node(
                     parent_id=main_best_node.node_id,
-                    branch_id="pruned_peripheral_alt",
-                    fork_reason=f"peripheral_fp_conflict:{','.join(prune_ids)}",
-                    action_summary=[f"remove_region({rid})" for rid in prune_ids],
+                    branch_id=b_id,
+                    fork_reason=f_reason,
+                    action_summary=[f"remove_region({rid})" for rid in remove_ids],
                     state=alt_state,
                     panel_path=alt_panel,
                     mge_panel_path=main_best_node.mge_panel_path,
