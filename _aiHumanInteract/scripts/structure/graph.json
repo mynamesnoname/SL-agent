@@ -1,7 +1,7 @@
 {
   "schema_version": "paths-to-modernity-scripts-graph-v1",
-  "node_count": 43,
-  "edge_count": 83,
+  "node_count": 45,
+  "edge_count": 85,
   "cyclic_dependency": null,
   "nodes": [
     {
@@ -214,8 +214,8 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "clean",
-      "loc": 492,
+      "status": "modified",
+      "loc": 494,
       "summary": "Batch runner for training-set tuning and frozen test-set evaluation using deepseek-flash.",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -550,7 +550,7 @@
       "language": "python",
       "role": "module",
       "status": "modified",
-      "loc": 913,
+      "loc": 1118,
       "summary": "Iterative LLM-vision + deterministic astronomical tools outlining agent.",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -602,7 +602,36 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.21
+      "centrality": 0.2096
+    },
+    {
+      "id": "SCR:src/sl_vision/branch_tree.py",
+      "path": "src/sl_vision/branch_tree.py",
+      "name": "branch_tree.py",
+      "directory": "src/sl_vision",
+      "language": "python",
+      "role": "module",
+      "status": "untracked",
+      "loc": 388,
+      "summary": "SL-Graph Lite: Backtrackable hypothesis branch tree and cross-branch VLM adjudicator.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [
+        "BranchNode",
+        "HypothesisBranchTree"
+      ],
+      "functions": [
+        "should_fork_fg_ambiguity",
+        "should_fork_mge_mode_ambiguity",
+        "find_peripheral_prune_candidates",
+        "_compact_branch_evidence",
+        "adjudicate_branches"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.1775
     },
     {
       "id": "SCR:src/sl_vision/color_photometry.py",
@@ -630,7 +659,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.21
+      "centrality": 0.2096
     },
     {
       "id": "SCR:src/sl_vision/dataset.py",
@@ -669,7 +698,7 @@
       "directory": "src/sl_vision",
       "language": "python",
       "role": "module",
-      "status": "modified",
+      "status": "clean",
       "loc": 85,
       "summary": "Independent stateless deepseek-flash visual evaluator for every outlining iteration.",
       "inferred_note": null,
@@ -687,7 +716,7 @@
         "SPEC-001"
       ],
       "verifies_specs": [],
-      "centrality": 0.179
+      "centrality": 0.1775
     },
     {
       "id": "SCR:src/sl_vision/grader.py",
@@ -717,7 +746,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.179
+      "centrality": 0.1775
     },
     {
       "id": "SCR:src/sl_vision/io_utils.py",
@@ -747,7 +776,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.479
+      "centrality": 0.4749
     },
     {
       "id": "SCR:src/sl_vision/lens_hypothesis.py",
@@ -772,7 +801,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.21
+      "centrality": 0.2096
     },
     {
       "id": "SCR:src/sl_vision/llm_client.py",
@@ -834,7 +863,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.4039
+      "centrality": 0.4016
     },
     {
       "id": "SCR:src/sl_vision/morphology_features.py",
@@ -867,7 +896,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.179
+      "centrality": 0.1775
     },
     {
       "id": "SCR:src/sl_vision/nn_preselector.py",
@@ -897,7 +926,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.21
+      "centrality": 0.2096
     },
     {
       "id": "SCR:src/sl_vision/render.py",
@@ -906,7 +935,7 @@
       "directory": "src/sl_vision",
       "language": "python",
       "role": "module",
-      "status": "modified",
+      "status": "clean",
       "loc": 292,
       "summary": "Diagnostic and final outline visualization rendering for LLM vision and human presentation.",
       "inferred_note": null,
@@ -928,7 +957,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.179
+      "centrality": 0.1775
     },
     {
       "id": "SCR:src/sl_vision/reporter.py",
@@ -958,7 +987,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.179
+      "centrality": 0.1775
     },
     {
       "id": "SCR:src/sl_vision/tools.py",
@@ -967,7 +996,7 @@
       "directory": "src/sl_vision",
       "language": "python",
       "role": "module",
-      "status": "modified",
+      "status": "clean",
       "loc": 1584,
       "summary": "Deterministic astronomical tools for foreground subtraction, arc/multi-image extraction, and photometry.",
       "inferred_note": null,
@@ -992,7 +1021,7 @@
         "SPEC-001"
       ],
       "verifies_specs": [],
-      "centrality": 0.3819
+      "centrality": 0.3786
     },
     {
       "id": "SCR:src/sl_vision/topo_peaks.py",
@@ -1017,7 +1046,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.21
+      "centrality": 0.2096
     },
     {
       "id": "SCR:src/sl_vision/vlm_veto.py",
@@ -1046,7 +1075,7 @@
       ],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.179
+      "centrality": 0.1775
     },
     {
       "id": "SCR:tests/test_agent_loop.py",
@@ -1075,6 +1104,32 @@
       "verifies_specs": [
         "SPEC-001"
       ],
+      "centrality": 0.1636
+    },
+    {
+      "id": "SCR:tests/test_branch_tree.py",
+      "path": "tests/test_branch_tree.py",
+      "name": "test_branch_tree.py",
+      "directory": "tests",
+      "language": "python",
+      "role": "test",
+      "status": "untracked",
+      "loc": 150,
+      "summary": "Unit tests for SL-Graph Lite: HypothesisBranchTree, ambiguity gates, and Cross-Branch Adjudicator.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [
+        "_StubAdjudicatorClient"
+      ],
+      "functions": [
+        "test_branch_tree_lineage_and_serialization",
+        "test_single_branch_fast_path_zero_extra_tokens",
+        "test_ambiguity_gate_detectors"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
       "centrality": 0.1636
     },
     {
@@ -1464,6 +1519,17 @@
       "provenance": "observed",
       "details": [
         "topo_3d_slice_demo"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/agent.py",
+      "to": "SCR:src/sl_vision/branch_tree.py",
+      "from_path": "src/sl_vision/agent.py",
+      "to_path": "src/sl_vision/branch_tree.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "branch_tree"
       ]
     },
     {
@@ -1938,6 +2004,21 @@
         "load_psd_masks()",
         "persistent_peaks_and_saddles()",
         "iou_dice()"
+      ]
+    },
+    {
+      "from": "SCR:src/sl_vision/agent.py",
+      "to": "SCR:src/sl_vision/branch_tree.py",
+      "from_path": "src/sl_vision/agent.py",
+      "to_path": "src/sl_vision/branch_tree.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "HypothesisBranchTree()",
+        "should_fork_mge_mode_ambiguity()",
+        "find_peripheral_prune_candidates()",
+        "adjudicate_branches()",
+        "should_fork_fg_ambiguity()"
       ]
     },
     {

@@ -8,6 +8,13 @@ from pathlib import Path
 from typing import Any
 import numpy as np
 
+from .branch_tree import (
+    HypothesisBranchTree,
+    adjudicate_branches,
+    find_peripheral_prune_candidates,
+    should_fork_fg_ambiguity,
+    should_fork_mge_mode_ambiguity,
+)
 from .evaluator import DeepSeekFlashEvaluator
 from .grader import compute_grading_features, score_lens_grade, score_physics_rule_grade, score_unified_zenodo_grade
 from .io_utils import load_sample
@@ -42,6 +49,8 @@ class StrategyConfig:
     mge_mode: str = "none"           # "none" | "integrated" (Mode A) | "integrated_plus" (Mode A+) | "post_audit" (Mode B)
     mge_max_audit_rounds: int = 2    # Mode B post-outlining MGE audit rounds
     fg_confirm_mode: str = "off"     # "off" | "always" (Stage 0 raw FG locate -> MGE preview -> confirm)
+    use_branch_tree: bool = False    # SL-Graph Lite: selective ambiguity branching + cross-branch adjudicator
+    max_branches: int = 3            # Max competing branches to explore & adjudicate
     generate_system_summary: bool = True
     prompt_addendum: str = ""
 
@@ -326,6 +335,11 @@ class IterativeLensAgent:
         best_score = -1.0
         latest_mge_verdict: dict[str, Any] = {}
         prev_action_results: list[dict[str, Any]] = []
+        branch_tree: HypothesisBranchTree | None = (
+            HypothesisBranchTree(sample.sample_id) if self.config.use_branch_tree else None
+        )
+        last_main_node_id: str | None = None
+        last_action_summary: list[str] = []
 
         # Adaptive FOV & Stage 0 off-center / giant-arc context injection (only when off-center or center-is-arc)
         img_h, img_w = sample.data.shape
@@ -384,10 +398,25 @@ class IterativeLensAgent:
             (out_dir / f"eval_{it}.json").write_text(json.dumps(eval_res, ensure_ascii=False, indent=2), encoding="utf-8")
             total_tokens += eval_res.get("usage", {}).get("total_tokens", 0)
 
+            iter_snap = tb.snapshot()
+            if branch_tree is not None:
+                node = branch_tree.add_node(
+                    parent_id=last_main_node_id,
+                    branch_id="main",
+                    fork_reason="root_init" if it == 0 else f"main_iter_{it}",
+                    action_summary=last_action_summary,
+                    state=state,
+                    panel_path=panel_path,
+                    mge_panel_path=mge_panel_path,
+                    evaluation=eval_res,
+                    snapshot=iter_snap,
+                )
+                last_main_node_id = node.node_id
+
             rolled_back = False
             if eval_res["overall_score"] >= best_score:
                 best_score = eval_res["overall_score"]
-                best_snap = tb.snapshot()
+                best_snap = iter_snap
                 best_panel_path = panel_path
                 best_mge_panel_path = mge_panel_path
                 best_eval = eval_res
@@ -497,6 +526,11 @@ class IterativeLensAgent:
                 action_results.append({"action": act, "result": res})
             iter_record["action_results"] = action_results
             prev_action_results = action_results
+            last_action_summary = [
+                f"{a.get('tool', '')}({(a.get('args') or {}).get('region_id') or (a.get('args') or {}).get('fit_mode') or (a.get('args') or {}).get('bounds') or ''})"
+                for a in actions
+                if isinstance(a, dict)
+            ]
 
         # Select best iteration by deepseek-flash overall_score (tie-break: later iteration),
         # guarding against accidental empty-detection collapse when MGE shows strong clean lensed flux.
@@ -510,6 +544,175 @@ class IterativeLensAgent:
             and float(getattr(tb.last_mge_result, "total_lensed_snr", 0.0)) >= 15.0
         ):
             best = max(non_empty_iters, key=lambda r: (r["evaluation"]["overall_score"], r["iteration"]))
+
+        # SL-Graph Lite: selective ambiguity branching + HS-style Cross-Branch Adjudicator
+        tree_path: Path | None = None
+        branch_tree_dict: dict[str, Any] | None = None
+        if branch_tree is not None and branch_tree.nodes:
+            main_best_node = branch_tree.get_branch_best_nodes(prefer_non_empty=True)[0]
+            active_branches = 1
+            max_b = max(1, int(self.config.max_branches))
+
+            # Gate 1: Off-center FG ambiguity -> explore centered-FG counterfactual branch
+            if (
+                active_branches < max_b
+                and should_fork_fg_ambiguity(fg_stage0_record, tb.fg_center_xy, sample.data.shape)
+            ):
+                tb.auto_init(
+                    init_snr_thresh=self.config.init_snr_thresh,
+                    max_init_candidates=self.config.max_init_candidates,
+                    use_nn_preselector=self.config.use_nn_preselector,
+                    nn_prob_thresh=self.config.nn_prob_thresh,
+                    use_topo_peaks=self.config.use_topo_peaks,
+                    use_color_ellipse=self.config.use_color_ellipse,
+                    fg_center_hint=(img_cx, img_cy),
+                )
+                if is_integrated_mge:
+                    tb.mge_subtract(
+                        center_xy=tb.fg_center_xy,
+                        core_radius_px=3.5,
+                        fit_mode="elliptical",
+                        mask_existing_detections=False,
+                        refine_centroid=True,
+                        apply_to_residual=True,
+                    )
+                alt_state = tb.summary()
+                alt_panel = render_iteration_panel(
+                    tb, out_dir / "branch_fg_centered.png", iteration=0, half_size=70, title_suffix="[branch:fg_centered]"
+                )
+                alt_mge_panel = (
+                    render_mge_diagnostic(
+                        sample.data, tb.rms, tb.last_mge_result, out_dir / "mge_branch_fg_centered.png", title_prefix="[Branch FG-Center] "
+                    )
+                    if is_integrated_mge and tb.last_mge_result is not None
+                    else None
+                )
+                alt_eval = self.evaluator.evaluate(alt_panel, alt_state, iteration=0)
+                total_tokens += alt_eval.get("usage", {}).get("total_tokens", 0)
+                branch_tree.add_node(
+                    parent_id=branch_tree.root_id,
+                    branch_id="fg_centered_alt",
+                    fork_reason="fg_offcenter_ambiguity",
+                    action_summary=["auto_init(center)", "mge_subtract(elliptical, mask=False)"],
+                    state=alt_state,
+                    panel_path=alt_panel,
+                    mge_panel_path=alt_mge_panel,
+                    evaluation=alt_eval,
+                    snapshot=tb.snapshot(),
+                    status="leaf",
+                )
+                active_branches += 1
+
+            # Gate 2: MGE mode ambiguity (core dipole or thin-disk residual) -> explore alt fit_mode branch
+            alt_mge_mode = should_fork_mge_mode_ambiguity((main_best_node.state or {}).get("mge_summary"))
+            if (
+                active_branches < max_b
+                and is_integrated_mge
+                and alt_mge_mode is not None
+                and main_best_node.snapshot is not None
+            ):
+                tb.restore(main_best_node.snapshot)
+                tb.mge_subtract(
+                    center_xy=tb.fg_center_xy,
+                    core_radius_px=3.5,
+                    fit_mode=alt_mge_mode,
+                    mask_existing_detections=False,
+                    refine_centroid=True,
+                    apply_to_residual=True,
+                )
+                alt_state = tb.summary()
+                alt_panel = render_iteration_panel(
+                    tb,
+                    out_dir / f"branch_mge_{alt_mge_mode}.png",
+                    iteration=main_best_node.depth,
+                    half_size=panel_half_size,
+                    title_suffix=f"[branch:mge_{alt_mge_mode}]",
+                )
+                alt_mge_panel = (
+                    render_mge_diagnostic(
+                        sample.data, tb.rms, tb.last_mge_result, out_dir / f"mge_branch_{alt_mge_mode}.png", title_prefix=f"[Branch MGE-{alt_mge_mode}] "
+                    )
+                    if tb.last_mge_result is not None
+                    else None
+                )
+                alt_eval = self.evaluator.evaluate(alt_panel, alt_state, iteration=main_best_node.depth)
+                total_tokens += alt_eval.get("usage", {}).get("total_tokens", 0)
+                branch_tree.add_node(
+                    parent_id=main_best_node.node_id,
+                    branch_id=f"mge_{alt_mge_mode}_alt",
+                    fork_reason=f"mge_mode_ambiguity:{alt_mge_mode}",
+                    action_summary=[f"mge_subtract(fit_mode={alt_mge_mode}, mask=False)"],
+                    state=alt_state,
+                    panel_path=alt_panel,
+                    mge_panel_path=alt_mge_panel,
+                    evaluation=alt_eval,
+                    snapshot=tb.snapshot(),
+                    status="leaf",
+                )
+                active_branches += 1
+
+            # Gate 3: Peripheral/companion FP conflict -> explore cleanly pruned counterfactual branch
+            prune_ids = find_peripheral_prune_candidates(main_best_node.state)
+            if (
+                active_branches < max_b
+                and prune_ids
+                and main_best_node.snapshot is not None
+            ):
+                tb.restore(main_best_node.snapshot)
+                for rid in prune_ids:
+                    tb.remove_region(rid)
+                alt_state = tb.summary()
+                alt_panel = render_iteration_panel(
+                    tb,
+                    out_dir / "branch_pruned_peripheral.png",
+                    iteration=main_best_node.depth,
+                    half_size=panel_half_size,
+                    title_suffix="[branch:pruned]",
+                )
+                alt_eval = self.evaluator.evaluate(alt_panel, alt_state, iteration=main_best_node.depth)
+                total_tokens += alt_eval.get("usage", {}).get("total_tokens", 0)
+                branch_tree.add_node(
+                    parent_id=main_best_node.node_id,
+                    branch_id="pruned_peripheral_alt",
+                    fork_reason=f"peripheral_fp_conflict:{','.join(prune_ids)}",
+                    action_summary=[f"remove_region({rid})" for rid in prune_ids],
+                    state=alt_state,
+                    panel_path=alt_panel,
+                    mge_panel_path=main_best_node.mge_panel_path,
+                    evaluation=alt_eval,
+                    snapshot=tb.snapshot(),
+                    status="leaf",
+                )
+                active_branches += 1
+
+            # Cross-branch adjudication (zero VLM cost when only 1 branch exists)
+            branch_reps = branch_tree.get_branch_best_nodes(prefer_non_empty=True)
+            winner_node, adj_record, adj_tokens = adjudicate_branches(
+                self.client,
+                branch_reps,
+                sample_id=sample.sample_id,
+                max_compare=max_b,
+            )
+            total_tokens += adj_tokens
+            branch_tree.mark_winner(winner_node.node_id, adj_record)
+            branch_tree_dict = branch_tree.to_dict()
+            tree_path = out_dir / "tree.json"
+            tree_path.write_text(json.dumps(branch_tree_dict, ensure_ascii=False, indent=2), encoding="utf-8")
+
+            if winner_node.snapshot is not None:
+                best_snap = winner_node.snapshot
+            best = {
+                **best,
+                "panel_path": winner_node.panel_path,
+                "mge_panel_path": winner_node.mge_panel_path,
+                "state": winner_node.state,
+                "evaluation": winner_node.evaluation,
+                "winner_branch_id": winner_node.branch_id,
+                "winner_node_id": winner_node.node_id,
+            }
+            if winner_node.mge_panel_path is not None:
+                best_mge_panel_path = Path(winner_node.mge_panel_path)
+
         final_outline = out_dir / "final_outline.png"
         shutil.copyfile(best["panel_path"], final_outline)
 
@@ -642,6 +845,8 @@ class IterativeLensAgent:
             "score_gain": round(best["evaluation"]["overall_score"] - iterations[0]["evaluation"]["overall_score"], 2),
             "best_evaluation": best["evaluation"],
             "mge_audit": mge_audit_block,
+            "tree_path": str(tree_path) if tree_path is not None else None,
+            "branch_tree": branch_tree_dict,
             "grading": grading_block,
             "final_outline_path": str(final_outline),
             "contours_path": str(contours_path),
