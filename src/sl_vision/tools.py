@@ -1143,12 +1143,23 @@ class LensToolbox:
             if int(p1.sum()) >= 3 and int(p2.sum()) >= 3:
                 parts = [p1, p2]
         elif by_peaks:
-            smooth = ndi.gaussian_filter(self.residual_snr, sigma=0.7)
-            local_max = (smooth == ndi.maximum_filter(smooth, size=5)) & m
-            markers, n_peaks = ndi.label(local_max)
-            if n_peaks >= 2:
+            smooth = ndi.gaussian_filter(self.residual_snr, sigma=1.0)
+            peak_max = float(np.nanmax(smooth[m])) if m.any() else 0.0
+            min_peak_snr = max(2.5, 0.20 * peak_max)
+            local_max = (smooth == ndi.maximum_filter(smooth, size=7)) & m & (smooth >= min_peak_snr)
+            if int(local_max.sum()) < 2:
+                smooth = ndi.gaussian_filter(self.residual_snr, sigma=0.7)
+                local_max = (smooth == ndi.maximum_filter(smooth, size=5)) & m & (smooth >= 2.0)
+            ys_p, xs_p = np.where(local_max)
+            if len(xs_p) >= 2:
+                # Cap to top 5 brightest peaks so large blobs never shatter into 10+ noise shards
+                order = np.argsort(smooth[ys_p, xs_p])[::-1][:5]
+                markers = np.zeros(self.shape, dtype=np.int32)
+                for idx_k, k in enumerate(order, start=1):
+                    markers[ys_p[k], xs_p[k]] = idx_k
                 ws = watershed(-smooth, markers, mask=m)
-                parts = [ws == i for i in range(1, n_peaks + 1) if int((ws == i).sum()) >= 3]
+                min_part_px = 10 if int(m.sum()) >= 100 else 4
+                parts = [ws == i for i in range(1, len(order) + 1) if int((ws == i).sum()) >= min_part_px]
 
         if len(parts) < 2:
             return {"status": "unchanged", "message": f"Could not split {region_id} into >=2 valid parts"}

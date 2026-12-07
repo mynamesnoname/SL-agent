@@ -12,6 +12,7 @@ from .branch_tree import (
     HypothesisBranchTree,
     adjudicate_branches,
     build_pruned_branch_specs,
+    find_bridged_blob_candidates,
     find_peripheral_prune_candidates,
     should_fork_fg_ambiguity,
     should_fork_mge_mode_ambiguity,
@@ -243,8 +244,8 @@ MGE_POST_AUDIT_PROMPT = """你是一位强引力透镜 MGE 前景减除与暗反
 FG_STAGE0_LOCATE_PROMPT = """你是一位强引力透镜前景定位专家。你看到的是一张干净的 2 联原始图像（1. VIS 原图，2. RGB 彩色图；尚未画任何十字或掩膜，避免锚定偏差），坐标为原生像素 xy（原点左下，x 向右、y 向上）。
 
 你的任务是先准确找出**真正产生引力透镜效应的主前景透镜星系（FG）**：
-1. 常规星系尺度强透镜：主前景星系通常位于视场中央附近（如 `(150, 150)` 附近），呈光滑的黄/红椭圆星系或侧视盘星系。
-2. **重要警惕——偏心星系团/星系群巨弧切图**：有时切图正中央是一条狭长弯曲的**引力透镜巨弧本身**，而真正的大质量前景透镜星系（亮黄/白巨型椭圆 BCG 或星系群主星系）偏在视场的角落（例如左上角或右下角，距图心 `30–75 px`）！此时务必将 `fg_center_xy` 指向那颗真正的大质量前景星系中心，并设 `"is_center_actually_arc": true`！
+1. 常规星系尺度强透镜：主前景星系通常位于视场中央附近（如 `(150, 150)` 附近），呈光滑的黄/红椭圆星系或侧视盘星系。**重要先验**：只要图心 `(150, 150)` 在 VIS 原图中是一颗独立、明亮、光滑的椭圆星系（即便 RGB 图中因 Euclid NIR 芯片缺口带/坏道而显紫色伪色），它大概率就是目标主前景星系，请优先定心在图心！
+2. **偏心星系团/星系群巨弧切图**：**只有当**图心 `(150, 150)` 本身是一条狭长弯曲的**引力透镜巨弧**、宇宙线或纯空天区（而非独立亮椭圆星系核球），且真正的大质量前景星系（巨型椭圆 BCG）明显偏在视场角落（距图心 `30–75 px`）时，才将 `fg_center_xy` 指向角落 BCG 并设 `"is_center_actually_arc": true`！切勿被视场边缘的无关亮星系或卫星迹带偏。
 3. 同时根据前景星系形态给出初始 MGE 拟合模式 `fit_mode`：
    - `"elliptical"`：常规椭圆/核球前景；
    - `"edge_on"`：极扁侧视盘前景；
@@ -592,6 +593,39 @@ class IterativeLensAgent:
                 )
                 alt_eval = self.evaluator.evaluate(alt_panel, alt_state, iteration=0)
                 total_tokens += alt_eval.get("usage", {}).get("total_tokens", 0)
+                # Give fg_centered_alt 1 fair Actor refinement round so it competes on equal footing
+                if alt_eval["overall_score"] < self.config.stop_score_threshold:
+                    alt_payload = {
+                        "iteration": 0,
+                        "remaining_refinement_rounds": 1,
+                        "current_state": alt_state,
+                        "evaluator_feedback": {
+                            "overall_score": alt_eval["overall_score"],
+                            "issues": alt_eval["issues"],
+                            "suggested_fixes": alt_eval["suggested_fixes"],
+                        },
+                    }
+                    alt_imgs = [alt_panel] + ([alt_mge_panel] if alt_mge_panel is not None else [])
+                    try:
+                        alt_dec, alt_usage, _ = self.client.chat_json(
+                            system_prompt=system_prompt,
+                            user_text=f"当前状态与反馈（图心对照分支精修）：\n{json.dumps(alt_payload, ensure_ascii=False)}\n请结合诊断图输出本轮迭代工具动作 JSON。",
+                            image_paths=alt_imgs,
+                            max_tokens=16384,
+                        )
+                        total_tokens += int((alt_usage or {}).get("total_tokens", 0))
+                        alt_acts = list(alt_dec.get("actions") or [])[:5]
+                        if alt_acts and not alt_dec.get("stop"):
+                            for a in alt_acts:
+                                _execute_action(tb, a)
+                            alt_state = tb.summary()
+                            alt_panel = render_iteration_panel(
+                                tb, out_dir / "branch_fg_centered.png", iteration=1, half_size=70, title_suffix="[branch:fg_centered]"
+                            )
+                            alt_eval = self.evaluator.evaluate(alt_panel, alt_state, iteration=1)
+                            total_tokens += alt_eval.get("usage", {}).get("total_tokens", 0)
+                    except Exception:
+                        pass
                 branch_tree.add_node(
                     parent_id=branch_tree.root_id,
                     branch_id="fg_centered_alt",
@@ -680,7 +714,125 @@ class IterativeLensAgent:
                         prune_ids,
                     )]
 
-            for b_id, f_reason, remove_ids in branch_specs:
+            # Gate 3: Run strict_lens_alt first, then Gate 3b (split_and_vet_alt) BEFORE inclusive_lens_alt
+            # so bloated amoeba blobs are not starved out by max_branches=3!
+            strict_node = None
+            strict_specs = [s for s in branch_specs if s[0] != "inclusive_lens_alt"]
+            inclusive_specs = [s for s in branch_specs if s[0] == "inclusive_lens_alt"]
+
+            for b_id, f_reason, remove_ids in strict_specs:
+                if active_branches >= max_b or main_best_node.snapshot is None:
+                    break
+                tb.restore(main_best_node.snapshot)
+                for rid in remove_ids:
+                    tb.remove_region(rid)
+                alt_state = tb.summary()
+                alt_panel = render_iteration_panel(
+                    tb,
+                    out_dir / f"branch_{b_id}.png",
+                    iteration=main_best_node.depth,
+                    half_size=panel_half_size,
+                    title_suffix=f"[branch:{b_id}]",
+                )
+                alt_eval = self.evaluator.evaluate(alt_panel, alt_state, iteration=main_best_node.depth)
+                total_tokens += alt_eval.get("usage", {}).get("total_tokens", 0)
+                added = branch_tree.add_node(
+                    parent_id=main_best_node.node_id,
+                    branch_id=b_id,
+                    fork_reason=f_reason,
+                    action_summary=[f"remove_region({rid})" for rid in remove_ids],
+                    state=alt_state,
+                    panel_path=alt_panel,
+                    mge_panel_path=main_best_node.mge_panel_path,
+                    evaluation=alt_eval,
+                    snapshot=tb.snapshot(),
+                    status="leaf",
+                )
+                if b_id == "strict_lens_alt":
+                    strict_node = added
+                active_branches += 1
+
+            # Gate 3b: Bloated / low-solidity amoeba contour -> split by prominent peaks + vet & prune
+            # Check strict_node first (if present) so we split the already-cleaned blob; fallback to main_best_node.
+            split_source_node = (
+                strict_node
+                if (strict_node is not None and find_bridged_blob_candidates(strict_node.state))
+                else main_best_node
+            )
+            bridged_ids = find_bridged_blob_candidates(split_source_node.state)
+            if (
+                active_branches < max_b
+                and bridged_ids
+                and split_source_node.snapshot is not None
+            ):
+                tb.restore(split_source_node.snapshot)
+                split_ok = False
+                for bid in bridged_ids:
+                    sres = tb.split_region(bid, by_peaks=True)
+                    if sres.get("status") == "ok":
+                        split_ok = True
+                if split_ok and len(tb.detections) >= 2:
+                    split_state = tb.summary()
+                    split_panel = render_iteration_panel(
+                        tb,
+                        out_dir / "branch_split_raw.png",
+                        iteration=split_source_node.depth,
+                        half_size=panel_half_size,
+                        title_suffix="[branch:split_raw]",
+                    )
+                    tmp_node = branch_tree.add_node(
+                        parent_id=split_source_node.node_id,
+                        branch_id="split_and_vet_alt",
+                        fork_reason=f"bridged_blob_split:{','.join(bridged_ids)}",
+                        action_summary=[f"split_region({bid}, by_peaks=True)" for bid in bridged_ids],
+                        state=split_state,
+                        panel_path=split_panel,
+                        mge_panel_path=split_source_node.mge_panel_path,
+                        evaluation=split_source_node.evaluation,
+                        snapshot=tb.snapshot(),
+                        status="active",
+                    )
+                    split_reg, s_vet_tokens = vet_candidates(
+                        self.client,
+                        tmp_node,
+                        sample_id=sample.sample_id,
+                    )
+                    total_tokens += s_vet_tokens
+                    removed_after_split: list[str] = []
+                    if split_reg:
+                        branch_tree.candidate_registry = split_reg
+                        all_split_ids = [str(d.get("id")) for d in split_state.get("detections") or [] if d.get("id")]
+                        sp_specs = build_pruned_branch_specs(split_reg, all_split_ids)
+                        if sp_specs:
+                            _, _, removed_after_split = sp_specs[0]
+                            for rid in removed_after_split:
+                                tb.remove_region(rid)
+                    vetted_state = tb.summary()
+                    vetted_panel = render_iteration_panel(
+                        tb,
+                        out_dir / "branch_split_and_vet.png",
+                        iteration=split_source_node.depth,
+                        half_size=panel_half_size,
+                        title_suffix="[branch:split_and_vet]",
+                    )
+                    vetted_eval = self.evaluator.evaluate(vetted_panel, vetted_state, iteration=split_source_node.depth)
+                    total_tokens += vetted_eval.get("usage", {}).get("total_tokens", 0)
+                    branch_tree.add_node(
+                        parent_id=tmp_node.node_id,
+                        branch_id="split_and_vet_alt",
+                        fork_reason=f"split_vet_prune:{','.join(removed_after_split) or 'keep_all'}",
+                        action_summary=[f"remove_region({rid})" for rid in removed_after_split],
+                        state=vetted_state,
+                        panel_path=vetted_panel,
+                        mge_panel_path=split_source_node.mge_panel_path,
+                        evaluation=vetted_eval,
+                        snapshot=tb.snapshot(),
+                        status="leaf",
+                    )
+                    active_branches += 1
+
+            # Remaining inclusive_lens_alt branch (only if branch budget still permits)
+            for b_id, f_reason, remove_ids in inclusive_specs:
                 if active_branches >= max_b or main_best_node.snapshot is None:
                     break
                 tb.restore(main_best_node.snapshot)

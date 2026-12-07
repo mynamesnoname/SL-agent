@@ -265,6 +265,26 @@ def find_peripheral_prune_candidates(state: dict[str, Any]) -> list[str]:
     return []
 
 
+def find_bridged_blob_candidates(state: dict[str, Any]) -> list[str]:
+    """Detect bloated, low-solidity amoeba contours that likely bridge an arc with a companion/star."""
+    dets = list((state or {}).get("detections") or [])
+    bridged: list[str] = []
+    for d in dets:
+        rid = d.get("id")
+        if not rid:
+            continue
+        px = int(d.get("pixels", 0) or 0)
+        sol = d.get("solidity")
+        rwidth = d.get("radial_fractional_width")
+        if sol is None:
+            continue
+        sol_f = float(sol)
+        rw_f = float(rwidth) if rwidth is not None else 0.0
+        if (px >= 120 and sol_f < 0.62 and rw_f >= 0.62) or (px >= 180 and sol_f < 0.58):
+            bridged.append(str(rid))
+    return bridged
+
+
 # ---------------------------------------------------------------------------
 # Layer-1 Flat Candidate Review Registry (FORMA FA-Style O(k) Vetting)
 # ---------------------------------------------------------------------------

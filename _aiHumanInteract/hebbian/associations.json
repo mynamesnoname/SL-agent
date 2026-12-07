@@ -2081,7 +2081,7 @@
       "to": "SCR:tests/test_branch_tree.py",
       "weight": 0.369,
       "coactivations": 0,
-      "similarity": 0.8171,
+      "similarity": 0.8173,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
@@ -4655,7 +4655,7 @@
       "to": "SCR:src/sl_vision/vlm_veto.py",
       "weight": 0.2028,
       "coactivations": 0,
-      "similarity": 0.6118,
+      "similarity": 0.6015,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
@@ -4736,7 +4736,7 @@
       "to": "SCR:src/sl_vision/branch_tree.py",
       "weight": 0.1974,
       "coactivations": 0,
-      "similarity": 0.5922,
+      "similarity": 0.5844,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
@@ -5249,7 +5249,7 @@
       "to": "SCR:src/sl_vision/branch_tree.py",
       "weight": 0.1557,
       "coactivations": 0,
-      "similarity": 0.5468,
+      "similarity": 0.5385,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
