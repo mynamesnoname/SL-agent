@@ -826,6 +826,7 @@ class LensToolbox:
             best_arc_det = max(arc_dets, key=_arc_rank)
             preferred_arc_mask = best_arc_det.mask
 
+        prev_mge = self.last_mge_result
         mge_res = run_mge_subtraction(
             self.sample.data,
             self.rms,
@@ -838,6 +839,37 @@ class LensToolbox:
             preferred_arc_mask=preferred_arc_mask,
             refine_centroid=bool(refine_centroid),
         )
+        # Thin-disk anti-degradation guard: if a prior MGE fit at the same FG center already
+        # established a thin disk (q <= 0.55) and masking detections caused the new fit to
+        # flatten back into a round oval (q > 0.75), retry without masking detections.
+        if (
+            mask_existing_detections
+            and prev_mge is not None
+            and prev_mge.q <= 0.55
+            and math.hypot(cx - prev_mge.x0, cy - prev_mge.y0) <= 5.0
+            and mge_res.q > 0.75
+        ):
+            exclude_no_det = np.zeros(self.shape, dtype=bool)
+            if self._sep_seg is not None and self._sep_seg.any():
+                center_label = int(self._sep_seg[int(round(cy)), int(round(cx))])
+                exclude_no_det |= (self._sep_seg > 0) & (self._sep_seg != center_label)
+                exclude_no_det = ndi.binary_dilation(exclude_no_det, iterations=2)
+            for x0, y0, x1, y1 in boxes:
+                exclude_no_det[y0:y1, x0:x1] = True
+            retry_mge = run_mge_subtraction(
+                self.sample.data,
+                self.rms,
+                self.sample.psf,
+                pixel_scale_arcsec=self.pixel_scale_arcsec,
+                center_xy=(cx, cy),
+                core_radius_px=float(np.clip(core_radius_px, 2.0, 10.0)),
+                fit_mode="edge_on",
+                exclude_mask=exclude_no_det,
+                preferred_arc_mask=preferred_arc_mask,
+                refine_centroid=bool(refine_centroid),
+            )
+            if retry_mge.q <= 0.65:
+                mge_res = retry_mge
         self.last_mge_result = mge_res
 
         if apply_to_residual:
@@ -1483,6 +1515,36 @@ class LensToolbox:
         self._refresh_color_consistency()
         outer_alerts = self._find_outer_blue_excess_alerts()
         ridge_alerts = self._find_faint_tangential_ridge_alerts()
+
+        # Relative Einstein-radius peripheral-FP & outer-FG-companion advisory flags
+        inner_primary_radii = [
+            float(det.metrics["radius_arcsec"])
+            for det in self.detections.values()
+            if det.metrics.get("radius_arcsec") is not None
+            and float(det.metrics["radius_arcsec"]) <= 2.2
+            and float(det.metrics.get("peak_snr", 0.0)) >= 6.0
+            and (
+                det.metrics.get("color_verdict") in ("PRIMARY_ARC", "MATCH_ARC", "BLUE_OTHER")
+                or (det.metrics.get("dmag_vis_h") is not None and float(det.metrics["dmag_vis_h"]) <= -0.35)
+                or det.metrics.get("arc_center_on_fg") is True
+            )
+            and (
+                float(det.metrics.get("angular_span_deg", 0.0)) >= 25.0
+                or det.metrics.get("arc_center_on_fg") is True
+            )
+        ]
+        primary_inner_r = min(inner_primary_radii) if inner_primary_radii else None
+        det_summaries: list[dict[str, Any]] = []
+        for det in self.detections.values():
+            entry = {"id": det.id, "kind": det.kind, "notes": det.notes, **det.metrics}
+            r_det = float(det.metrics.get("radius_arcsec", 0.0) or 0.0)
+            on_fg = det.metrics.get("arc_center_on_fg") is True
+            if primary_inner_r is not None and r_det > max(2.4, 2.2 * primary_inner_r) and not on_fg:
+                entry["far_outside_primary_ring_flag"] = True
+            if r_det >= 2.0 and det.metrics.get("color_verdict") == "FG_COLOR_COMP" and not on_fg:
+                entry["outer_fgcol_companion_flag"] = True
+            det_summaries.append(entry)
+
         return {
             "sample_id": self.sample.sample_id,
             "image_shape_hw": list(self.shape),
@@ -1497,10 +1559,7 @@ class LensToolbox:
                 "core_mask": dict(self.fg_core_params),
                 **self.fg_params,
             },
-            "detections": [
-                {"id": det.id, "kind": det.kind, "notes": det.notes, **det.metrics}
-                for det in self.detections.values()
-            ],
+            "detections": det_summaries,
             **({"outer_blue_excess_alerts": outer_alerts} if outer_alerts else {}),
             **({"faint_tangential_ridge_alerts": ridge_alerts} if ridge_alerts else {}),
             **({"mge_summary": self.last_mge_result.to_summary_dict()} if self.last_mge_result is not None else {}),

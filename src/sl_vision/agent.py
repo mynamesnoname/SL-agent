@@ -73,6 +73,8 @@ AGENT_BASE_PROMPT = """你是一位强引力透镜视觉分析与迭代圈选智
 8. {"tool": "extract_topo_peaks", "args": {"bounds": [x0, y0, x1, y1], "min_persistence": 1.4, "foot_snr": 1.5, "kind": "arc"}}  (基于 VIS 残差 3D 等高线切片提取显著山峰与完整流域)
 9. {"tool": "trace_color_ellipse", "args": {"min_blue_excess": 1.6, "min_res_snr": 1.0, "max_trajectories": 2}}  (在 RingFinder 蓝超量颜色空间沿拟合椭圆轨迹补桥断裂巨弧并拾取漏检的暗弱反像/十字成员)
 
+11. 【相对爱因斯坦半径外围误报与伴星系清理护栏】：若某检测带 `far_outside_primary_ring_flag=true`（内圈已有清晰主弧/环，而该目标远在 `>2.2×` 主环半径之外且 `arc_center_on_fg!=true`）或 `outer_fgcol_companion_flag=true`（`r>=2.0″` 的前景同色伴星系），除非你在原图确认它是以当前前景为弧心的清晰大尺度弯曲巨弧，否则请果断 `remove_region` 删除！相反，`r<=1.5″` 且在 Panel 3 呈蓝超量的 `?fgcol` 多为前景光晕混色内弧，切勿误删。
+
 只输出严格 JSON：
 {
   "observation": "简述你看到的真实前景、弧/多像及当前圈选的主要偏差",
@@ -496,8 +498,18 @@ class IterativeLensAgent:
             iter_record["action_results"] = action_results
             prev_action_results = action_results
 
-        # Select best iteration by deepseek-flash overall_score (tie-break: later iteration)
+        # Select best iteration by deepseek-flash overall_score (tie-break: later iteration),
+        # guarding against accidental empty-detection collapse when MGE shows strong clean lensed flux.
+        non_empty_iters = [r for r in iterations if len((r.get("state") or {}).get("detections") or []) > 0]
         best = max(iterations, key=lambda r: (r["evaluation"]["overall_score"], r["iteration"]))
+        if (
+            len((best.get("state") or {}).get("detections") or []) == 0
+            and non_empty_iters
+            and tb.last_mge_result is not None
+            and not tb.last_mge_result.core_dipole_alert
+            and float(getattr(tb.last_mge_result, "total_lensed_snr", 0.0)) >= 15.0
+        ):
+            best = max(non_empty_iters, key=lambda r: (r["evaluation"]["overall_score"], r["iteration"]))
         final_outline = out_dir / "final_outline.png"
         shutil.copyfile(best["panel_path"], final_outline)
 
@@ -668,11 +680,30 @@ class IterativeLensAgent:
 
         raw_xy = loc_dec.get("fg_center_xy")
         fg_hint: tuple[float, float] | None = None
+        empty_sky_fallback = False
+
+        def _guard_empty_sky(xy: tuple[float, float] | None) -> tuple[float, float] | None:
+            nonlocal empty_sky_fallback
+            if xy is None:
+                return None
+            dist_from_center = float(np.hypot(xy[0] - w / 2.0, xy[1] - h / 2.0))
+            if dist_from_center <= 15.0:
+                return xy
+            ix, iy = int(round(xy[0])), int(round(xy[1]))
+            x0, x1 = max(0, ix - 6), min(w, ix + 7)
+            y0, y1 = max(0, iy - 6), min(h, iy + 7)
+            bg_med = float(np.median(sample.data))
+            patch_snr = (sample.data[y0:y1, x0:x1] - bg_med) / np.maximum(sample.rms[y0:y1, x0:x1], 1e-8)
+            if patch_snr.size == 0 or float(np.nanmax(patch_snr)) < 5.0:
+                empty_sky_fallback = True
+                return (w / 2.0, h / 2.0)
+            return xy
+
         if isinstance(raw_xy, (list, tuple)) and len(raw_xy) >= 2:
-            fg_hint = (
+            fg_hint = _guard_empty_sky((
                 float(np.clip(float(raw_xy[0]), 5.0, w - 6.0)),
                 float(np.clip(float(raw_xy[1]), 5.0, h - 6.0)),
-            )
+            ))
         fit_mode = str(loc_dec.get("fit_mode") or "elliptical").strip().lower()
         if fit_mode not in ("elliptical", "edge_on", "multi_core"):
             fit_mode = "elliptical"
@@ -742,11 +773,11 @@ class IterativeLensAgent:
                 adj_xy = fg_hint
                 moved_far = False
                 if isinstance(adj_xy_raw, (list, tuple)) and len(adj_xy_raw) >= 2:
-                    adj_xy = (
+                    adj_xy = _guard_empty_sky((
                         float(np.clip(float(adj_xy_raw[0]), 5.0, w - 6.0)),
                         float(np.clip(float(adj_xy_raw[1]), 5.0, h - 6.0)),
-                    )
-                    if fg_hint is None or np.hypot(adj_xy[0] - fg_hint[0], adj_xy[1] - fg_hint[1]) > 4.0:
+                    ))
+                    if fg_hint is None or (adj_xy is not None and np.hypot(adj_xy[0] - fg_hint[0], adj_xy[1] - fg_hint[1]) > 4.0):
                         moved_far = True
                 adj_mode = str(confirm_dec.get("adjust_fit_mode") or fit_mode).strip().lower()
                 if adj_mode not in ("elliptical", "edge_on", "multi_core"):
@@ -780,6 +811,7 @@ class IterativeLensAgent:
             "locate": loc_dec,
             "confirm": confirm_dec,
             "adjusted": adjusted,
+            "empty_sky_fallback": empty_sky_fallback,
             "final_fg_center_xy": [round(tb.fg_center_xy[0], 2), round(tb.fg_center_xy[1], 2)],
             "tokens": stage0_tokens,
         }, stage0_tokens

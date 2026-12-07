@@ -270,7 +270,7 @@ def render_raw_fg_locator_panel(
         axes[0].set_title("1. VIS Raw (arcsinh, native xy grid)", color="white", fontsize=9.5)
 
         if has_rgb:
-            rgb = load_rgb_array(sample.rgb_paths[0])
+            rgb = np.flipud(load_rgb_array(sample.rgb_paths[0]))
             rh, rw = rgb.shape[:2]
             if (rh, rw) == (h, w):
                 rgb_sub = rgb[y0:y1, x0:x1]
