@@ -137,7 +137,8 @@ def main() -> None:
         cat, sid = rec["category"], rec["sample_id"]
         sdir = Path("data_extracted_full/train") / cat / sid
         if not sdir.exists():
-            sdir = Path("/Users/auhuf/code/sl-agent/data/unsuccess") / sid
+            from sl_vision.paths import DEFAULT_UNSUCCESS_DIR
+            sdir = DEFAULT_UNSUCCESS_DIR / sid
         rdir = Path("outputs/full_train_v10") / k
         r = json.loads((rdir / "result.json").read_text(encoding="utf-8"))
         st_path = rdir / f"state_{r.get('best_iteration', 0)}.json"

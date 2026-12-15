@@ -165,8 +165,9 @@ def _apply_ordinal(p_ge_b: np.ndarray, p_a: np.ndarray, tb: float, ta: float) ->
 
 
 def main() -> None:
+    from sl_vision.paths import DEFAULT_ZENODO_CSV
     seed = 20261203
-    with Path("/Users/auhuf/code/sl-agent/data/q1_discovery_engine_lens_catalog.csv").open("r", encoding="utf-8") as fh:
+    with DEFAULT_ZENODO_CSV.open("r", encoding="utf-8") as fh:
         zenodo = {r["id_str"]: r for r in csv.DictReader(fh)}
 
     ext = json.loads(Path("outputs/extended_features_4class.json").read_text(encoding="utf-8"))

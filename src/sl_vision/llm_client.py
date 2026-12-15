@@ -12,7 +12,7 @@ from typing import Any
 from dotenv import load_dotenv
 import openai
 
-DEFAULT_ENV_PATH = Path("/Users/auhuf/code/sl-agent/.env")
+from sl_vision.paths import DEFAULT_ENV_PATH
 
 
 def _extract_json_object(text: str) -> dict[str, Any]:

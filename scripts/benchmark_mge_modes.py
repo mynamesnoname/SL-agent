@@ -11,8 +11,9 @@ from typing import Any
 
 from sl_vision.agent import IterativeLensAgent, StrategyConfig
 from sl_vision.llm_client import DeepSeekVisionClient
+from sl_vision.paths import REPO_ROOT
 
-REPO = Path("/Users/auhuf/code/sl-agent/SL-agent")
+REPO = REPO_ROOT
 
 
 def find_train_sample_dir(sample_id: str, source_cat: str) -> Path:

@@ -7,17 +7,19 @@ from pathlib import Path
 import random
 import shutil
 
+from sl_vision.paths import DEFAULT_PNG_TEST_DIR, DEFAULT_PNG_TRAIN_DIR, DEFAULT_UNSUCCESS_DIR
+
 
 def build_4class_splits(
-    unsuccess_root: Path = Path("/Users/auhuf/code/sl-agent/data/unsuccess"),
+    unsuccess_root: Path = DEFAULT_UNSUCCESS_DIR,
     full_3class_manifest: Path = Path("data_splits/full_splits.json"),
     small_3class_manifest: Path = Path("data_splits/splits.json"),
     full_extracted_dir: Path = Path("data_extracted_full"),
     small_extracted_dir: Path = Path("data_extracted"),
     full_4class_out: Path = Path("data_splits/full_splits_4class.json"),
     small_4class_out: Path = Path("data_splits/splits_4class.json"),
-    png_train_dir: Path = Path("/Users/auhuf/code/sl-agent/data/train"),
-    png_test_dir: Path = Path("/Users/auhuf/code/sl-agent/data/test"),
+    png_train_dir: Path = DEFAULT_PNG_TRAIN_DIR,
+    png_test_dir: Path = DEFAULT_PNG_TEST_DIR,
     seed: int = 20261203,
 ) -> dict:
     full_3 = json.loads(full_3class_manifest.read_text(encoding="utf-8"))
@@ -93,7 +95,7 @@ def build_4class_splits(
     full_4class_out.write_text(json.dumps(full_4, ensure_ascii=False, indent=2), encoding="utf-8")
     small_4class_out.write_text(json.dumps(small_4, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # Also supplement /Users/auhuf/code/sl-agent/data/train & test PNG folders and write 4-class CSVs
+    # Also supplement train & test PNG folders under DATA_ROOT and write 4-class CSVs
     def _update_png_csv(orig_csv: Path, out_csv: Path, out_dir: Path, u_dirs: list[Path]) -> int:
         rows = []
         if orig_csv.exists():

@@ -12,3 +12,4 @@ catboost_info/
 .obsidian/
 paper/sl_agent_aas_paper.zip
 paper/figures/fig*.png
+datasets/

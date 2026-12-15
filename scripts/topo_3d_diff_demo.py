@@ -23,10 +23,11 @@ from topo_3d_slice_demo import iou_dice, load_psd_masks, persistent_peaks_and_sa
 
 
 def main():
-    sample_dir = Path("/Users/auhuf/code/sl-agent/SL-agent/data_extracted/train/A/102020539_NEG641383802490968352")
+    from sl_vision.paths import REPO_ROOT
+    sample_dir = REPO_ROOT / "data_extracted/train/A/102020539_NEG641383802490968352"
     fits_path = sample_dir / "102020539_NEG641383802490968352.fits"
     psd_path = sample_dir / "rgb_0.psd"
-    out_dir = Path("/Users/auhuf/code/sl-agent/SL-agent/outputs/topo_3d_demo")
+    out_dir = REPO_ROOT / "outputs/topo_3d_demo"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     psd_masks = load_psd_masks(psd_path)

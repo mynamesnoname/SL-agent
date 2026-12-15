@@ -34,9 +34,11 @@ warnings.filterwarnings("ignore")
 ABC_TO_INT = {"C": 0, "B": 1, "A": 2}
 INT_TO_ABC = {0: "C", 1: "B", 2: "A"}
 
+from sl_vision.paths import DEFAULT_ZENODO_CSV
+
 TRAIN_DIR = Path("outputs/full_train_zenodo_v12_rule_v5")
 TEST_DIR = Path("outputs/full_test_zenodo_v12_rule_v5")
-ZENODO_CSV = Path("/Users/auhuf/code/sl-agent/data/q1_discovery_engine_lens_catalog.csv")
+ZENODO_CSV = DEFAULT_ZENODO_CSV
 OUT_JSON = Path("outputs/v5_ml_grading_benchmark.json")
 
 

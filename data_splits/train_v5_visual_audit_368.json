@@ -1,0 +1,3627 @@
+[
+  {
+    "key": "A_102018665_NEG570040238507752998",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG居中且减除干净，右侧主弧(R4)与左侧反像(R3)紧致圈选。"
+  },
+  {
+    "key": "A_102018666_NEG579859279508531437",
+    "cat": "A",
+    "branch": "inclusive_lens_alt",
+    "score": "7.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG居中减除良好，下方主弧(R4)、右侧(R5)与左上(R6)透镜弧均准确圈选。"
+  },
+  {
+    "key": "A_102018667_NEG587746535508057234",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG居中减除干净，左下主弧(R4)及上方反像(R5)贴合紧密无误检。"
+  },
+  {
+    "key": "A_102018668_NEG595646727509469177",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "7.5",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MGE_BAD",
+      "STRICT_OVERPRUNE"
+    ],
+    "note": "MGE中心严重欠减除致R1误圈前景残差，且strict分支漏掉右下明显蓝色反像。"
+  },
+  {
+    "key": "A_102019123_NEG564667438505382529",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "6.8",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "MGE_BAD",
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "右侧主弧(R3)圈选准确，但R4误圈FG中心残差且漏掉上方较暗弧段。"
+  },
+  {
+    "key": "A_102019123_NEG567245233502945885",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "6.9",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "STRICT_OVERPRUNE",
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "仅圈出FG紧邻的两处极小碎片(R7/R12)，明显漏掉上方大块蓝色弧/环状结构及内环主体。"
+  },
+  {
+    "key": "A_102019127_NEG598523367504401932",
+    "cat": "A",
+    "branch": "main",
+    "score": "6.8",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MGE_BAD"
+    ],
+    "note": "侧向盘星系MGE减除严重失真(纵向强正负残差)，R7轮廓被盘面残差污染。"
+  },
+  {
+    "key": "A_102019128_NEG607555025503027911",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG居中减除干净，右侧主弧(R3)与左侧反像弧(R4)贴合精准。"
+  },
+  {
+    "key": "A_102019128_NEG608928997504779012",
+    "cat": "A",
+    "branch": "main",
+    "score": "6.3",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MGE_BAD",
+      "FP_PERIPHERAL"
+    ],
+    "note": "紧邻FG左上角的强红色伴星系/MGE残差被误圈为R1:c-img，且漏掉右侧(180,136)明显蓝色特征。"
+  },
+  {
+    "key": "A_102019588_NEG579781735502176069",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG居中减除干净，右下主弧(R4)与左上反像(R6)圈选精准无误检。"
+  },
+  {
+    "key": "A_102019588_NEG581189290502362418",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "8.3",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG居中减除干净，右侧明亮主弧(R2)圈选紧致准确，无明显误检。"
+  },
+  {
+    "key": "A_102019592_NEG606434619500983922",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "7.8",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG居中减除良好，近完整爱因斯坦环(R6)轮廓紧致完整，背景星系未误检。"
+  },
+  {
+    "key": "A_102019594_NEG620978815501656388",
+    "cat": "A",
+    "branch": "split_and_vet_alt",
+    "score": "7.2",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "FG居中且环状轮廓(R6/R7/R8)紧致完整，但主弧全部被标为c-img且略微碎裂。"
+  },
+  {
+    "key": "A_102019595_NEG630246532498667881",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "8.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG居中减除干净，紧凑爱因斯坦环三段(R2/R3/R6)贴合精准，周边星系零误检。"
+  },
+  {
+    "key": "A_102020055_NEG563894315496088157",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.3",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG居中减除干净，右侧单一清晰透镜弧(R2)轮廓紧致精准。"
+  },
+  {
+    "key": "A_102020055_NEG564676209494509344",
+    "cat": "A",
+    "branch": "split_and_vet_alt",
+    "score": "8.9",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "FG居中减除极佳且完整环均被圈出，但底部主弧碎裂为多段并带有arc?gal标签。"
+  },
+  {
+    "key": "A_102020056_NEG568919155497446978",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.7",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "FP_PERIPHERAL",
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "左下主弧(R6)圈选准确，但漏掉右上紧邻FG的反像(154,155)，并误圈下方(150,127)致密伴星系为R3。"
+  },
+  {
+    "key": "A_102020057_NEG582019329494705421",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "5.9",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "FP_PERIPHERAL",
+      "STRICT_OVERPRUNE"
+    ],
+    "note": "群尺度透镜外围明显蓝色巨弧(左上/左下)全部漏检，反而误圈FG右上红色伴星系为R2。"
+  },
+  {
+    "key": "A_102020059_NEG595972740496354540",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.6",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG居中减除干净，下方主弧(R5)与上方反像(R6)圈选紧致，右侧伴星系未误检。"
+  },
+  {
+    "key": "A_102020060_NEG598920538496078263",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG居中减除干净，上方明亮切向大弧(R2)轮廓精准完整，下方伴星系零误检。"
+  },
+  {
+    "key": "A_102020061_NEG607087127495633316",
+    "cat": "A",
+    "branch": "main",
+    "score": "5.9",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "仅圈出左侧极小碎点(R4)，明显漏检右侧及左侧主体细长弧段。"
+  },
+  {
+    "key": "A_102020061_NEG612388468493726389",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.6",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG居中减除极佳，完整明亮爱因斯坦环由R7/R14/R15紧致完整覆盖，无外围误检。"
+  },
+  {
+    "key": "A_102020062_NEG617330086494647877",
+    "cat": "A",
+    "branch": "inclusive_lens_alt",
+    "score": "5.4",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MISSED_ARC_OR_CI",
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "左侧明显弧段(x=127)仅圈到极小一点(R4)大部漏检，右侧弧(R5)带fgcol疑标。"
+  },
+  {
+    "key": "A_102020064_NEG630441470494718517",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "7.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG居中减除干净，右侧主弧(R6)与左下反像(R5)轮廓紧致准确。"
+  },
+  {
+    "key": "A_102020064_NEG635872258496841682",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG居中减除干净，下方主弧(R4)与上方反像(R3)圈选紧致准确。"
+  },
+  {
+    "key": "A_102020066_NEG645419324493086283",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "8.6",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG居中减除干净，大半径三段切向主弧(R4/R5/R6)轮廓紧致准确，无明显误检。"
+  },
+  {
+    "key": "A_102020528_NEG554976975487853956",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.45",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG居中减除干净，左上(R4)与右下(R3)双主弧贴合紧密，无外围误检。"
+  },
+  {
+    "key": "A_102020528_NEG561683562487885174",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG居中减除干净，右侧主弧(R3)与左侧反像弧(R4)轮廓紧致精准。"
+  },
+  {
+    "key": "A_102020529_NEG566452754492393104",
+    "cat": "A",
+    "branch": "inclusive_lens_alt",
+    "score": "6.5",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "FP_PERIPHERAL",
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "大半径主像(R4/R7/R9)已捕获，但R3/R5圈中暗弱背景噪声且R7轮廓偏松散。"
+  },
+  {
+    "key": "A_102020532_NEG584961967491933103",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.7",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG居中减除干净，紧凑爱因斯坦环(R6/R7)轮廓紧致完整无误检。"
+  },
+  {
+    "key": "A_102020532_NEG589257492489565961",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG and tight dual-arc outlines (R4, R3) covering the bright Einstein ring components."
+  },
+  {
+    "key": "A_102020532_NEG591117402487550021",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG well centered; R2:arc and R3:c-img cleanly trace the compact Einstein ring."
+  },
+  {
+    "key": "A_102020533_NEG596261344490617547",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG clean; primary upper-left arc (R5) tightly outlined with nearby spiral cleanly excluded."
+  },
+  {
+    "key": "A_102020534_NEG600985388487893328",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.3",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "AMOEBA_BLOB"
+    ],
+    "note": "Core lens captured, but R4:arc merges the bright southern knot at (142,130) with the faint SE arc into a thick hooked contour."
+  },
+  {
+    "key": "A_102020534_NEG604836154490669092",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "8.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG; prominent SW blue arc (R4) tightly outlined and peripheral galaxies ignored."
+  },
+  {
+    "key": "A_102020536_NEG621645331488224037",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "7.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG; primary curved SW arc (R3) tightly outlined and SW companion chain excluded."
+  },
+  {
+    "key": "A_102020537_NEG623663816492513043",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "6.8",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MGE_BAD",
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "Strong quadrupole MGE residual; R3:arc outlines an inner MGE artifact rather than the faint outer arc."
+  },
+  {
+    "key": "A_102020538_NEG631689440492354239",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "8.0",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG clean; 3 tight arc outlines cleanly trace the compact Einstein ring."
+  },
+  {
+    "key": "A_102020539_NEG639239120489296299",
+    "cat": "A",
+    "branch": "main",
+    "score": "5.8",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "Only outlines the NW tip of the upper arc (R8:arc), missing the bright NE/E continuation and southern counter-arc."
+  },
+  {
+    "key": "A_102020539_NEG641383802490968352",
+    "cat": "A",
+    "branch": "mge_multi_core_alt",
+    "score": "8.1",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "FP_PERIPHERAL"
+    ],
+    "note": "Core inner arcs (R6, R5) cleanly outlined, but R4:c-img marks an unrelated faint peripheral dot at (133,133)."
+  },
+  {
+    "key": "A_102021006_NEG554672577486973111",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "7.9",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG clean; prominent northern arc (R4) and southern counter-image (R6) are both tightly outlined."
+  },
+  {
+    "key": "A_102021008_NEG569571426487440793",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.2",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "MISSED_ARC_OR_CI",
+      "MGE_BAD"
+    ],
+    "note": "R4 captures the primary SW blue image, but R5 grabs diffuse NW MGE residual and misses the compact NE blue counter-image at (150,156)."
+  },
+  {
+    "key": "A_102021009_NEG577024787484062221",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "8.6",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG; R7:arc tightly traces the entire primary U-shaped bright Einstein ring."
+  },
+  {
+    "key": "A_102021012_NEG594963796484947260",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG; both the outer northern arc (R6) and inner southern arc (R4) are tightly outlined."
+  },
+  {
+    "key": "A_102021014_NEG610047486487275523",
+    "cat": "A",
+    "branch": "split_and_vet_alt",
+    "score": "6.6",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG; primary compact NW/N arc (R3:arc) is tightly outlined."
+  },
+  {
+    "key": "A_102021014_NEG612545150486042170",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG; R3:arc and R4:arc cleanly outline the compact inner Einstein ring/quad."
+  },
+  {
+    "key": "A_102021014_NEG616133820483754774",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "7.6",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MISSED_ARC_OR_CI",
+      "STRICT_OVERPRUNE"
+    ],
+    "note": "Outlines SW (R4) and S (R3) arcs, but strict_lens_alt completely misses the prominent northern tangential arc at (158,178)."
+  },
+  {
+    "key": "A_102021016_NEG626678160486839020",
+    "cat": "A",
+    "branch": "inclusive_lens_alt",
+    "score": "8.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; R7, R8, and R5 cleanly outline the bright NE arc, eastern knot, and SE counter-image."
+  },
+  {
+    "key": "A_102021016_NEG627891706482718950",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG; R1, R3, and R2 tightly outline the compact red Einstein ring around the core."
+  },
+  {
+    "key": "A_102021016_NEG627937046483290884",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "5.4",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MISSED_ARC_OR_CI",
+      "MGE_BAD"
+    ],
+    "note": "Cluster-scale lens with severe square MGE box/core residual; R18:arc marks core residual and misses all giant outer arcs."
+  },
+  {
+    "key": "A_102021016_NEG629139696484887212",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.1",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "FP_PERIPHERAL",
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "Outlines peripheral northern oval galaxy (R2) and faint speck (R4), while only catching a tiny sliver (R3) of the faint inner ring."
+  },
+  {
+    "key": "A_102021017_NEG637928660482715254",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "7.5",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "FG_OFF_CENTER",
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "FG=(150,150) locks onto the bright northern arc instead of the red FG galaxy at (150,140), causing R5:arc to outline the FG galaxy."
+  },
+  {
+    "key": "A_102021018_NEG640120110483854165",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "6.5",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "FG_OFF_CENTER",
+      "AMOEBA_BLOB"
+    ],
+    "note": "FG=(198,149) locks onto an unrelated eastern galaxy 48px off-center; R1:arc outlines the entire true lens system at (150,150) as one blob."
+  },
+  {
+    "key": "A_102021019_NEG651956451483599583",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "7.8",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG; prominent W/SW arc (R8) and eastern counter-image (R6) are both tightly outlined."
+  },
+  {
+    "key": "A_102021492_NEG580553783482399812",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.4",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "AMOEBA_BLOB"
+    ],
+    "note": "Core ring (R13) and SW counter-image (R9) captured, but R13:arc bridges across a gap to a faint NE knot at (170,160)."
+  },
+  {
+    "key": "A_102021497_NEG615658160478755691",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG; R2:arc and R3:c-img tightly outline the compact Einstein ring."
+  },
+  {
+    "key": "A_102021499_NEG630283151478334717",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.9",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG; compact SW arc (R3) and NE counter-image (R4) are both tightly outlined."
+  },
+  {
+    "key": "A_102021499_NEG631323422479949628",
+    "cat": "A",
+    "branch": "inclusive_lens_alt",
+    "score": "7.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG; R8, R9, and R6 cleanly trace the bright NE, SE, and SW segments of the Einstein ring."
+  },
+  {
+    "key": "A_102021501_NEG642870048480955813",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "6.8",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "Primary SE arc (R3) cleanly outlined, but misses the distinct compact NE knot/counter-image at (160,160)."
+  },
+  {
+    "key": "A_102021503_NEG655073934479995542",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.2",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MISSED_ARC_OR_CI",
+      "FP_PERIPHERAL"
+    ],
+    "note": "Completely misses the bright inner northern arc at (150,158); instead outlines outer peripheral objects R4 (NW) and R3 (SE)."
+  },
+  {
+    "key": "A_102021504_NEG663164014479278882",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "6.6",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG; R4:arc?fgcol and R5:c-img tightly outline the compact Einstein ring and SE counter-image."
+  },
+  {
+    "key": "A_102021504_NEG666846889481107505",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; clean MGE; double-arc Einstein ring tightly outlined (R5, R6), no FP."
+  },
+  {
+    "key": "A_102021980_NEG576667803474825283",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; clean MGE; prominent NE curved arc tightly outlined (R3:arc), no FP."
+  },
+  {
+    "key": "A_102021980_NEG580387113476956642",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "6.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered on elongated galaxy; tight left-side arc cleanly outlined (R5:arc), excludes peripheral companions."
+  },
+  {
+    "key": "A_102021981_NEG586493481476452509",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.4",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "FG centered; 270-deg Einstein ring tightly outlined but primary arc mislabeled as R5:c-img."
+  },
+  {
+    "key": "A_102021984_NEG609678648473892045",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.7",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; compact double-arc ring tightly outlined (R4, R5), no FP."
+  },
+  {
+    "key": "A_102021986_NEG619535738476339304",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "7.9",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; complete Einstein ring cleanly outlined as R3:arc, no FP."
+  },
+  {
+    "key": "A_102021988_NEG640289253474412348",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.2",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "FG centered; bright E arc captured but mislabeled R2:c-img and contour bleeds slightly into inner FG residual."
+  },
+  {
+    "key": "A_102021990_NEG651246796473086761",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "7.6",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; clean NE curved arc outlined as R8:arc; ignores bright left galaxy and distant southern blobs."
+  },
+  {
+    "key": "A_102022474_NEG590266584471556814",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "7.2",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "FP_PERIPHERAL"
+    ],
+    "note": "FG centered on left galaxy of pair; inner blue features (R3/R4/R9) outlined, plus far-right R7:img (~56px away past companion, possibly pair-scale arc or FP)."
+  },
+  {
+    "key": "A_102022474_NEG591186165469192016",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; compact bright arc directly above/right of FG tightly outlined (R2:arc), no FP."
+  },
+  {
+    "key": "A_102022479_NEG623367075470669448",
+    "cat": "A",
+    "branch": "inclusive_lens_alt",
+    "score": "6.7",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; SW arc (R5:arc) and NE counter-image/arc (R11:c-img) cleanly outlined, avoids nearby companions."
+  },
+  {
+    "key": "A_102022482_NEG644534872469264836",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.6",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "FP_PERIPHERAL"
+    ],
+    "note": "FG centered; compact Einstein ring cleanly outlined (R5/R6/R7), but grabs two peripheral blobs below (R3:img, R4:img)."
+  },
+  {
+    "key": "A_102022484_NEG657584203469449092",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; faint partial Einstein ring on W/SW cleanly outlined (R3, R4), avoids nearby companions."
+  },
+  {
+    "key": "A_102022978_NEG639856435467273842",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "7.0",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "FP_PERIPHERAL"
+    ],
+    "note": "FG centered; inner NE arc (R11) and outer N arc (R12) captured, but R10:arc grabs a distant SE blue galaxy (~37px away)."
+  },
+  {
+    "key": "A_102022980_NEG657553777465731159",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.7",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; compact complete Einstein ring tightly outlined (R4:arc), ignores bright blue galaxies on far left."
+  },
+  {
+    "key": "A_102023476_NEG610025395461180513",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.6",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "FG centered; 270-deg Einstein ring + SE counter-image tightly outlined as one contour, but mislabeled R4:c-img."
+  },
+  {
+    "key": "A_102023479_NEG631968882458727056",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "6.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; compact faint Einstein ring cleanly outlined (R3, R4), ignores bright star/spike at bottom."
+  },
+  {
+    "key": "A_102023479_NEG633382827461467539",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; crisp inner SW arc (R2:arc) and NE knot (R3:arc) cleanly outlined, no FP."
+  },
+  {
+    "key": "A_102023984_NEG627804838454213106",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; compact Einstein ring/double arc tightly outlined (R8:arc, R9:c-img), no FP."
+  },
+  {
+    "key": "A_102023984_NEG628683592457046709",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.5",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "AMOEBA_BLOB",
+      "FP_PERIPHERAL"
+    ],
+    "note": "FG centered; R6 captures S arc, but R9/R10/R11 form messy multi-polygon blobs grabbing diffuse companion halo/bridge below and red feature on right."
+  },
+  {
+    "key": "A_102041657_NEG527925237298894414",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; bright N blue arc tightly outlined (R4:arc), no FP."
+  },
+  {
+    "key": "A_102041657_NEG528301123298298693",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "6.8",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "FG centered; primary NE arc tightly outlined but mislabeled as R8:c-img."
+  },
+  {
+    "key": "A_102042283_NEG518770667295125494",
+    "cat": "A",
+    "branch": "main",
+    "score": "5.9",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "FG centered on edge-on galaxy; only tiny left knot R5 outlined, missing prominent E/SE blue-excess ring arc and N knot visible in residual."
+  },
+  {
+    "key": "A_102042913_NEG515847139291141021",
+    "cat": "A",
+    "branch": "main",
+    "score": "5.9",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "FG_OFF_CENTER",
+      "MGE_BAD"
+    ],
+    "note": "FG centered off-target at (143,147) on the left blue arc; MGE subtracts the arc and outlines the actual FG galaxy at (150,150) as R1:c-img?fgcol."
+  },
+  {
+    "key": "A_102042914_NEG522625262291125533",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "8.1",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "FP_PERIPHERAL"
+    ],
+    "note": "FG centered; inner ring R11:arc cleanly outlined, plus small peripheral faint smudge R7:arc at (165,127)."
+  },
+  {
+    "key": "A_102042914_NEG523479785291521247",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.8",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "FG centered; captures SE counter-image (R7) and NE knot (R5), but misses faint NW partial ring seen in residual and blue excess."
+  },
+  {
+    "key": "A_102042915_NEG527574180288799276",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.3",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; bright Einstein ring tightly outlined (R11, R12), no FP."
+  },
+  {
+    "key": "A_102042916_NEG533251142291509670",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; bright SE arc (R6, R7) and NW counter-image (R5) cleanly outlined, no FP."
+  },
+  {
+    "key": "A_102042917_NEG539279061291936993",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.0",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; W arc (R3:arc) and E counter-image (R4:c-img) tightly outlined, no FP."
+  },
+  {
+    "key": "A_102042919_NEG549525883291619345",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "7.2",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "BOUNDARY_OR_LABEL",
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "FG centered; Einstein ring segments mislabeled as c-img (R4, R8) and bright NW/left portion of ring is missed."
+  },
+  {
+    "key": "A_102042919_NEG550683279289700727",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.5",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "FG centered; DSPL inner complete Einstein ring and outer N arc (R8:arc) cleanly outlined, but inner ring mislabeled R7:c-img."
+  },
+  {
+    "key": "A_102043549_NEG530257443283430270",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.7",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Centered FG; compact Einstein ring cleanly outlined as R8:arc, no FPs."
+  },
+  {
+    "key": "A_102043551_NEG546245791286829440",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.0",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Centered FG; SE primary arc (R2) and NW counter-arc (R3) tightly outlined, southern companion excluded."
+  },
+  {
+    "key": "A_102043552_NEG547756940286644821",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "7.8",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Centered large FG; NW primary arc (R8) and SW/SE counter-arcs (R6, R5) cleanly outlined."
+  },
+  {
+    "key": "A_102044182_NEG512061540278527911",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "7.7",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "Centered FG; southern arc (R4) and NE image (R5) captured, but symmetric bright NW knot (~138,163) missed."
+  },
+  {
+    "key": "A_102044183_NEG515787441281897369",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Centered FG; wrapping W/NW arc (R7, R10, R8) and SE counter-arc (R4) tightly outlined, SW companions excluded."
+  },
+  {
+    "key": "A_102044185_NEG529514172281460834",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "7.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Centered FG; prominent W/SW C-shaped arc cleanly outlined as R2:arc, no FPs."
+  },
+  {
+    "key": "A_102044187_NEG538575988280255664",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.3",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "FP_PERIPHERAL"
+    ],
+    "note": "Centered FG; R5/R7 capture SE/NE ring segments, but bright unrelated SW companion galaxy (~118,138) is falsely outlined as R4:arc."
+  },
+  {
+    "key": "A_102044188_NEG548070624278595332",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.6",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Centered elongated FG; NE/E arc tightly outlined, satellite trail and SE companions cleanly excluded."
+  },
+  {
+    "key": "A_102044821_NEG508798294276486404",
+    "cat": "A",
+    "branch": "inclusive_lens_alt",
+    "score": "6.5",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MISSED_ARC_OR_CI",
+      "FP_PERIPHERAL"
+    ],
+    "note": "Centered large FG; prominent long NE giant arc (~155,187–188,162) is completely missed while unrelated southern object (~155,100) is outlined as R4:arc."
+  },
+  {
+    "key": "A_102044823_NEG519633334274259646",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Centered FG; bright S/SE/SW arc tightly outlined (R8, R7), northern galaxy excluded."
+  },
+  {
+    "key": "A_102044824_NEG528789191276364582",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Centered FG; S/SW arc+knot (R3:arc) and N counter-image (R4:c-img) cleanly outlined, southern galaxy excluded."
+  },
+  {
+    "key": "A_102044825_NEG534081174272937149",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "8.0",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Centered FG; textbook curved eastern arc tightly outlined as R2:arc, companion galaxy excluded."
+  },
+  {
+    "key": "A_102044826_NEG537893681272621987",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Centered FG; SE primary arc (R6) and NNW counter-arc (R5) cleanly outlined, western bright object excluded."
+  },
+  {
+    "key": "A_102045463_NEG510363299272415391",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.3",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Centered FG; bright S/SE/SW Einstein arc cleanly outlined (R3, R4, R5), no FPs."
+  },
+  {
+    "key": "A_102045466_NEG526398502270513535",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "6.6",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Centered elongated FG; western arc cleanly outlined as R3:arc, eastern galaxies excluded."
+  },
+  {
+    "key": "A_102045468_NEG534525411271636586",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "5.6",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "FG_OFF_CENTER",
+      "MGE_BAD"
+    ],
+    "note": "FG severely off-center at (158,144) on galaxy wing; MGE fails and entire FG core is outlined as R4:c-img?fgcol."
+  },
+  {
+    "key": "A_102046761_NEG531782867262094267",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.7",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Centered FG; razor-sharp long western arc tightly and cleanly outlined as R2:arc."
+  },
+  {
+    "key": "A_102046761_NEG532020950261969455",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "7.3",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Centered FG; eastern arc (R12) and northern counter-image (R9) cleanly outlined, NNE spiral and WNW companion excluded."
+  },
+  {
+    "key": "A_102157630_2665772836637102014",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.8",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Centered FG; N/NW arc (R10), SW image (R8), and E image (R9) cleanly outlined, SE bright star excluded."
+  },
+  {
+    "key": "A_102157952_2658211530641487553",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.8",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Centered FG; textbook W arc (R2) and E counter-arc (R6) tightly outlined, southern galaxy excluded."
+  },
+  {
+    "key": "A_102157953_2670994480641865653",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Centered large FG; NE tangential arc tightly outlined as R5:arc, peripheral galaxies excluded."
+  },
+  {
+    "key": "A_102157954_2678629431639725549",
+    "cat": "A",
+    "branch": "inclusive_lens_alt",
+    "score": "6.2",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "FP_PERIPHERAL",
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "Centered FG; NW star diffraction spike falsely outlined as R6/R7/R10/R11 arcs plus faint FPs (R5, R12) while real inner SW arc is missed."
+  },
+  {
+    "key": "A_102157954_2679576312639125362",
+    "cat": "A",
+    "branch": "split_and_vet_alt",
+    "score": "8.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Centered elongated FG; split_and_vet isolates the true NW curved arc (R7:c-img) cleanly while rejecting FG disk MGE residuals."
+  },
+  {
+    "key": "A_102157955_2685490710638126805",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Centered FG next to bright eastern star; N/NE/E arc (R4) and S/SE arc (R9) cleanly outlined, star and spikes excluded."
+  },
+  {
+    "key": "A_102157955_2689800257639551890",
+    "cat": "A",
+    "branch": "main",
+    "score": "6.4",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MGE_BAD",
+      "AMOEBA_BLOB"
+    ],
+    "note": "Centered FG; severe MGE under-subtraction leaves bright halo around FG outlined as overlapping orange blobs (R3, R6, R7)."
+  },
+  {
+    "key": "A_102157956_2700546205640397835",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Centered FG; compact NW and SE arcs tightly outlined (R1, R3), southern companion galaxies excluded."
+  },
+  {
+    "key": "A_102157958_2719195933641972975",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Centered FG; sharp S/SE/E arc tightly outlined as R3:arc, NW galaxy excluded."
+  },
+  {
+    "key": "A_102157958_2727137773639721420",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "5.7",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "STRICT_OVERPRUNE",
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "Centered FG; prominent bright N arc (~150,161) and S counter-image completely missed/pruned, leaving only faint E tail (R6:arc)."
+  },
+  {
+    "key": "A_102158270_2654337786643538414",
+    "cat": "A",
+    "branch": "inclusive_lens_alt",
+    "score": "7.6",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "Centered FG; S arc (R5) and NE knot (R8) captured, but R5:arc contour is slightly loose/bloated on its southern outer boundary."
+  },
+  {
+    "key": "A_102158270_2656815066646473630",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.9",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Centered FG; textbook W/NW/SW C-shaped arc (R7) and SE counter-image (R3) tightly outlined, NE companions excluded."
+  },
+  {
+    "key": "A_102158271_2672343829643151429",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "5.6",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "MISSED_ARC_OR_CI",
+      "STRICT_OVERPRUNE"
+    ],
+    "note": "Edge-on FG centered; bottom tiny arc R6 outlined, but upper counter-image knot at (147,156) in residual/blue excess is missed/pruned."
+  },
+  {
+    "key": "A_102158272_2678087036644598709",
+    "cat": "A",
+    "branch": "mge_edge_on_alt",
+    "score": "7.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; tight primary NW arc (R7:arc) and plausible blue SE counter-image/knot (R3:c-img) cleanly outlined."
+  },
+  {
+    "key": "A_102158272_2683555203642954376",
+    "cat": "A",
+    "branch": "split_and_vet_alt",
+    "score": "7.7",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; full outer blue Einstein ring and inner SW/S arcs tightly captured across 7 split segments, peripheral galaxy ignored."
+  },
+  {
+    "key": "A_102158274_2704723597642696271",
+    "cat": "A",
+    "branch": "inclusive_lens_alt",
+    "score": "7.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; bright SW arc (R4) and faint NE counter-arc (R5/R7) tightly outlined; distant southern blue knot cleanly excluded."
+  },
+  {
+    "key": "A_102158275_2709777393645726835",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "7.7",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "MISSED_ARC_OR_CI",
+      "STRICT_OVERPRUNE"
+    ],
+    "note": "FG centered and bright W arc (R6) captured, but clear E counter-image at (158,150) visible in residual & blue excess is pruned."
+  },
+  {
+    "key": "A_102158276_2727570223645896962",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.3",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "FG centered and primary N/NE arc (R2) tightly outlined, but fainter S counter-image at (147,141) in residual is missed."
+  },
+  {
+    "key": "A_102158277_2738945549646397299",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Textbook double-arc Einstein ring; both N (R4) and S (R3) arcs tightly outlined around centered FG, zero FP."
+  },
+  {
+    "key": "A_102158584_2688149271647967093",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean bright N/NE arc (R2) tightly outlined around centered FG; peripheral galaxies ignored."
+  },
+  {
+    "key": "A_102158585_2690666515648268601",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "6.8",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; compact inner W/NW arc (R6) cleanly outlined; bright S companion galaxy rightly excluded."
+  },
+  {
+    "key": "A_102158589_2738592709648339236",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "7.3",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Missing NIR stripe handled via VIS; FG centered; W arc (R3) and E counter-arc (R6) cleanly outlined; satellite trail ignored."
+  },
+  {
+    "key": "A_102158886_2641867744653343162",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; prominent N-W-E arc (R6) and S counter-image (R5) cleanly outlined; yellowish SW companion excluded."
+  },
+  {
+    "key": "A_102158887_2646461630654930628",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.3",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "FG centered and SW/S arc (R1) tightly outlined, but fainter N/NE counter-arc visible in residual & blue excess is missed."
+  },
+  {
+    "key": "A_102158887_2648223419654261880",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.3",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; S blue arc (R2), N counter-image (R4), and E image (R3) at matching Einstein radius all cleanly outlined."
+  },
+  {
+    "key": "A_102158887_2654129070655512593",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.8",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Textbook compact double-arc lens; N/NW (R4) and S/SE (R3) arcs tightly outlined; huge NE spiral galaxy ignored."
+  },
+  {
+    "key": "A_102158887_2655306065654633189",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.0",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MGE_BAD",
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "Severe MGE under-subtraction (0.29x0.27\" core only) leaves bright halo residual; only a tiny NE speck (R9:img) outlined, missing the compact ring/arcs."
+  },
+  {
+    "key": "A_102158887_2655528906655835262",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; complete compact blue Einstein ring cleanly outlined as R6:arc; peripheral sources ignored."
+  },
+  {
+    "key": "A_102158889_2674118174654422285",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "6.1",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "MISSED_ARC_OR_CI",
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "FG centered and red E companion excluded, but R2:arc only covers W half and cuts off the southern continuation of the arc in residual."
+  },
+  {
+    "key": "A_102158889_2677624236654538082",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; outer N/NW arc (R6) and inner wrapping ring/arc (R5) both tightly outlined; SW galaxies ignored."
+  },
+  {
+    "key": "A_102158890_2683357136652678772",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "6.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Edge-on FG centered; symmetric NW (R7) and SE (R6) blue double images cleanly outlined; bottom galaxies ignored."
+  },
+  {
+    "key": "A_102158891_2700857611652676803",
+    "cat": "A",
+    "branch": "main",
+    "score": "9.0",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Textbook quad lens; FG centered; N/NW arc (R11/R10), E image (R8), and S arc (R6) all tightly outlined."
+  },
+  {
+    "key": "A_102158892_2703681011657269406",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "8.4",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "BOUNDARY_OR_LABEL",
+      "STRICT_OVERPRUNE"
+    ],
+    "note": "FG centered and bright core of S arc (R4) captured, but outline truncates the clearly visible SE tail of the arc."
+  },
+  {
+    "key": "A_102158892_2704470582654415692",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "8.3",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "FG centered; W/NW arc (R13) and SE arc (R14) cleanly outlined and S companion ignored, but fainter N arc (~150,175) in residual is missed."
+  },
+  {
+    "key": "A_102158893_2720583810655664894",
+    "cat": "A",
+    "branch": "main",
+    "score": "9.0",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Textbook compact double-arc lens; FG centered; N/NW (R4) and S (R3) arcs tightly outlined, zero FP."
+  },
+  {
+    "key": "A_102158894_2730612507653143373",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "8.6",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; giant red high-z East arc cleanly outlined in two tight segments (R7:arc, R4:img), zero FP."
+  },
+  {
+    "key": "A_102159186_2631794504660304436",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "8.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; W/SW blue arc (R4) and N/NE counter-image (R6) tightly outlined, zero FP."
+  },
+  {
+    "key": "A_102159186_2632387939662408264",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; complete compact blue Einstein ring cleanly captured by R6/R3/R5; satellite trail ignored."
+  },
+  {
+    "key": "A_102159187_2639230520659765010",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "7.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; wide S/SE blue arc (R5) and N counter-image (R4) tightly outlined; non-blue NE companion excluded."
+  },
+  {
+    "key": "A_102159188_2652763834658560044",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "4.9",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MGE_BAD",
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "Severe MGE dipole/quadrupole residual around bright elliptical FG; R1:img outlines the SW MGE artifact while missing the blue NE feature at (175,180)."
+  },
+  {
+    "key": "A_102159189_2663231466659368059",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; prominent 270-deg W-S-SE horseshoe arc (R5) tightly and cleanly outlined; peripheral galaxies ignored."
+  },
+  {
+    "key": "A_102159189_2669674055661286334",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "6.4",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "MISSED_ARC_OR_CI",
+      "STRICT_OVERPRUNE"
+    ],
+    "note": "FG centered; W (R5) and E (R4) blue knots outlined and trail ignored, but two inner N/NE & S/SW knots in residual/blue excess are missed."
+  },
+  {
+    "key": "A_102159192_2695197869661844158",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.6",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; W/SW (R3) and N/NE/E (R4) arcs tightly outlined; distant S knot rightly excluded."
+  },
+  {
+    "key": "A_102159196_2750719383660442039",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered cleanly; top/left arc R5:arc and bottom-right arc/counter-image R4:arc tightly outlined, no FPs."
+  },
+  {
+    "key": "A_102159481_2634849207665073829",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "7.2",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "FP_PERIPHERAL"
+    ],
+    "note": "Tight inner ring R17:arc well captured, but bright yellow SW companion galaxy at (130,136) falsely outlined as R5:arc."
+  },
+  {
+    "key": "A_102159484_2663190959666793114",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; NE blue arc cleanly and tightly outlined as R3:arc, clean MGE residual."
+  },
+  {
+    "key": "A_102159486_2691200739666476860",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; bright W blue arc R9:arc and faint E counter-image R6:c-img cleanly outlined."
+  },
+  {
+    "key": "A_102159486_2695397736666928563",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "7.2",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "FP_PERIPHERAL"
+    ],
+    "note": "Primary NE arc R4:arc cleanly outlined, but tiny faint dot R1:arc at SE (172,132) looks like minor noise/FP."
+  },
+  {
+    "key": "A_102159487_2702648437664620342",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; both N arc R4:arc and E arc R3:arc tightly outlined while nearby field galaxies are ignored."
+  },
+  {
+    "key": "A_102159488_2715904729665064695",
+    "cat": "A",
+    "branch": "main",
+    "score": "6.8",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; inner E/NE/SE blue arc knots cleanly outlined as R10:arc, no peripheral FPs."
+  },
+  {
+    "key": "A_102159488_2717571775663564534",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; tight W/SW blue arc cleanly captured as R2:arc and R4:arc."
+  },
+  {
+    "key": "A_102159489_2730705167663624037",
+    "cat": "A",
+    "branch": "split_and_vet_alt",
+    "score": "7.0",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; prominent long NW/N/NE blue arc tightly outlined as R11:arc without grabbing nearby galaxies."
+  },
+  {
+    "key": "A_102159772_2654573101671251576",
+    "cat": "A",
+    "branch": "main",
+    "score": "6.8",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "MGE_BAD",
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "Primary N arc R6:arc captured, but elongated FG + satellite trail leaves noisy MGE dipole residual and un-outlined S blue excess feature."
+  },
+  {
+    "key": "A_102159772_2657244795670716163",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "6.5",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "Giant SW blue arc R5:arc well outlined, but small inner NE counter-image at (156,156) visible in residual/RingFinder is missed."
+  },
+  {
+    "key": "A_102159773_2677079122669151496",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "8.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; full Einstein ring tightly and cleanly outlined as R7:arc and R8:arc."
+  },
+  {
+    "key": "A_102159776_2707047371671953097",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.6",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; tight Einstein ring cleanly outlined as R7:arc, R8:arc, and R6:c-img."
+  },
+  {
+    "key": "A_102159777_2716319161668542331",
+    "cat": "A",
+    "branch": "main",
+    "score": "5.8",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MISSED_ARC_OR_CI",
+      "FP_PERIPHERAL"
+    ],
+    "note": "Tight inner blue ring around FG completely missed; only detection is a tiny distant NW speck R5:c-img at (105,178)."
+  },
+  {
+    "key": "A_102159778_2733418388668044661",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.7",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; textbook E blue arc R5:arc and W counter-image R6:c-img tightly and cleanly outlined."
+  },
+  {
+    "key": "A_102159778_2735946368671378903",
+    "cat": "A",
+    "branch": "inclusive_lens_alt",
+    "score": "6.7",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "Core W and E lensed knots/arcs well captured around FG, but multiple overlapping `?fgcol` labels clutter/obscure the contours."
+  },
+  {
+    "key": "A_102160060_2712298158674755917",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "6.7",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "STRICT_OVERPRUNE",
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "Prominent N/NW/NE Einstein arc and SE knot clearly visible in VIS/residual/RingFinder, but strict_lens_alt over-pruned to two tiny fragments."
+  },
+  {
+    "key": "A_102160336_2694549514678142483",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "8.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; symmetric NE arc R10:arc and SW arc R9:arc super tightly outlined, ignoring nearby galaxies."
+  },
+  {
+    "key": "A_102160336_2695945753681853613",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.4",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "FG_OFF_CENTER"
+    ],
+    "note": "FG locked onto the southern blue arc at (148,140) instead of true central galaxy at (150,150), causing the true FG core to be outlined as R6:arc."
+  },
+  {
+    "key": "A_102160337_2701254133678933511",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.6",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; bright SE/S curved blue arc tightly outlined as R6:arc, clean residual."
+  },
+  {
+    "key": "A_102160340_2740784519677600444",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; symmetric W arc R4:arc and E arc R3:arc tightly and cleanly outlined."
+  },
+  {
+    "key": "A_102160610_2725640304686403990",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "7.3",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "Primary NE/E arc R3:arc cleanly outlined despite bright SW diffraction spike, but small inner SW counter-image at (144,143) in residual is missed."
+  },
+  {
+    "key": "A_102160610_2729256016684457774",
+    "cat": "A",
+    "branch": "strict_lens_alt",
+    "score": "7.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; tight N/NE/E blue arc cleanly outlined as R2:arc, no FPs."
+  },
+  {
+    "key": "A_102160611_2740328687682808789",
+    "cat": "A",
+    "branch": "main",
+    "score": "8.2",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "Giant S arc R5:arc and NW knots R7:arc well outlined, but bright E image at (180,160) with matching red color is missed."
+  },
+  {
+    "key": "A_102160612_2743600657683668805",
+    "cat": "A",
+    "branch": "main",
+    "score": "7.9",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; tight inner N/NE/E blue arc cleanly outlined as R4:arc and R3:arc."
+  },
+  {
+    "key": "B_102018665_NEG576731213511114485",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "6.9",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "FP_PERIPHERAL"
+    ],
+    "note": "Tight inner ring R10:arc captured cleanly, but large round companion galaxy 38px south at (162,114) falsely outlined as R9:arc."
+  },
+  {
+    "key": "B_102019124_NEG572893989502570421",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.6",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "FP_PERIPHERAL"
+    ],
+    "note": "Inner knots R4/R5/R9 around FG captured reasonably, but detached W galaxy at (121,158) (r~29px) outlined as R10:arc is likely peripheral FP."
+  },
+  {
+    "key": "B_102019126_NEG589597149505340169",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.6",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; faint Grade B blue features at SE R7:arc, N R6:arc, and SW R4:c-img cleanly outlined without grabbing bright field galaxies."
+  },
+  {
+    "key": "B_102019126_NEG589666030505609975",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "5.9",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; tight inner blue ring cleanly outlined as R4:arc and R3:arc while ignoring bright NE companion pair."
+  },
+  {
+    "key": "B_102019127_NEG596525941504553950",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "8.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; tight NE/E blue arc cleanly outlined as R4:arc, clean residual."
+  },
+  {
+    "key": "B_102019127_NEG600585702506652323",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.2",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "Only small N knot R6:arc outlined; prominent curved blue E/SE arc at (162,148)-(160,140) clearly visible in VIS/residual/RingFinder is completely missed."
+  },
+  {
+    "key": "B_102019129_NEG617672661504204895",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered cleanly; compact blue knot/arc to NE tightly outlined (R3:arc), peripheral galaxies excluded."
+  },
+  {
+    "key": "B_102019131_NEG626148898503257561",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.2",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "AMOEBA_BLOB",
+      "FP_PERIPHERAL"
+    ],
+    "note": "R8:arc merges top arc with right companion galaxy; R7:c-img merges left bright companion and inner residual into a huge blob."
+  },
+  {
+    "key": "B_102019590_NEG590843564499562054",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "7.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; tangential blue arc (R7:arc) and SE blue knot (R11:c-img) tightly outlined, red SW companion properly excluded."
+  },
+  {
+    "key": "B_102019591_NEG601417531499600002",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; symmetric blue arcs on E (R3:arc) and W (R5:c-img) cleanly and tightly outlined."
+  },
+  {
+    "key": "B_102019593_NEG612269334502356628",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; compact inner ring/arc tightly outlined around core (R4:arc, R2:arc, R3:c-img), no peripheral FP."
+  },
+  {
+    "key": "B_102020054_NEG556215936492901652",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "8.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; bright compact blue arc on E side tightly outlined as R4:arc, clean residual."
+  },
+  {
+    "key": "B_102020056_NEG570002701495855213",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "6.3",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "FG centered and E blue feature captured, but two tiny overlapping contours (R5:arc and c-img) stack with colliding labels."
+  },
+  {
+    "key": "B_102020056_NEG571928631495947554",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "6.8",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "FG centered; R5:arc tightly captures left/bottom inner ring, but misses bright NE residual segment at (156,155)."
+  },
+  {
+    "key": "B_102020056_NEG572366304493015831",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "7.3",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; inner NW arc (R4:img) and S knot (R6:arc) cleanly outlined, huge bottom-edge galaxy properly excluded."
+  },
+  {
+    "key": "B_102020056_NEG573379534495223440",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.8",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; bright blue horseshoe/Einstein ring tightly traced around core (3 detections), peripheral sources excluded."
+  },
+  {
+    "key": "B_102020061_NEG608203827493491303",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; crisp NW blue curved arc tightly outlined as R2:arc, clean residual and no FPs."
+  },
+  {
+    "key": "B_102020062_NEG618346672492559568",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; compact blue inner arc on E side tightly outlined as R3:arc, clean residual."
+  },
+  {
+    "key": "B_102020063_NEG625857431494380658",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; bright E blue arc (R6:arc) and S blue counter-image (R3:c-img) tightly outlined."
+  },
+  {
+    "key": "B_102020064_NEG635823575494037615",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "6.8",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; compact SW inner arc (R3:arc) and N knot (R4:c-img) tightly outlined, bright W companion properly excluded."
+  },
+  {
+    "key": "B_102020528_NEG557780503491374019",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; compact SW blue arc (R3:arc) and N knot (R4:img) tightly outlined, peripheral galaxies excluded."
+  },
+  {
+    "key": "B_102020528_NEG558800896491551043",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; textbook bright W blue arc tightly outlined as R2:arc, clean residual."
+  },
+  {
+    "key": "B_102020528_NEG562073760492316605",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "7.3",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; SW blue curved arc (R2:arc) and NW knot (R5:c-img) cleanly outlined, peripheral bright galaxies excluded."
+  },
+  {
+    "key": "B_102020530_NEG571638103490331545",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "7.9",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "MISSED_ARC_OR_CI",
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "FG centered; R7:arc and R4:arc capture S and NE arcs, but R4:arc is slightly ragged/forked and a clear W blue arc at (128,147) is missed."
+  },
+  {
+    "key": "B_102020530_NEG572303674490459976",
+    "cat": "B",
+    "branch": "inclusive_lens_alt",
+    "score": "7.9",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "FP_PERIPHERAL",
+      "AMOEBA_BLOB"
+    ],
+    "note": "R8/R9/R11 capture inner blue knots, but R1:arc merges two bright peripheral SW galaxies at (125,118)–(140,123) into a large blob."
+  },
+  {
+    "key": "B_102020530_NEG572378924491097026",
+    "cat": "B",
+    "branch": "inclusive_lens_alt",
+    "score": "6.5",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "MGE_BAD"
+    ],
+    "note": "FG centered and inner SE/W arcs outlined (R2:arc, R3:c-img), but MGE leaves noticeable dark over-subtraction pockets next to core."
+  },
+  {
+    "key": "B_102020530_NEG575336420489680805",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "6.9",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "FP_PERIPHERAL",
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "Completely misses bright inner arc/image right below FG at (150,138); outlines huge unrelated bottom-edge galaxy (R7:arc) and faint peripheral speck (R6:img)."
+  },
+  {
+    "key": "B_102020532_NEG585131565488109327",
+    "cat": "B",
+    "branch": "main",
+    "score": "6.9",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MISSED_ARC_OR_CI",
+      "FP_PERIPHERAL"
+    ],
+    "note": "Completely misses obvious textbook inner Einstein ring around FG; outlines unrelated peripheral galaxy at (180,160) (R4:arc) and outer dot (R5:img)."
+  },
+  {
+    "key": "B_102020532_NEG592320863488461402",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "7.7",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MISSED_ARC_OR_CI",
+      "FP_PERIPHERAL"
+    ],
+    "note": "Completely misses textbook compact inner blue Einstein ring around FG; outlines large unrelated S galaxy (R5:arc) and far-W speck (R6:arc)."
+  },
+  {
+    "key": "B_102020534_NEG604929086489066527",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.2",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "FG centered; captures primary S/SW blue arc (R2:arc), but misses bright inner N/NE residual counter-arc at (152,157)."
+  },
+  {
+    "key": "B_102020535_NEG608150353491434608",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.3",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; compact W blue inner arc tightly outlined as R3:arc, peripheral SW blue companion properly excluded."
+  },
+  {
+    "key": "B_102020537_NEG626913533487999205",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "6.7",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "FP_PERIPHERAL"
+    ],
+    "note": "FG centered; main SE tangential arc tightly outlined (R1:arc), but R3:img outlines an unrelated peripheral knot at (185,157) on the same side."
+  },
+  {
+    "key": "B_102020539_NEG640534948489252606",
+    "cat": "B",
+    "branch": "fg_centered_alt",
+    "score": "7.9",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "FP_PERIPHERAL",
+      "MISSED_ARC_OR_CI"
+    ],
+    "note": "R3:arc draws a large crescent through the halo of the huge bright W neighbor galaxy while completely missing the compact Einstein ring around FG."
+  },
+  {
+    "key": "B_102021010_NEG581199679484613010",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.8",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "AMOEBA_BLOB",
+      "FP_PERIPHERAL"
+    ],
+    "note": "R3:img merges the crisp inner S curved arc at (152,139) with the separate bright S companion galaxy at (158,126) into one connected amoeba blob."
+  },
+  {
+    "key": "B_102021012_NEG595807815483116843",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.0",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MISSED_ARC_OR_CI",
+      "FP_PERIPHERAL"
+    ],
+    "note": "Misses both bright inner arcs directly S (147,134) and N (150,156) of FG; R5:arc outlines a faint non-residual E smudge alongside W knot R4:c-img."
+  },
+  {
+    "key": "B_102021013_NEG602940269483238112",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "6.7",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "FG centered and peripheral bright galaxies excluded, but R3:arc has a ragged contour bridging the inner NE arc to an outer NE knot."
+  },
+  {
+    "key": "B_102021013_NEG606090281487314103",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG=(150,150); bright S arc (R2:arc) and N counter-image (R3:c-img) tightly outlined, no FP."
+  },
+  {
+    "key": "B_102021014_NEG613552795482722691",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "7.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG=(150,149); sharp W arc tightly outlined as R4:arc, peripheral knots ignored."
+  },
+  {
+    "key": "B_102021014_NEG614981615482506340",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG=(149,148); bright NW/W arc (R9:arc) and SE counter-image (R8:c-img) cleanly outlined."
+  },
+  {
+    "key": "B_102021015_NEG616932997484302318",
+    "cat": "B",
+    "branch": "mge_multi_core_alt",
+    "score": "6.5",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MGE_BAD",
+      "AMOEBA_BLOB"
+    ],
+    "note": "Severe MGE negative hole NE of FG and massive unsubtracted S companion residual; R4:arc is an amoeba blob over an NE residual/artifact ridge with no clear VIS arc."
+  },
+  {
+    "key": "B_102021017_NEG633207820486535571",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.9",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG=(150,150); crisp SW arc tightly outlined as R2:arc, bright NE/SE companions ignored."
+  },
+  {
+    "key": "B_102021020_NEG656951229482999258",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG=(150,150); near-complete Einstein ring tightly outlined as R11:arc."
+  },
+  {
+    "key": "B_102021492_NEG579460447477747720",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "8.1",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MISSED_ARC_OR_CI",
+      "FP_PERIPHERAL"
+    ],
+    "note": "Outlined a distant peripheral galaxy N at y~185 (R1:arc) while completely missing the real thin curved tangential arc directly N of FG at y~166."
+  },
+  {
+    "key": "B_102021493_NEG583380599480841946",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "3.6",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MISSED_ARC_OR_CI",
+      "STRICT_OVERPRUNE"
+    ],
+    "note": "Only outlined the small NW counter-image (R4:c-img) and completely missed/over-pruned the bright, obvious primary curved arc SE of FG."
+  },
+  {
+    "key": "B_102021493_NEG584317889477816598",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.3",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG=(150,150); W/S arc tightly outlined (R2:arc, R3:arc) plus small E counter-image (R4:c-img)."
+  },
+  {
+    "key": "B_102021496_NEG603335199478099381",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG=(149,150); crisp E/SE arc tightly outlined as R2:arc, no FP."
+  },
+  {
+    "key": "B_102021497_NEG611694459481354870",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG=(150,149); N arc (R3:arc) and S counter-image (R2:c-img) both tightly outlined with matching blue excess."
+  },
+  {
+    "key": "B_102021498_NEG620710751479897662",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG=(150,150); crisp SE curved arc tightly outlined as R2:arc, field sources ignored."
+  },
+  {
+    "key": "B_102021499_NEG628042951482285714",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG=(149,150); faint Einstein ring cleanly outlined in 3 tight segments (R3:arc, R5:img, R6:arc), companions ignored."
+  },
+  {
+    "key": "B_102021499_NEG632503018480736583",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.9",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "Both lens components cleanly outlined, but the primary bright E/SE arc is mislabeled as R5:c-img while the smaller N knot is labeled R6:arc."
+  },
+  {
+    "key": "B_102021500_NEG636862073478549953",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG=(150,151); SW/S curved arc/knot structure captured cleanly by R5:arc and R4:arc, no peripheral FP."
+  },
+  {
+    "key": "B_102021502_NEG651338380481989567",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.5",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "Clean FG=(149,149); R4:arc detects the N arc but is truncated, capturing only the western half and stopping short of the visible eastern half."
+  },
+  {
+    "key": "B_102021502_NEG653108030479223468",
+    "cat": "B",
+    "branch": "main",
+    "score": "5.8",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG=(149,149); primary bright SE arc tightly outlined as R15:arc, unrelated NW edge-on streak rightly ignored."
+  },
+  {
+    "key": "B_102021503_NEG656130209478570072",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.4",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "Clean FG=(149,149); main compact S/SE arc tightly outlined but sole detection is mislabeled as R2:c-img instead of arc."
+  },
+  {
+    "key": "B_102021504_NEG664270221479670737",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.0",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG=(150,150); sharp W/SW arc (R3:arc) and small SE counter-image (R4:c-img) tightly outlined."
+  },
+  {
+    "key": "B_102021504_NEG669028748480810029",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG=(150,149); bright N arc tightly outlined as R2:arc, no FP."
+  },
+  {
+    "key": "B_102021978_NEG565786336477092595",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.0",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG=(150,149); bright NW-W-S-SE wrapping arc tightly outlined as R5:arc."
+  },
+  {
+    "key": "B_102021982_NEG590483847476549202",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "8.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG=(150,149); broken E/SE double arc/images tightly outlined as R4:c-img and R3:arc, companions ignored."
+  },
+  {
+    "key": "B_102021982_NEG593574657477168830",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG=(149,149); bright compact SE arc tightly outlined as R2:arc, no FP."
+  },
+  {
+    "key": "B_102021982_NEG594333174476368664",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "6.6",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "FG_OFF_CENTER",
+      "AMOEBA_BLOB"
+    ],
+    "note": "FG snapped way off-center to a SE companion at (177,136) instead of the true central lens at (148,150); R12:arc and R8:arc outline the unsubtracted true lens + arc as irregular blobs."
+  },
+  {
+    "key": "B_102021982_NEG597271535474325465",
+    "cat": "B",
+    "branch": "main",
+    "score": "9.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG=(150,150); crisp thin NE tangential arc (R1:arc) and opposite SW counter-image (R2:c-img) tightly outlined."
+  },
+  {
+    "key": "B_102021985_NEG615462575476067577",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.6",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG=(150,148); N-NW-W wrapping arc tightly outlined as R4:arc, W companion ignored."
+  },
+  {
+    "key": "B_102021985_NEG616063813472801324",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG=(149,149); bright compact W/SW arc tightly outlined as R2:arc, no FP."
+  },
+  {
+    "key": "B_102021986_NEG621796804473410288",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG=(149,150); crisp S/SE curved arc tightly outlined as R4:arc, no FP."
+  },
+  {
+    "key": "B_102021986_NEG622189376472948583",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "4.3",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MISSED_ARC_OR_CI",
+      "STRICT_OVERPRUNE"
+    ],
+    "note": "Completely missed/over-pruned the obvious curved blue southern arc at (140,127) and instead outlined only an inner core residual knot (R7:arc) near FG."
+  },
+  {
+    "key": "B_102021986_NEG622483671477358161",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "8.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG=(150,151); bright S arc and faint W knot cleanly captured as R7:arc, peripheral sources ignored."
+  },
+  {
+    "key": "B_102021986_NEG624049517477067447",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "7.9",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG=(150,149); compact N-W-S ring/arc tightly outlined as R10:arc, NE elongated companion ignored."
+  },
+  {
+    "key": "B_102021988_NEG636381546474267847",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG and tight outline of the southern blue arc; no FPs."
+  },
+  {
+    "key": "B_102022476_NEG601657296470027378",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "8.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG and tight outline of the compact southern blue arc."
+  },
+  {
+    "key": "B_102022477_NEG611759342471748630",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "6.4",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "Inner cross/ring residuals around FG captured, but 4 tight outlines have heavy label/boundary overlap and omit the reddish eastern knot."
+  },
+  {
+    "key": "B_102022477_NEG613081088467583327",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "8.3",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "MISSED_ARC_OR_CI",
+      "STRICT_OVERPRUNE"
+    ],
+    "note": "Primary eastern/left blue arc and western c-img tightly outlined, but a prominent secondary southern blue clump at (138,137) is missed."
+  },
+  {
+    "key": "B_102022479_NEG621145334471255869",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "7.9",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG, tight outline of prominent SW blue arc and faint SE counter-image; bright companion galaxy ignored."
+  },
+  {
+    "key": "B_102022479_NEG623150693471748758",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG and tight outlines of both SW and NE compact blue lensed features; bright NW galaxies ignored."
+  },
+  {
+    "key": "B_102022480_NEG630160205470193218",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.2",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "AMOEBA_BLOB",
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "Bright SW star/spike ignored and SE c-img caught, but R5 merges two northern blue components into a blobby contour touching FG and both detections are labeled c-img."
+  },
+  {
+    "key": "B_102022481_NEG640261052470604135",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "8.3",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG, tight outline of NW blue arc and SE counter-image; bright southern object ignored."
+  },
+  {
+    "key": "B_102022481_NEG641874067471349140",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.3",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG and tight outlines of both northern and southern arcs of the compact ring; streak and SW galaxy ignored."
+  },
+  {
+    "key": "B_102022974_NEG610978759464405134",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "5.0",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG and tight outline of the northern compact arc/knot; no FPs."
+  },
+  {
+    "key": "B_102022977_NEG631763965463618343",
+    "cat": "B",
+    "branch": "main",
+    "score": "6.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG and tight outline of the western blue arc and southern knot; distant southern galaxy ignored."
+  },
+  {
+    "key": "B_102023479_NEG633491501461458871",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "7.8",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "FP_PERIPHERAL"
+    ],
+    "note": "Primary SE tangential arc (R1:arc) cleanly outlined, but R7:arc at ~38px west appears to be an unrelated peripheral background galaxy."
+  },
+  {
+    "key": "B_102023480_NEG640021734460830824",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.7",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG and tight outlines of compact inner blue arc/ring; nearby bright edge-on galaxy ignored."
+  },
+  {
+    "key": "B_102023480_NEG640270096460844048",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG and tight outline of the prominent SW curved blue arc; no FPs."
+  },
+  {
+    "key": "B_102023480_NEG642201006461096820",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.7",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG and tight outline of the only visible compact eastern residual knot; weak/ambiguous candidate."
+  },
+  {
+    "key": "B_102023482_NEG655179432459165110",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.0",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG and tight outline of the SW blue tangential arc; no FPs."
+  },
+  {
+    "key": "B_102023482_NEG657383017460972594",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG and tight outline of the NE blue tangential arc; southern galaxies ignored."
+  },
+  {
+    "key": "B_102023986_NEG643189719456460589",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG and tight outlines of both NW and SW segments of the western blue arc; streaks ignored."
+  },
+  {
+    "key": "B_102041657_NEG527330118300603942",
+    "cat": "B",
+    "branch": "split_and_vet_alt",
+    "score": "8.2",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "AMOEBA_BLOB"
+    ],
+    "note": "All 4 main blue components of the complex lens are captured, but R6:arc and R7:arc are puffy/blobby contours bridging empty halo around FG."
+  },
+  {
+    "key": "B_102042282_NEG517070963297124785",
+    "cat": "B",
+    "branch": "split_and_vet_alt",
+    "score": "6.1",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "Clean FG and SW arc captured in two segments while ignoring bright NW/SE galaxies, but both arc segments are mislabeled as c-img."
+  },
+  {
+    "key": "B_102042283_NEG520608563295081214",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.7",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG and tight outline of the western blue arc; no FPs."
+  },
+  {
+    "key": "B_102042283_NEG521070591294671601",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "8.2",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "AMOEBA_BLOB"
+    ],
+    "note": "Single jagged amoeba-like contour (R7:arc) merges distinct NW and NE blue knots and inner residuals over FG."
+  },
+  {
+    "key": "B_102042284_NEG523902104295926900",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.0",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "FP_PERIPHERAL"
+    ],
+    "note": "Primary SE arc and inner c-img captured, but includes a major peripheral FP galaxy (R7:arc) at top (~55px from FG)."
+  },
+  {
+    "key": "B_102042284_NEG528356577292866317",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "8.3",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG and tight outline of the SW blue arc; no FPs."
+  },
+  {
+    "key": "B_102042287_NEG540365671293205439",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "6.3",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "FG_OFF_CENTER",
+      "MGE_BAD"
+    ],
+    "note": "FG center shifted ~6px right to (155,149), leaving the actual FG core unsubtracted in residual; R6:arc outlines western blue streak."
+  },
+  {
+    "key": "B_102042287_NEG543727111293847771",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG and tight outlines of the W/SW and NE blue arcs; nearby galaxies ignored."
+  },
+  {
+    "key": "B_102042913_NEG515596854290228591",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.7",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG and tight outline of the eastern compact blue arc; no FPs."
+  },
+  {
+    "key": "B_102042913_NEG516249178292373011",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.2",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "FG_OFF_CENTER",
+      "MGE_BAD"
+    ],
+    "note": "FG locked onto the western blue arc (146,148) instead of the red foreground galaxy (~154,151), leaving FG unsubtracted and outlined as detections."
+  },
+  {
+    "key": "B_102042915_NEG528545016288651034",
+    "cat": "B",
+    "branch": "main",
+    "score": "6.8",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered on galaxy at (159,116), tight outline of N/NE blue arc and SW counter-image; bright cosmic ray streak above FG cleanly ignored."
+  },
+  {
+    "key": "B_102042915_NEG531310919292142818",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "6.8",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG and tight outline of the primary N/NE/E compact blue arc; bright horizontal streak artifact cleanly ignored."
+  },
+  {
+    "key": "B_102042919_NEG550105155291238806",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG and tight outline of the bright E/SE blue arc segment of the compact ring; no FPs."
+  },
+  {
+    "key": "B_102043546_NEG516559001286493665",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "7.6",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered & clean; N tangential arc tightly outlined as R4:arc, plus tiny W knot R6:img."
+  },
+  {
+    "key": "B_102043551_NEG542774461286906112",
+    "cat": "B",
+    "branch": "inclusive_lens_alt",
+    "score": "6.4",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "MISSED_ARC_OR_CI",
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "FG centered; N knot (R5:arc) captured, but inner R3:arc sits inside FG halo on small residual and outer SW curved blue feature is unoutlined."
+  },
+  {
+    "key": "B_102043551_NEG544735665285502399",
+    "cat": "B",
+    "branch": "inclusive_lens_alt",
+    "score": "6.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; compact N (R5:cross) and S (R7:img) close-in arcs accurately outlined around core, no peripheral FP."
+  },
+  {
+    "key": "B_102044185_NEG527087067278561642",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; prominent W/NW/SW C-shaped arc tightly outlined as R3:arc, zero FP."
+  },
+  {
+    "key": "B_102044186_NEG536764250280439031",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.6",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; compact N/W and E ring arcs cleanly outlined as R4:arc and R5:arc (faint S/SE tail slightly trimmed); NE edge-on galaxy ignored."
+  },
+  {
+    "key": "B_102044186_NEG537484692277631702",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "8.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; compact S/SW arc (R4:arc) and N counter-image (R5:c-img) tightly outlined, zero FP."
+  },
+  {
+    "key": "B_102044187_NEG542891812279697972",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; outer W arc (R3:arc), inner W/S arc (R6:arc), and E knot (R7:c-img) cleanly outlined; SE bright companion ignored."
+  },
+  {
+    "key": "B_102044823_NEG523091195273907574",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.6",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; N tangential arc tightly outlined as R2:arc; bright N red galaxy properly ignored."
+  },
+  {
+    "key": "B_102045464_NEG512422645270221464",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; NW tangential arc tightly outlined as R1:arc, clean residual, zero FP."
+  },
+  {
+    "key": "B_102045464_NEG514418387268262939",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.3",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; S tangential arc tightly outlined as R2:arc, clean residual, zero FP."
+  },
+  {
+    "key": "B_102045464_NEG515803462270682480",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.8",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; close-in SE arc (R2:arc) and NW counter-image (R3:c-img) tightly outlined, zero FP."
+  },
+  {
+    "key": "B_102045466_NEG526735767268568130",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.5",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "FG_OFF_CENTER",
+      "MGE_BAD"
+    ],
+    "note": "FG=(154,169) locked onto blue arc between two galaxies; huge N elliptical outlined as boxy R6:arc and S central galaxy as R4:c-img."
+  },
+  {
+    "key": "B_102045467_NEG529760884271850076",
+    "cat": "B",
+    "branch": "split_and_vet_alt",
+    "score": "6.9",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "FG centered and core ring components captured, but primary S arc is labeled c-img (R13:c-img) with minor label overlap and slight trim on E knot."
+  },
+  {
+    "key": "B_102045468_NEG536440857272232644",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "7.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; bright W tangential arc tightly and cleanly outlined as R4:arc, zero FP."
+  },
+  {
+    "key": "B_102045468_NEG537581789271144818",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.6",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; bright cyan N arc (R4:arc) and S/SE counter-image (R3:arc) tightly outlined, nearby W galaxy ignored."
+  },
+  {
+    "key": "B_102045470_NEG546481364271947360",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; W tangential arc tightly outlined as R2:arc, nearby W companion ignored."
+  },
+  {
+    "key": "B_102046111_NEG522631915266742195",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; close-in W/SW arc (R2:arc) and NE counter-image (R4:c-img) tightly outlined, zero FP."
+  },
+  {
+    "key": "B_102046111_NEG524535231263409554",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.3",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; S/SE tangential arc tightly outlined as R2:arc, clean residual, zero FP."
+  },
+  {
+    "key": "B_102046111_NEG525445060265211534",
+    "cat": "B",
+    "branch": "fg_centered_alt",
+    "score": "8.8",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; compact N/NW (R4:arc) and S/SE (R3:arc) arcs super tightly outlined, zero FP."
+  },
+  {
+    "key": "B_102046111_NEG525674252262710433",
+    "cat": "B",
+    "branch": "inclusive_lens_alt",
+    "score": "7.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; blue S tangential arc (R10:arc) and N/NE counter-image (R12:c-img) cleanly outlined, zero FP."
+  },
+  {
+    "key": "B_102046114_NEG537352034266671160",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; inner N (R4:c-img) and S (R3:c-img) reddish arcs cleanly outlined around core, zero FP."
+  },
+  {
+    "key": "B_102046114_NEG540908760267374976",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.0",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; long SE tangential arc fully traced (in 4 contiguous green segments R2/R8/R6/R7) plus NE R5:img at matching radius."
+  },
+  {
+    "key": "B_102157633_2702499990636559109",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; W/SW tangential arc tightly outlined as R2:arc, clean residual, zero FP."
+  },
+  {
+    "key": "B_102157952_2658616879639330994",
+    "cat": "B",
+    "branch": "main",
+    "score": "6.3",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "FG_OFF_CENTER",
+      "MGE_BAD"
+    ],
+    "note": "FG=(160,98) locked onto saturated bright foreground star with diffraction spikes; actual lens galaxy at (150,150) outlined as R4:arc?gal and spike as R3:c-img."
+  },
+  {
+    "key": "B_102157953_2668203348640973901",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.3",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "FG centered; N arc (R4:arc) and S counter-image (R3:c-img) well captured, but faint diagonal diffraction spike slightly contaminates their E contour boundaries."
+  },
+  {
+    "key": "B_102157954_2677725526640039676",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.0",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; subtle inner E tangential arc tightly outlined as R1:arc, zero FP."
+  },
+  {
+    "key": "B_102157956_2695046853638479184",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.3",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; E/NE tangential arc (R2:arc) and faint SW counter-image (R4:c-img) cleanly outlined; S/SE galaxies ignored."
+  },
+  {
+    "key": "B_102158270_2660101090644460436",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "8.0",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; N/NW tangential arc tightly outlined as R4:arc while bright E satellite/diffraction streak is cleanly ignored."
+  },
+  {
+    "key": "B_102158270_2662527621645054682",
+    "cat": "B",
+    "branch": "split_and_vet_alt",
+    "score": "7.9",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "FP_PERIPHERAL"
+    ],
+    "note": "FG centered and W/E arcs (R12/R13) captured, but R11:arc at NE is a clear false positive outlining a bright star diffraction spike segment."
+  },
+  {
+    "key": "B_102158272_2685730342643470690",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.0",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; S/SW tangential arc tightly outlined as R2:arc; bright NW companion properly ignored."
+  },
+  {
+    "key": "B_102158274_2706060111645234144",
+    "cat": "B",
+    "branch": "mge_multi_core_alt",
+    "score": "5.9",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MGE_BAD"
+    ],
+    "note": "Severe MGE under-subtraction ring around FG core outlined as R6:arc."
+  },
+  {
+    "key": "B_102158275_2713231622643632503",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG subtraction and tight outline on southern blue arc (R2:arc)."
+  },
+  {
+    "key": "B_102158276_2727435595645547639",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "6.3",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "FP_PERIPHERAL"
+    ],
+    "note": "Main W blue arc (R6:arc) cleanly outlined, but tiny spurious SE peripheral speck (R4:c-img) included."
+  },
+  {
+    "key": "B_102158277_2733524648645511387",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.0",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG subtraction; both W (R2:arc) and NE (R3:arc) blue arcs tightly outlined."
+  },
+  {
+    "key": "B_102158580_2631644629651693582",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG subtraction and tight outline on northern blue arc (R2:arc)."
+  },
+  {
+    "key": "B_102158582_2655753387652324244",
+    "cat": "B",
+    "branch": "inclusive_lens_alt",
+    "score": "7.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Prominent E/NE (R7:arc) and S (R8:arc) blue arcs tightly outlined; NW companion cleanly excluded."
+  },
+  {
+    "key": "B_102158583_2672803654649962203",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "5.4",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "FG_OFF_CENTER",
+      "FP_PERIPHERAL"
+    ],
+    "note": "FG placed in empty gap at (131,147) instead of central lens (150,150); R8:arc outlines entire left companion galaxy."
+  },
+  {
+    "key": "B_102158584_2687970439648743491",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "7.5",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "Main SE blue knot captured by R3:arc with slightly loose eastern hook; tiny western R7:c-img is marginal."
+  },
+  {
+    "key": "B_102158584_2688054361648826754",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG subtraction and tight outline on primary southern blue arc (R3:arc)."
+  },
+  {
+    "key": "B_102158586_2710017972652457457",
+    "cat": "B",
+    "branch": "pruned_peripheral_alt",
+    "score": "7.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Wide-separation tangential blue arcs to WNW (R4:arc) and N (R5:arc) cleanly outlined with arc center on FG."
+  },
+  {
+    "key": "B_102158590_2751102237648287695",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG subtraction and tight outline on southern blue arc (R2:arc)."
+  },
+  {
+    "key": "B_102158886_2639435536653600933",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Full Einstein ring cleanly outlined as NW/N arc (R4:arc) and SE/S counter-arc (R3:c-img)."
+  },
+  {
+    "key": "B_102158888_2659467460657407372",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.8",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG subtraction; SW blue arc (R2:arc) and NE counter-image (R3:c-img) tightly outlined."
+  },
+  {
+    "key": "B_102158889_2668443415653707960",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "7.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG subtraction and tight outline on S/SW blue arc (R3:arc); large SW galaxy excluded."
+  },
+  {
+    "key": "B_102158890_2680242082656735280",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "8.3",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Prominent W/NW blue arc (R6:arc) tightly outlined with arc center on FG."
+  },
+  {
+    "key": "B_102158892_2703838311654309323",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.3",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG subtraction and tight outline on E/SE blue arc (R6:arc); peripheral stars/companions ignored."
+  },
+  {
+    "key": "B_102158896_2752149841653729649",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.9",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG subtraction; NE blue arc (R5:arc) and SW counter-image (R6:c-img) tightly outlined despite artifact streak."
+  },
+  {
+    "key": "B_102158896_2759717332653541075",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Crisp N/NE/E arc (R3:arc) tightly outlined around FG despite missing-band NIR stripe."
+  },
+  {
+    "key": "B_102159482_2642474434666614156",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "6.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG subtraction and tight outline on NE blue knot/arc (R2:arc)."
+  },
+  {
+    "key": "B_102159484_2665581065664778853",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "5.8",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MISSED_ARC_OR_CI",
+      "FP_PERIPHERAL"
+    ],
+    "note": "Completely missed obvious bright blue northern arc directly above FG; outlined 3 distant peripheral galaxies/knots instead."
+  },
+  {
+    "key": "B_102159485_2680932712664697516",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "7.5",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "MGE_BAD"
+    ],
+    "note": "Slight MGE core dipole/offset next to FG; primary E blue knot (R6:arc) captured alongside SW residual lobe (R5:arc)."
+  },
+  {
+    "key": "B_102159485_2681289316665353959",
+    "cat": "B",
+    "branch": "inclusive_lens_alt",
+    "score": "5.8",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "Faint curved SE blue arc broken into two tiny fragmented dots (R5:arc, R6:arc), missing middle of arc."
+  },
+  {
+    "key": "B_102159489_2725731664662876609",
+    "cat": "B",
+    "branch": "main",
+    "score": "6.8",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "FP_PERIPHERAL"
+    ],
+    "note": "Core NW (R11:arc) and S (R6:arc) blue arcs tightly outlined; tiny SE R5:c-img is a marginal noise/peripheral FP."
+  },
+  {
+    "key": "B_102159489_2728201578663264671",
+    "cat": "B",
+    "branch": "inclusive_lens_alt",
+    "score": "6.6",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG subtraction; NW/N blue arc (R8:arc) and S/SE counter-image (R7:c-img) tightly outlined."
+  },
+  {
+    "key": "B_102159491_2750401520665356534",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "7.6",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG subtraction and tight outline on N/NW blue arc (R3:arc)."
+  },
+  {
+    "key": "B_102159771_2643073721671053537",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "7.9",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MISSED_ARC_OR_CI",
+      "STRICT_OVERPRUNE"
+    ],
+    "note": "Captured SE counter-image (R1:c-img) but strict_lens_alt missed/over-pruned the clear NW tangential arc at (133,160)."
+  },
+  {
+    "key": "B_102159772_2662654897671699728",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG subtraction and tight outline on compact S/SW blue arc (R2:arc)."
+  },
+  {
+    "key": "B_102159777_2718673262669682284",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG subtraction; N blue image (R8:arc) and long E/SE arc (R12:c-img, R9:c-img) tightly outlined."
+  },
+  {
+    "key": "B_102160055_2646891602674889078",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.0",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Textbook C-shaped N/W/S blue Einstein arc (R9:arc) tightly outlined; southern companion excluded."
+  },
+  {
+    "key": "B_102160057_2669613885677463506",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "5.6",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG subtraction and tight outline on compact NW/W blue arc (R3:arc)."
+  },
+  {
+    "key": "B_102160058_2684023754674529862",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "Clean FG subtraction; N/NE (R5:arc) and E/SE (R4:arc) blue arcs tightly outlined with southern galaxy excluded."
+  },
+  {
+    "key": "B_102160058_2689874038672725438",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "8.0",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered & clean MGE; compact NE blue arc (R3:arc) tightly outlined, no FP."
+  },
+  {
+    "key": "B_102160058_2690177088672937227",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered & clean MGE; primary SW arc (R2:arc) and NE counter-image (R4:c-img) cleanly outlined."
+  },
+  {
+    "key": "B_102160059_2697821071675011270",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "7.3",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; prominent elongated SW blue arc (R3:arc) tightly outlined, peripheral sources ignored."
+  },
+  {
+    "key": "B_102160060_2714236250676150798",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered & clean MGE; W/SW blue arc (R3:arc) and E/NE knot (R4:arc) tightly outlined."
+  },
+  {
+    "key": "B_102160334_2661812445678287733",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered & clean MGE; bright NE blue arc (R2:arc) tightly outlined, no FP."
+  },
+  {
+    "key": "B_102160334_2665945112680410578",
+    "cat": "B",
+    "branch": "main",
+    "score": "7.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered & clean MGE; S/SE blue arc (R2:arc) cleanly outlined, no FP."
+  },
+  {
+    "key": "B_102160335_2672690861681717566",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.0",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered & clean MGE ignoring NE diffraction spike; E arc (R2:arc) and W counter-image (R3:c-img) well outlined."
+  },
+  {
+    "key": "B_102160335_2672720281680709434",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "8.4",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "FG centered & clean MGE; N blue arc captured by R3:arc, but contour merges/bleeds into adjacent red companion (~166,158)."
+  },
+  {
+    "key": "B_102160335_2673678625680739495",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.0",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered & clean MGE; tight N blue arc (R3:arc) and S counter-image (R4:c-img) cleanly outlined."
+  },
+  {
+    "key": "B_102160337_2700171490680496942",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "5.8",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MISSED_ARC_OR_CI",
+      "STRICT_OVERPRUNE"
+    ],
+    "note": "FG centered; N blue image outlined as R5:c-img, but obvious opposite S blue counter-image (~154,130) completely missed by strict_lens_alt."
+  },
+  {
+    "key": "B_102160337_2703837081680486960",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "4.6",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "MISSED_ARC_OR_CI",
+      "STRICT_OVERPRUNE"
+    ],
+    "note": "Obvious bright NE arc (~156,160) completely missed by strict_lens_alt; only tiny faint S residual knot (R2:c-img) inside FG outlined."
+  },
+  {
+    "key": "B_102160338_2720592793680584236",
+    "cat": "B",
+    "branch": "strict_lens_alt",
+    "score": "7.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered; N-to-SW blue ring/arc (R3:arc) captured cleanly while avoiding adjacent bright red companion to the W."
+  },
+  {
+    "key": "B_102160607_2685509147685729039",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered & clean MGE; S/SE blue arc (R3:arc) and NW counter-image (R2:c-img) tightly outlined."
+  },
+  {
+    "key": "B_102160610_2728596478683519590",
+    "cat": "B",
+    "branch": "main",
+    "score": "8.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered & clean MGE; E/NE blue arc (R2:arc) and SW counter-image (R4:c-img) cleanly outlined."
+  },
+  {
+    "key": "C_102020059_NEG591341887496138046",
+    "cat": "C",
+    "branch": "main",
+    "score": "6.1",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered & clean MGE ignoring bright NE spiral; compact N/NE blue arc (R5:arc) tightly outlined."
+  },
+  {
+    "key": "C_102021011_NEG589107956487132598",
+    "cat": "C",
+    "branch": "main",
+    "score": "8.1",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "FP_PERIPHERAL"
+    ],
+    "note": "FG centered & SW arc (R4:arc) outlined, but large E companion galaxy (~176,155) is falsely sliced into two detections (R5:arc, R6:c-img)."
+  },
+  {
+    "key": "C_102021501_NEG641175215482169059",
+    "cat": "C",
+    "branch": "inclusive_lens_alt",
+    "score": "7.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered & clean MGE; three inner blue-excess arcs/knots (R5, R8, R10) tightly outlined, no FP."
+  },
+  {
+    "key": "C_102022972_NEG599491896465629208",
+    "cat": "C",
+    "branch": "main",
+    "score": "7.5",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered & clean MGE ignoring bright diffraction spikes; subtle inner W/SW blue arc (R1:arc) cleanly outlined."
+  },
+  {
+    "key": "C_102044188_NEG544517310278613198",
+    "cat": "C",
+    "branch": "main",
+    "score": "8.4",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered & clean MGE; both halves of prominent blue ring/spiral arms (R5:arc, R6:c-img) tightly outlined, no FP."
+  },
+  {
+    "key": "C_102044188_NEG546373168281614642",
+    "cat": "C",
+    "branch": "strict_lens_alt",
+    "score": "7.0",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "FG centered & compact complete blue ring tightly outlined, but full ring is labeled c-img (orange) instead of arc."
+  },
+  {
+    "key": "C_102044823_NEG519310575275844311",
+    "cat": "C",
+    "branch": "main",
+    "score": "7.3",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "MGE_BAD"
+    ],
+    "note": "FG centered; N/NW blue feature (R3:arc) and S lobe (R4:c-img) outlined, but moderate MGE quadrupole residual (E/W dark troughs) contaminates S lobe."
+  },
+  {
+    "key": "C_102046761_NEG530547438262401689",
+    "cat": "C",
+    "branch": "main",
+    "score": "7.0",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered & clean MGE; four blue-excess arcs/images (R5, R6, R7, R8) tightly outlined, no peripheral FP."
+  },
+  {
+    "key": "C_102158270_2659458922642761404",
+    "cat": "C",
+    "branch": "main",
+    "score": "8.8",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered & clean MGE; crisp E blue tangential arc (R2:arc) tightly outlined, no FP."
+  },
+  {
+    "key": "C_102158586_2702895131649963474",
+    "cat": "C",
+    "branch": "strict_lens_alt",
+    "score": "7.7",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered & clean MGE; tight inner S/SW/SE blue arc (R2:arc) cleanly outlined."
+  },
+  {
+    "key": "C_102158590_2749972211650622428",
+    "cat": "C",
+    "branch": "inclusive_lens_alt",
+    "score": "5.9",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered & clean MGE; subtle inner blue-excess knots/ring segments (R3, R5, R6) tightly outlined, no FP."
+  },
+  {
+    "key": "C_102159194_2720218468661752478",
+    "cat": "C",
+    "branch": "strict_lens_alt",
+    "score": "7.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered & clean MGE; N/NE blue tangential arc (R5:arc) and faint E/SE knot (R4:c-img) cleanly outlined."
+  },
+  {
+    "key": "C_102159771_2645005552671976577",
+    "cat": "C",
+    "branch": "main",
+    "score": "7.0",
+    "verdict": "MINOR_ISSUE",
+    "tags": [
+      "BOUNDARY_OR_LABEL"
+    ],
+    "note": "FG centered; bright E/SE blue residual captured, but R8:img has a boxy/square contour overlapping FG core and is labeled img instead of arc."
+  },
+  {
+    "key": "C_102160056_2659573102672729854",
+    "cat": "C",
+    "branch": "split_and_vet_alt",
+    "score": "5.9",
+    "verdict": "MAJOR_DEFECT",
+    "tags": [
+      "FG_OFF_CENTER",
+      "AMOEBA_BLOB"
+    ],
+    "note": "FG severely off-center at (152,127) (23px S of true galaxy at 150,150); giant amoeba blobs (R6/R7) outline bright star diffraction spike/halo."
+  },
+  {
+    "key": "C_102160062_2744829103676743969",
+    "cat": "C",
+    "branch": "inclusive_lens_alt",
+    "score": "8.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered & clean MGE; W blue arc (R2:arc) and SE counter-image (R3:c-img) tightly outlined, N galaxy ignored."
+  },
+  {
+    "key": "C_102160339_2732965773681844839",
+    "cat": "C",
+    "branch": "main",
+    "score": "7.2",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered & clean MGE; N/NW blue arc (R5:arc) and faint S/SW counter-image (R4:arc) cleanly outlined."
+  },
+  {
+    "key": "C_102160610_2716284966682861360",
+    "cat": "C",
+    "branch": "main",
+    "score": "8.8",
+    "verdict": "PASS",
+    "tags": [],
+    "note": "FG centered & clean MGE; textbook NE blue tangential arc (R2:arc) tightly outlined, no FP."
+  }
+]

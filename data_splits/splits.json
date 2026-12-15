@@ -1,6 +1,6 @@
 {
   "schema": "sl_vision_split_v1",
-  "archive_path": "/Users/auhuf/code/sl-agent/data/newdata.tar.gz",
+  "archive_path": "../data/newdata.tar.gz",
   "seed": 20261129,
   "test_frozen": true,
   "counts": {

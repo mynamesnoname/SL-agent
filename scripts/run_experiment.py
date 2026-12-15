@@ -318,7 +318,8 @@ def run_split(
         src_cat = rec.get("source_category", rec["category"])
         sample_dir = Path(extracted_dir) / split_name / src_cat / rec["sample_id"]
         if not sample_dir.exists() and src_cat == "unsuccess":
-            alt = Path("/Users/auhuf/code/sl-agent/data/unsuccess") / rec["sample_id"]
+            from sl_vision.paths import DEFAULT_UNSUCCESS_DIR
+            alt = DEFAULT_UNSUCCESS_DIR / rec["sample_id"]
             if alt.exists():
                 sample_dir = alt
         sample_out = output_dir / f"{rec['category']}_{rec['sample_id']}"

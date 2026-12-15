@@ -17,8 +17,9 @@ from sl_vision.color_photometry import PSFColorWorkbench
 from sl_vision.grader import score_physics_rule_grade
 from sl_vision.io_utils import load_sample
 from sl_vision.mge import run_mge_subtraction
+from sl_vision.paths import REPO_ROOT
 
-REPO = Path("/Users/auhuf/code/sl-agent/SL-agent")
+REPO = REPO_ROOT
 
 
 def _find_train_dir(sample_id: str, source_cat: str) -> Path | None:

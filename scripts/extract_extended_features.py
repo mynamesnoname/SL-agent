@@ -35,8 +35,9 @@ def extract_split(split_name: str, out_dir: Path, data_root: Path, records: list
         state = json.loads(sf.read_text(encoding="utf-8"))
         sample_dir = data_root / split_name / cat / sid
         if not sample_dir.exists():
-            # fallback for unsuccess in /Users/auhuf/code/sl-agent/data/unsuccess
-            alt = Path("/Users/auhuf/code/sl-agent/data/unsuccess") / sid
+            # fallback for unsuccess under DEFAULT_UNSUCCESS_DIR
+            from sl_vision.paths import DEFAULT_UNSUCCESS_DIR
+            alt = DEFAULT_UNSUCCESS_DIR / sid
             if alt.exists():
                 sample_dir = alt
             else:

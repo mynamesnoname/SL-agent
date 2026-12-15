@@ -7,10 +7,13 @@ from pathlib import Path
 import tarfile
 
 
+from sl_vision.paths import DEFAULT_ARCHIVE, DEFAULT_PNG_TEST_DIR, DEFAULT_PNG_TRAIN_DIR
+
+
 def prepare_full_dataset(
-    archive_path: Path = Path("/Users/auhuf/code/sl-agent/data/newdata.tar.gz"),
-    train_csv: Path = Path("/Users/auhuf/code/sl-agent/data/train/train.csv"),
-    test_csv: Path = Path("/Users/auhuf/code/sl-agent/data/test/test.csv"),
+    archive_path: Path = DEFAULT_ARCHIVE,
+    train_csv: Path = DEFAULT_PNG_TRAIN_DIR / "train.csv",
+    test_csv: Path = DEFAULT_PNG_TEST_DIR / "test.csv",
     extracted_dir: Path = Path("data_extracted_full"),
     manifest_out: Path = Path("data_splits/full_splits.json"),
 ) -> dict[str, int]:

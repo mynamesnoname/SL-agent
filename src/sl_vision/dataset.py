@@ -9,7 +9,8 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Iterable
 
-DEFAULT_ARCHIVE = Path("/Users/auhuf/code/sl-agent/data/newdata.tar.gz")
+from sl_vision.paths import DEFAULT_ARCHIVE
+
 DEFAULT_SPLIT_COUNTS = {
     "train": {"A": 12, "B": 8, "C": 4},
     "test": {"A": 6, "B": 4, "C": 2},

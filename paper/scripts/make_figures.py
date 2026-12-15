@@ -19,7 +19,9 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
 
-REPO = Path("/Users/auhuf/code/sl-agent/SL-agent")
+from sl_vision.paths import DEFAULT_PNG_TRAIN_DIR, REPO_ROOT
+
+REPO = REPO_ROOT
 V5_DIR = REPO / "outputs" / "full_train_zenodo_v12_rule_v5"
 BENCH_JSON = REPO / "outputs" / "v5_ml_grading_benchmark.json"
 FIG_DIR = REPO / "paper" / "figures"
@@ -132,7 +134,7 @@ def make_fig2_slgraph_walkthrough() -> None:
     p_main = extract_5_panels(sample_dir / "iter_3.png")
     p_strict = extract_5_panels(sample_dir / "branch_strict_lens_alt.png")
 
-    rgb_dir = Path("/Users/auhuf/code/sl-agent/data/train")
+    rgb_dir = DEFAULT_PNG_TRAIN_DIR
     rgb0 = np.array(Image.open(rgb_dir / f"{sid}_rgb_0.png").convert("RGB"))[80:220, 80:220]
     rgb1 = np.array(Image.open(rgb_dir / f"{sid}_rgb_1.png").convert("RGB"))[80:220, 80:220]
 
