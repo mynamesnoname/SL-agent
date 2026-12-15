@@ -24,7 +24,7 @@ from typing import Any
 from .config import PostTrainConfig
 from .dataset_loader import EuclidVIDatasetBundle
 from .evaluate import evaluate_model_on_records
-from .modeling import build_differential_optimizer, load_base_vlm_and_processor
+from .modeling import build_differential_optimizer, load_base_vlm_and_processor, render_chat_template
 from .rewards import compute_verifiable_reward
 
 
@@ -163,7 +163,7 @@ def run_grpo(
         pool_idx += 1
 
         imgs = bundle.load_example_images(rec)
-        prompt_text = processor.apply_chat_template(rec["messages"], tokenize=False, add_generation_prompt=True)
+        prompt_text = render_chat_template(processor, rec["messages"], add_generation_prompt=True)
 
         # 1. Online Rollout: sample G completions from current policy
         model.eval()

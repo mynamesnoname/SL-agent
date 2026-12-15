@@ -11,7 +11,7 @@ from sklearn.metrics import accuracy_score, f1_score, precision_recall_fscore_su
 
 from .config import PostTrainConfig
 from .dataset_loader import EuclidVIDatasetBundle
-from .modeling import load_model_with_adapter
+from .modeling import load_model_with_adapter, render_chat_template
 from .prompts import TASK_DESCRIPTIONS
 from .rewards import compute_verifiable_reward
 
@@ -108,9 +108,7 @@ def evaluate_model_on_records(
     with torch.no_grad():
         for rec in records:
             imgs = bundle.load_example_images(rec)
-            prompt_text = processor.apply_chat_template(
-                rec["messages"], tokenize=False, add_generation_prompt=True
-            )
+            prompt_text = render_chat_template(processor, rec["messages"], add_generation_prompt=True)
             inputs = processor(
                 text=[prompt_text],
                 images=[imgs],

@@ -73,6 +73,23 @@ def load_base_vlm_and_processor(cfg: PostTrainConfig):
     return model, processor
 
 
+def render_chat_template(processor, messages: list[dict[str, Any]], add_generation_prompt: bool) -> str:
+    """Apply chat template with `enable_thinking=False` for Qwen3.5 so structured `<analysis>` is emitted directly."""
+    try:
+        return processor.apply_chat_template(
+            messages,
+            tokenize=False,
+            add_generation_prompt=add_generation_prompt,
+            enable_thinking=False,
+        )
+    except TypeError:
+        return processor.apply_chat_template(
+            messages,
+            tokenize=False,
+            add_generation_prompt=add_generation_prompt,
+        )
+
+
 def attach_rslora(model, cfg: PostTrainConfig, adapter_name: str = "default"):
     """Attach Rank-Stabilized LoRA (`use_rslora=True`) with optional vision-tower gating."""
     from peft import LoraConfig, get_peft_model

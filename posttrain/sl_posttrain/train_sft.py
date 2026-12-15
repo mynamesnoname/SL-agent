@@ -19,7 +19,7 @@ from typing import Any
 from .config import PostTrainConfig
 from .dataset_loader import EuclidVIDatasetBundle
 from .evaluate import evaluate_model_on_records
-from .modeling import attach_rslora, build_differential_optimizer, load_base_vlm_and_processor
+from .modeling import attach_rslora, build_differential_optimizer, load_base_vlm_and_processor, render_chat_template
 
 
 def _prepare_sft_batch(processor, bundle: EuclidVIDatasetBundle, batch_records: list[dict[str, Any]], max_seq_length: int):
@@ -35,8 +35,8 @@ def _prepare_sft_batch(processor, bundle: EuclidVIDatasetBundle, batch_records: 
         batch_images.append(imgs)
         msgs_full = rec["messages"]
         msgs_prompt = msgs_full[:-1]
-        full_texts.append(processor.apply_chat_template(msgs_full, tokenize=False, add_generation_prompt=False))
-        prompt_texts.append(processor.apply_chat_template(msgs_prompt, tokenize=False, add_generation_prompt=True))
+        full_texts.append(render_chat_template(processor, msgs_full, add_generation_prompt=False))
+        prompt_texts.append(render_chat_template(processor, msgs_prompt, add_generation_prompt=True))
 
     orig_side = processor.tokenizer.padding_side
     processor.tokenizer.padding_side = "right"
