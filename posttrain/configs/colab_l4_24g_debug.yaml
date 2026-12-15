@@ -1,0 +1,79 @@
+# Hardware profile: Colab L4 24GB cheap smoke-test / debugging profile
+profile_name: colab_l4_24g_debug
+model_id: Qwen/Qwen3.5-4B
+dataset_dir: datasets/euclid_q1_sl_vi_v1
+output_root: outputs/posttrain_debug
+seed: 20261215
+
+dtype: bfloat16
+attn_implementation: auto
+gradient_checkpointing: true
+
+use_d4_augmentation: false
+include_core_zoom_crop: false
+image_max_pixels: 300000
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  use_rslora: true
+  train_vision_tower: false
+  vit_lr: 1.0e-5
+  llm_lr: 1.0e-4
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+sft:
+  epochs: 1
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 8
+  warmup_ratio: 0.10
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  max_seq_length: 1280
+  logging_steps: 5
+  eval_every_epoch: true
+  save_total_limit: 2
+
+grpo:
+  epochs: 1
+  max_steps: 12
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 4
+  num_generations: 2
+  max_prompt_length: 896
+  max_completion_length: 256
+  learning_rate: 1.5e-5
+  vit_lr: 3.0e-6
+  beta_kl: 0.02
+  loss_type: dr_grpo
+  scale_rewards: false
+  epsilon_low: 0.20
+  epsilon_high: 0.28
+  temperature: 0.90
+  top_p: 0.95
+  dynamic_sampling: false
+  logging_steps: 2
+  save_steps: 6
+  save_total_limit: 2
+
+output_constraints:
+  language: english
+  min_words: 45
+  target_min_words: 60
+  target_max_words: 220
+  hard_max_words: 280
+  min_ascii_ratio: 0.98
+  max_4gram_repeat_ratio: 0.12
+
+swanlab:
+  enabled: false
+  project: sl-agent-euclid-vi

@@ -1,0 +1,80 @@
+# Hardware profile: Rented Linux A100 80GB server (100% mathematically equivalent to colab_h100_80g)
+profile_name: server_a100_80g
+model_id: Qwen/Qwen3.5-4B
+dataset_dir: datasets/euclid_q1_sl_vi_v1
+output_root: outputs/posttrain
+seed: 20261215
+
+dtype: bfloat16
+attn_implementation: auto
+gradient_checkpointing: true
+
+use_d4_augmentation: true
+include_core_zoom_crop: false
+image_max_pixels: 401408
+
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  use_rslora: true
+  train_vision_tower: true
+  vit_lr: 1.5e-5
+  llm_lr: 1.0e-4
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+# Effective batch size = 8 * 4 = 32 (identical to H100 profile)
+sft:
+  epochs: 3
+  per_device_train_batch_size: 8
+  per_device_eval_batch_size: 8
+  gradient_accumulation_steps: 4
+  warmup_ratio: 0.08
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  max_seq_length: 1536
+  logging_steps: 10
+  eval_every_epoch: true
+  save_total_limit: 3
+
+grpo:
+  epochs: 2
+  max_steps: 180
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 4
+  num_generations: 8
+  max_prompt_length: 1024
+  max_completion_length: 320
+  learning_rate: 1.5e-5
+  vit_lr: 3.0e-6
+  beta_kl: 0.02
+  loss_type: dr_grpo
+  scale_rewards: false
+  epsilon_low: 0.20
+  epsilon_high: 0.28
+  temperature: 0.90
+  top_p: 0.95
+  dynamic_sampling: true
+  logging_steps: 5
+  save_steps: 30
+  save_total_limit: 3
+
+output_constraints:
+  language: english
+  min_words: 45
+  target_min_words: 60
+  target_max_words: 220
+  hard_max_words: 280
+  min_ascii_ratio: 0.98
+  max_4gram_repeat_ratio: 0.12
+
+swanlab:
+  enabled: false
+  project: sl-agent-euclid-vi

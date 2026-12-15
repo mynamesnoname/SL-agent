@@ -1,7 +1,7 @@
 {
   "schema_version": "paths-to-modernity-scripts-graph-v1",
-  "node_count": 49,
-  "edge_count": 85,
+  "node_count": 64,
+  "edge_count": 131,
   "cyclic_dependency": null,
   "nodes": [
     {
@@ -11,7 +11,7 @@
       "directory": "paper/scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "modified",
+      "status": "clean",
       "loc": 477,
       "summary": "Generate publication-grade AAS (ApJ/ApJS) figures for the SL-Agent paper (final system only).",
       "inferred_note": null,
@@ -32,6 +32,320 @@
       "governed_by_specs": [],
       "verifies_specs": [],
       "centrality": 0.1636
+    },
+    {
+      "id": "SCR:posttrain/run_pipeline.py",
+      "path": "posttrain/run_pipeline.py",
+      "name": "run_pipeline.py",
+      "directory": "posttrain",
+      "language": "python",
+      "role": "entrypoint",
+      "status": "clean",
+      "loc": 190,
+      "summary": "Unified CLI entrypoint for SOTA Qwen3.5-4B post-training (Colab H100 & Linux A100).",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "run_dry_run",
+        "main"
+      ],
+      "is_entrypoint": true,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.3026
+    },
+    {
+      "id": "SCR:posttrain/setup_env.sh",
+      "path": "posttrain/setup_env.sh",
+      "name": "setup_env.sh",
+      "directory": "posttrain",
+      "language": "shell",
+      "role": "entrypoint",
+      "status": "clean",
+      "loc": 25,
+      "summary": "Portable environment bootstrapper for Google Colab (H100/A100/L4) and Linux A100 servers.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [],
+      "is_entrypoint": true,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.1636
+    },
+    {
+      "id": "SCR:posttrain/sl_posttrain/__init__.py",
+      "path": "posttrain/sl_posttrain/__init__.py",
+      "name": "__init__.py",
+      "directory": "posttrain/sl_posttrain",
+      "language": "python",
+      "role": "module",
+      "status": "clean",
+      "loc": 15,
+      "summary": "Modular SOTA VLM post-training package for Euclid Q1 strong-lens VI.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [],
+      "is_entrypoint": false,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.1636
+    },
+    {
+      "id": "SCR:posttrain/sl_posttrain/augment.py",
+      "path": "posttrain/sl_posttrain/augment.py",
+      "name": "augment.py",
+      "directory": "posttrain/sl_posttrain",
+      "language": "python",
+      "role": "module",
+      "status": "clean",
+      "loc": 118,
+      "summary": "Physically exact D4 dihedral symmetry transforms & extensible image preprocessing.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "apply_d4_single",
+        "apply_d4_per_quadrant",
+        "make_core_zoom_2x2",
+        "load_images_for_mode"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.3159
+    },
+    {
+      "id": "SCR:posttrain/sl_posttrain/config.py",
+      "path": "posttrain/sl_posttrain/config.py",
+      "name": "config.py",
+      "directory": "posttrain/sl_posttrain",
+      "language": "python",
+      "role": "module",
+      "status": "clean",
+      "loc": 155,
+      "summary": "Typed YAML configuration loader for Colab H100/L4 and Linux A100 servers.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [
+        "LoraCfg",
+        "SftCfg",
+        "GrpoCfg",
+        "OutputConstraintsCfg",
+        "SwanlabCfg",
+        "PostTrainConfig"
+      ],
+      "functions": [
+        "load_config"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.6816
+    },
+    {
+      "id": "SCR:posttrain/sl_posttrain/dataset_loader.py",
+      "path": "posttrain/sl_posttrain/dataset_loader.py",
+      "name": "dataset_loader.py",
+      "directory": "posttrain/sl_posttrain",
+      "language": "python",
+      "role": "module",
+      "status": "clean",
+      "loc": 138,
+      "summary": "Zero-leakage loader for the Zenodo `euclid_q1_sl_vi_v1` dataset package.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [
+        "EuclidVIDatasetBundle"
+      ],
+      "functions": [
+        "_read_jsonl"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.3584
+    },
+    {
+      "id": "SCR:posttrain/sl_posttrain/evaluate.py",
+      "path": "posttrain/sl_posttrain/evaluate.py",
+      "name": "evaluate.py",
+      "directory": "posttrain/sl_posttrain",
+      "language": "python",
+      "role": "module",
+      "status": "clean",
+      "loc": 195,
+      "summary": "Unified deterministic evaluator for val iteration and blind Frozen Test (SPEC-001).",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "compute_classification_report",
+        "evaluate_model_on_records",
+        "run_eval_cli"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.2956
+    },
+    {
+      "id": "SCR:posttrain/sl_posttrain/modeling.py",
+      "path": "posttrain/sl_posttrain/modeling.py",
+      "name": "modeling.py",
+      "directory": "posttrain/sl_posttrain",
+      "language": "python",
+      "role": "module",
+      "status": "clean",
+      "loc": 143,
+      "summary": "Model & differential-LR rsLoRA loader for Qwen3.5-4B / Qwen-VL on H100/A100/L4.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "resolve_attn_implementation",
+        "resolve_torch_dtype",
+        "load_base_vlm_and_processor",
+        "attach_rslora",
+        "is_vision_param",
+        "build_differential_optimizer",
+        "load_model_with_adapter"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.3155
+    },
+    {
+      "id": "SCR:posttrain/sl_posttrain/prompts.py",
+      "path": "posttrain/sl_posttrain/prompts.py",
+      "name": "prompts.py",
+      "directory": "posttrain/sl_posttrain",
+      "language": "python",
+      "role": "module",
+      "status": "clean",
+      "loc": 366,
+      "summary": "Canonical English astronomy-standard prompts & grounded SFT target synthesis.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "_image_layout_note",
+        "build_user_prompt",
+        "_qualitative_morph_phrase",
+        "_qualitative_residual_phrase",
+        "synthesize_grounded_target",
+        "build_chat_messages"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.4783
+    },
+    {
+      "id": "SCR:posttrain/sl_posttrain/rewards.py",
+      "path": "posttrain/sl_posttrain/rewards.py",
+      "name": "rewards.py",
+      "directory": "posttrain/sl_posttrain",
+      "language": "python",
+      "role": "module",
+      "status": "clean",
+      "loc": 231,
+      "summary": "SOTA Verifiable Rewards & 4-Layer Output Distribution / Readability Guardrails.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "parse_structured_output",
+        "compute_readability_metrics",
+        "_extract_pred_label",
+        "compute_verifiable_reward"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.3083
+    },
+    {
+      "id": "SCR:posttrain/sl_posttrain/tools_p3m.py",
+      "path": "posttrain/sl_posttrain/tools_p3m.py",
+      "name": "tools_p3m.py",
+      "directory": "posttrain/sl_posttrain",
+      "language": "python",
+      "role": "module",
+      "status": "clean",
+      "loc": 87,
+      "summary": "Extensible Form 2 (`SL-p3m`) deterministic parallel inspection tools.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "build_p3m_parallel_tool_call",
+        "execute_p3m_parallel_inspect"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.5701
+    },
+    {
+      "id": "SCR:posttrain/sl_posttrain/train_grpo.py",
+      "path": "posttrain/sl_posttrain/train_grpo.py",
+      "name": "train_grpo.py",
+      "directory": "posttrain/sl_posttrain",
+      "language": "python",
+      "role": "module",
+      "status": "clean",
+      "loc": 345,
+      "summary": "Stage 2: Online Verifiable-Reward Dr.GRPO + DAPO Trainer (Dual-Adapter Zero-Overhead KL).",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "_sequence_token_logprobs",
+        "run_grpo"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.2065
+    },
+    {
+      "id": "SCR:posttrain/sl_posttrain/train_sft.py",
+      "path": "posttrain/sl_posttrain/train_sft.py",
+      "name": "train_sft.py",
+      "directory": "posttrain/sl_posttrain",
+      "language": "python",
+      "role": "module",
+      "status": "clean",
+      "loc": 277,
+      "summary": "Stage 1: Grounded Multimodal SFT Trainer (bf16 + Differential-LR rsLoRA).",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "_prepare_sft_batch",
+        "run_sft"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.2065
     },
     {
       "id": "SCR:scripts/benchmark_4class_graders.py",
@@ -72,7 +386,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "modified",
+      "status": "clean",
       "loc": 153,
       "summary": "Live comparative benchmark of Mode A (integrated MGE) vs Mode B (post-audit MGE)",
       "inferred_note": null,
@@ -96,7 +410,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "modified",
+      "status": "clean",
       "loc": 199,
       "summary": "Zero-training evaluation of the 4-Gate Auditable Physics Rule Grader (with multi-band PSF-MGE)",
       "inferred_note": null,
@@ -121,7 +435,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "modified",
+      "status": "clean",
       "loc": 412,
       "summary": "Zero-leakage benchmark comparing v5 Zero-Training 4-Gate Rules vs. ML Graders trained on v5 physical features.",
       "inferred_note": null,
@@ -149,7 +463,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "untracked",
+      "status": "clean",
       "loc": 651,
       "summary": "Build the Zenodo-ready unified Euclid Q1 Strong-Lens Visual Inspection (VI)",
       "inferred_note": null,
@@ -182,7 +496,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "modified",
+      "status": "clean",
       "loc": 92,
       "summary": "Extract & cache extended foreground/morphology/detachment features for all 4-class Train & Test samples.",
       "inferred_note": null,
@@ -205,7 +519,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "modified",
+      "status": "clean",
       "loc": 159,
       "summary": "Organize 4-class (A/B/C/unsuccess) full and small train/val-test splits with strict zero leakage.",
       "inferred_note": null,
@@ -229,7 +543,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "modified",
+      "status": "clean",
       "loc": 69,
       "summary": "Extract the full 262-train / 65-test dataset from newdata.tar.gz matching train.csv and test.csv.",
       "inferred_note": null,
@@ -304,7 +618,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "modified",
+      "status": "clean",
       "loc": 495,
       "summary": "Batch runner for training-set tuning and frozen test-set evaluation using deepseek-flash.",
       "inferred_note": null,
@@ -439,7 +753,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "modified",
+      "status": "clean",
       "loc": 245,
       "summary": "WP-012 Final: Multi-Scale Gray-Zone VLM Cascade (Exp A+ 38-feat + v1 14\" Full-View + v6_zoom 6\" Core-Zoom).",
       "inferred_note": null,
@@ -465,7 +779,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "modified",
+      "status": "clean",
       "loc": 350,
       "summary": "Benchmark Regime 1 (Discrete A/B/C Supervision) vs Regime 2 (Continuous expert_score Soft-Label Supervision)",
       "inferred_note": null,
@@ -496,7 +810,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "modified",
+      "status": "clean",
       "loc": 296,
       "summary": "Corrected Official Benchmark using Zenodo 15025832 (q1_discovery_engine_lens_catalog.csv) TRUE labels.",
       "inferred_note": null,
@@ -522,7 +836,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "modified",
+      "status": "clean",
       "loc": 193,
       "summary": "WP-012 Path 3: Render 6\"x6\" zoomed core-crop 4-panel images and evaluate v6_zoom on 24 Train-dev samples.",
       "inferred_note": null,
@@ -547,7 +861,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "modified",
+      "status": "clean",
       "loc": 182,
       "summary": "Compare 3D contour-slicing (0D persistence + watershed) on:",
       "inferred_note": null,
@@ -569,7 +883,7 @@
       "directory": "scripts",
       "language": "python",
       "role": "entrypoint",
-      "status": "modified",
+      "status": "clean",
       "loc": 274,
       "summary": "3D contour-slicing (0D persistent homology + watershed) across all 4 Euclid FITS bands vs PSD ground truth.",
       "inferred_note": null,
@@ -762,7 +1076,7 @@
       "directory": "src/sl_vision",
       "language": "python",
       "role": "module",
-      "status": "modified",
+      "status": "clean",
       "loc": 163,
       "summary": "Stratified train/test dataset split and on-demand extraction from newdata.tar.gz.",
       "inferred_note": null,
@@ -904,7 +1218,7 @@
       "directory": "src/sl_vision",
       "language": "python",
       "role": "module",
-      "status": "modified",
+      "status": "clean",
       "loc": 132,
       "summary": "OpenAI-compatible multimodal client for deepseek-flash loaded from .env.",
       "inferred_note": null,
@@ -1029,7 +1343,7 @@
       "directory": "src/sl_vision",
       "language": "python",
       "role": "module",
-      "status": "untracked",
+      "status": "clean",
       "loc": 57,
       "summary": "Portable repository and external data path resolution.",
       "inferred_note": null,
@@ -1344,6 +1658,55 @@
       "centrality": 0.1636
     },
     {
+      "id": "SCR:tests/test_paths.py",
+      "path": "tests/test_paths.py",
+      "name": "test_paths.py",
+      "directory": "tests",
+      "language": "python",
+      "role": "test",
+      "status": "clean",
+      "loc": 29,
+      "summary": "Unit tests for portable path resolution (`sl_vision.paths`).",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "test_default_repo_root_points_to_project",
+        "test_env_overrides_resolve_cleanly"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.1636
+    },
+    {
+      "id": "SCR:tests/test_posttrain.py",
+      "path": "tests/test_posttrain.py",
+      "name": "test_posttrain.py",
+      "directory": "tests",
+      "language": "python",
+      "role": "test",
+      "status": "untracked",
+      "loc": 162,
+      "summary": "Deterministic unit tests for the SOTA Qwen3.5-4B post-training suite.",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [
+        "test_hardware_profiles_keep_portable_bf16_and_effective_batch_size",
+        "test_per_quadrant_d4_preserves_quadrant_semantics_across_all_8_ops",
+        "test_reward_guardrails_penalize_chinese_mixing_repetition_shorthand_and_ac_flips",
+        "test_pure_vision_target_does_not_hallucinate_hidden_numbers",
+        "test_zenodo_dataset_spec001_guards_if_built"
+      ],
+      "is_entrypoint": false,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.1636
+    },
+    {
       "id": "SCR:tests/test_tools.py",
       "path": "tests/test_tools.py",
       "name": "test_tools.py",
@@ -1387,6 +1750,292 @@
     }
   ],
   "edges": [
+    {
+      "from": "SCR:posttrain/run_pipeline.py",
+      "to": "SCR:posttrain/sl_posttrain/config.py",
+      "from_path": "posttrain/run_pipeline.py",
+      "to_path": "posttrain/sl_posttrain/config.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "sl_posttrain.config"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/run_pipeline.py",
+      "to": "SCR:posttrain/sl_posttrain/dataset_loader.py",
+      "from_path": "posttrain/run_pipeline.py",
+      "to_path": "posttrain/sl_posttrain/dataset_loader.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "sl_posttrain.dataset_loader"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/run_pipeline.py",
+      "to": "SCR:posttrain/sl_posttrain/evaluate.py",
+      "from_path": "posttrain/run_pipeline.py",
+      "to_path": "posttrain/sl_posttrain/evaluate.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "sl_posttrain.evaluate"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/run_pipeline.py",
+      "to": "SCR:posttrain/sl_posttrain/rewards.py",
+      "from_path": "posttrain/run_pipeline.py",
+      "to_path": "posttrain/sl_posttrain/rewards.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "sl_posttrain.rewards"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/run_pipeline.py",
+      "to": "SCR:posttrain/sl_posttrain/train_grpo.py",
+      "from_path": "posttrain/run_pipeline.py",
+      "to_path": "posttrain/sl_posttrain/train_grpo.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "sl_posttrain.train_grpo"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/run_pipeline.py",
+      "to": "SCR:posttrain/sl_posttrain/train_sft.py",
+      "from_path": "posttrain/run_pipeline.py",
+      "to_path": "posttrain/sl_posttrain/train_sft.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "sl_posttrain.train_sft"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/dataset_loader.py",
+      "to": "SCR:posttrain/sl_posttrain/augment.py",
+      "from_path": "posttrain/sl_posttrain/dataset_loader.py",
+      "to_path": "posttrain/sl_posttrain/augment.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "augment"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/dataset_loader.py",
+      "to": "SCR:posttrain/sl_posttrain/prompts.py",
+      "from_path": "posttrain/sl_posttrain/dataset_loader.py",
+      "to_path": "posttrain/sl_posttrain/prompts.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "prompts"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/evaluate.py",
+      "to": "SCR:posttrain/sl_posttrain/config.py",
+      "from_path": "posttrain/sl_posttrain/evaluate.py",
+      "to_path": "posttrain/sl_posttrain/config.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "config"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/evaluate.py",
+      "to": "SCR:posttrain/sl_posttrain/dataset_loader.py",
+      "from_path": "posttrain/sl_posttrain/evaluate.py",
+      "to_path": "posttrain/sl_posttrain/dataset_loader.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "dataset_loader"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/evaluate.py",
+      "to": "SCR:posttrain/sl_posttrain/modeling.py",
+      "from_path": "posttrain/sl_posttrain/evaluate.py",
+      "to_path": "posttrain/sl_posttrain/modeling.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "modeling"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/evaluate.py",
+      "to": "SCR:posttrain/sl_posttrain/prompts.py",
+      "from_path": "posttrain/sl_posttrain/evaluate.py",
+      "to_path": "posttrain/sl_posttrain/prompts.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "prompts"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/evaluate.py",
+      "to": "SCR:posttrain/sl_posttrain/rewards.py",
+      "from_path": "posttrain/sl_posttrain/evaluate.py",
+      "to_path": "posttrain/sl_posttrain/rewards.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "rewards"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/modeling.py",
+      "to": "SCR:posttrain/sl_posttrain/config.py",
+      "from_path": "posttrain/sl_posttrain/modeling.py",
+      "to_path": "posttrain/sl_posttrain/config.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "config"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/prompts.py",
+      "to": "SCR:posttrain/sl_posttrain/tools_p3m.py",
+      "from_path": "posttrain/sl_posttrain/prompts.py",
+      "to_path": "posttrain/sl_posttrain/tools_p3m.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "tools_p3m"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/rewards.py",
+      "to": "SCR:posttrain/sl_posttrain/config.py",
+      "from_path": "posttrain/sl_posttrain/rewards.py",
+      "to_path": "posttrain/sl_posttrain/config.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "config"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/rewards.py",
+      "to": "SCR:posttrain/sl_posttrain/prompts.py",
+      "from_path": "posttrain/sl_posttrain/rewards.py",
+      "to_path": "posttrain/sl_posttrain/prompts.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "prompts"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/train_grpo.py",
+      "to": "SCR:posttrain/sl_posttrain/config.py",
+      "from_path": "posttrain/sl_posttrain/train_grpo.py",
+      "to_path": "posttrain/sl_posttrain/config.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "config"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/train_grpo.py",
+      "to": "SCR:posttrain/sl_posttrain/dataset_loader.py",
+      "from_path": "posttrain/sl_posttrain/train_grpo.py",
+      "to_path": "posttrain/sl_posttrain/dataset_loader.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "dataset_loader"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/train_grpo.py",
+      "to": "SCR:posttrain/sl_posttrain/evaluate.py",
+      "from_path": "posttrain/sl_posttrain/train_grpo.py",
+      "to_path": "posttrain/sl_posttrain/evaluate.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "evaluate"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/train_grpo.py",
+      "to": "SCR:posttrain/sl_posttrain/modeling.py",
+      "from_path": "posttrain/sl_posttrain/train_grpo.py",
+      "to_path": "posttrain/sl_posttrain/modeling.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "modeling"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/train_grpo.py",
+      "to": "SCR:posttrain/sl_posttrain/rewards.py",
+      "from_path": "posttrain/sl_posttrain/train_grpo.py",
+      "to_path": "posttrain/sl_posttrain/rewards.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "rewards"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/train_sft.py",
+      "to": "SCR:posttrain/sl_posttrain/config.py",
+      "from_path": "posttrain/sl_posttrain/train_sft.py",
+      "to_path": "posttrain/sl_posttrain/config.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "config"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/train_sft.py",
+      "to": "SCR:posttrain/sl_posttrain/dataset_loader.py",
+      "from_path": "posttrain/sl_posttrain/train_sft.py",
+      "to_path": "posttrain/sl_posttrain/dataset_loader.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "dataset_loader"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/train_sft.py",
+      "to": "SCR:posttrain/sl_posttrain/evaluate.py",
+      "from_path": "posttrain/sl_posttrain/train_sft.py",
+      "to_path": "posttrain/sl_posttrain/evaluate.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "evaluate"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/train_sft.py",
+      "to": "SCR:posttrain/sl_posttrain/modeling.py",
+      "from_path": "posttrain/sl_posttrain/train_sft.py",
+      "to_path": "posttrain/sl_posttrain/modeling.py",
+      "relationship": "imports",
+      "provenance": "observed",
+      "details": [
+        "modeling"
+      ]
+    },
     {
       "from": "SCR:scripts/run_exp_a_physics.py",
       "to": "SCR:scripts/benchmark_4class_graders.py",
@@ -1880,6 +2529,230 @@
       "provenance": "observed",
       "details": [
         "topo_peaks"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/run_pipeline.py",
+      "to": "SCR:posttrain/sl_posttrain/config.py",
+      "from_path": "posttrain/run_pipeline.py",
+      "to_path": "posttrain/sl_posttrain/config.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "load_config()"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/run_pipeline.py",
+      "to": "SCR:posttrain/sl_posttrain/dataset_loader.py",
+      "from_path": "posttrain/run_pipeline.py",
+      "to_path": "posttrain/sl_posttrain/dataset_loader.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "EuclidVIDatasetBundle()"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/run_pipeline.py",
+      "to": "SCR:posttrain/sl_posttrain/evaluate.py",
+      "from_path": "posttrain/run_pipeline.py",
+      "to_path": "posttrain/sl_posttrain/evaluate.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "run_eval_cli()"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/run_pipeline.py",
+      "to": "SCR:posttrain/sl_posttrain/rewards.py",
+      "from_path": "posttrain/run_pipeline.py",
+      "to_path": "posttrain/sl_posttrain/rewards.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "compute_verifiable_reward()"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/run_pipeline.py",
+      "to": "SCR:posttrain/sl_posttrain/train_grpo.py",
+      "from_path": "posttrain/run_pipeline.py",
+      "to_path": "posttrain/sl_posttrain/train_grpo.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "run_grpo()"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/run_pipeline.py",
+      "to": "SCR:posttrain/sl_posttrain/train_sft.py",
+      "from_path": "posttrain/run_pipeline.py",
+      "to_path": "posttrain/sl_posttrain/train_sft.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "run_sft()"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/setup_env.sh",
+      "to": "SCR:posttrain/run_pipeline.py",
+      "from_path": "posttrain/setup_env.sh",
+      "to_path": "posttrain/run_pipeline.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "posttrain/run_pipeline.py"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/dataset_loader.py",
+      "to": "SCR:posttrain/sl_posttrain/augment.py",
+      "from_path": "posttrain/sl_posttrain/dataset_loader.py",
+      "to_path": "posttrain/sl_posttrain/augment.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "load_images_for_mode()"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/dataset_loader.py",
+      "to": "SCR:posttrain/sl_posttrain/prompts.py",
+      "from_path": "posttrain/sl_posttrain/dataset_loader.py",
+      "to_path": "posttrain/sl_posttrain/prompts.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "build_chat_messages()"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/evaluate.py",
+      "to": "SCR:posttrain/sl_posttrain/dataset_loader.py",
+      "from_path": "posttrain/sl_posttrain/evaluate.py",
+      "to_path": "posttrain/sl_posttrain/dataset_loader.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "EuclidVIDatasetBundle()"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/evaluate.py",
+      "to": "SCR:posttrain/sl_posttrain/modeling.py",
+      "from_path": "posttrain/sl_posttrain/evaluate.py",
+      "to_path": "posttrain/sl_posttrain/modeling.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "load_model_with_adapter()"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/evaluate.py",
+      "to": "SCR:posttrain/sl_posttrain/rewards.py",
+      "from_path": "posttrain/sl_posttrain/evaluate.py",
+      "to_path": "posttrain/sl_posttrain/rewards.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "compute_verifiable_reward()"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/prompts.py",
+      "to": "SCR:posttrain/sl_posttrain/tools_p3m.py",
+      "from_path": "posttrain/sl_posttrain/prompts.py",
+      "to_path": "posttrain/sl_posttrain/tools_p3m.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "build_p3m_parallel_tool_call()",
+        "execute_p3m_parallel_inspect()"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/train_grpo.py",
+      "to": "SCR:posttrain/sl_posttrain/dataset_loader.py",
+      "from_path": "posttrain/sl_posttrain/train_grpo.py",
+      "to_path": "posttrain/sl_posttrain/dataset_loader.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "EuclidVIDatasetBundle()"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/train_grpo.py",
+      "to": "SCR:posttrain/sl_posttrain/evaluate.py",
+      "from_path": "posttrain/sl_posttrain/train_grpo.py",
+      "to_path": "posttrain/sl_posttrain/evaluate.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "evaluate_model_on_records()"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/train_grpo.py",
+      "to": "SCR:posttrain/sl_posttrain/modeling.py",
+      "from_path": "posttrain/sl_posttrain/train_grpo.py",
+      "to_path": "posttrain/sl_posttrain/modeling.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "load_base_vlm_and_processor()",
+        "build_differential_optimizer()"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/train_grpo.py",
+      "to": "SCR:posttrain/sl_posttrain/rewards.py",
+      "from_path": "posttrain/sl_posttrain/train_grpo.py",
+      "to_path": "posttrain/sl_posttrain/rewards.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "compute_verifiable_reward()"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/train_sft.py",
+      "to": "SCR:posttrain/sl_posttrain/dataset_loader.py",
+      "from_path": "posttrain/sl_posttrain/train_sft.py",
+      "to_path": "posttrain/sl_posttrain/dataset_loader.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "EuclidVIDatasetBundle()"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/train_sft.py",
+      "to": "SCR:posttrain/sl_posttrain/evaluate.py",
+      "from_path": "posttrain/sl_posttrain/train_sft.py",
+      "to_path": "posttrain/sl_posttrain/evaluate.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "evaluate_model_on_records()"
+      ]
+    },
+    {
+      "from": "SCR:posttrain/sl_posttrain/train_sft.py",
+      "to": "SCR:posttrain/sl_posttrain/modeling.py",
+      "from_path": "posttrain/sl_posttrain/train_sft.py",
+      "to_path": "posttrain/sl_posttrain/modeling.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "load_base_vlm_and_processor()",
+        "build_differential_optimizer()",
+        "attach_rslora()"
       ]
     },
     {
