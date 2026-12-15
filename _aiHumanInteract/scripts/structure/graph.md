@@ -145,7 +145,7 @@ flowchart LR
 | `scripts/run_exp_a_physics.py` | `python` | `entrypoint` | `clean` | 235 | 0.457 | ST-006, WP-011 | Exp A (Path 1): Upgraded Physics Features + Fixed Head-K Monotone Signs on 4-class (A/B/C/unsuccess). |
 | `scripts/run_exp_bc_fusion.py` | `python` | `entrypoint` | `clean` | 231 | 0.429 | ST-006, WP-011 | Exp B & Exp C Benchmark Suite: Pure VLM Gate (Exp B), Feature Fusion (Exp C1), and Gray-Zone Cascade (Exp C2). |
 | `src/sl_vision/mge.py` | `python` | `module` | `clean` | 919 | 0.402 | — | PSF-convolved Multi-Gaussian Expansion (MGE) foreground subtraction, |
-| `src/sl_vision/tools.py` | `python` | `module` | `modified` | 1595 | 0.379 | WP-002, WP-005, WP-006, WP-008, WP-009, WP-010 | Deterministic astronomical tools for foreground subtraction, arc/multi-image extraction, and photometry. |
+| `src/sl_vision/tools.py` | `python` | `module` | `clean` | 1595 | 0.379 | WP-002, WP-005, WP-006, WP-008, WP-009, WP-010 | Deterministic astronomical tools for foreground subtraction, arc/multi-image extraction, and photometry. |
 | `scripts/tune_vlm_veto.py` | `python` | `entrypoint` | `clean` | 117 | 0.326 | WP-011 | Iterative Train-dev tuning harness for the VLM Red-Flag Scorer (strictly Train-only, SPEC-001). |
 | `scripts/topo_3d_slice_demo.py` | `python` | `entrypoint` | `clean` | 273 | 0.303 | — | 3D contour-slicing (0D persistent homology + watershed) across all 4 Euclid FITS bands vs PSD ground truth. |
 | `scripts/run_wp012_iter1.py` | `python` | `entrypoint` | `clean` | 196 | 0.292 | WP-012 | WP-012 Path 1 & Path 2: |
@@ -156,7 +156,7 @@ flowchart LR
 | `src/sl_vision/topo_peaks.py` | `python` | `module` | `clean` | 158 | 0.210 | WP-009 | 3D contour-slicing (0D superlevel-set persistent homology + watershed) for VIS peak/valley extraction. |
 | `scripts/run_zenodo_official_benchmark.py` | `python` | `entrypoint` | `clean` | 295 | 0.203 | WP-013 | Corrected Official Benchmark using Zenodo 15025832 (q1_discovery_engine_lens_catalog.csv) TRUE labels. |
 | `scripts/test_zoomed_vlm_dev.py` | `python` | `entrypoint` | `clean` | 192 | 0.191 | WP-012 | WP-012 Path 3: Render 6"x6" zoomed core-crop 4-panel images and evaluate v6_zoom on 24 Train-dev samples. |
-| `src/sl_vision/branch_tree.py` | `python` | `module` | `modified` | 571 | 0.177 | — | SL-Graph Lite: Backtrackable hypothesis branch tree and cross-branch VLM adjudicator. |
+| `src/sl_vision/branch_tree.py` | `python` | `module` | `clean` | 571 | 0.177 | — | SL-Graph Lite: Backtrackable hypothesis branch tree and cross-branch VLM adjudicator. |
 | `src/sl_vision/evaluator.py` | `python` | `module` | `clean` | 85 | 0.177 | WP-003, WP-005 | Independent stateless deepseek-flash visual evaluator for every outlining iteration. |
 | `src/sl_vision/grader.py` | `python` | `module` | `clean` | 569 | 0.177 | ST-007, WP-013 | Post-outlining A/B/C strong-lens grading: 5-dimension physical+image scorecard + deepseek-flash visual grader. |
 | `src/sl_vision/morphology_features.py` | `python` | `module` | `clean` | 419 | 0.177 | ST-006, WP-011, WP-012 | Upgraded foreground-morphology, NIR-band structure, and arc-detachment physics features. |
@@ -176,7 +176,7 @@ flowchart LR
 | `scripts/run_zenodo_dual_supervision.py` | `python` | `entrypoint` | `clean` | 349 | 0.164 | ST-007, WP-013 | Benchmark Regime 1 (Discrete A/B/C Supervision) vs Regime 2 (Continuous expert_score Soft-Label Supervision) |
 | `scripts/topo_3d_diff_demo.py` | `python` | `entrypoint` | `clean` | 181 | 0.164 | — | Compare 3D contour-slicing (0D persistence + watershed) on: |
 | `src/sl_vision/__init__.py` | `python` | `module` | `clean` | 3 | 0.164 | — | SL Vision Iterative: LLM-vision + deterministic astronomical tools for strong lens outlining. |
-| `src/sl_vision/agent.py` | `python` | `module` | `modified` | 1295 | 0.164 | WP-003, WP-005, WP-006, WP-009 | Iterative LLM-vision + deterministic astronomical tools outlining agent. |
+| `src/sl_vision/agent.py` | `python` | `module` | `clean` | 1295 | 0.164 | WP-003, WP-005, WP-006, WP-009 | Iterative LLM-vision + deterministic astronomical tools outlining agent. |
 | `src/sl_vision/dataset.py` | `python` | `module` | `clean` | 162 | 0.164 | WP-001 | Stratified train/test dataset split and on-demand extraction from newdata.tar.gz. |
 | `src/sl_vision/llm_client.py` | `python` | `module` | `clean` | 132 | 0.164 | WP-003 | OpenAI-compatible multimodal client for deepseek-flash loaded from .env. |
 | `tests/test_agent_loop.py` | `python` | `test` | `clean` | 128 | 0.164 | WP-003 |  |

@@ -1,0 +1,78 @@
+%% AASTeX v7.0.1 manuscript for AAS Journals (ApJ / ApJS / AJ)
+%% Local draft — compiled later on Overleaf or local TeXLive.
+\documentclass[twocolumn,linenumbers]{aastex701}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+
+\graphicspath{{./}{figures/}}
+
+%% Convenience macros
+\newcommand{\slagent}{\textsc{SL-Agent}}
+\newcommand{\slgraph}{\textsc{SL-Graph Lite}}
+\newcommand{\pyautolens}{\textsc{PyAutoLens}}
+\newcommand{\euclid}{\textit{Euclid}}
+\newcommand{\vis}{\ensuremath{I_{\rm E}}}
+\newcommand{\ye}{\ensuremath{Y_{\rm E}}}
+\newcommand{\je}{\ensuremath{J_{\rm E}}}
+\newcommand{\he}{\ensuremath{H_{\rm E}}}
+
+\shorttitle{Autonomous Strong-Lens Outlining with SL-Graph Lite}
+\shortauthors{Author et al.}
+
+\begin{document}
+
+\title{Autonomous Iterative Outlining, Multi-Hypothesis Visual Adjudication, and Physical Grading of Strong Gravitational Lenses in \euclid\ Q1}
+
+%% AASTeX v7+ requires \affiliation and \email for every \author.
+%% Replace placeholder author metadata before submission.
+\author[orcid=0000-0000-0000-0000,gname=First,sname=Author]{First Author}
+\affiliation{Department of Astronomy, Institution Name, City, Country}
+\email[show]{author@institution.edu}
+
+\begin{abstract}
+%% Draft abstract placeholder — refine after Introduction is finalized.
+Wide-field space surveys such as \euclid\ are discovering strong galaxy--galaxy gravitational lens candidates at scales that overwhelm manual visual inspection, yet automated lens modeling pipelines frequently fail on complex foregrounds, nearby companion galaxies, and peripheral interlopers. We present \slagent, a vision-language-model (VLM) agentic system coupled to a deterministic astronomical workbench for autonomous foreground subtraction, native-resolution arc/multi-image outlining, and decoupled post-outlining physical grading. To overcome greedy local traps in single-path iterative refinement, we introduce \slgraph, a bounded backtrackable hypothesis branch tree governed by physical ambiguity gates, a flat $O(k)$ candidate vetting registry, and a side-by-side cross-branch VLM adjudicator. Evaluated on the official \euclid\ Q1 strong-lens dataset (371 training and 92 frozen test systems with Zenodo~15025832 expert grades), \slgraph\ selects non-main hypothesis branches in $39.1\%$ of frozen test systems and $42.8\%$ of training systems, raising false-positive control by $+0.472$ ($7.586 \rightarrow 8.058$) on the frozen test set and $+0.539$ ($7.499 \rightarrow 8.038$) on the training set relative to single-path execution, while achieving $8.96/10$ foreground subtraction quality. A 100\% independent visual audit of all 368 evaluated training cutouts confirms $65.8\%$ strict \texttt{PASS} outlining, $83.7\%$ usable core-lens recovery (\texttt{PASS}+\texttt{MINOR\_ISSUE}), only $16.3\%$ major defects, and zero empty-detection collapses. Finally, comparing post-outlining \texttt{A/B/C} grading on the same 59 deterministic physical features extracted from \slagent\ outlines shows that zero-leakage supervised machine-learning graders (CatBoost) substantially outperform zero-training 4-gate physical rules on the frozen test set: lifting three-class accuracy from $54.3\%$ to $57.6\%$ (pure physics) and $59.8\%$ (with VLM outlining sub-scores), raising ROC-AUC (\texttt{A} vs.\ \texttt{B/C}) from $0.547$ to $0.642$, doubling Grade~\texttt{B} recall ($28.6\% \rightarrow 57.1\text{--}61.9\%$), and cutting catastrophic \texttt{A}$\leftrightarrow$\texttt{C} flips from $3$ to $1$.
+\end{abstract}
+
+\keywords{\uat{Strong gravitational lensing}{1643} --- \uat{Astronomical methods}{1043} --- \uat{Galaxy photometry}{611} --- \uat{Astroinformatics}{78} --- \uat{Sky surveys}{1464}}
+
+%% ============================================================================
+%% Section 1: Introduction (intentionally left as placeholder per current scope)
+%% ============================================================================
+\section{Introduction} \label{sec:intro}
+\textit{[Placeholder: Introduction to be drafted separately, motivating \euclid\ Q1/DR1 strong-lens discovery volumes, automated lens modeling bottlenecks, and agentic vision--tool collaboration.]}
+
+%% ============================================================================
+%% Target Draft Sections: Data, Method, Results, Discussion
+%% ============================================================================
+\input{sections/02_data}
+\input{sections/03_method}
+\input{sections/04_results}
+\input{sections/05_discussion}
+
+\begin{acknowledgments}
+\textit{[Placeholder: Acknowledgments and \euclid\ Q1 / Zenodo~15025832 data attribution.]}
+\end{acknowledgments}
+
+\software{
+  \texttt{Astropy} \citep{Astropy2022},
+  \texttt{NumPy} \citep{Harris2020},
+  \texttt{SciPy} \citep{Virtanen2020},
+  \texttt{scikit-image} \citep{VanderWalt2014},
+  \texttt{SEP} \citep{Barbary2016},
+  \texttt{scikit-learn} \citep{Pedregosa2011},
+  \texttt{CatBoost} \citep{Prokhorenkova2018}.
+}
+
+%% ============================================================================
+%% Appendix
+%% ============================================================================
+\appendix
+\input{sections/appendix}
+
+\bibliography{references}{}
+\bibliographystyle{aasjournalv7}
+
+\end{document}

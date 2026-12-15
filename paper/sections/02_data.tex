@@ -1,0 +1,39 @@
+\section{Data} \label{sec:data}
+
+\subsection{\euclid\ Q1 Multi-Band Imaging Cutouts} \label{sec:data_cutouts}
+
+Our dataset is drawn from the \euclid\ Quick Data Release~1 (Q1) strong gravitational lens candidate sample \citep{EuclidOverview2025,Walmsley2025,Rojas2025,Lines2025}. Each target is provided as a multi-band FITS cutout centered nominally on the candidate lensing galaxy, combining high-resolution optical imaging from the Visible Instrument (VIS, broad \vis\ band) with near-infrared imaging from the Near-Infrared Spectrometer and Photometer (NISP, \ye, \je, and \he\ bands), resampled onto a common pixel grid of $300 \times 300\ {\rm pixels}$ at the native VIS pixel scale of $0\farcs10\ {\rm pixel}^{-1}$ ($30'' \times 30''$ field of view). In addition to the four calibrated flux bands, each cutout is accompanied by standardized false-color RGB composites combining VIS and NISP channels to expose optical--infrared color contrast between typically red/yellow early-type lensing galaxies and bluer star-forming lensed background arcs.
+
+The \vis\ band offers a native point-spread function (PSF) with $\mathrm{FWHM} \approx 0\farcs18\text{--}0\farcs20$ ($\approx 1.8\text{--}2.0\ {\rm pixels}$), making it essential for resolving thin tangential arcs, close-in Einstein rings ($r_{\rm E} \lesssim 0\farcs8$), and compact counter-images. Conversely, the NISP bands have broader PSFs ($\mathrm{FWHM} \approx 0\farcs3\text{--}0\farcs5$) and occasionally exhibit missing-data detector chip gaps (manifesting as bright magenta/purple stripes in RGB composites) or saturated foreground-star diffraction spikes. Preserving native VIS geometric sharpness while preventing cross-band PSF mismatch and detector artifacts from biasing photometry or foreground localization is a central design constraint of our pipeline (Section~\ref{sec:method}).
+
+\subsection{Official Ground-Truth Visual Grades and Label Reconciliation} \label{sec:data_labels}
+
+Ground-truth visual grades (\texttt{A}, \texttt{B}, and \texttt{C}) and continuous expert visual scores (\texttt{expert\_score}) are taken from the official \euclid\ Q1 Strong Lensing Discovery Engine catalogue published on Zenodo \citep[Zenodo~15025832;][]{Walmsley2025,Zenodo15025832}. In the \euclid\ Q1 expert classification scheme:
+\begin{itemize}
+  \item \textbf{Grade~\texttt{A}} denotes high-confidence strong lenses exhibiting unmistakable lensed arcs, Einstein rings, or multiple-image configurations with clear counter-images;
+  \item \textbf{Grade~\texttt{B}} denotes probable lens candidates showing plausible curved arcs or lensed knots that require further confirmation (e.g., tentative counter-images or ambiguous morphology);
+  \item \textbf{Grade~\texttt{C}} denotes low-confidence or marginal candidates whose features may be mimicked by spiral arms, edge-on disks, mergers, or chance projections.
+\end{itemize}
+
+A critical data-hygiene finding during benchmark preparation concerns the subset of cutouts previously archived under an \texttt{unsuccess} directory because automated \pyautolens\ \citep{Nightingale2021} lens modeling did not converge. Cross-matching against the official Zenodo~15025832 catalogue reveals that 136 out of 137 matched \texttt{unsuccess} targets are \emph{not} non-lens false positives: they carry official expert visual grades comprising 39~Grade~\texttt{A}, 85~Grade~\texttt{B}, and 12~Grade~\texttt{C} systems. Automated modeling failure is therefore an orthogonal property (driven by bright nearby companions, complex multi-galaxy foregrounds, thin edge-on disks, or small Einstein radii) rather than a fourth non-lens class. In all experiments reported here, we restore the official Zenodo~15025832 three-class (\texttt{A/B/C}) labels and continuous \texttt{expert\_score} values across the entire matched sample.
+
+\subsection{Zero-Leakage Train/Test Split and Governance Protocol} \label{sec:data_split}
+
+To guarantee strict zero-leakage evaluation, we partition the 463 catalogued cutouts into a stratified 80\%/20\% \textbf{Train} set ($N_{\rm train} = 371$: 179~\texttt{A}, 175~\texttt{B}, 17~\texttt{C}) and a strictly frozen \textbf{Test} set ($N_{\rm test} = 92$: 47~\texttt{A}, 42~\texttt{B}, 3~\texttt{C}), as summarized in Table~\ref{tab:dataset}. Two FITS files in the training archive are truncated/corrupt at the source and cannot be read by \texttt{Astropy}, leaving 369 readable training systems (368 completing the full agent loop with complete visual audit coverage, plus one transient API 400 error on \texttt{B\_102159187\_2645580164662468179}) and all 92/92 frozen test systems evaluated with zero failures.
+
+All prompt design, deterministic tool engineering, ambiguity-gate calibration, 100\% visual failure audits, and supervised machine-learning grader training (including feature imputation, scaling, 5-fold cross-validation, and decision-threshold selection) were performed exclusively on the Train set. The frozen Test set was never inspected during development and was evaluated strictly once as a blind end-to-end benchmark.
+
+\begin{deluxetable}{lcccc}
+\tablecaption{Stratified \euclid\ Q1 Strong-Lens Dataset Partition (Zenodo~15025832 Official Grades) \label{tab:dataset}}
+\tablewidth{0pt}
+\tablehead{
+  \colhead{Split} & \colhead{Grade \texttt{A}} & \colhead{Grade \texttt{B}} & \colhead{Grade \texttt{C}} & \colhead{Total (Audited / Matched)}
+}
+\startdata
+Train (80\%) & 179 & 175 & 17 & 371 (368 / 369\tablenotemark{a}) \\
+Frozen Test (20\%) & 47 & 42 & 3 & 92 (92 / 92) \\
+\hline
+Combined & 226 & 217 & 20 & 463 (460 / 461) \\
+\enddata
+\tablenotetext{a}{Two training FITS files are corrupt in the source archive; one additional training system encountered a transient API error after initial feature logging, yielding 368 fully outlined/visually audited training cutouts and 369 catalog-matched feature records.}
+\end{deluxetable}

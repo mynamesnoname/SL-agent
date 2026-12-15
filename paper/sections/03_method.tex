@@ -1,0 +1,74 @@
+\section{Methodology} \label{sec:method}
+
+\subsection{Architecture Overview: Decoupled Outlining and Grading} \label{sec:method_overview}
+
+\slagent\ is an autonomous vision--tool collaborative system built around a core architectural principle: \textbf{geometric outlining is strictly decoupled from post-outlining physical grading}. During the outlining phase, a multimodal vision-language model (VLM; \texttt{step-5} in our benchmark runs) acts solely as an astronomical analyst operating a deterministic Python workbench (\texttt{LensToolbox}) to locate the foreground deflector, subtract its light profile, extract lensed arcs and counter-images at native VIS resolution, and prune interlopers. Only after the outlining state converges and a winning hypothesis is selected does a post-outlining grader---evaluated in both zero-training physical-rule and supervised machine-learning configurations---assign a final \texttt{A/B/C} grade from the extracted deterministic physical measurements. This separation prevents grade priors from distorting pixel-level mask boundaries and ensures that every grading decision is traceable to explicit physical quantities.
+
+The full pipeline executes in four sequential stages: (1)~Stage~0 Foreground Confirmation and Adaptive FOV Gate; (2)~Iterative Actor--Evaluator Outlining over Deterministic Astronomical Tools; (3)~\slgraph\ Backtrackable Multi-Hypothesis Branching, Flat $O(k)$ Candidate Vetting, and Cross-Branch VLM Adjudication; and (4)~Post-Outlining Physical Grading (4-Gate Rules vs.\ Supervised ML).
+
+\subsection{Stage~0: Foreground Localization and Artifact-Immune Initialization} \label{sec:method_stage0}
+
+Because a miscentered foreground model corrupts every downstream residual and arc-curvature measurement, \slagent\ runs an explicit Stage~0 confirmation gate (\texttt{fg\_confirm\_mode="always"}) prior to outlining. The VLM inspects a dual-panel diagnostic (\texttt{stage0\_raw.png}) pairing the native VIS cutout (arcsinh-stretched) with a vertically aligned RGB composite (correcting native FITS origin-lower vs.\ PNG origin-upper orientation). The prompt enforces three physical priors:
+\begin{enumerate}
+  \item \textbf{Central elliptical prior}: the lensing deflector is preferentially the red/yellow early-type galaxy near $(150, 150)$, rather than a peripheral bright companion;
+  \item \textbf{Detector artifact immunity}: magenta/purple NIR chip-gap stripes and saturated stellar diffraction spikes must be ignored;
+  \item \textbf{Adaptive field of view}: if giant cluster-scale arcs or off-center systems are detected, the diagnostic crop automatically expands to a wide FOV ($\pm 115\ {\rm pixels}$) and passes suggested center and arc-radius bounds downstream.
+\end{enumerate}
+
+The VLM's proposed coordinate $(x_{\rm fg}, y_{\rm fg})$ is deterministically snapped to the nearest local VIS flux centroid via \texttt{SEP} \citep{Bertin1996,Barbary2016}, protected by an empty-sky guard (\texttt{\_guard\_empty\_sky}) that rejects coordinates lacking significant local surface brightness and falls back to the brightest central galaxy peak.
+
+\subsection{Deterministic Astronomical Workbench} \label{sec:method_tools}
+
+All image manipulations, photometric measurements, and geometric diagnostics are executed by deterministic code so the VLM reasons over reproducible measurements rather than hallucinated numbers (see Appendix~\ref{app:tools} for the full tool catalog).
+
+\subsubsection{Multi-Gaussian Expansion (MGE) Foreground Subtraction} \label{sec:method_mge}
+
+To subtract both smooth elliptical halos and highly flattened edge-on disks without absorbing tangential blue arcs, we implement an unmasked Multi-Gaussian Expansion \citep[MGE;][]{Cappellari2002} solver (\texttt{integrated\_plus} mode) on the background-subtracted VIS image. The foreground surface brightness is modeled as a non-negative linear combination of $N_{\rm G} = 44$ concentric elliptical Gaussians spanning log-spaced dispersions $\sigma_j$ and fitted via regularized non-negative least squares with iteratively reweighted least squares (IRLS) outlier suppression.
+
+Two domain-specific safeguards are critical for \euclid\ Q1 cutouts:
+\begin{itemize}
+  \item \textbf{Unmasked Stage~0 fit with thin-disk $q$ guard}: setting \texttt{mask\_existing\_detections=False} during Stage~0 prevents edge-on disk wings ($q \approx 0.28\text{--}0.47$) from being masked as arcs; an anti-degradation guard prevents iterative refitting from collapsing the fitted axis ratio $q$ when bright arcs sit near the minor axis.
+  \item \textbf{Concentric core masking and dipole diagnostics}: pixels within $r \le 0\farcs45$ ($4.5\ {\rm pixels}$) of $(x_{\rm fg}, y_{\rm fg})$ are masked for candidate extraction (with a tighter Gaussian-$3\sigma$ option for compact systems) to suppress central PSF-mismatch dipoles, while an explicit MGE core-dipole score and opposite-side counter-image peak S/N are computed for downstream grading.
+\end{itemize}
+
+\subsubsection{Native-Resolution VIS Extraction and Peak-Guarded Splitting} \label{sec:method_extract}
+
+Candidate arcs and lensed images are extracted directly on the native $0\farcs10\ {\rm pixel}^{-1}$ VIS MGE residual S/N map using \texttt{SEP} segmentation combined with topological peak basins. To prevent connected-component contours from merging an arc with an adjacent companion galaxy into an irregular ``amoeba'' blob, the Actor can invoke \texttt{split\_region(by\_peaks=True)}, which applies marker-controlled watershed segmentation on a Gaussian-smoothed ($\sigma = 1.0\ {\rm pixel}$) residual map. To prevent noise over-fragmentation, peak markers require a local maximum window of $7 \times 7\ {\rm pixels}$, a dynamic signal-to-noise floor $\mathrm{SNR}_{\rm peak} \ge \max(2.5,\, 0.20\,\mathrm{SNR}_{\max})$, a cap of at most 5 primary peaks per region, and removal of $< 10\ {\rm pixel}$ slivers for large blobs. A zero-detection fallback ensures that overly aggressive pruning never leaves a visible lens system with an empty detection set.
+
+\subsubsection{PSF-Matched Multi-Band Color Photometry} \label{sec:method_color}
+
+Measuring optical--infrared colors directly on native VIS and NISP images introduces severe aperture-leakage bias because the NISP PSF is $\sim 2\times$ broader than VIS. Our \texttt{PSFColorWorkbench} therefore convolves the VIS image to match the NISP PSF before computing matched-aperture flux ratios across \vis, \ye, \je, and \he, while keeping the geometric outline masks anchored to native VIS resolution. For each candidate region, we compute a four-band weighted blue-excess metric relative to the foreground galaxy (inspired by \textsc{RingFinder} and \textsc{YattaLens}; \citealt{Gavazzi2014,Sonnenfeld2018}) and assign a discrete color-consistency verdict: \texttt{PRIMARY\_ARC}, \texttt{MATCH\_ARC}, \texttt{FG\_COLOR\_COMP} (foreground-compatible red/yellow color), or \texttt{MISMATCH\_BG}.
+
+\subsubsection{Curved Arc Geometry and Peripheral Interloper Flags} \label{sec:method_geom}
+
+For every candidate mask, we extract its 1-pixel morphological skeleton and fit a geometric circle via Kasa algebraic initialization followed by robust \texttt{soft\_l1} nonlinear least squares, testing whether the center of curvature falls on the foreground galaxy (\texttt{arc\_center\_on\_fg}) and whether the arc is concave toward $(x_{\rm fg}, y_{\rm fg})$ (\texttt{concavity\_toward\_fg}). We compare the circle-fit RMS against a PCA straight-line RMS to distinguish genuinely curved arcs from linear star diffraction spikes or edge-on field galaxies. In addition, we compute sector-wise tangential alignment, radial fractional width, solidity, ellipse IoU, and two targeted interloper flags: \texttt{far\_outside\_primary\_ring\_flag} (flagging isolated sources well beyond the primary Einstein ring radius) and \texttt{outer\_fgcol\_companion\_flag} (flagging outer objects whose color matches the foreground deflector).
+
+\subsection{\slgraph: Backtrackable Hypothesis Tree and $O(k)$ Candidate Vetting} \label{sec:method_slgraph}
+
+Single-path iterative refinement is vulnerable to greedy local traps: once the Actor commits to a suboptimal foreground center, MGE mode, or overly permissive candidate set, later iterations cannot cleanly backtrack, while exhaustively branching keep/drop decisions over $k$ ambiguous candidates would incur an intractable $2^k$ combinatorial explosion.
+
+\slgraph\ resolves both limitations through a bounded, snapshot-backed hypothesis tree (\texttt{tree.json}, capped at $\texttt{max\_branches} = 3$ non-main branches per system) with three deterministic physical ambiguity gates:
+
+\begin{enumerate}
+  \item \textbf{Gate~1 (\texttt{FG\_AMBIGUITY} $\rightarrow$ \texttt{fg\_centered\_alt})}: triggered when the main path exhibits an off-center foreground displacement or severe core-dipole residual; forks from the root snapshot with a re-centered foreground and executes one fair Actor refinement round.
+  \item \textbf{Gate~2 (\texttt{MGE\_MODE\_AMBIGUITY} $\rightarrow$ \texttt{mge\_edge\_on\_alt} / \texttt{mge\_multi\_core\_alt})}: triggered on flattened disk residuals or multi-core foreground blends, testing an alternative MGE configuration from a clean snapshot.
+  \item \textbf{Gate~3 (\texttt{PERIPHERAL\_CONFLICT} $\rightarrow$ Flat $O(k)$ Candidate Vetting Registry)}: whenever a converged node contains peripheral, foreground-colored, or multi-region conflicts, a dedicated VLM vetting pass inspects every candidate $R_i$ ($i=1,\dots,k$) in a single $O(k)$ structured call and classifies each into:
+  \begin{itemize}
+    \item \texttt{CONFIRMED\_LENS}: high-confidence lensed arc or counter-image;
+    \item \texttt{REJECTED\_INTERLOPER}: clear companion galaxy, field star, diffraction spike, or MGE residual;
+    \item \texttt{AMBIGUOUS}: uncertain knot or low-S/N secondary feature.
+  \end{itemize}
+  Instead of branching $2^k$ times, the registry synthesizes at most two aggregated pruning hypotheses: \texttt{strict\_lens\_alt} (retaining only \texttt{CONFIRMED\_LENS}) and \texttt{inclusive\_lens\_alt} (retaining \texttt{CONFIRMED\_LENS} $\cup$ \texttt{AMBIGUOUS}).
+  \item \textbf{Gate~3b (\texttt{split\_and\_vet\_alt})}: prioritized immediately after \texttt{strict\_lens\_alt} and before \texttt{inclusive\_lens\_alt}. If any surviving candidate triggers our bridged-blob detector ($\mathrm{area} \ge 120\ {\rm px}$ with $\mathrm{solidity} < 0.62$ and radial fractional width $\ge 0.62$, or $\mathrm{area} \ge 180\ {\rm px}$ with $\mathrm{solidity} < 0.58$), Gate~3b executes \texttt{split\_region(by\_peaks=True)} followed by a fresh $O(k)$ vetting pass to isolate the true arc from the bridged companion.
+\end{enumerate}
+
+Finally, when multiple competing hypothesis branches exist, a \textbf{Cross-Branch VLM Adjudicator} inspects the 5-panel diagnostic figures of all finalist branches side-by-side in a single comparative call and selects the physically cleanest outlining state. Side-by-side adjudication routinely overrides noisy single-image scalar score differences (e.g., preferring a clean \texttt{strict\_lens\_alt} state over a peripheral-FP-contaminated \texttt{main} state with a slightly higher raw single-image score).
+
+\subsection{Post-Outlining Physical Grading: Zero-Training Rules vs.\ Supervised ML} \label{sec:method_grader}
+
+From the winning \slgraph\ outlining state, our workbench computes a standardized vector of 59 deterministic physical features covering arc/multi-image geometry, MGE core residuals, predicted opposite-side counter-image VIS and blue-excess S/N, radial sharpness, and PSF-matched four-band colors (\vis, \ye, \je, \he). We compare two orthogonal post-outlining grading paradigms on these exact features:
+
+\begin{enumerate}
+  \item \textbf{Zero-Training 4-Gate Physical Rule Grader}: a transparent, parameter-free rule cascade evaluating Gate~1 (signal strength $\rightarrow$ \texttt{C\_LOW\_SNR}), Gate~2 (counter-image confirmation vs.\ MGE dipole veto), Gate~3 (arc curvature and multi-band color contrast), and Gate~4 (contaminant cap $\rightarrow$ \texttt{B\_CAPPED\_BY\_CONTAMINANT}), routing passing systems to \texttt{A1\_COUNTER\_IMAGE\_CONFIRMED}, \texttt{A2\_HIGH\_SNR\_GIANT\_ARC}, or \texttt{B\_TENTATIVE\_OR\_SINGLE\_IMAGE} (details in Appendix~\ref{app:rules}).
+  \item \textbf{Supervised Machine-Learning Graders on \slagent\ Physical Features}: to quantify how much of the zero-training grading ceiling stems from hand-tuned decision thresholds versus intrinsic feature separability, we train five interpretable tabular models strictly on the Train split ($N=369$, 5-fold stratified cross-validation) with zero leakage to the frozen Test split ($N=92$): L2-regularized Logistic Regression, Random Forest, Explainable Boosting Machine (EBM glassbox), CatBoost three-class classifier \citep{Prokhorenkova2018}, and continuous \texttt{expert\_score} regressors (CatBoost and Ridge) mapped to \texttt{A/B/C} via Train out-of-fold calibrated thresholds. Each model family is evaluated both on the \textbf{59 pure physical features} (\texttt{PhysOnly}, strictly excluding VLM outlining scores) and on \textbf{Physics + 5 VLM Outlining Sub-Scores} (\texttt{Phys+Eval}).
+\end{enumerate}

@@ -1,0 +1,57 @@
+\section{Deterministic Workbench Tools and Physical Feature Set} \label{app:tools}
+
+Table~\ref{tab:tools} summarizes the deterministic tools exposed by \texttt{LensToolbox} to the VLM Actor and the key physical observables extracted from the winning outlining state (59 deterministic features used by both the 4-Gate rules and the \texttt{PhysOnly} ML graders). All geometric masks are maintained in native VIS pixel coordinates ($300 \times 300$, origin lower-left, $0\farcs10\ {\rm pixel}^{-1}$).
+
+\begin{deluxetable*}{llp{8.5cm}}
+\tablecaption{Deterministic Astronomical Tools and Region-Level Diagnostics in \texttt{LensToolbox} \label{tab:tools}}
+\tablewidth{0pt}
+\tablehead{
+  \colhead{Category} & \colhead{Tool / Metric} & \colhead{Physical Role and Implementation Summary}
+}
+\startdata
+Foreground & \texttt{refit\_foreground} & Unmasked or masked MGE ($N_{\rm G}=44$, \texttt{integrated\_plus} IRLS) with thin-disk axis-ratio $q$ anti-degradation guard and optional exclude boxes. \\
+Extraction & \texttt{extract\_region} & Local SEP/threshold extraction on the native VIS MGE residual S/N map with $r \le 0\farcs45$ core masking. \\
+Extraction & \texttt{add\_point\_source} & Targeted low-threshold extraction ($\mathrm{SNR} \ge 1.6$) for faint counter-images or Einstein-cross knots along symmetric azimuths. \\
+Refinement & \texttt{split\_region(by\_peaks=True)} & Peak-guarded watershed ($\sigma=1.0$, $7\times 7$ window, $\mathrm{SNR}_{\rm peak} \ge \max(2.5, 0.20\,\mathrm{SNR}_{\max})$, $\le 5$ peaks, $<10\ {\rm px}$ sliver drop). \\
+Refinement & \texttt{merge\_regions} / \texttt{remove\_region} & Merges fragmented segments of a single curved arc or deletes vetted interlopers; guarded against empty-detection collapse. \\
+Refinement & \texttt{relabel\_region} & Updates semantic label within \{\texttt{arc}, \texttt{counter\_image}, \texttt{einstein\_cross\_component}, \texttt{other\_lensed\_image}\}. \\
+Geometry & \texttt{arc\_center\_on\_fg}, \texttt{total\_angular\_span\_deg} & Kasa + \texttt{soft\_l1} circle fit to 1-px skeleton comparing curvature RMS vs.\ PCA line RMS, offset ratio from $(x_{\rm fg}, y_{\rm fg})$, and total arc span. \\
+Counter-Img & \texttt{predicted\_counter\_vis\_snr}, \texttt{bex\_snr} & Opposite-azimuth VIS residual and blue-excess S/N evaluated at the predicted SIE counter-image location, vetted against MGE core dipoles. \\
+Photometry & \texttt{color\_verdict}, \texttt{fg\_vis\_minus\_h}, \texttt{fg\_y\_minus\_h} & PSF-matched VIS--NISP (\vis, \ye, \je, \he) aperture photometry for both lensed candidates and foreground deflector redness. \\
+Interlopers & \texttt{far\_outside\_primary\_ring\_flag}, \texttt{outer\_fgcol\_companion\_flag} & Flags isolated outer detections beyond the primary Einstein ring or outer companions sharing foreground red/yellow colors. \\
+\enddata
+\end{deluxetable*}
+
+\section{\slgraph\ Ambiguity Gates, 4-Gate Rules, and ML Training Protocol} \label{app:rules}
+
+\subsection{\slgraph\ Branching Budget and Gate Triggers}
+\slgraph\ enforces a strict branching budget of at most $\texttt{max\_branches} = 3$ non-main branches per system, serialized into an immutable \texttt{tree.json} graph with snapshot-backed state restoration:
+\begin{itemize}
+  \item \textbf{Gate~1 (\texttt{FG\_AMBIGUITY})}: fires if foreground displacement or core-dipole score exceeds threshold, spawning \texttt{fg\_centered\_alt} with one Actor refinement iteration.
+  \item \textbf{Gate~2 (\texttt{MGE\_MODE\_AMBIGUITY})}: fires on strong edge-on disk or multi-core residuals, spawning \texttt{mge\_edge\_on\_alt} or \texttt{mge\_multi\_core\_alt}.
+  \item \textbf{Gate~3 (\texttt{PERIPHERAL\_CONFLICT})}: runs a single $O(k)$ VLM vetting pass over all $k$ candidates, constructing \texttt{strict\_lens\_alt} (keeping \texttt{CONFIRMED\_LENS}) first.
+  \item \textbf{Gate~3b (\texttt{split\_and\_vet\_alt})}: evaluated immediately after \texttt{strict\_lens\_alt} and before \texttt{inclusive\_lens\_alt} whenever any surviving candidate satisfies the bridged-blob criterion ($\mathrm{area} \ge 120\ {\rm px} \land \mathrm{solidity} < 0.62 \land \mathrm{radial\_width} \ge 0.62$, or $\mathrm{area} \ge 180\ {\rm px} \land \mathrm{solidity} < 0.58$).
+\end{itemize}
+
+\subsection{Zero-Training 4-Gate Grading Decision Paths}
+After \slgraph\ selects the winning outlining state, the deterministic rule grader evaluates four sequential gates:
+\begin{enumerate}
+  \item \textbf{Gate~1 (S/N Floor)}: if total lensed S/N and MGE-residual arc S/N fall below the detection floor, assign \texttt{C} (\texttt{C\_LOW\_SNR}).
+  \item \textbf{Gate~4 (Contaminant Cap)}: if severe spiral/companion contamination is flagged, cap grade at \texttt{B} (\texttt{B\_CAPPED\_BY\_CONTAMINANT}).
+  \item \textbf{Gate~2 + Gate~3 (Confirmed Multi-Image Path)}: if strong arc S/N, valid geometry/color contrast, and a confirmed opposite-side counter-image (passing MGE core-dipole veto) are present, assign \texttt{A} (\texttt{A1\_COUNTER\_IMAGE\_CONFIRMED}).
+  \item \textbf{Gate~3 Giant-Arc Path}: if counter-image evidence is tentative but a high-S/N, large-span tangential arc passes geometry/color checks without contaminant alerts, assign \texttt{A} (\texttt{A2\_HIGH\_SNR\_GIANT\_ARC}).
+  \item \textbf{Default Probable Path}: all remaining plausible single-arc or tentative systems receive \texttt{B} (\texttt{B\_TENTATIVE\_OR\_SINGLE\_IMAGE}).
+\end{enumerate}
+
+\subsection{Zero-Leakage Supervised ML Grader Protocol}
+For the supervised grading benchmark (Section~\ref{sec:results_grading}), all missing values are median-imputed inside each training fold, linear models use \texttt{StandardScaler}, and all hyperparameters remain fixed across folds: L2 Logistic Regression ($C=0.2$), Random Forest (400 trees, max depth~6, min leaf~4), EBM (\texttt{interactions=0}, \texttt{max\_bins=32}), and CatBoost (350 iterations, depth~4, learning rate $0.04$, L2 leaf reg $6.0$). For continuous \texttt{expert\_score} regressors (\texttt{CatBoost ScoreReg} and \texttt{Ridge}), the two grade cutpoints $(t_{\rm C}, t_{\rm A})$ are selected solely on Train 5-fold out-of-fold predictions by maximizing $\mathrm{Accuracy} + 0.25\,\mathrm{Macro\text{-}F1}$, then applied unchanged to the frozen Test set.
+
+\section{100\% Visual Audit Protocol and Defect Taxonomy} \label{app:audit}
+
+All 368 fully outlined Train cutouts were partitioned into 12 balanced batches (30--31 cutouts each) and visually inspected one-by-one via \texttt{final\_outline.png} by independent auditor agents. Each cutout received exactly one verdict:
+\begin{itemize}
+  \item \textbf{\texttt{PASS}}: foreground centered and cleanly subtracted; primary visible lensed arc(s)/images tightly outlined; no major peripheral false positive or obvious missed primary arc.
+  \item \textbf{\texttt{MINOR\_ISSUE}}: core lens system captured reasonably, with at most minor flaws (a single small peripheral speck, slightly loose/truncated boundary, missed faint secondary counter-image, or \texttt{arc}/\texttt{c-img} label swap).
+  \item \textbf{\texttt{MAJOR\_DEFECT}}: serious outlining failure, tagged with 1--2 codes from \{\texttt{FG\_OFF\_CENTER}, \texttt{MGE\_BAD}, \texttt{FP\_PERIPHERAL}, \texttt{MISSED\_ARC\_OR\_CI}, \texttt{STRICT\_OVERPRUNE}, \texttt{AMOEBA\_BLOB}, \texttt{ZERO\_DETS}, \texttt{BOUNDARY\_OR\_LABEL}\}.
+\end{itemize}
+All 368 individual visual audit verdicts, defect tags, and one-sentence visual notes are archived for full reproducibility alongside the codebase at commit \texttt{9a0ccc4} (34/34 unit tests passing).

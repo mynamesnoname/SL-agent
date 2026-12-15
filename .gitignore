@@ -9,3 +9,6 @@ outputs/
 .DS_Store
 _aiHumanInteract/.cache/
 catboost_info/
+.obsidian/
+paper/sl_agent_aas_paper.zip
+paper/figures/fig*.png

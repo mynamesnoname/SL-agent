@@ -239,6 +239,36 @@
       "height": 285,
       "color": "4",
       "text": "### 固化结论与知识债对账 (SYN-008)\n**Plans:** [[_aiHumanInteract/plan/short-term/ST-007.md|ST-007]], [[_aiHumanInteract/plan/work-package/WP-013.md|WP-013]]\n- **已清偿 KD:** 无\n- **仍开放 KD:** 无\n\n- 等渗回归（Isotonic Regression）概率校准 + 独立贝叶斯后验融合（Eq. 1）是跨模型集成的关键：将 8 个 ML 网络与 Space Warps 公众科学融合后，在 50% 完备度下达到 52±2% 纯度（剔除 Grade C 后达 61%，远超随机纯度 0.05%）；未经校准直接平均输出表现显著更差（Appendix）。\n- PyAutoLens 成功建模样本的物理相关性验证（Sect. 4.2）：ML + Space Warps 集成打分相关性最强的两个物理量正是放大后源亮度（ρ = 0.50）与总信噪比 Total SNR（ρ = 0.47），而人类审稿人最偏好大爱因斯坦半径（ρ = 0.30）——直接印证 SL-agent 在 MGE 中将单块弧 SNR 升级为整环总信噪比 total_lensed_snr 的物理合理性。"
+    },
+    {
+      "id": "syn-file-SYN-009",
+      "type": "file",
+      "file": "_aiHumanInteract/syntheses/SYN-009.md",
+      "x": 8320,
+      "y": 0,
+      "width": 520,
+      "height": 580,
+      "color": "4"
+    },
+    {
+      "id": "syn-ep-SYN-009",
+      "type": "text",
+      "x": 8890,
+      "y": 0,
+      "width": 390,
+      "height": 265,
+      "color": "6",
+      "text": "### 认知起源与转折 (SYN-009)\n**Intents:** [[_aiHumanInteract/intent/nodes/INT-001.md|INT-001]], [[_aiHumanInteract/intent/nodes/INT-002.md|INT-002]], [[_aiHumanInteract/intent/nodes/INT-003.md|INT-003]] · **Specs:** [[_aiHumanInteract/specs/nodes/SPEC-001.md|SPEC-001]]\n\n> 在 Train v4 100% 目视审计暴露出外围误报泛滥（~140+ 例）与 32.5% 严重缺陷后，引入 SL-Graph Lite 可回溯假设分叉树与 FORMA 风格平铺 O(k) 候选审查能否大幅提升圈选纯度？全量 v5 实测后又暴露出哪些新的权衡与下一阶段可决策方向？\n\n- 从 v4 单路径线性迭代转向 v5 SL-Graph Lite 可回溯分叉树 + FORMA 风格 O(k) Candidate Vetting Registry（最多 2 条聚合裁剪分支 + 跨分支 VLM 横评），在不引发 2^k 组合爆炸的前提下使非主分支胜率达 42.8%。\n- 通过物理旋转原型（5 例真实 Train 样本目视对比）快速证伪了“全局参数化高斯弧轮廓拟合”方案：虽在中等/高信噪比巨弧和点源上有效，但在极低信噪比弧上易向外漂移，及时止损未合入主线。\n- v5 100% 目视审计将核心瓶颈从 v4 的“外围误报泛滥（FP Control 7.3）”翻转到了“严格清假带来的内圈弧/反像召回权衡（Arc Recall -0.33, STRICT_OVERPRUNE 16 例）”与“A1 分级路径 B→A 过度升格”。"
+    },
+    {
+      "id": "syn-kd-SYN-009",
+      "type": "text",
+      "x": 8890,
+      "y": 295,
+      "width": 390,
+      "height": 285,
+      "color": "4",
+      "text": "### 固化结论与知识债对账 (SYN-009)\n**Plans:** [[_aiHumanInteract/plan/long-term/LT-001.md|LT-001]], [[_aiHumanInteract/plan/short-term/ST-001.md|ST-001]], [[_aiHumanInteract/plan/short-term/ST-007.md|ST-007]], [[_aiHumanInteract/plan/work-package/WP-013.md|WP-013]]\n- **已清偿 KD:** 无\n- **仍开放 KD:** 无\n\n- SL-Graph Lite（可回溯假设分叉树）+ FORMA 风格平铺 O(k) Candidate Vetting Registry + 跨分支 VLM 横评在全量 Train（368/371）与冻结 Test（92/92）上稳定落地：非主分支在 42.8%（158/369）样本上胜出，其中 strict_lens_alt 构建后胜率达 64.1%（118/184）。\n- 误报抑制与前景扣减实现跨集一致跃升：FP Control 在 Test 从 7.335 升至 8.058（+0.723）、Train 从 7.317 升至 8.043（+0.726）；Foreground 在 Test 达 8.962（+0.098）、Train 达 8.950（+0.090）。"
     }
   ],
   "edges": [
@@ -372,6 +402,22 @@
     },
     {
       "id": "syn-edge-16",
+      "fromNode": "syn-ep-SYN-009",
+      "fromSide": "left",
+      "toNode": "syn-file-SYN-009",
+      "toSide": "right",
+      "label": "sinnesgenesis"
+    },
+    {
+      "id": "syn-edge-17",
+      "fromNode": "syn-file-SYN-009",
+      "fromSide": "right",
+      "toNode": "syn-kd-SYN-009",
+      "toSide": "left",
+      "label": "debt_reckoning"
+    },
+    {
+      "id": "syn-edge-18",
       "fromNode": "syn-file-SYN-002",
       "fromSide": "bottom",
       "toNode": "syn-file-SYN-001",

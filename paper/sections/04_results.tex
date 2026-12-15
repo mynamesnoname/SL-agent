@@ -1,0 +1,166 @@
+\section{Results} \label{sec:results}
+
+\subsection{Outlining Performance and Single-Path vs.\ \slgraph\ Ablation} \label{sec:results_outlining}
+
+Across the full \euclid\ Q1 benchmark, \slagent\ achieves high-precision foreground subtraction and false-positive control on both the Train set ($N = 368$ fully audited; $369$ catalog-matched) and the strictly frozen Test set ($N = 92$, zero failures), at an average computational budget of $59.0\text{--}60.2\text{k}$ tokens per system ($\approx 3.1\text{--}3.3$ outlining iterations).
+
+To isolate the direct impact of \slgraph\ without confounding architectural changes, Table~\ref{tab:ablation} compares the best single-path (\texttt{main} branch only) state against the final \slgraph\ winning state across the exact same systems on both splits.
+
+\begin{deluxetable*}{lcccccccc}
+\tablecaption{Within-System Ablation: Single-Path (\texttt{main} Only) vs.\ Full \slgraph\ on \euclid\ Q1 \label{tab:ablation}}
+\tablewidth{0pt}
+\tablehead{
+  \colhead{Split / Configuration} & \colhead{$N$} & \colhead{Non-Main Wins} & \colhead{Overall} & \colhead{Foreground} & \colhead{Arc Recall} & \colhead{FP Control} & \colhead{Boundary/Label} & \colhead{Iter~0 $\rightarrow$ Final Gain}
+}
+\startdata
+Frozen Test: Single-Path (\texttt{main}) & 92 & --- & 7.584 & 8.951 & \textbf{7.197} & 7.586 & 7.279 & $+0.876$ \\
+Frozen Test: Full \slgraph\ & 92 & 36 (39.1\%) & \textbf{7.608} & \textbf{8.962} & 7.005 & \textbf{8.058} & \textbf{7.339} & \textbf{$+0.900$} \\
+\textit{Test Delta (\slgraph\ $-$ \texttt{main})} & & & \textbf{$+0.024$} & $+0.011$ & $-0.191$ & \textbf{$+0.472$} & $+0.060$ & $+0.024$ \\
+\hline
+Train: Single-Path (\texttt{main}) & 369 & --- & \textbf{7.574} & \textbf{8.964} & \textbf{7.316} & 7.499 & \textbf{7.248} & $+0.832$ \\
+Train: Full \slgraph\ & 369 & 158 (42.8\%) & 7.545 & 8.957 & 6.911 & \textbf{8.038} & 7.205 & $+0.809$ \\
+\textit{Train Delta (\slgraph\ $-$ \texttt{main})} & & & $-0.030$ & $-0.007$ & $-0.405$ & \textbf{$+0.539$} & $-0.043$ & $-0.023$ \\
+\enddata
+\tablecomments{All Evaluator sub-scores are on a 0--10 scale. On the frozen Test set, \slgraph\ improves Overall ($+0.024$), Foreground ($8.962$), Boundary/Label ($+0.060$), and FP Control ($+0.472$, breaking $8.0$ on both splits), while trading a moderate reduction in Arc Recall ($-0.191$ Test, $-0.405$ Train).}
+\end{deluxetable*}
+
+The ablation establishes three consistent behaviors across splits (Figure~\ref{fig:ablation_audit}a):
+\begin{enumerate}
+  \item \textbf{Strong cross-split false-positive suppression}: \slgraph\ lifts mean FP Control past $8.0/10$ on both datasets---rising $+0.472$ on Frozen Test ($7.586 \rightarrow 8.058$) and $+0.539$ on Train ($7.499 \rightarrow 8.038$)---confirming that flat $O(k)$ candidate vetting and cross-branch adjudication generalize cleanly without overfitting.
+  \item \textbf{Near-ceiling foreground subtraction}: Stage~0 localization with NIR chip-gap immunity and unmasked thin-disk MGE reaches $8.962/10$ on Frozen Test and $8.957/10$ on Train. Representative cutouts spanning quads, Einstein rings, giant arcs, edge-on disks, and severe detector artifacts---including \texttt{102158589}, where a $2\farcs4$-wide NISP chip gap nulls all three near-infrared bands across the deflector core while VIS-driven outlining still cleanly recovers both inner arcs---are shown in Figure~\ref{fig:gallery}.
+  \item \textbf{Precision--recall tradeoff}: on Frozen Test, \slgraph\ achieves net gains in Overall ($+0.024$) and Boundary/Label ($+0.060$), accompanied by an Arc Recall dip of $-0.191$ (and $-0.405$ on Train) caused by strict candidate pruning on borderline secondary knots.
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_gallery.pdf}
+\caption{Representative \slagent\ outlining outcomes on five \euclid\ Q1 Grade~\texttt{A} systems spanning diverse lensing and artifact regimes: (a)~quadruply imaged lens (\texttt{102158891}), (b)~complete Einstein ring (\texttt{102020061}), (c)~giant tangential arc (\texttt{102046761}), (d)~NIR detector chip-gap artifact immunity (\texttt{102158589}, rescued by \texttt{strict\_lens\_alt}), and (e)~edge-on disk foreground subtraction with Gate~3b \texttt{split\_and\_vet\_alt} deblending (\texttt{102157954}). Columns show native VIS raw cutout with confirmed foreground cross, MGE residual, PSF-matched VIS$-$NISP blue excess, \euclid\ RGB composite, and final native-resolution outlines. In row~(d) (\texttt{102158589}), a real \euclid\ NISP detector chip gap with zero flux across all three near-infrared bands (\ye, \je, \he) spans $y = 133\text{--}158$ ($2\farcs4$ wide) directly over the deflector core while VIS remains 100\% intact; the resulting near-zero core NIR flux inflates the foreground VIS-to-NISP normalization ratio, rendering the gap as a white horizontal strip flanked by negative (red) regions in column~(3) and a purple central hue in column~(4), yet \slagent\ accurately localizes the deflector and outlines both inner arcs (\texttt{R3}, \texttt{R6}) from native VIS. \label{fig:gallery}}
+\end{figure*}
+
+\subsection{100\% Independent Visual Outlining Audit} \label{sec:results_audit}
+
+To measure real physical outlining fidelity independently of automated Evaluator scores, we conducted a 100\% visual audit of all 368 fully outlined Train cutouts (\texttt{final\_outline.png}) using 12 parallel auditor agents under a strict three-tier rubric (\texttt{PASS}, \texttt{MINOR\_ISSUE}, \texttt{MAJOR\_DEFECT}; Appendix~\ref{app:audit}). Table~\ref{tab:visual_audit} and Figure~\ref{fig:ablation_audit}b summarize the results by true visual grade and defect taxonomy.
+
+\begin{deluxetable*}{lccccc}
+\tablecaption{100\% Independent Visual Outlining Audit on the \euclid\ Q1 Train Set ($N = 368$) \label{tab:visual_audit}}
+\tablewidth{0pt}
+\tablehead{
+  \colhead{Subset / Defect Code} & \colhead{$N$} & \colhead{\texttt{PASS}} & \colhead{\texttt{MINOR\_ISSUE}} & \colhead{\texttt{MAJOR\_DEFECT}} & \colhead{Usable (\texttt{PASS}+\texttt{MINOR})}
+}
+\startdata
+Grade~\texttt{A} & 178 & 111 (62.4\%) & 37 (20.8\%) & 30 (16.9\%) & 148 (83.1\%) \\
+Grade~\texttt{B} & 173 & 119 (68.8\%) & 26 (15.0\%) & 28 (16.2\%) & 145 (83.8\%) \\
+Grade~\texttt{C} & 17 & 12 (70.6\%) & 3 (17.6\%) & 2 (11.8\%) & 15 (88.2\%) \\
+\hline
+\textbf{All Audited Train} & \textbf{368} & \textbf{242 (65.8\%)} & \textbf{66 (17.9\%)} & \textbf{60 (16.3\%)} & \textbf{308 (83.7\%)} \\
+\hline
+\multicolumn{6}{l}{\textit{Defect Tag Breakdown Across All 126 Non-\texttt{PASS} Cutouts (Total / Major):}} \\
+\texttt{MISSED\_ARC\_OR\_CI} & \multicolumn{5}{l}{54 total (31 Major) --- missed faint counter-image, compact inner ring, or primary arc segment} \\
+\texttt{FP\_PERIPHERAL} & \multicolumn{5}{l}{38 total (25 Major) --- surviving companion galaxy or bright-star diffraction spike} \\
+\texttt{BOUNDARY\_OR\_LABEL} & \multicolumn{5}{l}{31 total (1 Major) --- minor boundary trim or sole/primary arc labeled \texttt{c-img}} \\
+\texttt{MGE\_BAD} & \multicolumn{5}{l}{22 total (16 Major) --- strong quadrupole or cluster-halo under-subtraction} \\
+\texttt{STRICT\_OVERPRUNE} & \multicolumn{5}{l}{16 total (11 Major) --- \texttt{strict\_lens\_alt} pruned a visible primary arc or counter-image} \\
+\texttt{AMOEBA\_BLOB} & \multicolumn{5}{l}{14 total (10 Major) --- arc bridged with adjacent companion halo} \\
+\texttt{FG\_OFF\_CENTER} & \multicolumn{5}{l}{12 total (12 Major) --- Stage~0 locked onto bright adjacent blue arc (4) or saturated star (2)} \\
+\texttt{ZERO\_DETS} & \multicolumn{5}{l}{\textbf{0 total (0 Major)} --- empty-detection collapse completely eliminated} \\
+\enddata
+\end{deluxetable*}
+
+Nearly two-thirds of all cutouts (\textbf{$65.8\%$, 242/368}) satisfy strict \texttt{PASS} criteria (clean centered foreground subtraction, tight outlining of primary visible lensed features, no major false positive or missed arc), and \textbf{$83.7\%$ (308/368)} recover a usable core lens system (\texttt{PASS}+\texttt{MINOR\_ISSUE}) consistently across Grades~\texttt{A} ($83.1\%$), \texttt{B} ($83.8\%$), and \texttt{C} ($88.2\%$). Only $16.3\%$ (60/368) exhibit a major defect, and zero systems collapse to empty detections.
+
+\subsection{\slgraph\ Branch Tree Dynamics} \label{sec:results_branches}
+
+Across the 369 hypothesis trees constructed on Train (and 92 on Frozen Test), non-main hypothesis branches win Cross-Branch VLM Adjudication in \textbf{$42.8\%$ (158/369)} of Train systems and \textbf{$39.1\%$ (36/92)} of Frozen Test systems (Table~\ref{tab:branches}, Figure~\ref{fig:slgraph}, and Figure~\ref{fig:ablation_audit}c). When triggered, \texttt{strict\_lens\_alt} wins $64.1\%$ of the time (118/184), \texttt{inclusive\_lens\_alt} wins $44.9\%$ (22/49), and Gate~3b \texttt{split\_and\_vet\_alt} wins $16.2\%$ (11/68).
+
+Cross-tabulating winning branches against the 100\% visual audit clarifies the system's operational regime:
+\begin{itemize}
+  \item Cutouts resolved on \texttt{main} ($N=210$) achieve $77.1\%$ \texttt{PASS} and only $11.4\%$ \texttt{MAJOR\_DEFECT};
+  \item Cutouts escalated to \texttt{strict\_lens\_alt} ($N=118$, inherently harder fields containing peripheral companions or MGE residuals) yield 61 full \texttt{PASS} rescues ($51.7\%$) and 27 \texttt{MAJOR\_DEFECT} cases ($22.9\%$), of which 11 major defects and 5 minor issues carry the \texttt{STRICT\_OVERPRUNE} tag---directly pinpointing the source of the Arc Recall dip.
+\end{itemize}
+
+\begin{deluxetable}{lccccc}
+\tablecaption{\slgraph\ Branch Utilization and Visual Audit Quality (Train $N = 368$ Audited / $369$ Trees) \label{tab:branches}}
+\tablewidth{0pt}
+\tablehead{
+  \colhead{Branch Name} & \colhead{Built} & \colhead{Won} & \colhead{Win Rate} & \colhead{Audit \texttt{PASS}} & \colhead{Audit \texttt{MAJOR}}
+}
+\startdata
+\texttt{main} & 369 & 210\tablenotemark{a} & --- & 162 (77.1\%) & 24 (11.4\%) \\
+\texttt{strict\_lens\_alt} & 184 & 118 & 64.1\% & 61 (51.7\%) & 27 (22.9\%) \\
+\texttt{inclusive\_lens\_alt} & 49 & 22 & 44.9\% & 12 (54.5\%) & 4 (18.2\%) \\
+\texttt{split\_and\_vet\_alt} & 68 & 11 & 16.2\% & 4 (36.4\%) & 2 (18.2\%) \\
+\texttt{mge\_multi\_core\_alt} & 9 & 3 & 33.3\% & 0 (0.0\%) & 2 (66.7\%) \\
+\texttt{fg\_centered\_alt} & 11 & 2 & 18.2\% & 1 (50.0\%) & 1 (50.0\%) \\
+\texttt{mge\_edge\_on\_alt} & 1 & 1 & 100.0\% & 1 (100.0\%) & 0 (0.0\%) \\
+\texttt{pruned\_peripheral\_alt} & 2 & 1 & 50.0\% & 1 (100.0\%) & 0 (0.0\%) \\
+\enddata
+\tablenotetext{a}{368 evaluated Train cutouts received complete visual audit verdicts (one \texttt{main} sample with a transient API error had a partial tree).}
+\end{deluxetable}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_slgraph_walkthrough.pdf}
+\caption{\slgraph\ backtrackable hypothesis tree and side-by-side VLM adjudication demonstrated on the Grade~\texttt{A} complete Einstein ring \texttt{102020538\_NEG631689440492354239}. Top: from the converged \texttt{main} state (\texttt{N3}, 6 detections, $\mathrm{FP}=5.0$, Overall $6.6$), Gate~3 runs a single flat $O(k)$ vetting pass classifying the three inner ring segments (\texttt{R3}, \texttt{R4}, \texttt{R10}; tangential alignment $0.94\text{--}0.99$) as \texttt{CONFIRMED\_LENS} and three distant SW/S field galaxies (\texttt{R7}, \texttt{R8}, \texttt{R9}; $5.3\text{--}7.0\,R_{\rm E}$) as \texttt{REJECTED\_INTERLOPER}, avoiding $2^6 = 64$ combinatorial branches. Bottom (matched $14'' \times 14''$ FOV): (a)--(b)~both official \euclid\ Q1 VIS+NISP RGB composites (\texttt{rgb\_0} and \texttt{rgb\_1}), (c)~\texttt{N3: main} retaining the three distant field interlopers, and (d)~winning \texttt{N4: strict\_lens\_alt} cleanly tracing the complete $360^\circ$ Einstein ring with zero false positives ($\mathrm{FP}=8.7$, Overall $8.0$, visual audit \texttt{PASS}). \label{fig:slgraph}}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_ablation_and_audit.pdf}
+\caption{Within-system ablation, 100\% visual audit, and \slgraph\ branch utilization. (a)~Single-path (\texttt{main} only) vs.\ full \slgraph\ mean Evaluator sub-scores on Frozen Test ($N=92$) and Train ($N=369$), showing $+0.47$ (Test) and $+0.54$ (Train) gains in FP Control alongside the moderate Arc Recall tradeoff. (b)~100\% independent visual audit of all 368 Train cutouts stratified by Zenodo~15025832 visual grade ($65.8\%$ \texttt{PASS}, $83.7\%$ usable). (c)~Non-main branch construction and adjudication win counts across 369 Train hypothesis trees ($42.8\%$ non-main win rate). \label{fig:ablation_audit}}
+\end{figure*}
+
+\subsection{Post-Outlining \texttt{A/B/C} Grading: Zero-Training Rules vs.\ Supervised ML} \label{sec:results_grading}
+
+Table~\ref{tab:ml_vs_rule} and Figure~\ref{fig:ml_vs_rule} compare our zero-training 4-Gate physical rule grader against zero-leakage supervised ML models trained on the exact 59 deterministic physical features extracted from \slagent\ outlines (Train 5-fold OOF $N=369$; blind Frozen Test $N=92$). Table~\ref{tab:rulepaths} additionally breaks down the zero-training rule paths to diagnose why hand-crafted rules over-promote Grade~\texttt{B} systems.
+
+\begin{deluxetable*}{lcccccccccc}
+\tablecaption{Zero-Leakage Post-Outlining \texttt{A/B/C} Grading: Zero-Training 4-Gate Rules vs.\ ML Models on \slagent\ Physical Features \label{tab:ml_vs_rule}}
+\tablewidth{0pt}
+\tablehead{
+  \colhead{Grader Model} & \colhead{Train OOF} & \colhead{Train OOF} & \colhead{Test} & \colhead{Test} & \colhead{Test AUC} & \colhead{Test} & \colhead{Test \texttt{A}} & \colhead{Test \texttt{B}} & \colhead{Test} \\
+  \colhead{(Feature Set)} & \colhead{Acc / MF1} & \colhead{ROC-AUC} & \colhead{Acc} & \colhead{Macro-F1} & \colhead{(\texttt{A} vs.\ \texttt{B/C})} & \colhead{Spearman $\rho$} & \colhead{Prec / Rec} & \colhead{Prec / Rec} & \colhead{\texttt{A}$\leftrightarrow$\texttt{C}}
+}
+\startdata
+Zero-Train 4-Gate Rules & 54.2\% / 0.378 & 0.615 & 54.3\% & 0.349 & 0.547 & 0.217 & 56.7\% / \textbf{80.9\%} & \textbf{57.1\%} / 28.6\% & 3 \\
+\hline
+\multicolumn{10}{l}{\textit{Pure Deterministic Physical Features Only (\texttt{PhysOnly}, 59 features; zero VLM score inputs):}} \\
+LogReg 3-Class & 55.8\% / 0.385 & 0.624 & 57.6\% & 0.392 & 0.609 & 0.263 & 60.4\% / 61.7\% & 55.8\% / 57.1\% & 2 \\
+Random Forest 3-Class & \textbf{59.6\%} / 0.407 & \textbf{0.679} & 56.5\% & 0.382 & 0.616 & 0.355 & 59.2\% / 61.7\% & 53.5\% / 54.8\% & \textbf{1} \\
+EBM Glassbox 3-Class & 59.3\% / 0.405 & 0.660 & 56.5\% & 0.378 & 0.582 & 0.270 & 57.1\% / 68.1\% & 55.6\% / 47.6\% & 2 \\
+CatBoost 3-Class & 58.5\% / 0.399 & 0.668 & 57.6\% & 0.390 & \textbf{0.642} & 0.392 & 60.4\% / 61.7\% & 54.5\% / 57.1\% & \textbf{1} \\
+CatBoost \texttt{ScoreReg} & 56.9\% / \textbf{0.408} & 0.630 & 55.4\% & 0.372 & 0.627 & \textbf{0.394} & \textbf{66.7\%} / 38.3\% & 52.4\% / \textbf{78.6\%} & 2 \\
+\hline
+\multicolumn{10}{l}{\textit{Physical Features + 5 VLM Outlining Sub-Scores (\texttt{Phys+Eval}, 64 features):}} \\
+CatBoost 3-Class & 56.4\% / 0.385 & 0.642 & \textbf{59.8\%} & \textbf{0.405} & 0.613 & 0.334 & 63.0\% / 61.7\% & 56.5\% / 61.9\% & \textbf{1} \\
+CatBoost \texttt{ScoreReg} & 58.3\% / 0.427 & 0.632 & 56.5\% & 0.388 & 0.610 & 0.344 & 65.7\% / 48.9\% & 53.7\% / 69.0\% & 2 \\
+\enddata
+\tablecomments{All imputers, scalers, model weights, and \texttt{ScoreReg} thresholds are fitted strictly via 5-fold stratified CV on Train ($N=369$); Frozen Test ($N=92$) is evaluated once blindly. Every supervised ML classifier trained on the 59 pure physical features outperforms the zero-training rules on Test Accuracy, Macro-F1, ROC-AUC, Spearman $\rho$, Grade~\texttt{B} recall, and catastrophic \texttt{A}$\leftrightarrow$\texttt{C} flips.}
+\end{deluxetable*}
+
+\begin{deluxetable*}{lcccc}
+\tablecaption{Zero-Training 4-Gate Rule-Path Breakdown (Frozen Test $N=92$, Train $N=368$) \label{tab:rulepaths}}
+\tablewidth{0pt}
+\tablehead{
+  \colhead{Rule Path} & \colhead{Test Hit Rate} & \colhead{Test GT (\texttt{A/B/C})} & \colhead{Train Hit Rate} & \colhead{Train GT (\texttt{A/B/C})}
+}
+\startdata
+\texttt{A1\_COUNTER\_IMAGE\_CONFIRMED} & 34 / 59 (57.6\%) & 34 / 24 / 1 & 120 / 226 (53.1\%) & 120 / 95 / 11 \\
+\texttt{A2\_HIGH\_SNR\_GIANT\_ARC} & 4 / 8 (50.0\%) & 4 / 4 / 0 & 23 / 42 (54.8\%) & 23 / 19 / 0 \\
+\texttt{B\_TENTATIVE\_OR\_SINGLE\_IMAGE} & 12 / 21 (57.1\%) & 7 / 12 / 2 & 57 / 91 (62.6\%) & 29 / 57 / 5 \\
+\texttt{C\_LOW\_SNR} & 0 / 4 (0.0\%) & 2 / 2 / 0 & 1 / 7 (14.3\%) & 4 / 2 / 1 \\
+\texttt{B\_CAPPED\_BY\_CONTAMINANT} & --- & --- & 0 / 2 (0.0\%) & 2 / 0 / 0 \\
+\enddata
+\end{deluxetable*}
+
+The ML-versus-rule comparison yields three decisive findings:
+\begin{enumerate}
+  \item \textbf{Supervised calibration unlocks substantial grading gains from identical physical outlines}: using only the 59 deterministic physical features (\texttt{PhysOnly}), CatBoost lifts blind Frozen Test accuracy from $54.3\%$ to $57.6\%$ ($+3.3\%$), Macro-F1 from $0.349$ to $0.390$ ($+0.041$), ROC-AUC (\texttt{A} vs.\ \texttt{B/C}) from $0.547$ to \textbf{$0.642$ ($+0.095$)}, and continuous \texttt{expert\_score} rank correlation (Spearman $\rho$) from $0.217$ to \textbf{$0.392$} (nearly doubled), while cutting catastrophic \texttt{A}$\leftrightarrow$\texttt{C} flips from $3$ to $1$ (zero \texttt{A}$\rightarrow$\texttt{C} errors). Even a linear L2 Logistic Regression matches $57.6\%$ Test accuracy and $0.392$ Macro-F1, confirming that the signal is robust and low-variance.
+  \item \textbf{Eliminating \texttt{B}$\rightarrow$\texttt{A} over-promotion}: the zero-training rules predict $72.8\%$ of cutouts as Grade~\texttt{A} (versus $\sim 49\%$ true prevalence), with \texttt{A1\_COUNTER\_IMAGE\_CONFIRMED} alone promoting 24~Test and 95~Train Grade~\texttt{B} cutouts to \texttt{A}, leaving Grade~\texttt{B} recall at just $28.6\%$. CatBoost (\texttt{PhysOnly}) doubles Grade~\texttt{B} recall to $57.1\%$ (\texttt{B}-F1 $0.381 \rightarrow 0.558$), and adding the 5 VLM outlining sub-scores (\texttt{Phys+Eval}) reaches \textbf{$59.8\%$ Test accuracy}, $0.405$ Macro-F1, $63.0\%$ Grade~\texttt{A} precision, and $61.9\%$ Grade~\texttt{B} recall (\texttt{B}-F1 $0.591$). Continuous \texttt{expert\_score} regression (\texttt{CatBoost ScoreReg PhysOnly}) achieves the highest \texttt{A} purity ($66.7\%$) and Spearman $\rho = 0.394$.
+  \item \textbf{Physically transparent feature hierarchy}: as shown in Figure~\ref{fig:ml_vs_rule}b, the top features driving CatBoost predictions are directly interpretable lensing observables---total arc angular span ($8.1\%$), predicted opposite-side counter-image blue-excess S/N ($4.4\%$) and VIS S/N ($4.1\%$), foreground MGE core residual S/N ($4.2\%$), foreground optical--infrared redness ($\ye-\he$, $\vis-\he$, $\vis-\je$), arc center-of-curvature offset ratio ($3.4\%$), and radial arc sharpness ($3.0\%$).
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_ml_vs_rule_grading.pdf}
+\caption{Post-outlining grading comparison on \slagent's 59 deterministic physical features. (a)~Blind Frozen Test ($N=92$) performance of zero-training 4-Gate rules versus five supervised ML graders trained strictly on Train ($N=369$); ML calibration lifts 3-class accuracy to $57.6\text{--}59.8\%$, ROC-AUC (\texttt{A} vs.\ \texttt{B/C}) to $0.642$, and Grade~\texttt{B} F1 from $38.1\%$ to $55.8\text{--}59.1\%$. (b)~Top 10 physical feature importances from \texttt{CatBoost ScoreReg (PhysOnly)}, led by total arc angular span, predicted counter-image blue-excess and VIS S/N, foreground core residual S/N, and deflector colors. \label{fig:ml_vs_rule}}
+\end{figure*}

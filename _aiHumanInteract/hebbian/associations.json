@@ -2,61 +2,106 @@
   "schema_version": "paths-to-modernity-hebbian-associative-v1",
   "embedding_backend": "mlx",
   "embedding_model": "mlx:mlx-community/Qwen3-Embedding-0.6B-4bit-DWQ",
-  "node_count": 72,
-  "synapse_count": 465,
+  "node_count": 74,
+  "synapse_count": 531,
   "hubs": [
     {
       "id": "SPEC-001",
       "graph": "specs",
       "title": "强透镜 LLM 视觉迭代圈选系统的核心红线与数据隔离规范",
-      "degree": 42,
-      "associative_strength": 14.6928,
-      "access_count": 8,
+      "degree": 44,
+      "associative_strength": 15.5686,
+      "access_count": 9,
       "is_hub": true
     },
     {
       "id": "INT-001",
       "graph": "intent",
       "title": "LLM 视觉与天文工具协同迭代圈选强透镜前景与多像",
-      "degree": 38,
-      "associative_strength": 12.0595,
-      "access_count": 8,
+      "degree": 39,
+      "associative_strength": 12.8331,
+      "access_count": 9,
       "is_hub": true
     },
     {
       "id": "SCR:scripts/run_experiment.py",
       "graph": "scripts",
       "title": "scripts/run_experiment.py",
-      "degree": 33,
-      "associative_strength": 8.2099,
-      "access_count": 1,
+      "degree": 39,
+      "associative_strength": 9.604,
+      "access_count": 2,
       "is_hub": true
     },
     {
       "id": "SCR:src/sl_vision/tools.py",
       "graph": "scripts",
       "title": "src/sl_vision/tools.py",
-      "degree": 26,
-      "associative_strength": 8.0674,
-      "access_count": 0,
+      "degree": 34,
+      "associative_strength": 9.545,
+      "access_count": 1,
       "is_hub": true
     },
     {
       "id": "INT-003",
       "graph": "intent",
       "title": "圈选后置的强引力透镜 A/B/C 分级评分与迭代校准",
-      "degree": 20,
-      "associative_strength": 7.0595,
-      "access_count": 7,
+      "degree": 25,
+      "associative_strength": 8.1854,
+      "access_count": 8,
       "is_hub": true
     },
     {
       "id": "ST-007",
       "graph": "plan",
       "title": "Zenodo 15025832 官方真实标签重训（离散 A/B/C vs 连续 expert_score 双监督）与极简 3 步统一管线集成",
-      "degree": 19,
-      "associative_strength": 6.5731,
-      "access_count": 6,
+      "degree": 25,
+      "associative_strength": 7.7855,
+      "access_count": 7,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:src/sl_vision/grader.py",
+      "graph": "scripts",
+      "title": "src/sl_vision/grader.py",
+      "degree": 26,
+      "associative_strength": 7.4377,
+      "access_count": 5,
+      "is_hub": true
+    },
+    {
+      "id": "WP-013",
+      "graph": "plan",
+      "title": "官方标签双监督训练对比（离散 A/B/C vs 连续 expert_score）及统一分级与报告形态预警集成",
+      "degree": 23,
+      "associative_strength": 7.403,
+      "access_count": 7,
+      "is_hub": true
+    },
+    {
+      "id": "INT-002",
+      "graph": "intent",
+      "title": "前景、引力透镜弧与多像的多波段精确颜色测量",
+      "degree": 26,
+      "associative_strength": 7.2617,
+      "access_count": 7,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:src/sl_vision/render.py",
+      "graph": "scripts",
+      "title": "src/sl_vision/render.py",
+      "degree": 28,
+      "associative_strength": 6.594,
+      "access_count": 1,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:src/sl_vision/agent.py",
+      "graph": "scripts",
+      "title": "src/sl_vision/agent.py",
+      "degree": 24,
+      "associative_strength": 6.5648,
+      "access_count": 1,
       "is_hub": true
     },
     {
@@ -64,26 +109,8 @@
       "graph": "plan",
       "title": "完成 A/B/C/unsuccess 四档全量圈选与 Baseline / Exp A / Exp B / Exp C 论文级 Benchmark",
       "degree": 20,
-      "associative_strength": 6.2594,
+      "associative_strength": 6.2273,
       "access_count": 2,
-      "is_hub": true
-    },
-    {
-      "id": "INT-002",
-      "graph": "intent",
-      "title": "前景、引力透镜弧与多像的多波段精确颜色测量",
-      "degree": 22,
-      "associative_strength": 6.209,
-      "access_count": 6,
-      "is_hub": true
-    },
-    {
-      "id": "WP-013",
-      "graph": "plan",
-      "title": "官方标签双监督训练对比（离散 A/B/C vs 连续 expert_score）及统一分级与报告形态预警集成",
-      "degree": 17,
-      "associative_strength": 6.1849,
-      "access_count": 6,
       "is_hub": true
     },
     {
@@ -91,7 +118,7 @@
       "graph": "plan",
       "title": "三条高价值路径精细迭代（灰区级联工作点 + SIE 建模可行性特征 + 6″核区特写 VLM）",
       "degree": 21,
-      "associative_strength": 6.1525,
+      "associative_strength": 6.1135,
       "access_count": 2,
       "is_hub": true
     },
@@ -100,17 +127,26 @@
       "graph": "scripts",
       "title": "src/sl_vision/vlm_veto.py",
       "degree": 22,
-      "associative_strength": 6.1412,
+      "associative_strength": 6.0922,
       "access_count": 5,
       "is_hub": true
     },
     {
-      "id": "SCR:src/sl_vision/grader.py",
-      "graph": "scripts",
-      "title": "src/sl_vision/grader.py",
-      "degree": 18,
-      "associative_strength": 5.7106,
-      "access_count": 4,
+      "id": "LT-001",
+      "graph": "plan",
+      "title": "基于 LLM 视觉与天文工具的强引力透镜自主迭代圈选系统",
+      "degree": 22,
+      "associative_strength": 5.6719,
+      "access_count": 1,
+      "is_hub": true
+    },
+    {
+      "id": "WP-002",
+      "graph": "plan",
+      "title": "实现天文视觉工具链（FITS/RGB、SEP前景拟合、测光与多像提取）",
+      "degree": 22,
+      "associative_strength": 5.6581,
+      "access_count": 0,
       "is_hub": true
     },
     {
@@ -118,7 +154,7 @@
       "graph": "scripts",
       "title": "src/sl_vision/morphology_features.py",
       "degree": 21,
-      "associative_strength": 5.6676,
+      "associative_strength": 5.6223,
       "access_count": 5,
       "is_hub": true
     },
@@ -127,17 +163,17 @@
       "graph": "plan",
       "title": "A/B/C/unsuccess 四档强透镜论文级多算法 Benchmark 与精细迭代",
       "degree": 17,
-      "associative_strength": 5.4805,
+      "associative_strength": 5.4468,
       "access_count": 2,
       "is_hub": true
     },
     {
-      "id": "WP-002",
+      "id": "ST-001",
       "graph": "plan",
-      "title": "实现天文视觉工具链（FITS/RGB、SEP前景拟合、测光与多像提取）",
-      "degree": 21,
-      "associative_strength": 5.444,
-      "access_count": 0,
+      "title": "环境搭建、核心实现、训练集调优与测试集验收",
+      "degree": 23,
+      "associative_strength": 5.223,
+      "access_count": 1,
       "is_hub": true
     },
     {
@@ -145,25 +181,25 @@
       "graph": "scripts",
       "title": "tests/test_tools.py",
       "degree": 17,
-      "associative_strength": 5.1771,
+      "associative_strength": 5.1535,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "SCR:src/sl_vision/agent.py",
-      "graph": "scripts",
-      "title": "src/sl_vision/agent.py",
+      "id": "WP-006",
+      "graph": "plan",
+      "title": "集成原仓库已训练像素级神经网络（MLP16）做 Iter 0 预选（v4 实验）",
       "degree": 16,
-      "associative_strength": 4.9951,
+      "associative_strength": 4.4592,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "SCR:src/sl_vision/render.py",
-      "graph": "scripts",
-      "title": "src/sl_vision/render.py",
+      "id": "MT-001",
+      "graph": "plan",
+      "title": "分层小样本（24训练/12测试）迭代圈选与调优闭环",
       "degree": 17,
-      "associative_strength": 4.8386,
+      "associative_strength": 4.4386,
       "access_count": 0,
       "is_hub": true
     },
@@ -172,16 +208,7 @@
       "graph": "scripts",
       "title": "src/sl_vision/evaluator.py",
       "degree": 14,
-      "associative_strength": 4.3287,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "WP-006",
-      "graph": "plan",
-      "title": "集成原仓库已训练像素级神经网络（MLP16）做 Iter 0 预选（v4 实验）",
-      "degree": 15,
-      "associative_strength": 4.2694,
+      "associative_strength": 4.3018,
       "access_count": 0,
       "is_hub": true
     },
@@ -190,16 +217,7 @@
       "graph": "scripts",
       "title": "src/sl_vision/io_utils.py",
       "degree": 13,
-      "associative_strength": 4.235,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "MT-001",
-      "graph": "plan",
-      "title": "分层小样本（24训练/12测试）迭代圈选与调优闭环",
-      "degree": 16,
-      "associative_strength": 4.2077,
+      "associative_strength": 4.2088,
       "access_count": 0,
       "is_hub": true
     },
@@ -208,7 +226,7 @@
       "graph": "scripts",
       "title": "src/sl_vision/dataset.py",
       "degree": 12,
-      "associative_strength": 4.1537,
+      "associative_strength": 4.1255,
       "access_count": 0,
       "is_hub": true
     },
@@ -217,16 +235,7 @@
       "graph": "plan",
       "title": "实现 LLM 视觉迭代圈选 Agent 与 deepseek-flash 自动评估器",
       "degree": 14,
-      "associative_strength": 4.0166,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "LT-001",
-      "graph": "plan",
-      "title": "基于 LLM 视觉与天文工具的强引力透镜自主迭代圈选系统",
-      "degree": 14,
-      "associative_strength": 3.9951,
+      "associative_strength": 4.0023,
       "access_count": 0,
       "is_hub": true
     },
@@ -235,7 +244,7 @@
       "graph": "plan",
       "title": "集成 3D 等高线切片（topo_peaks）+ VIS/NIR 颜色测光与 v6 调优测试",
       "degree": 13,
-      "associative_strength": 3.8373,
+      "associative_strength": 3.8245,
       "access_count": 0,
       "is_hub": true
     },
@@ -244,7 +253,7 @@
       "graph": "plan",
       "title": "实现椭圆伴星系 Flag 检测器（ellipse_iou/solidity/180°对称/RGB颜色）并跑 v5 迭代",
       "degree": 13,
-      "associative_strength": 3.8117,
+      "associative_strength": 3.7964,
       "access_count": 0,
       "is_hub": true
     },
@@ -253,7 +262,7 @@
       "graph": "plan",
       "title": "集成弧心落于前景物理校验与 EVAL-001 修复（v3 迭代调优与验证）",
       "degree": 13,
-      "associative_strength": 3.7262,
+      "associative_strength": 3.7144,
       "access_count": 0,
       "is_hub": true
     },
@@ -262,7 +271,7 @@
       "graph": "scripts",
       "title": "src/sl_vision/llm_client.py",
       "degree": 10,
-      "associative_strength": 3.519,
+      "associative_strength": 3.4935,
       "access_count": 0,
       "is_hub": true
     },
@@ -271,7 +280,7 @@
       "graph": "scripts",
       "title": "tests/test_morphology_and_vlm_veto.py",
       "degree": 12,
-      "associative_strength": 3.3027,
+      "associative_strength": 3.289,
       "access_count": 0,
       "is_hub": true
     },
@@ -280,7 +289,7 @@
       "graph": "plan",
       "title": "实现 WCS 物理角半径与 3.5″ 阈值圈/Flag 并完成 v7（无神经网络）训练与测试",
       "degree": 11,
-      "associative_strength": 3.2645,
+      "associative_strength": 3.2537,
       "access_count": 0,
       "is_hub": true
     },
@@ -289,8 +298,35 @@
       "graph": "scripts",
       "title": "src/sl_vision/color_photometry.py",
       "degree": 14,
-      "associative_strength": 3.1859,
+      "associative_strength": 3.1603,
       "access_count": 2,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:tests/test_dataset.py",
+      "graph": "scripts",
+      "title": "tests/test_dataset.py",
+      "degree": 10,
+      "associative_strength": 3.087,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:scripts/run_grading.py",
+      "graph": "scripts",
+      "title": "scripts/run_grading.py",
+      "degree": 13,
+      "associative_strength": 3.0828,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:scripts/run_zenodo_official_benchmark.py",
+      "graph": "scripts",
+      "title": "scripts/run_zenodo_official_benchmark.py",
+      "degree": 17,
+      "associative_strength": 3.08,
+      "access_count": 1,
       "is_hub": true
     },
     {
@@ -298,17 +334,8 @@
       "graph": "scripts",
       "title": "scripts/run_zenodo_dual_supervision.py",
       "degree": 15,
-      "associative_strength": 3.0647,
+      "associative_strength": 3.0401,
       "access_count": 1,
-      "is_hub": true
-    },
-    {
-      "id": "ST-001",
-      "graph": "plan",
-      "title": "环境搭建、核心实现、训练集调优与测试集验收",
-      "degree": 12,
-      "associative_strength": 3.0553,
-      "access_count": 0,
       "is_hub": true
     },
     {
@@ -316,7 +343,25 @@
       "graph": "plan",
       "title": "关闭神经网络 + WCS 物理角半径阈值（3.5″ 虚线圆与外圈星系 Flag）迭代（v7）",
       "degree": 12,
-      "associative_strength": 3.0529,
+      "associative_strength": 3.031,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:src/sl_vision/__init__.py",
+      "graph": "scripts",
+      "title": "src/sl_vision/__init__.py",
+      "degree": 13,
+      "associative_strength": 2.96,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:scripts/benchmark_4class_graders.py",
+      "graph": "scripts",
+      "title": "scripts/benchmark_4class_graders.py",
+      "degree": 12,
+      "associative_strength": 2.9544,
       "access_count": 0,
       "is_hub": true
     },
@@ -325,17 +370,17 @@
       "graph": "scripts",
       "title": "tests/test_agent_loop.py",
       "degree": 10,
-      "associative_strength": 2.9298,
+      "associative_strength": 2.9114,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "SCR:tests/test_dataset.py",
+      "id": "SCR:src/sl_vision/branch_tree.py",
       "graph": "scripts",
-      "title": "tests/test_dataset.py",
-      "degree": 9,
-      "associative_strength": 2.9063,
-      "access_count": 0,
+      "title": "src/sl_vision/branch_tree.py",
+      "degree": 17,
+      "associative_strength": 2.8766,
+      "access_count": 1,
       "is_hub": true
     },
     {
@@ -343,34 +388,25 @@
       "graph": "scripts",
       "title": "src/sl_vision/mge.py",
       "degree": 12,
-      "associative_strength": 2.8733,
+      "associative_strength": 2.8501,
       "access_count": 3,
       "is_hub": true
     },
     {
-      "id": "SCR:scripts/run_zenodo_official_benchmark.py",
+      "id": "SCR:scripts/run_exp_bc_fusion.py",
       "graph": "scripts",
-      "title": "scripts/run_zenodo_official_benchmark.py",
-      "degree": 16,
-      "associative_strength": 2.8718,
-      "access_count": 1,
-      "is_hub": true
-    },
-    {
-      "id": "SCR:src/sl_vision/__init__.py",
-      "graph": "scripts",
-      "title": "src/sl_vision/__init__.py",
-      "degree": 12,
-      "associative_strength": 2.7861,
+      "title": "scripts/run_exp_bc_fusion.py",
+      "degree": 11,
+      "associative_strength": 2.619,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "SCR:scripts/benchmark_4class_graders.py",
+      "id": "SCR:scripts/benchmark_v5_ml_graders.py",
       "graph": "scripts",
-      "title": "scripts/benchmark_4class_graders.py",
-      "degree": 11,
-      "associative_strength": 2.662,
+      "title": "scripts/benchmark_v5_ml_graders.py",
+      "degree": 10,
+      "associative_strength": 2.6161,
       "access_count": 0,
       "is_hub": true
     },
@@ -379,16 +415,7 @@
       "graph": "plan",
       "title": "训练集调优与冻结测试集一次性 deepseek-flash 评估",
       "degree": 9,
-      "associative_strength": 2.5952,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "SCR:scripts/run_grading.py",
-      "graph": "scripts",
-      "title": "scripts/run_grading.py",
-      "degree": 11,
-      "associative_strength": 2.5941,
+      "associative_strength": 2.5822,
       "access_count": 0,
       "is_hub": true
     },
@@ -397,16 +424,25 @@
       "graph": "plan",
       "title": "构建 conda 环境 sl-agent 与分层训练/测试集（24/12）",
       "degree": 10,
-      "associative_strength": 2.5116,
+      "associative_strength": 2.5017,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "SCR:scripts/run_exp_bc_fusion.py",
+      "id": "SCR:scripts/run_vlm_veto_full.py",
       "graph": "scripts",
-      "title": "scripts/run_exp_bc_fusion.py",
+      "title": "scripts/run_vlm_veto_full.py",
       "degree": 10,
-      "associative_strength": 2.3901,
+      "associative_strength": 2.4659,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "MT-002",
+      "graph": "plan",
+      "title": "未来阶段：专用深度学习分割预选模型训练与复杂伴星系抑制",
+      "degree": 8,
+      "associative_strength": 2.3679,
       "access_count": 0,
       "is_hub": true
     },
@@ -415,7 +451,7 @@
       "graph": "plan",
       "title": "未来计划：使用物理仿真强透镜微调专用深度学习分割/检测预选模型",
       "degree": 8,
-      "associative_strength": 2.3539,
+      "associative_strength": 2.3403,
       "access_count": 0,
       "is_hub": true
     },
@@ -424,7 +460,16 @@
       "graph": "plan",
       "title": "3D 等高线切片山峰/山谷提取 + VIS/NIR 多波段颜色验身（v6）",
       "degree": 8,
-      "associative_strength": 2.3247,
+      "associative_strength": 2.3087,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:scripts/run_exp_a_physics.py",
+      "graph": "scripts",
+      "title": "scripts/run_exp_a_physics.py",
+      "degree": 10,
+      "associative_strength": 2.2605,
       "access_count": 0,
       "is_hub": true
     },
@@ -433,17 +478,8 @@
       "graph": "scripts",
       "title": "scripts/run_twostage_sl_abc.py",
       "degree": 15,
-      "associative_strength": 2.2606,
+      "associative_strength": 2.2421,
       "access_count": 1,
-      "is_hub": true
-    },
-    {
-      "id": "SCR:scripts/run_vlm_veto_full.py",
-      "graph": "scripts",
-      "title": "scripts/run_vlm_veto_full.py",
-      "degree": 9,
-      "associative_strength": 2.2467,
-      "access_count": 0,
       "is_hub": true
     },
     {
@@ -451,16 +487,16 @@
       "graph": "scripts",
       "title": "scripts/tune_vlm_veto.py",
       "degree": 9,
-      "associative_strength": 2.1743,
+      "associative_strength": 2.1595,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "MT-002",
-      "graph": "plan",
-      "title": "未来阶段：专用深度学习分割预选模型训练与复杂伴星系抑制",
-      "degree": 7,
-      "associative_strength": 2.1324,
+      "id": "SCR:src/sl_vision/reporter.py",
+      "graph": "scripts",
+      "title": "src/sl_vision/reporter.py",
+      "degree": 9,
+      "associative_strength": 2.1437,
       "access_count": 0,
       "is_hub": true
     },
@@ -469,16 +505,16 @@
       "graph": "plan",
       "title": "椭圆伴星系形态/对称/颜色检测与 Flag 提醒（v5）",
       "degree": 8,
-      "associative_strength": 2.1208,
+      "associative_strength": 2.1063,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "SCR:scripts/run_exp_a_physics.py",
-      "graph": "scripts",
-      "title": "scripts/run_exp_a_physics.py",
-      "degree": 9,
-      "associative_strength": 2.0747,
+      "id": "ST-002",
+      "graph": "plan",
+      "title": "物理仿真强透镜深度学习预选模型训练计划",
+      "degree": 8,
+      "associative_strength": 2.0534,
       "access_count": 0,
       "is_hub": true
     },
@@ -487,7 +523,7 @@
       "graph": "scripts",
       "title": "scripts/prepare_4class_dataset.py",
       "degree": 9,
-      "associative_strength": 2.0057,
+      "associative_strength": 1.9921,
       "access_count": 0,
       "is_hub": true
     },
@@ -496,25 +532,7 @@
       "graph": "scripts",
       "title": "scripts/topo_3d_slice_demo.py",
       "degree": 8,
-      "associative_strength": 1.9578,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "SCR:src/sl_vision/reporter.py",
-      "graph": "scripts",
-      "title": "src/sl_vision/reporter.py",
-      "degree": 8,
-      "associative_strength": 1.9542,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "ST-002",
-      "graph": "plan",
-      "title": "物理仿真强透镜深度学习预选模型训练计划",
-      "degree": 7,
-      "associative_strength": 1.8572,
+      "associative_strength": 1.9422,
       "access_count": 0,
       "is_hub": true
     },
@@ -523,7 +541,7 @@
       "graph": "scripts",
       "title": "src/sl_vision/arc_geometry.py",
       "degree": 8,
-      "associative_strength": 1.8235,
+      "associative_strength": 1.8141,
       "access_count": 0,
       "is_hub": true
     },
@@ -532,7 +550,7 @@
       "graph": "scripts",
       "title": "scripts/topo_3d_diff_demo.py",
       "degree": 7,
-      "associative_strength": 1.6863,
+      "associative_strength": 1.6727,
       "access_count": 0,
       "is_hub": true
     },
@@ -541,7 +559,16 @@
       "graph": "scripts",
       "title": "scripts/extract_extended_features.py",
       "degree": 7,
-      "associative_strength": 1.5922,
+      "associative_strength": 1.5795,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:scripts/benchmark_physics_rules.py",
+      "graph": "scripts",
+      "title": "scripts/benchmark_physics_rules.py",
+      "degree": 6,
+      "associative_strength": 1.5148,
       "access_count": 0,
       "is_hub": true
     },
@@ -550,7 +577,16 @@
       "graph": "scripts",
       "title": "scripts/run_wp012_iter1.py",
       "degree": 7,
-      "associative_strength": 1.4364,
+      "associative_strength": 1.4275,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:paper/scripts/make_figures.py",
+      "graph": "scripts",
+      "title": "paper/scripts/make_figures.py",
+      "degree": 7,
+      "associative_strength": 1.3996,
       "access_count": 0,
       "is_hub": true
     },
@@ -559,7 +595,7 @@
       "graph": "scripts",
       "title": "scripts/test_zoomed_vlm_dev.py",
       "degree": 6,
-      "associative_strength": 1.381,
+      "associative_strength": 1.3725,
       "access_count": 0,
       "is_hub": true
     },
@@ -568,7 +604,7 @@
       "graph": "scripts",
       "title": "tests/test_mge.py",
       "degree": 6,
-      "associative_strength": 1.3244,
+      "associative_strength": 1.3137,
       "access_count": 0,
       "is_hub": true
     },
@@ -577,7 +613,7 @@
       "graph": "scripts",
       "title": "src/sl_vision/topo_peaks.py",
       "degree": 4,
-      "associative_strength": 1.2937,
+      "associative_strength": 1.2859,
       "access_count": 0,
       "is_hub": true
     },
@@ -586,7 +622,16 @@
       "graph": "scripts",
       "title": "scripts/run_wp012_multiscale_cascade.py",
       "degree": 5,
-      "associative_strength": 1.2312,
+      "associative_strength": 1.2239,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:scripts/benchmark_mge_modes.py",
+      "graph": "scripts",
+      "title": "scripts/benchmark_mge_modes.py",
+      "degree": 6,
+      "associative_strength": 1.2215,
       "access_count": 0,
       "is_hub": true
     },
@@ -595,16 +640,7 @@
       "graph": "scripts",
       "title": "src/sl_vision/nn_preselector.py",
       "degree": 6,
-      "associative_strength": 1.2201,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "SCR:scripts/benchmark_physics_rules.py",
-      "graph": "scripts",
-      "title": "scripts/benchmark_physics_rules.py",
-      "degree": 5,
-      "associative_strength": 1.21,
+      "associative_strength": 1.2155,
       "access_count": 0,
       "is_hub": true
     },
@@ -613,16 +649,7 @@
       "graph": "scripts",
       "title": "scripts/prepare_full_dataset.py",
       "degree": 6,
-      "associative_strength": 1.199,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "SCR:scripts/benchmark_mge_modes.py",
-      "graph": "scripts",
-      "title": "scripts/benchmark_mge_modes.py",
-      "degree": 5,
-      "associative_strength": 1.0133,
+      "associative_strength": 1.1894,
       "access_count": 0,
       "is_hub": true
     },
@@ -631,16 +658,7 @@
       "graph": "scripts",
       "title": "src/sl_vision/lens_hypothesis.py",
       "degree": 5,
-      "associative_strength": 0.9883,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "SCR:src/sl_vision/branch_tree.py",
-      "graph": "scripts",
-      "title": "src/sl_vision/branch_tree.py",
-      "degree": 4,
-      "associative_strength": 0.9249,
+      "associative_strength": 0.9804,
       "access_count": 0,
       "is_hub": true
     },
@@ -648,8 +666,8 @@
       "id": "SCR:tests/test_branch_tree.py",
       "graph": "scripts",
       "title": "tests/test_branch_tree.py",
-      "degree": 4,
-      "associative_strength": 0.7923,
+      "degree": 5,
+      "associative_strength": 0.9702,
       "access_count": 0,
       "is_hub": true
     }
@@ -659,54 +677,99 @@
       "id": "SPEC-001",
       "graph": "specs",
       "title": "强透镜 LLM 视觉迭代圈选系统的核心红线与数据隔离规范",
-      "degree": 42,
-      "associative_strength": 14.6928,
-      "access_count": 8,
+      "degree": 44,
+      "associative_strength": 15.5686,
+      "access_count": 9,
       "is_hub": true
     },
     {
       "id": "INT-001",
       "graph": "intent",
       "title": "LLM 视觉与天文工具协同迭代圈选强透镜前景与多像",
-      "degree": 38,
-      "associative_strength": 12.0595,
-      "access_count": 8,
+      "degree": 39,
+      "associative_strength": 12.8331,
+      "access_count": 9,
       "is_hub": true
     },
     {
       "id": "SCR:scripts/run_experiment.py",
       "graph": "scripts",
       "title": "scripts/run_experiment.py",
-      "degree": 33,
-      "associative_strength": 8.2099,
-      "access_count": 1,
+      "degree": 39,
+      "associative_strength": 9.604,
+      "access_count": 2,
       "is_hub": true
     },
     {
       "id": "SCR:src/sl_vision/tools.py",
       "graph": "scripts",
       "title": "src/sl_vision/tools.py",
-      "degree": 26,
-      "associative_strength": 8.0674,
-      "access_count": 0,
+      "degree": 34,
+      "associative_strength": 9.545,
+      "access_count": 1,
       "is_hub": true
     },
     {
       "id": "INT-003",
       "graph": "intent",
       "title": "圈选后置的强引力透镜 A/B/C 分级评分与迭代校准",
-      "degree": 20,
-      "associative_strength": 7.0595,
-      "access_count": 7,
+      "degree": 25,
+      "associative_strength": 8.1854,
+      "access_count": 8,
       "is_hub": true
     },
     {
       "id": "ST-007",
       "graph": "plan",
       "title": "Zenodo 15025832 官方真实标签重训（离散 A/B/C vs 连续 expert_score 双监督）与极简 3 步统一管线集成",
-      "degree": 19,
-      "associative_strength": 6.5731,
-      "access_count": 6,
+      "degree": 25,
+      "associative_strength": 7.7855,
+      "access_count": 7,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:src/sl_vision/grader.py",
+      "graph": "scripts",
+      "title": "src/sl_vision/grader.py",
+      "degree": 26,
+      "associative_strength": 7.4377,
+      "access_count": 5,
+      "is_hub": true
+    },
+    {
+      "id": "WP-013",
+      "graph": "plan",
+      "title": "官方标签双监督训练对比（离散 A/B/C vs 连续 expert_score）及统一分级与报告形态预警集成",
+      "degree": 23,
+      "associative_strength": 7.403,
+      "access_count": 7,
+      "is_hub": true
+    },
+    {
+      "id": "INT-002",
+      "graph": "intent",
+      "title": "前景、引力透镜弧与多像的多波段精确颜色测量",
+      "degree": 26,
+      "associative_strength": 7.2617,
+      "access_count": 7,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:src/sl_vision/render.py",
+      "graph": "scripts",
+      "title": "src/sl_vision/render.py",
+      "degree": 28,
+      "associative_strength": 6.594,
+      "access_count": 1,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:src/sl_vision/agent.py",
+      "graph": "scripts",
+      "title": "src/sl_vision/agent.py",
+      "degree": 24,
+      "associative_strength": 6.5648,
+      "access_count": 1,
       "is_hub": true
     },
     {
@@ -714,26 +777,8 @@
       "graph": "plan",
       "title": "完成 A/B/C/unsuccess 四档全量圈选与 Baseline / Exp A / Exp B / Exp C 论文级 Benchmark",
       "degree": 20,
-      "associative_strength": 6.2594,
+      "associative_strength": 6.2273,
       "access_count": 2,
-      "is_hub": true
-    },
-    {
-      "id": "INT-002",
-      "graph": "intent",
-      "title": "前景、引力透镜弧与多像的多波段精确颜色测量",
-      "degree": 22,
-      "associative_strength": 6.209,
-      "access_count": 6,
-      "is_hub": true
-    },
-    {
-      "id": "WP-013",
-      "graph": "plan",
-      "title": "官方标签双监督训练对比（离散 A/B/C vs 连续 expert_score）及统一分级与报告形态预警集成",
-      "degree": 17,
-      "associative_strength": 6.1849,
-      "access_count": 6,
       "is_hub": true
     },
     {
@@ -741,7 +786,7 @@
       "graph": "plan",
       "title": "三条高价值路径精细迭代（灰区级联工作点 + SIE 建模可行性特征 + 6″核区特写 VLM）",
       "degree": 21,
-      "associative_strength": 6.1525,
+      "associative_strength": 6.1135,
       "access_count": 2,
       "is_hub": true
     },
@@ -750,17 +795,26 @@
       "graph": "scripts",
       "title": "src/sl_vision/vlm_veto.py",
       "degree": 22,
-      "associative_strength": 6.1412,
+      "associative_strength": 6.0922,
       "access_count": 5,
       "is_hub": true
     },
     {
-      "id": "SCR:src/sl_vision/grader.py",
-      "graph": "scripts",
-      "title": "src/sl_vision/grader.py",
-      "degree": 18,
-      "associative_strength": 5.7106,
-      "access_count": 4,
+      "id": "LT-001",
+      "graph": "plan",
+      "title": "基于 LLM 视觉与天文工具的强引力透镜自主迭代圈选系统",
+      "degree": 22,
+      "associative_strength": 5.6719,
+      "access_count": 1,
+      "is_hub": true
+    },
+    {
+      "id": "WP-002",
+      "graph": "plan",
+      "title": "实现天文视觉工具链（FITS/RGB、SEP前景拟合、测光与多像提取）",
+      "degree": 22,
+      "associative_strength": 5.6581,
+      "access_count": 0,
       "is_hub": true
     },
     {
@@ -768,7 +822,7 @@
       "graph": "scripts",
       "title": "src/sl_vision/morphology_features.py",
       "degree": 21,
-      "associative_strength": 5.6676,
+      "associative_strength": 5.6223,
       "access_count": 5,
       "is_hub": true
     },
@@ -777,17 +831,17 @@
       "graph": "plan",
       "title": "A/B/C/unsuccess 四档强透镜论文级多算法 Benchmark 与精细迭代",
       "degree": 17,
-      "associative_strength": 5.4805,
+      "associative_strength": 5.4468,
       "access_count": 2,
       "is_hub": true
     },
     {
-      "id": "WP-002",
+      "id": "ST-001",
       "graph": "plan",
-      "title": "实现天文视觉工具链（FITS/RGB、SEP前景拟合、测光与多像提取）",
-      "degree": 21,
-      "associative_strength": 5.444,
-      "access_count": 0,
+      "title": "环境搭建、核心实现、训练集调优与测试集验收",
+      "degree": 23,
+      "associative_strength": 5.223,
+      "access_count": 1,
       "is_hub": true
     },
     {
@@ -795,25 +849,25 @@
       "graph": "scripts",
       "title": "tests/test_tools.py",
       "degree": 17,
-      "associative_strength": 5.1771,
+      "associative_strength": 5.1535,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "SCR:src/sl_vision/agent.py",
-      "graph": "scripts",
-      "title": "src/sl_vision/agent.py",
+      "id": "WP-006",
+      "graph": "plan",
+      "title": "集成原仓库已训练像素级神经网络（MLP16）做 Iter 0 预选（v4 实验）",
       "degree": 16,
-      "associative_strength": 4.9951,
+      "associative_strength": 4.4592,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "SCR:src/sl_vision/render.py",
-      "graph": "scripts",
-      "title": "src/sl_vision/render.py",
+      "id": "MT-001",
+      "graph": "plan",
+      "title": "分层小样本（24训练/12测试）迭代圈选与调优闭环",
       "degree": 17,
-      "associative_strength": 4.8386,
+      "associative_strength": 4.4386,
       "access_count": 0,
       "is_hub": true
     },
@@ -822,16 +876,7 @@
       "graph": "scripts",
       "title": "src/sl_vision/evaluator.py",
       "degree": 14,
-      "associative_strength": 4.3287,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "WP-006",
-      "graph": "plan",
-      "title": "集成原仓库已训练像素级神经网络（MLP16）做 Iter 0 预选（v4 实验）",
-      "degree": 15,
-      "associative_strength": 4.2694,
+      "associative_strength": 4.3018,
       "access_count": 0,
       "is_hub": true
     },
@@ -840,16 +885,7 @@
       "graph": "scripts",
       "title": "src/sl_vision/io_utils.py",
       "degree": 13,
-      "associative_strength": 4.235,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "MT-001",
-      "graph": "plan",
-      "title": "分层小样本（24训练/12测试）迭代圈选与调优闭环",
-      "degree": 16,
-      "associative_strength": 4.2077,
+      "associative_strength": 4.2088,
       "access_count": 0,
       "is_hub": true
     },
@@ -858,7 +894,7 @@
       "graph": "scripts",
       "title": "src/sl_vision/dataset.py",
       "degree": 12,
-      "associative_strength": 4.1537,
+      "associative_strength": 4.1255,
       "access_count": 0,
       "is_hub": true
     },
@@ -867,16 +903,7 @@
       "graph": "plan",
       "title": "实现 LLM 视觉迭代圈选 Agent 与 deepseek-flash 自动评估器",
       "degree": 14,
-      "associative_strength": 4.0166,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "LT-001",
-      "graph": "plan",
-      "title": "基于 LLM 视觉与天文工具的强引力透镜自主迭代圈选系统",
-      "degree": 14,
-      "associative_strength": 3.9951,
+      "associative_strength": 4.0023,
       "access_count": 0,
       "is_hub": true
     },
@@ -885,7 +912,7 @@
       "graph": "plan",
       "title": "集成 3D 等高线切片（topo_peaks）+ VIS/NIR 颜色测光与 v6 调优测试",
       "degree": 13,
-      "associative_strength": 3.8373,
+      "associative_strength": 3.8245,
       "access_count": 0,
       "is_hub": true
     },
@@ -894,7 +921,7 @@
       "graph": "plan",
       "title": "实现椭圆伴星系 Flag 检测器（ellipse_iou/solidity/180°对称/RGB颜色）并跑 v5 迭代",
       "degree": 13,
-      "associative_strength": 3.8117,
+      "associative_strength": 3.7964,
       "access_count": 0,
       "is_hub": true
     },
@@ -903,7 +930,7 @@
       "graph": "plan",
       "title": "集成弧心落于前景物理校验与 EVAL-001 修复（v3 迭代调优与验证）",
       "degree": 13,
-      "associative_strength": 3.7262,
+      "associative_strength": 3.7144,
       "access_count": 0,
       "is_hub": true
     },
@@ -912,7 +939,7 @@
       "graph": "scripts",
       "title": "src/sl_vision/llm_client.py",
       "degree": 10,
-      "associative_strength": 3.519,
+      "associative_strength": 3.4935,
       "access_count": 0,
       "is_hub": true
     },
@@ -921,7 +948,7 @@
       "graph": "scripts",
       "title": "tests/test_morphology_and_vlm_veto.py",
       "degree": 12,
-      "associative_strength": 3.3027,
+      "associative_strength": 3.289,
       "access_count": 0,
       "is_hub": true
     },
@@ -930,7 +957,7 @@
       "graph": "plan",
       "title": "实现 WCS 物理角半径与 3.5″ 阈值圈/Flag 并完成 v7（无神经网络）训练与测试",
       "degree": 11,
-      "associative_strength": 3.2645,
+      "associative_strength": 3.2537,
       "access_count": 0,
       "is_hub": true
     },
@@ -939,8 +966,35 @@
       "graph": "scripts",
       "title": "src/sl_vision/color_photometry.py",
       "degree": 14,
-      "associative_strength": 3.1859,
+      "associative_strength": 3.1603,
       "access_count": 2,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:tests/test_dataset.py",
+      "graph": "scripts",
+      "title": "tests/test_dataset.py",
+      "degree": 10,
+      "associative_strength": 3.087,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:scripts/run_grading.py",
+      "graph": "scripts",
+      "title": "scripts/run_grading.py",
+      "degree": 13,
+      "associative_strength": 3.0828,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:scripts/run_zenodo_official_benchmark.py",
+      "graph": "scripts",
+      "title": "scripts/run_zenodo_official_benchmark.py",
+      "degree": 17,
+      "associative_strength": 3.08,
+      "access_count": 1,
       "is_hub": true
     },
     {
@@ -948,17 +1002,8 @@
       "graph": "scripts",
       "title": "scripts/run_zenodo_dual_supervision.py",
       "degree": 15,
-      "associative_strength": 3.0647,
+      "associative_strength": 3.0401,
       "access_count": 1,
-      "is_hub": true
-    },
-    {
-      "id": "ST-001",
-      "graph": "plan",
-      "title": "环境搭建、核心实现、训练集调优与测试集验收",
-      "degree": 12,
-      "associative_strength": 3.0553,
-      "access_count": 0,
       "is_hub": true
     },
     {
@@ -966,7 +1011,25 @@
       "graph": "plan",
       "title": "关闭神经网络 + WCS 物理角半径阈值（3.5″ 虚线圆与外圈星系 Flag）迭代（v7）",
       "degree": 12,
-      "associative_strength": 3.0529,
+      "associative_strength": 3.031,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:src/sl_vision/__init__.py",
+      "graph": "scripts",
+      "title": "src/sl_vision/__init__.py",
+      "degree": 13,
+      "associative_strength": 2.96,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:scripts/benchmark_4class_graders.py",
+      "graph": "scripts",
+      "title": "scripts/benchmark_4class_graders.py",
+      "degree": 12,
+      "associative_strength": 2.9544,
       "access_count": 0,
       "is_hub": true
     },
@@ -975,17 +1038,17 @@
       "graph": "scripts",
       "title": "tests/test_agent_loop.py",
       "degree": 10,
-      "associative_strength": 2.9298,
+      "associative_strength": 2.9114,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "SCR:tests/test_dataset.py",
+      "id": "SCR:src/sl_vision/branch_tree.py",
       "graph": "scripts",
-      "title": "tests/test_dataset.py",
-      "degree": 9,
-      "associative_strength": 2.9063,
-      "access_count": 0,
+      "title": "src/sl_vision/branch_tree.py",
+      "degree": 17,
+      "associative_strength": 2.8766,
+      "access_count": 1,
       "is_hub": true
     },
     {
@@ -993,34 +1056,25 @@
       "graph": "scripts",
       "title": "src/sl_vision/mge.py",
       "degree": 12,
-      "associative_strength": 2.8733,
+      "associative_strength": 2.8501,
       "access_count": 3,
       "is_hub": true
     },
     {
-      "id": "SCR:scripts/run_zenodo_official_benchmark.py",
+      "id": "SCR:scripts/run_exp_bc_fusion.py",
       "graph": "scripts",
-      "title": "scripts/run_zenodo_official_benchmark.py",
-      "degree": 16,
-      "associative_strength": 2.8718,
-      "access_count": 1,
-      "is_hub": true
-    },
-    {
-      "id": "SCR:src/sl_vision/__init__.py",
-      "graph": "scripts",
-      "title": "src/sl_vision/__init__.py",
-      "degree": 12,
-      "associative_strength": 2.7861,
+      "title": "scripts/run_exp_bc_fusion.py",
+      "degree": 11,
+      "associative_strength": 2.619,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "SCR:scripts/benchmark_4class_graders.py",
+      "id": "SCR:scripts/benchmark_v5_ml_graders.py",
       "graph": "scripts",
-      "title": "scripts/benchmark_4class_graders.py",
-      "degree": 11,
-      "associative_strength": 2.662,
+      "title": "scripts/benchmark_v5_ml_graders.py",
+      "degree": 10,
+      "associative_strength": 2.6161,
       "access_count": 0,
       "is_hub": true
     },
@@ -1029,16 +1083,7 @@
       "graph": "plan",
       "title": "训练集调优与冻结测试集一次性 deepseek-flash 评估",
       "degree": 9,
-      "associative_strength": 2.5952,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "SCR:scripts/run_grading.py",
-      "graph": "scripts",
-      "title": "scripts/run_grading.py",
-      "degree": 11,
-      "associative_strength": 2.5941,
+      "associative_strength": 2.5822,
       "access_count": 0,
       "is_hub": true
     },
@@ -1047,16 +1092,25 @@
       "graph": "plan",
       "title": "构建 conda 环境 sl-agent 与分层训练/测试集（24/12）",
       "degree": 10,
-      "associative_strength": 2.5116,
+      "associative_strength": 2.5017,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "SCR:scripts/run_exp_bc_fusion.py",
+      "id": "SCR:scripts/run_vlm_veto_full.py",
       "graph": "scripts",
-      "title": "scripts/run_exp_bc_fusion.py",
+      "title": "scripts/run_vlm_veto_full.py",
       "degree": 10,
-      "associative_strength": 2.3901,
+      "associative_strength": 2.4659,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "MT-002",
+      "graph": "plan",
+      "title": "未来阶段：专用深度学习分割预选模型训练与复杂伴星系抑制",
+      "degree": 8,
+      "associative_strength": 2.3679,
       "access_count": 0,
       "is_hub": true
     },
@@ -1065,7 +1119,7 @@
       "graph": "plan",
       "title": "未来计划：使用物理仿真强透镜微调专用深度学习分割/检测预选模型",
       "degree": 8,
-      "associative_strength": 2.3539,
+      "associative_strength": 2.3403,
       "access_count": 0,
       "is_hub": true
     },
@@ -1074,7 +1128,16 @@
       "graph": "plan",
       "title": "3D 等高线切片山峰/山谷提取 + VIS/NIR 多波段颜色验身（v6）",
       "degree": 8,
-      "associative_strength": 2.3247,
+      "associative_strength": 2.3087,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:scripts/run_exp_a_physics.py",
+      "graph": "scripts",
+      "title": "scripts/run_exp_a_physics.py",
+      "degree": 10,
+      "associative_strength": 2.2605,
       "access_count": 0,
       "is_hub": true
     },
@@ -1083,17 +1146,8 @@
       "graph": "scripts",
       "title": "scripts/run_twostage_sl_abc.py",
       "degree": 15,
-      "associative_strength": 2.2606,
+      "associative_strength": 2.2421,
       "access_count": 1,
-      "is_hub": true
-    },
-    {
-      "id": "SCR:scripts/run_vlm_veto_full.py",
-      "graph": "scripts",
-      "title": "scripts/run_vlm_veto_full.py",
-      "degree": 9,
-      "associative_strength": 2.2467,
-      "access_count": 0,
       "is_hub": true
     },
     {
@@ -1101,16 +1155,16 @@
       "graph": "scripts",
       "title": "scripts/tune_vlm_veto.py",
       "degree": 9,
-      "associative_strength": 2.1743,
+      "associative_strength": 2.1595,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "MT-002",
-      "graph": "plan",
-      "title": "未来阶段：专用深度学习分割预选模型训练与复杂伴星系抑制",
-      "degree": 7,
-      "associative_strength": 2.1324,
+      "id": "SCR:src/sl_vision/reporter.py",
+      "graph": "scripts",
+      "title": "src/sl_vision/reporter.py",
+      "degree": 9,
+      "associative_strength": 2.1437,
       "access_count": 0,
       "is_hub": true
     },
@@ -1119,16 +1173,16 @@
       "graph": "plan",
       "title": "椭圆伴星系形态/对称/颜色检测与 Flag 提醒（v5）",
       "degree": 8,
-      "associative_strength": 2.1208,
+      "associative_strength": 2.1063,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "SCR:scripts/run_exp_a_physics.py",
-      "graph": "scripts",
-      "title": "scripts/run_exp_a_physics.py",
-      "degree": 9,
-      "associative_strength": 2.0747,
+      "id": "ST-002",
+      "graph": "plan",
+      "title": "物理仿真强透镜深度学习预选模型训练计划",
+      "degree": 8,
+      "associative_strength": 2.0534,
       "access_count": 0,
       "is_hub": true
     },
@@ -1137,7 +1191,7 @@
       "graph": "scripts",
       "title": "scripts/prepare_4class_dataset.py",
       "degree": 9,
-      "associative_strength": 2.0057,
+      "associative_strength": 1.9921,
       "access_count": 0,
       "is_hub": true
     },
@@ -1146,25 +1200,7 @@
       "graph": "scripts",
       "title": "scripts/topo_3d_slice_demo.py",
       "degree": 8,
-      "associative_strength": 1.9578,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "SCR:src/sl_vision/reporter.py",
-      "graph": "scripts",
-      "title": "src/sl_vision/reporter.py",
-      "degree": 8,
-      "associative_strength": 1.9542,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "ST-002",
-      "graph": "plan",
-      "title": "物理仿真强透镜深度学习预选模型训练计划",
-      "degree": 7,
-      "associative_strength": 1.8572,
+      "associative_strength": 1.9422,
       "access_count": 0,
       "is_hub": true
     },
@@ -1173,7 +1209,7 @@
       "graph": "scripts",
       "title": "src/sl_vision/arc_geometry.py",
       "degree": 8,
-      "associative_strength": 1.8235,
+      "associative_strength": 1.8141,
       "access_count": 0,
       "is_hub": true
     },
@@ -1182,7 +1218,7 @@
       "graph": "scripts",
       "title": "scripts/topo_3d_diff_demo.py",
       "degree": 7,
-      "associative_strength": 1.6863,
+      "associative_strength": 1.6727,
       "access_count": 0,
       "is_hub": true
     },
@@ -1191,7 +1227,16 @@
       "graph": "scripts",
       "title": "scripts/extract_extended_features.py",
       "degree": 7,
-      "associative_strength": 1.5922,
+      "associative_strength": 1.5795,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:scripts/benchmark_physics_rules.py",
+      "graph": "scripts",
+      "title": "scripts/benchmark_physics_rules.py",
+      "degree": 6,
+      "associative_strength": 1.5148,
       "access_count": 0,
       "is_hub": true
     },
@@ -1200,7 +1245,16 @@
       "graph": "scripts",
       "title": "scripts/run_wp012_iter1.py",
       "degree": 7,
-      "associative_strength": 1.4364,
+      "associative_strength": 1.4275,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:paper/scripts/make_figures.py",
+      "graph": "scripts",
+      "title": "paper/scripts/make_figures.py",
+      "degree": 7,
+      "associative_strength": 1.3996,
       "access_count": 0,
       "is_hub": true
     },
@@ -1209,7 +1263,7 @@
       "graph": "scripts",
       "title": "scripts/test_zoomed_vlm_dev.py",
       "degree": 6,
-      "associative_strength": 1.381,
+      "associative_strength": 1.3725,
       "access_count": 0,
       "is_hub": true
     },
@@ -1218,7 +1272,7 @@
       "graph": "scripts",
       "title": "tests/test_mge.py",
       "degree": 6,
-      "associative_strength": 1.3244,
+      "associative_strength": 1.3137,
       "access_count": 0,
       "is_hub": true
     },
@@ -1227,7 +1281,7 @@
       "graph": "scripts",
       "title": "src/sl_vision/topo_peaks.py",
       "degree": 4,
-      "associative_strength": 1.2937,
+      "associative_strength": 1.2859,
       "access_count": 0,
       "is_hub": true
     },
@@ -1236,7 +1290,16 @@
       "graph": "scripts",
       "title": "scripts/run_wp012_multiscale_cascade.py",
       "degree": 5,
-      "associative_strength": 1.2312,
+      "associative_strength": 1.2239,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:scripts/benchmark_mge_modes.py",
+      "graph": "scripts",
+      "title": "scripts/benchmark_mge_modes.py",
+      "degree": 6,
+      "associative_strength": 1.2215,
       "access_count": 0,
       "is_hub": true
     },
@@ -1245,16 +1308,7 @@
       "graph": "scripts",
       "title": "src/sl_vision/nn_preselector.py",
       "degree": 6,
-      "associative_strength": 1.2201,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "SCR:scripts/benchmark_physics_rules.py",
-      "graph": "scripts",
-      "title": "scripts/benchmark_physics_rules.py",
-      "degree": 5,
-      "associative_strength": 1.21,
+      "associative_strength": 1.2155,
       "access_count": 0,
       "is_hub": true
     },
@@ -1263,16 +1317,7 @@
       "graph": "scripts",
       "title": "scripts/prepare_full_dataset.py",
       "degree": 6,
-      "associative_strength": 1.199,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "SCR:scripts/benchmark_mge_modes.py",
-      "graph": "scripts",
-      "title": "scripts/benchmark_mge_modes.py",
-      "degree": 5,
-      "associative_strength": 1.0133,
+      "associative_strength": 1.1894,
       "access_count": 0,
       "is_hub": true
     },
@@ -1281,16 +1326,7 @@
       "graph": "scripts",
       "title": "src/sl_vision/lens_hypothesis.py",
       "degree": 5,
-      "associative_strength": 0.9883,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "SCR:src/sl_vision/branch_tree.py",
-      "graph": "scripts",
-      "title": "src/sl_vision/branch_tree.py",
-      "degree": 4,
-      "associative_strength": 0.9249,
+      "associative_strength": 0.9804,
       "access_count": 0,
       "is_hub": true
     },
@@ -1298,51 +1334,63 @@
       "id": "SCR:tests/test_branch_tree.py",
       "graph": "scripts",
       "title": "tests/test_branch_tree.py",
-      "degree": 4,
-      "associative_strength": 0.7923,
+      "degree": 5,
+      "associative_strength": 0.9702,
       "access_count": 0,
       "is_hub": true
     }
   ],
   "access_counts": {
-    "INT-001": 8,
-    "INT-002": 6,
-    "INT-003": 7,
-    "SCR:scripts/run_experiment.py": 1,
+    "INT-001": 9,
+    "INT-002": 7,
+    "INT-003": 8,
+    "LT-001": 1,
+    "SCR:scripts/run_experiment.py": 2,
     "SCR:scripts/run_twostage_sl_abc.py": 1,
     "SCR:scripts/run_zenodo_dual_supervision.py": 1,
     "SCR:scripts/run_zenodo_official_benchmark.py": 1,
+    "SCR:src/sl_vision/agent.py": 1,
+    "SCR:src/sl_vision/branch_tree.py": 1,
     "SCR:src/sl_vision/color_photometry.py": 2,
-    "SCR:src/sl_vision/grader.py": 4,
+    "SCR:src/sl_vision/grader.py": 5,
     "SCR:src/sl_vision/mge.py": 3,
     "SCR:src/sl_vision/morphology_features.py": 5,
+    "SCR:src/sl_vision/render.py": 1,
+    "SCR:src/sl_vision/tools.py": 1,
     "SCR:src/sl_vision/vlm_veto.py": 5,
-    "SPEC-001": 8,
+    "SPEC-001": 9,
+    "ST-001": 1,
     "ST-006": 2,
-    "ST-007": 6,
+    "ST-007": 7,
     "WP-011": 2,
     "WP-012": 2,
-    "WP-013": 6
+    "WP-013": 7
   },
   "last_activated": {
-    "INT-001": "2026-12-04T13:03:38",
-    "INT-002": "2026-12-04T13:03:11",
-    "INT-003": "2026-12-04T13:03:38",
-    "SCR:scripts/run_experiment.py": "2026-12-04T04:27:33",
+    "INT-001": "2026-12-09T20:07:01",
+    "INT-002": "2026-12-09T20:07:01",
+    "INT-003": "2026-12-09T20:07:01",
+    "LT-001": "2026-12-09T20:07:01",
+    "SCR:scripts/run_experiment.py": "2026-12-09T20:07:01",
     "SCR:scripts/run_twostage_sl_abc.py": "2026-12-03T20:30:26",
     "SCR:scripts/run_zenodo_dual_supervision.py": "2026-12-04T04:27:33",
     "SCR:scripts/run_zenodo_official_benchmark.py": "2026-12-03T22:02:02",
+    "SCR:src/sl_vision/agent.py": "2026-12-09T20:07:01",
+    "SCR:src/sl_vision/branch_tree.py": "2026-12-09T20:07:01",
     "SCR:src/sl_vision/color_photometry.py": "2026-12-04T13:03:11",
-    "SCR:src/sl_vision/grader.py": "2026-12-04T13:03:38",
+    "SCR:src/sl_vision/grader.py": "2026-12-09T20:07:01",
     "SCR:src/sl_vision/mge.py": "2026-12-04T13:03:38",
     "SCR:src/sl_vision/morphology_features.py": "2026-12-04T04:28:19",
+    "SCR:src/sl_vision/render.py": "2026-12-09T20:07:01",
+    "SCR:src/sl_vision/tools.py": "2026-12-09T20:07:01",
     "SCR:src/sl_vision/vlm_veto.py": "2026-12-04T04:28:19",
-    "SPEC-001": "2026-12-04T13:03:38",
+    "SPEC-001": "2026-12-09T20:07:01",
+    "ST-001": "2026-12-09T20:07:01",
     "ST-006": "2026-12-03T22:02:02",
-    "ST-007": "2026-12-04T13:03:38",
+    "ST-007": "2026-12-09T20:07:01",
     "WP-011": "2026-12-03T22:02:02",
     "WP-012": "2026-12-03T22:02:02",
-    "WP-013": "2026-12-04T13:03:38"
+    "WP-013": "2026-12-09T20:07:01"
   },
   "coactivation_events": [
     {
@@ -1470,14 +1518,35 @@
         "SCR:src/sl_vision/mge.py"
       ],
       "pairs_reinforced": 21
+    },
+    {
+      "timestamp": "2026-12-09T20:07:01",
+      "reason": "synthesis_endorse:SYN-009",
+      "nodes": [
+        "INT-001",
+        "INT-002",
+        "INT-003",
+        "SPEC-001",
+        "LT-001",
+        "ST-001",
+        "ST-007",
+        "WP-013",
+        "SCR:src/sl_vision/branch_tree.py",
+        "SCR:src/sl_vision/agent.py",
+        "SCR:src/sl_vision/tools.py",
+        "SCR:src/sl_vision/render.py",
+        "SCR:src/sl_vision/grader.py",
+        "SCR:scripts/run_experiment.py"
+      ],
+      "pairs_reinforced": 91
     }
   ],
   "synapses": [
     {
       "from": "INT-001",
       "to": "SPEC-001",
-      "weight": 0.7698,
-      "coactivations": 8,
+      "weight": 0.8236,
+      "coactivations": 9,
       "similarity": 0.9017,
       "origin": "hebbian_coactivation",
       "provenance": "associative"
@@ -1485,8 +1554,8 @@
     {
       "from": "ST-007",
       "to": "WP-013",
-      "weight": 0.7344,
-      "coactivations": 6,
+      "weight": 0.7885,
+      "coactivations": 7,
       "similarity": 0.916,
       "origin": "hebbian_coactivation",
       "provenance": "associative"
@@ -1494,8 +1563,8 @@
     {
       "from": "INT-001",
       "to": "INT-003",
-      "weight": 0.6871,
-      "coactivations": 7,
+      "weight": 0.7416,
+      "coactivations": 8,
       "similarity": 0.8527,
       "origin": "hebbian_coactivation",
       "provenance": "associative"
@@ -1503,8 +1572,8 @@
     {
       "from": "INT-003",
       "to": "SPEC-001",
-      "weight": 0.6849,
-      "coactivations": 7,
+      "weight": 0.7394,
+      "coactivations": 8,
       "similarity": 0.8222,
       "origin": "hebbian_coactivation",
       "provenance": "associative"
@@ -1512,8 +1581,8 @@
     {
       "from": "SPEC-001",
       "to": "ST-007",
-      "weight": 0.6578,
-      "coactivations": 7,
+      "weight": 0.7125,
+      "coactivations": 8,
       "similarity": 0.6931,
       "origin": "hebbian_coactivation",
       "provenance": "associative"
@@ -1521,8 +1590,8 @@
     {
       "from": "SPEC-001",
       "to": "WP-013",
-      "weight": 0.6578,
-      "coactivations": 7,
+      "weight": 0.7125,
+      "coactivations": 8,
       "similarity": 0.6747,
       "origin": "hebbian_coactivation",
       "provenance": "associative"
@@ -1530,8 +1599,8 @@
     {
       "from": "INT-001",
       "to": "INT-002",
-      "weight": 0.5827,
-      "coactivations": 6,
+      "weight": 0.638,
+      "coactivations": 7,
       "similarity": 0.826,
       "origin": "hebbian_coactivation",
       "provenance": "associative"
@@ -1539,8 +1608,8 @@
     {
       "from": "INT-003",
       "to": "WP-013",
-      "weight": 0.5733,
-      "coactivations": 5,
+      "weight": 0.6287,
+      "coactivations": 6,
       "similarity": 0.7239,
       "origin": "hebbian_coactivation",
       "provenance": "associative"
@@ -1548,8 +1617,8 @@
     {
       "from": "INT-003",
       "to": "ST-007",
-      "weight": 0.5661,
-      "coactivations": 5,
+      "weight": 0.6216,
+      "coactivations": 6,
       "similarity": 0.7072,
       "origin": "hebbian_coactivation",
       "provenance": "associative"
@@ -1557,8 +1626,8 @@
     {
       "from": "INT-002",
       "to": "INT-003",
-      "weight": 0.5555,
-      "coactivations": 5,
+      "weight": 0.6111,
+      "coactivations": 6,
       "similarity": 0.8004,
       "origin": "hebbian_coactivation",
       "provenance": "associative"
@@ -1566,8 +1635,8 @@
     {
       "from": "SCR:src/sl_vision/grader.py",
       "to": "ST-007",
-      "weight": 0.5397,
-      "coactivations": 5,
+      "weight": 0.5954,
+      "coactivations": 6,
       "similarity": 0.6494,
       "origin": "hebbian_coactivation",
       "provenance": "associative"
@@ -1575,8 +1644,8 @@
     {
       "from": "SCR:src/sl_vision/grader.py",
       "to": "WP-013",
-      "weight": 0.5397,
-      "coactivations": 5,
+      "weight": 0.5954,
+      "coactivations": 6,
       "similarity": 0.6498,
       "origin": "hebbian_coactivation",
       "provenance": "associative"
@@ -1584,8 +1653,8 @@
     {
       "from": "INT-003",
       "to": "SCR:src/sl_vision/grader.py",
-      "weight": 0.5192,
-      "coactivations": 4,
+      "weight": 0.575,
+      "coactivations": 5,
       "similarity": 0.6856,
       "origin": "hebbian_coactivation",
       "provenance": "associative"
@@ -1593,16 +1662,70 @@
     {
       "from": "INT-001",
       "to": "SCR:src/sl_vision/grader.py",
-      "weight": 0.4831,
-      "coactivations": 4,
+      "weight": 0.5392,
+      "coactivations": 5,
       "similarity": 0.6264,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/sl_vision/render.py",
+      "to": "SCR:src/sl_vision/tools.py",
+      "weight": 0.4879,
+      "coactivations": 1,
+      "similarity": 0.5836,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-001",
+      "to": "ST-007",
+      "weight": 0.4863,
+      "coactivations": 7,
+      "similarity": 0.6881,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-001",
+      "to": "WP-013",
+      "weight": 0.4863,
+      "coactivations": 7,
+      "similarity": 0.6835,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/sl_vision/agent.py",
+      "to": "SCR:src/sl_vision/tools.py",
+      "weight": 0.4863,
+      "coactivations": 1,
+      "similarity": 0.5934,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-002",
+      "to": "SPEC-001",
+      "weight": 0.4804,
+      "coactivations": 7,
+      "similarity": 0.7723,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:scripts/run_experiment.py",
+      "to": "SCR:src/sl_vision/tools.py",
+      "weight": 0.4633,
+      "coactivations": 1,
+      "similarity": 0.4738,
       "origin": "hebbian_coactivation",
       "provenance": "associative"
     },
     {
       "from": "SCR:src/sl_vision/io_utils.py",
       "to": "SCR:src/sl_vision/tools.py",
-      "weight": 0.4502,
+      "weight": 0.4466,
       "coactivations": 0,
       "similarity": 0.6256,
       "origin": "semantic_seed",
@@ -1611,7 +1734,7 @@
     {
       "from": "SCR:tests/test_dataset.py",
       "to": "SCR:tests/test_tools.py",
-      "weight": 0.4459,
+      "weight": 0.4423,
       "coactivations": 0,
       "similarity": 0.5995,
       "origin": "semantic_seed",
@@ -1620,7 +1743,7 @@
     {
       "from": "SCR:src/sl_vision/llm_client.py",
       "to": "SCR:src/sl_vision/tools.py",
-      "weight": 0.4361,
+      "weight": 0.4326,
       "coactivations": 0,
       "similarity": 0.94,
       "origin": "semantic_seed",
@@ -1629,7 +1752,7 @@
     {
       "from": "SCR:tests/test_agent_loop.py",
       "to": "SCR:tests/test_tools.py",
-      "weight": 0.436,
+      "weight": 0.4325,
       "coactivations": 0,
       "similarity": 0.9399,
       "origin": "semantic_seed",
@@ -1638,52 +1761,25 @@
     {
       "from": "SCR:src/sl_vision/dataset.py",
       "to": "SCR:src/sl_vision/tools.py",
-      "weight": 0.4337,
+      "weight": 0.4302,
       "coactivations": 0,
       "similarity": 0.5784,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
-      "from": "SCR:src/sl_vision/render.py",
-      "to": "SCR:src/sl_vision/tools.py",
-      "weight": 0.4314,
-      "coactivations": 0,
-      "similarity": 0.9334,
-      "origin": "semantic_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "INT-001",
-      "to": "ST-007",
-      "weight": 0.4297,
-      "coactivations": 6,
-      "similarity": 0.6881,
+      "from": "LT-001",
+      "to": "ST-001",
+      "weight": 0.4288,
+      "coactivations": 1,
+      "similarity": 0.8139,
       "origin": "hebbian_coactivation",
-      "provenance": "associative"
-    },
-    {
-      "from": "INT-001",
-      "to": "WP-013",
-      "weight": 0.4297,
-      "coactivations": 6,
-      "similarity": 0.6835,
-      "origin": "hebbian_coactivation",
-      "provenance": "associative"
-    },
-    {
-      "from": "SCR:src/sl_vision/agent.py",
-      "to": "SCR:src/sl_vision/tools.py",
-      "weight": 0.4297,
-      "coactivations": 0,
-      "similarity": 0.931,
-      "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
       "from": "SCR:src/sl_vision/io_utils.py",
       "to": "SCR:src/sl_vision/llm_client.py",
-      "weight": 0.4272,
+      "weight": 0.4238,
       "coactivations": 0,
       "similarity": 0.9273,
       "origin": "semantic_seed",
@@ -1692,7 +1788,7 @@
     {
       "from": "SCR:src/sl_vision/dataset.py",
       "to": "SCR:tests/test_dataset.py",
-      "weight": 0.4263,
+      "weight": 0.4229,
       "coactivations": 0,
       "similarity": 0.6927,
       "origin": "semantic_seed",
@@ -1701,34 +1797,43 @@
     {
       "from": "SCR:src/sl_vision/evaluator.py",
       "to": "SCR:src/sl_vision/tools.py",
-      "weight": 0.4258,
+      "weight": 0.4224,
       "coactivations": 0,
       "similarity": 0.9254,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
-      "from": "INT-002",
-      "to": "SPEC-001",
-      "weight": 0.4238,
-      "coactivations": 6,
-      "similarity": 0.7723,
+      "from": "INT-001",
+      "to": "LT-001",
+      "weight": 0.4217,
+      "coactivations": 1,
+      "similarity": 0.8207,
       "origin": "hebbian_coactivation",
       "provenance": "associative"
     },
     {
       "from": "SCR:src/sl_vision/dataset.py",
       "to": "SCR:src/sl_vision/io_utils.py",
-      "weight": 0.4238,
+      "weight": 0.4204,
       "coactivations": 0,
       "similarity": 0.5456,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
+      "from": "SCR:scripts/run_experiment.py",
+      "to": "SPEC-001",
+      "weight": 0.4197,
+      "coactivations": 3,
+      "similarity": 0.5191,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
       "from": "INT-001",
       "to": "WP-012",
-      "weight": 0.4229,
+      "weight": 0.4195,
       "coactivations": 2,
       "similarity": 0.8128,
       "origin": "hebbian_coactivation",
@@ -1737,7 +1842,7 @@
     {
       "from": "SCR:src/sl_vision/agent.py",
       "to": "SCR:tests/test_agent_loop.py",
-      "weight": 0.4226,
+      "weight": 0.4192,
       "coactivations": 0,
       "similarity": 0.6707,
       "origin": "semantic_seed",
@@ -1746,7 +1851,7 @@
     {
       "from": "SCR:src/sl_vision/dataset.py",
       "to": "SCR:src/sl_vision/llm_client.py",
-      "weight": 0.4196,
+      "weight": 0.4162,
       "coactivations": 0,
       "similarity": 0.9166,
       "origin": "semantic_seed",
@@ -1755,7 +1860,7 @@
     {
       "from": "SCR:src/sl_vision/io_utils.py",
       "to": "SCR:src/sl_vision/render.py",
-      "weight": 0.4194,
+      "weight": 0.416,
       "coactivations": 0,
       "similarity": 0.9162,
       "origin": "semantic_seed",
@@ -1764,7 +1869,7 @@
     {
       "from": "SCR:src/sl_vision/agent.py",
       "to": "SCR:src/sl_vision/llm_client.py",
-      "weight": 0.4187,
+      "weight": 0.4154,
       "coactivations": 0,
       "similarity": 0.6274,
       "origin": "semantic_seed",
@@ -1773,7 +1878,7 @@
     {
       "from": "INT-001",
       "to": "WP-011",
-      "weight": 0.4177,
+      "weight": 0.4144,
       "coactivations": 2,
       "similarity": 0.7921,
       "origin": "hebbian_coactivation",
@@ -1782,7 +1887,7 @@
     {
       "from": "SCR:src/sl_vision/tools.py",
       "to": "SCR:tests/test_tools.py",
-      "weight": 0.4171,
+      "weight": 0.4138,
       "coactivations": 0,
       "similarity": 0.6478,
       "origin": "semantic_seed",
@@ -1791,7 +1896,7 @@
     {
       "from": "INT-001",
       "to": "ST-006",
-      "weight": 0.417,
+      "weight": 0.4137,
       "coactivations": 2,
       "similarity": 0.8058,
       "origin": "hebbian_coactivation",
@@ -1800,7 +1905,7 @@
     {
       "from": "ST-006",
       "to": "WP-011",
-      "weight": 0.4156,
+      "weight": 0.4123,
       "coactivations": 2,
       "similarity": 0.9379,
       "origin": "hebbian_coactivation",
@@ -1809,7 +1914,7 @@
     {
       "from": "SCR:src/sl_vision/agent.py",
       "to": "SCR:src/sl_vision/io_utils.py",
-      "weight": 0.4154,
+      "weight": 0.4121,
       "coactivations": 0,
       "similarity": 0.9106,
       "origin": "semantic_seed",
@@ -1818,7 +1923,7 @@
     {
       "from": "SCR:src/sl_vision/morphology_features.py",
       "to": "ST-006",
-      "weight": 0.414,
+      "weight": 0.4107,
       "coactivations": 3,
       "similarity": 0.477,
       "origin": "hebbian_coactivation",
@@ -1827,7 +1932,7 @@
     {
       "from": "SCR:src/sl_vision/morphology_features.py",
       "to": "WP-011",
-      "weight": 0.414,
+      "weight": 0.4107,
       "coactivations": 3,
       "similarity": 0.5084,
       "origin": "hebbian_coactivation",
@@ -1836,7 +1941,7 @@
     {
       "from": "SCR:src/sl_vision/morphology_features.py",
       "to": "WP-012",
-      "weight": 0.414,
+      "weight": 0.4107,
       "coactivations": 3,
       "similarity": 0.5557,
       "origin": "hebbian_coactivation",
@@ -1845,7 +1950,7 @@
     {
       "from": "SCR:src/sl_vision/vlm_veto.py",
       "to": "ST-006",
-      "weight": 0.414,
+      "weight": 0.4107,
       "coactivations": 3,
       "similarity": 0.5876,
       "origin": "hebbian_coactivation",
@@ -1854,7 +1959,7 @@
     {
       "from": "SCR:src/sl_vision/vlm_veto.py",
       "to": "WP-011",
-      "weight": 0.414,
+      "weight": 0.4107,
       "coactivations": 2,
       "similarity": 0.6723,
       "origin": "hebbian_coactivation",
@@ -1863,7 +1968,7 @@
     {
       "from": "SCR:src/sl_vision/vlm_veto.py",
       "to": "WP-012",
-      "weight": 0.414,
+      "weight": 0.4107,
       "coactivations": 3,
       "similarity": 0.6444,
       "origin": "hebbian_coactivation",
@@ -1872,7 +1977,7 @@
     {
       "from": "SPEC-001",
       "to": "ST-006",
-      "weight": 0.414,
+      "weight": 0.4107,
       "coactivations": 3,
       "similarity": 0.8539,
       "origin": "hebbian_coactivation",
@@ -1881,7 +1986,7 @@
     {
       "from": "SPEC-001",
       "to": "WP-011",
-      "weight": 0.414,
+      "weight": 0.4107,
       "coactivations": 3,
       "similarity": 0.8373,
       "origin": "hebbian_coactivation",
@@ -1890,7 +1995,7 @@
     {
       "from": "SPEC-001",
       "to": "WP-012",
-      "weight": 0.414,
+      "weight": 0.4107,
       "coactivations": 3,
       "similarity": 0.8424,
       "origin": "hebbian_coactivation",
@@ -1899,7 +2004,7 @@
     {
       "from": "SCR:tests/test_agent_loop.py",
       "to": "SCR:tests/test_dataset.py",
-      "weight": 0.4138,
+      "weight": 0.4105,
       "coactivations": 0,
       "similarity": 0.5081,
       "origin": "semantic_seed",
@@ -1908,7 +2013,7 @@
     {
       "from": "SCR:src/sl_vision/evaluator.py",
       "to": "SCR:src/sl_vision/io_utils.py",
-      "weight": 0.412,
+      "weight": 0.4087,
       "coactivations": 0,
       "similarity": 0.9058,
       "origin": "semantic_seed",
@@ -1917,7 +2022,7 @@
     {
       "from": "INT-003",
       "to": "WP-011",
-      "weight": 0.4116,
+      "weight": 0.4083,
       "coactivations": 2,
       "similarity": 0.8332,
       "origin": "hebbian_coactivation",
@@ -1926,7 +2031,7 @@
     {
       "from": "SCR:src/sl_vision/llm_client.py",
       "to": "SCR:src/sl_vision/render.py",
-      "weight": 0.4097,
+      "weight": 0.4064,
       "coactivations": 0,
       "similarity": 0.9025,
       "origin": "semantic_seed",
@@ -1935,7 +2040,7 @@
     {
       "from": "SCR:scripts/run_experiment.py",
       "to": "SCR:tests/test_tools.py",
-      "weight": 0.4093,
+      "weight": 0.406,
       "coactivations": 0,
       "similarity": 0.902,
       "origin": "semantic_seed",
@@ -1944,7 +2049,7 @@
     {
       "from": "SCR:src/sl_vision/evaluator.py",
       "to": "SCR:src/sl_vision/llm_client.py",
-      "weight": 0.4093,
+      "weight": 0.406,
       "coactivations": 0,
       "similarity": 0.7088,
       "origin": "semantic_seed",
@@ -1953,7 +2058,7 @@
     {
       "from": "INT-003",
       "to": "ST-006",
-      "weight": 0.4086,
+      "weight": 0.4053,
       "coactivations": 2,
       "similarity": 0.8432,
       "origin": "hebbian_coactivation",
@@ -1962,25 +2067,16 @@
     {
       "from": "ST-004",
       "to": "WP-009",
-      "weight": 0.4072,
+      "weight": 0.4039,
       "coactivations": 0,
       "similarity": 0.9008,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
-      "from": "SCR:scripts/run_experiment.py",
-      "to": "SCR:src/sl_vision/tools.py",
-      "weight": 0.4066,
-      "coactivations": 0,
-      "similarity": 0.8982,
-      "origin": "semantic_seed",
-      "provenance": "associative"
-    },
-    {
       "from": "SCR:src/sl_vision/dataset.py",
       "to": "SCR:src/sl_vision/render.py",
-      "weight": 0.4065,
+      "weight": 0.4032,
       "coactivations": 0,
       "similarity": 0.898,
       "origin": "semantic_seed",
@@ -1989,7 +2085,7 @@
     {
       "from": "SCR:src/sl_vision/dataset.py",
       "to": "SCR:src/sl_vision/evaluator.py",
-      "weight": 0.4052,
+      "weight": 0.402,
       "coactivations": 0,
       "similarity": 0.8962,
       "origin": "semantic_seed",
@@ -1998,7 +2094,7 @@
     {
       "from": "SCR:scripts/run_experiment.py",
       "to": "SCR:tests/test_dataset.py",
-      "weight": 0.4015,
+      "weight": 0.3983,
       "coactivations": 0,
       "similarity": 0.5494,
       "origin": "semantic_seed",
@@ -2007,7 +2103,7 @@
     {
       "from": "SCR:scripts/run_experiment.py",
       "to": "SCR:tests/test_agent_loop.py",
-      "weight": 0.4012,
+      "weight": 0.398,
       "coactivations": 0,
       "similarity": 0.8904,
       "origin": "semantic_seed",
@@ -2016,7 +2112,7 @@
     {
       "from": "WP-011",
       "to": "WP-012",
-      "weight": 0.3933,
+      "weight": 0.3902,
       "coactivations": 2,
       "similarity": 0.9267,
       "origin": "hebbian_coactivation",
@@ -2025,7 +2121,7 @@
     {
       "from": "SCR:scripts/run_zenodo_dual_supervision.py",
       "to": "WP-013",
-      "weight": 0.3881,
+      "weight": 0.385,
       "coactivations": 1,
       "similarity": 0.7415,
       "origin": "hebbian_coactivation",
@@ -2034,7 +2130,7 @@
     {
       "from": "ST-006",
       "to": "WP-012",
-      "weight": 0.387,
+      "weight": 0.3839,
       "coactivations": 2,
       "similarity": 0.9234,
       "origin": "hebbian_coactivation",
@@ -2043,7 +2139,7 @@
     {
       "from": "ST-003",
       "to": "WP-008",
-      "weight": 0.3819,
+      "weight": 0.3788,
       "coactivations": 0,
       "similarity": 0.8739,
       "origin": "semantic_seed",
@@ -2052,16 +2148,79 @@
     {
       "from": "SCR:scripts/run_grading.py",
       "to": "SCR:src/sl_vision/grader.py",
-      "weight": 0.3809,
+      "weight": 0.3779,
       "coactivations": 0,
       "similarity": 0.865,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
+      "from": "INT-001",
+      "to": "ST-001",
+      "weight": 0.3774,
+      "coactivations": 2,
+      "similarity": 0.6653,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-002",
+      "to": "LT-001",
+      "weight": 0.3774,
+      "coactivations": 2,
+      "similarity": 0.6227,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-003",
+      "to": "LT-001",
+      "weight": 0.3774,
+      "coactivations": 1,
+      "similarity": 0.6636,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "LT-001",
+      "to": "SPEC-001",
+      "weight": 0.3774,
+      "coactivations": 1,
+      "similarity": 0.7578,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/sl_vision/agent.py",
+      "to": "SPEC-001",
+      "weight": 0.3774,
+      "coactivations": 2,
+      "similarity": 0.6004,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/sl_vision/tools.py",
+      "to": "SPEC-001",
+      "weight": 0.3774,
+      "coactivations": 2,
+      "similarity": 0.5062,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SPEC-001",
+      "to": "ST-001",
+      "weight": 0.3774,
+      "coactivations": 1,
+      "similarity": 0.6945,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
       "from": "ST-002",
       "to": "WP-007",
-      "weight": 0.3754,
+      "weight": 0.3724,
       "coactivations": 0,
       "similarity": 0.8539,
       "origin": "semantic_seed",
@@ -2070,16 +2229,52 @@
     {
       "from": "SCR:scripts/topo_3d_diff_demo.py",
       "to": "SCR:scripts/topo_3d_slice_demo.py",
-      "weight": 0.3728,
+      "weight": 0.3698,
       "coactivations": 0,
       "similarity": 0.8502,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
+      "from": "SCR:src/sl_vision/grader.py",
+      "to": "SPEC-001",
+      "weight": 0.3692,
+      "coactivations": 5,
+      "similarity": 0.5983,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-002",
+      "to": "ST-007",
+      "weight": 0.3687,
+      "coactivations": 5,
+      "similarity": 0.603,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-002",
+      "to": "WP-013",
+      "weight": 0.3687,
+      "coactivations": 5,
+      "similarity": 0.6199,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:scripts/run_experiment.py",
+      "to": "SCR:src/sl_vision/grader.py",
+      "weight": 0.3682,
+      "coactivations": 2,
+      "similarity": 0.6717,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
       "from": "SCR:src/sl_vision/branch_tree.py",
       "to": "SCR:tests/test_branch_tree.py",
-      "weight": 0.369,
+      "weight": 0.366,
       "coactivations": 0,
       "similarity": 0.8173,
       "origin": "semantic_seed",
@@ -2088,7 +2283,7 @@
     {
       "from": "SCR:scripts/run_zenodo_dual_supervision.py",
       "to": "ST-007",
-      "weight": 0.3651,
+      "weight": 0.3622,
       "coactivations": 1,
       "similarity": 0.705,
       "origin": "hebbian_coactivation",
@@ -2096,17 +2291,8 @@
     },
     {
       "from": "INT-001",
-      "to": "LT-001",
-      "weight": 0.3646,
-      "coactivations": 0,
-      "similarity": 0.8319,
-      "origin": "cross_graph_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "INT-001",
       "to": "SCR:src/sl_vision/morphology_features.py",
-      "weight": 0.3638,
+      "weight": 0.3609,
       "coactivations": 5,
       "similarity": 0.5937,
       "origin": "hebbian_coactivation",
@@ -2115,7 +2301,7 @@
     {
       "from": "INT-001",
       "to": "SCR:src/sl_vision/vlm_veto.py",
-      "weight": 0.3638,
+      "weight": 0.3609,
       "coactivations": 5,
       "similarity": 0.629,
       "origin": "hebbian_coactivation",
@@ -2124,7 +2310,7 @@
     {
       "from": "INT-003",
       "to": "SCR:src/sl_vision/morphology_features.py",
-      "weight": 0.3638,
+      "weight": 0.3609,
       "coactivations": 5,
       "similarity": 0.5387,
       "origin": "hebbian_coactivation",
@@ -2133,7 +2319,7 @@
     {
       "from": "INT-003",
       "to": "SCR:src/sl_vision/vlm_veto.py",
-      "weight": 0.3638,
+      "weight": 0.3609,
       "coactivations": 5,
       "similarity": 0.5732,
       "origin": "hebbian_coactivation",
@@ -2142,7 +2328,7 @@
     {
       "from": "SCR:src/sl_vision/morphology_features.py",
       "to": "SCR:src/sl_vision/vlm_veto.py",
-      "weight": 0.3638,
+      "weight": 0.3609,
       "coactivations": 5,
       "similarity": 0.5618,
       "origin": "hebbian_coactivation",
@@ -2151,7 +2337,7 @@
     {
       "from": "SCR:src/sl_vision/morphology_features.py",
       "to": "SPEC-001",
-      "weight": 0.3638,
+      "weight": 0.3609,
       "coactivations": 5,
       "similarity": 0.5079,
       "origin": "hebbian_coactivation",
@@ -2160,25 +2346,16 @@
     {
       "from": "SCR:src/sl_vision/vlm_veto.py",
       "to": "SPEC-001",
-      "weight": 0.3638,
+      "weight": 0.3609,
       "coactivations": 5,
       "similarity": 0.6305,
       "origin": "hebbian_coactivation",
       "provenance": "associative"
     },
     {
-      "from": "SCR:scripts/run_experiment.py",
-      "to": "SPEC-001",
-      "weight": 0.3626,
-      "coactivations": 2,
-      "similarity": 0.5191,
-      "origin": "hebbian_coactivation",
-      "provenance": "associative"
-    },
-    {
       "from": "ST-005",
       "to": "WP-010",
-      "weight": 0.3587,
+      "weight": 0.3558,
       "coactivations": 0,
       "similarity": 0.8368,
       "origin": "semantic_seed",
@@ -2187,7 +2364,7 @@
     {
       "from": "INT-002",
       "to": "SCR:src/sl_vision/color_photometry.py",
-      "weight": 0.3563,
+      "weight": 0.3534,
       "coactivations": 2,
       "similarity": 0.6311,
       "origin": "hebbian_coactivation",
@@ -2196,7 +2373,7 @@
     {
       "from": "INT-002",
       "to": "ST-006",
-      "weight": 0.3563,
+      "weight": 0.3534,
       "coactivations": 2,
       "similarity": 0.7959,
       "origin": "hebbian_coactivation",
@@ -2205,7 +2382,7 @@
     {
       "from": "MT-002",
       "to": "WP-007",
-      "weight": 0.3545,
+      "weight": 0.3517,
       "coactivations": 0,
       "similarity": 0.8241,
       "origin": "semantic_seed",
@@ -2214,7 +2391,7 @@
     {
       "from": "SCR:scripts/run_vlm_veto_full.py",
       "to": "SCR:scripts/tune_vlm_veto.py",
-      "weight": 0.3516,
+      "weight": 0.3488,
       "coactivations": 0,
       "similarity": 0.8199,
       "origin": "semantic_seed",
@@ -2223,7 +2400,7 @@
     {
       "from": "SCR:src/sl_vision/grader.py",
       "to": "SCR:src/sl_vision/vlm_veto.py",
-      "weight": 0.3502,
+      "weight": 0.3474,
       "coactivations": 2,
       "similarity": 0.6523,
       "origin": "hebbian_coactivation",
@@ -2232,7 +2409,7 @@
     {
       "from": "MT-001",
       "to": "WP-004",
-      "weight": 0.3499,
+      "weight": 0.3471,
       "coactivations": 0,
       "similarity": 0.8661,
       "origin": "semantic_seed",
@@ -2241,7 +2418,7 @@
     {
       "from": "SCR:src/sl_vision/color_photometry.py",
       "to": "SCR:src/sl_vision/mge.py",
-      "weight": 0.3414,
+      "weight": 0.3387,
       "coactivations": 2,
       "similarity": 0.6338,
       "origin": "hebbian_coactivation",
@@ -2250,7 +2427,7 @@
     {
       "from": "INT-001",
       "to": "SCR:src/sl_vision/color_photometry.py",
-      "weight": 0.3389,
+      "weight": 0.3362,
       "coactivations": 2,
       "similarity": 0.6229,
       "origin": "hebbian_coactivation",
@@ -2259,25 +2436,43 @@
     {
       "from": "SCR:scripts/topo_3d_diff_demo.py",
       "to": "SCR:src/sl_vision/topo_peaks.py",
-      "weight": 0.3337,
+      "weight": 0.331,
       "coactivations": 0,
       "similarity": 0.7944,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
+      "from": "INT-001",
+      "to": "SCR:src/sl_vision/agent.py",
+      "weight": 0.329,
+      "coactivations": 1,
+      "similarity": 0.6407,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-001",
+      "to": "SCR:src/sl_vision/tools.py",
+      "weight": 0.3284,
+      "coactivations": 1,
+      "similarity": 0.6396,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
       "from": "ST-001",
       "to": "WP-001",
-      "weight": 0.3305,
+      "weight": 0.3279,
       "coactivations": 0,
-      "similarity": 0.8263,
+      "similarity": 0.801,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
       "from": "SCR:src/sl_vision/evaluator.py",
       "to": "SCR:src/sl_vision/grader.py",
-      "weight": 0.33,
+      "weight": 0.3274,
       "coactivations": 0,
       "similarity": 0.7722,
       "origin": "semantic_seed",
@@ -2286,7 +2481,7 @@
     {
       "from": "INT-001",
       "to": "WP-002",
-      "weight": 0.3299,
+      "weight": 0.3273,
       "coactivations": 0,
       "similarity": 0.7879,
       "origin": "cross_graph_seed",
@@ -2295,27 +2490,27 @@
     {
       "from": "SCR:scripts/topo_3d_slice_demo.py",
       "to": "SCR:src/sl_vision/topo_peaks.py",
-      "weight": 0.3276,
+      "weight": 0.325,
       "coactivations": 0,
       "similarity": 0.7859,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
-      "from": "SCR:scripts/run_vlm_veto_full.py",
-      "to": "SCR:src/sl_vision/vlm_veto.py",
-      "weight": 0.3242,
-      "coactivations": 0,
-      "similarity": 0.781,
-      "origin": "semantic_seed",
+      "from": "LT-001",
+      "to": "SCR:src/sl_vision/agent.py",
+      "weight": 0.322,
+      "coactivations": 1,
+      "similarity": 0.6661,
+      "origin": "hebbian_coactivation",
       "provenance": "associative"
     },
     {
-      "from": "MT-002",
-      "to": "ST-002",
-      "weight": 0.3204,
+      "from": "SCR:scripts/run_vlm_veto_full.py",
+      "to": "SCR:src/sl_vision/vlm_veto.py",
+      "weight": 0.3216,
       "coactivations": 0,
-      "similarity": 0.7754,
+      "similarity": 0.781,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
@@ -2326,15 +2521,6 @@
       "coactivations": 0,
       "similarity": 0.7078,
       "origin": "cross_graph_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "INT-001",
-      "to": "ST-001",
-      "weight": 0.32,
-      "coactivations": 1,
-      "similarity": 0.6589,
-      "origin": "cross_graph_link",
       "provenance": "associative"
     },
     {
@@ -2366,29 +2552,11 @@
     },
     {
       "from": "INT-002",
-      "to": "LT-001",
-      "weight": 0.32,
-      "coactivations": 1,
-      "similarity": 0.6115,
-      "origin": "cross_graph_link",
-      "provenance": "associative"
-    },
-    {
-      "from": "INT-002",
       "to": "MT-002",
       "weight": 0.32,
       "coactivations": 1,
       "similarity": 0.6115,
       "origin": "cross_graph_link",
-      "provenance": "associative"
-    },
-    {
-      "from": "INT-003",
-      "to": "LT-001",
-      "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.6632,
-      "origin": "cross_graph_seed",
       "provenance": "associative"
     },
     {
@@ -2398,15 +2566,6 @@
       "coactivations": 1,
       "similarity": 0.5929,
       "origin": "cross_graph_link",
-      "provenance": "associative"
-    },
-    {
-      "from": "LT-001",
-      "to": "SPEC-001",
-      "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.7622,
-      "origin": "cross_graph_seed",
       "provenance": "associative"
     },
     {
@@ -2595,15 +2754,6 @@
       "weight": 0.32,
       "coactivations": 1,
       "similarity": 0.4649,
-      "origin": "cross_graph_link",
-      "provenance": "associative"
-    },
-    {
-      "from": "SCR:src/sl_vision/agent.py",
-      "to": "SPEC-001",
-      "weight": 0.32,
-      "coactivations": 1,
-      "similarity": 0.6004,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -2816,15 +2966,6 @@
     },
     {
       "from": "SCR:src/sl_vision/tools.py",
-      "to": "SPEC-001",
-      "weight": 0.32,
-      "coactivations": 1,
-      "similarity": 0.5062,
-      "origin": "cross_graph_link",
-      "provenance": "associative"
-    },
-    {
-      "from": "SCR:src/sl_vision/tools.py",
       "to": "WP-002",
       "weight": 0.32,
       "coactivations": 1,
@@ -3032,15 +3173,6 @@
     },
     {
       "from": "SPEC-001",
-      "to": "ST-001",
-      "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.703,
-      "origin": "cross_graph_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "SPEC-001",
       "to": "ST-002",
       "weight": 0.32,
       "coactivations": 1,
@@ -3166,81 +3298,99 @@
       "provenance": "associative"
     },
     {
+      "from": "MT-002",
+      "to": "ST-002",
+      "weight": 0.3178,
+      "coactivations": 0,
+      "similarity": 0.7754,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/sl_vision/agent.py",
+      "to": "ST-001",
+      "weight": 0.3165,
+      "coactivations": 1,
+      "similarity": 0.6494,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
       "from": "SCR:src/sl_vision/__init__.py",
       "to": "SCR:src/sl_vision/agent.py",
-      "weight": 0.3176,
+      "weight": 0.3151,
       "coactivations": 0,
       "similarity": 0.7716,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
+      "from": "SCR:scripts/benchmark_physics_rules.py",
+      "to": "SCR:scripts/benchmark_v5_ml_graders.py",
+      "weight": 0.3144,
+      "coactivations": 0,
+      "similarity": 0.7392,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
       "from": "LT-001",
       "to": "MT-001",
-      "weight": 0.3142,
+      "weight": 0.3117,
       "coactivations": 0,
-      "similarity": 0.8187,
+      "similarity": 0.7852,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
       "from": "SCR:src/sl_vision/topo_peaks.py",
       "to": "ST-004",
-      "weight": 0.3124,
+      "weight": 0.3099,
       "coactivations": 0,
       "similarity": 0.7212,
       "origin": "cross_graph_seed",
       "provenance": "associative"
     },
     {
-      "from": "SCR:src/sl_vision/grader.py",
-      "to": "SPEC-001",
-      "weight": 0.3117,
-      "coactivations": 4,
-      "similarity": 0.5983,
-      "origin": "hebbian_coactivation",
-      "provenance": "associative"
-    },
-    {
       "from": "INT-002",
-      "to": "ST-007",
-      "weight": 0.3112,
-      "coactivations": 4,
-      "similarity": 0.603,
-      "origin": "hebbian_coactivation",
-      "provenance": "associative"
-    },
-    {
-      "from": "INT-002",
-      "to": "WP-013",
-      "weight": 0.3112,
-      "coactivations": 4,
-      "similarity": 0.6199,
-      "origin": "hebbian_coactivation",
-      "provenance": "associative"
-    },
-    {
-      "from": "SCR:scripts/run_experiment.py",
       "to": "SCR:src/sl_vision/grader.py",
-      "weight": 0.3107,
-      "coactivations": 1,
-      "similarity": 0.6717,
+      "weight": 0.3097,
+      "coactivations": 4,
+      "similarity": 0.5081,
       "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:scripts/benchmark_4class_graders.py",
+      "to": "SCR:scripts/benchmark_v5_ml_graders.py",
+      "weight": 0.3085,
+      "coactivations": 0,
+      "similarity": 0.7314,
+      "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
       "from": "MT-001",
       "to": "WP-003",
-      "weight": 0.3096,
+      "weight": 0.3071,
       "coactivations": 0,
       "similarity": 0.8557,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
+      "from": "SCR:scripts/benchmark_v5_ml_graders.py",
+      "to": "SCR:scripts/run_grading.py",
+      "weight": 0.3052,
+      "coactivations": 0,
+      "similarity": 0.7269,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
       "from": "INT-002",
       "to": "SCR:src/sl_vision/morphology_features.py",
-      "weight": 0.3052,
+      "weight": 0.3028,
       "coactivations": 4,
       "similarity": 0.571,
       "origin": "hebbian_coactivation",
@@ -3249,7 +3399,7 @@
     {
       "from": "INT-002",
       "to": "SCR:src/sl_vision/vlm_veto.py",
-      "weight": 0.3052,
+      "weight": 0.3028,
       "coactivations": 4,
       "similarity": 0.5588,
       "origin": "hebbian_coactivation",
@@ -3258,16 +3408,25 @@
     {
       "from": "SCR:scripts/prepare_full_dataset.py",
       "to": "SCR:src/sl_vision/dataset.py",
-      "weight": 0.3049,
+      "weight": 0.3025,
       "coactivations": 0,
       "similarity": 0.7536,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
+      "from": "SCR:scripts/benchmark_v5_ml_graders.py",
+      "to": "SCR:src/sl_vision/grader.py",
+      "weight": 0.3016,
+      "coactivations": 0,
+      "similarity": 0.7222,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
       "from": "SCR:scripts/run_exp_bc_fusion.py",
       "to": "WP-012",
-      "weight": 0.3001,
+      "weight": 0.2977,
       "coactivations": 1,
       "similarity": 0.5451,
       "origin": "cross_graph_link",
@@ -3276,16 +3435,16 @@
     {
       "from": "LT-001",
       "to": "WP-002",
-      "weight": 0.2963,
+      "weight": 0.2939,
       "coactivations": 0,
-      "similarity": 0.7724,
+      "similarity": 0.7524,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
       "from": "SCR:src/sl_vision/grader.py",
       "to": "SCR:src/sl_vision/reporter.py",
-      "weight": 0.2937,
+      "weight": 0.2914,
       "coactivations": 0,
       "similarity": 0.6953,
       "origin": "semantic_seed",
@@ -3294,7 +3453,7 @@
     {
       "from": "SCR:scripts/extract_extended_features.py",
       "to": "SCR:src/sl_vision/morphology_features.py",
-      "weight": 0.2935,
+      "weight": 0.2912,
       "coactivations": 0,
       "similarity": 0.7327,
       "origin": "semantic_seed",
@@ -3303,7 +3462,7 @@
     {
       "from": "SCR:src/sl_vision/mge.py",
       "to": "SCR:tests/test_mge.py",
-      "weight": 0.2916,
+      "weight": 0.2893,
       "coactivations": 0,
       "similarity": 0.7207,
       "origin": "semantic_seed",
@@ -3312,7 +3471,7 @@
     {
       "from": "ST-006",
       "to": "ST-007",
-      "weight": 0.2852,
+      "weight": 0.2829,
       "coactivations": 0,
       "similarity": 0.719,
       "origin": "semantic_seed",
@@ -3321,7 +3480,7 @@
     {
       "from": "ST-007",
       "to": "WP-012",
-      "weight": 0.2844,
+      "weight": 0.2821,
       "coactivations": 0,
       "similarity": 0.7125,
       "origin": "semantic_seed",
@@ -3330,25 +3489,52 @@
     {
       "from": "MT-001",
       "to": "ST-005",
-      "weight": 0.284,
+      "weight": 0.2817,
       "coactivations": 0,
       "similarity": 0.7238,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
+      "from": "SCR:src/sl_vision/branch_tree.py",
+      "to": "ST-001",
+      "weight": 0.2791,
+      "coactivations": 1,
+      "similarity": 0.6135,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
       "from": "LT-001",
       "to": "WP-003",
-      "weight": 0.2811,
+      "weight": 0.2789,
       "coactivations": 0,
-      "similarity": 0.8004,
+      "similarity": 0.784,
       "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/sl_vision/agent.py",
+      "to": "SCR:src/sl_vision/render.py",
+      "weight": 0.2786,
+      "coactivations": 1,
+      "similarity": 0.6262,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-001",
+      "to": "SCR:src/sl_vision/render.py",
+      "weight": 0.2785,
+      "coactivations": 1,
+      "similarity": 0.5967,
+      "origin": "hebbian_coactivation",
       "provenance": "associative"
     },
     {
       "from": "SCR:scripts/run_experiment.py",
       "to": "SCR:scripts/run_zenodo_dual_supervision.py",
-      "weight": 0.2806,
+      "weight": 0.2784,
       "coactivations": 1,
       "similarity": 0.632,
       "origin": "hebbian_coactivation",
@@ -3357,7 +3543,7 @@
     {
       "from": "SCR:scripts/tune_vlm_veto.py",
       "to": "SCR:src/sl_vision/vlm_veto.py",
-      "weight": 0.2801,
+      "weight": 0.2779,
       "coactivations": 0,
       "similarity": 0.7184,
       "origin": "semantic_seed",
@@ -3366,7 +3552,7 @@
     {
       "from": "MT-001",
       "to": "WP-006",
-      "weight": 0.2799,
+      "weight": 0.2777,
       "coactivations": 0,
       "similarity": 0.7652,
       "origin": "semantic_seed",
@@ -3375,16 +3561,25 @@
     {
       "from": "WP-004",
       "to": "WP-006",
-      "weight": 0.2781,
+      "weight": 0.2759,
       "coactivations": 0,
       "similarity": 0.7224,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
+      "from": "INT-002",
+      "to": "SCR:src/sl_vision/tools.py",
+      "weight": 0.2751,
+      "coactivations": 1,
+      "similarity": 0.5795,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
       "from": "WP-002",
       "to": "WP-005",
-      "weight": 0.277,
+      "weight": 0.2748,
       "coactivations": 0,
       "similarity": 0.7201,
       "origin": "semantic_seed",
@@ -3393,7 +3588,7 @@
     {
       "from": "SCR:src/sl_vision/__init__.py",
       "to": "SCR:src/sl_vision/tools.py",
-      "weight": 0.2769,
+      "weight": 0.2747,
       "coactivations": 0,
       "similarity": 0.6848,
       "origin": "semantic_seed",
@@ -3402,7 +3597,7 @@
     {
       "from": "SCR:scripts/run_vlm_veto_full.py",
       "to": "SCR:tests/test_morphology_and_vlm_veto.py",
-      "weight": 0.2766,
+      "weight": 0.2744,
       "coactivations": 0,
       "similarity": 0.7171,
       "origin": "semantic_seed",
@@ -3411,7 +3606,7 @@
     {
       "from": "INT-001",
       "to": "SCR:src/sl_vision/__init__.py",
-      "weight": 0.275,
+      "weight": 0.2728,
       "coactivations": 0,
       "similarity": 0.6875,
       "origin": "cross_graph_seed",
@@ -3420,25 +3615,25 @@
     {
       "from": "LT-001",
       "to": "SCR:src/sl_vision/__init__.py",
-      "weight": 0.2745,
+      "weight": 0.2723,
       "coactivations": 0,
-      "similarity": 0.709,
+      "similarity": 0.7298,
       "origin": "cross_graph_seed",
       "provenance": "associative"
     },
     {
       "from": "MT-001",
       "to": "ST-001",
-      "weight": 0.2733,
+      "weight": 0.2711,
       "coactivations": 0,
-      "similarity": 0.8545,
+      "similarity": 0.8006,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
       "from": "SCR:src/sl_vision/vlm_veto.py",
       "to": "SCR:tests/test_morphology_and_vlm_veto.py",
-      "weight": 0.2731,
+      "weight": 0.2709,
       "coactivations": 0,
       "similarity": 0.7139,
       "origin": "semantic_seed",
@@ -3447,7 +3642,7 @@
     {
       "from": "LT-001",
       "to": "WP-006",
-      "weight": 0.2727,
+      "weight": 0.2705,
       "coactivations": 0,
       "similarity": 0.7077,
       "origin": "semantic_seed",
@@ -3456,7 +3651,7 @@
     {
       "from": "ST-001",
       "to": "ST-005",
-      "weight": 0.2726,
+      "weight": 0.2704,
       "coactivations": 0,
       "similarity": 0.7076,
       "origin": "semantic_seed",
@@ -3465,43 +3660,25 @@
     {
       "from": "LT-001",
       "to": "WP-008",
-      "weight": 0.2724,
+      "weight": 0.2702,
       "coactivations": 0,
-      "similarity": 0.7073,
+      "similarity": 0.6996,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
       "from": "SCR:scripts/run_wp012_multiscale_cascade.py",
       "to": "SCR:scripts/test_zoomed_vlm_dev.py",
-      "weight": 0.2721,
+      "weight": 0.2699,
       "coactivations": 0,
       "similarity": 0.7068,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
-      "from": "INT-001",
-      "to": "SCR:src/sl_vision/agent.py",
-      "weight": 0.2712,
-      "coactivations": 0,
-      "similarity": 0.7108,
-      "origin": "cross_graph_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "INT-001",
-      "to": "SCR:src/sl_vision/tools.py",
-      "weight": 0.2706,
-      "coactivations": 0,
-      "similarity": 0.66,
-      "origin": "cross_graph_seed",
-      "provenance": "associative"
-    },
-    {
       "from": "SCR:scripts/run_grading.py",
       "to": "SCR:src/sl_vision/reporter.py",
-      "weight": 0.2691,
+      "weight": 0.2669,
       "coactivations": 0,
       "similarity": 0.6749,
       "origin": "semantic_seed",
@@ -3510,16 +3687,25 @@
     {
       "from": "ST-004",
       "to": "ST-005",
-      "weight": 0.267,
+      "weight": 0.2649,
       "coactivations": 0,
       "similarity": 0.6997,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
+      "from": "SCR:scripts/benchmark_v5_ml_graders.py",
+      "to": "SCR:scripts/run_experiment.py",
+      "weight": 0.2647,
+      "coactivations": 0,
+      "similarity": 0.6729,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
       "from": "SCR:scripts/benchmark_4class_graders.py",
       "to": "SCR:scripts/run_grading.py",
-      "weight": 0.2653,
+      "weight": 0.2632,
       "coactivations": 0,
       "similarity": 0.6972,
       "origin": "semantic_seed",
@@ -3528,7 +3714,7 @@
     {
       "from": "WP-003",
       "to": "WP-006",
-      "weight": 0.2651,
+      "weight": 0.263,
       "coactivations": 0,
       "similarity": 0.7254,
       "origin": "semantic_seed",
@@ -3537,25 +3723,16 @@
     {
       "from": "WP-006",
       "to": "WP-007",
-      "weight": 0.2649,
+      "weight": 0.2628,
       "coactivations": 0,
       "similarity": 0.6967,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
-      "from": "LT-001",
-      "to": "SCR:src/sl_vision/agent.py",
-      "weight": 0.2641,
-      "coactivations": 0,
-      "similarity": 0.6971,
-      "origin": "cross_graph_seed",
-      "provenance": "associative"
-    },
-    {
       "from": "WP-002",
       "to": "WP-008",
-      "weight": 0.2627,
+      "weight": 0.2606,
       "coactivations": 0,
       "similarity": 0.6976,
       "origin": "semantic_seed",
@@ -3564,7 +3741,7 @@
     {
       "from": "WP-001",
       "to": "WP-004",
-      "weight": 0.2626,
+      "weight": 0.2605,
       "coactivations": 0,
       "similarity": 0.6904,
       "origin": "semantic_seed",
@@ -3573,7 +3750,7 @@
     {
       "from": "WP-006",
       "to": "WP-010",
-      "weight": 0.2624,
+      "weight": 0.2603,
       "coactivations": 0,
       "similarity": 0.6931,
       "origin": "semantic_seed",
@@ -3582,7 +3759,7 @@
     {
       "from": "MT-001",
       "to": "ST-004",
-      "weight": 0.2622,
+      "weight": 0.2601,
       "coactivations": 0,
       "similarity": 0.6926,
       "origin": "semantic_seed",
@@ -3591,16 +3768,25 @@
     {
       "from": "SCR:src/sl_vision/morphology_features.py",
       "to": "SCR:tests/test_morphology_and_vlm_veto.py",
-      "weight": 0.2616,
+      "weight": 0.2595,
       "coactivations": 0,
       "similarity": 0.6888,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
+      "from": "MT-001",
+      "to": "SCR:src/sl_vision/agent.py",
+      "weight": 0.2594,
+      "coactivations": 0,
+      "similarity": 0.6686,
+      "origin": "cross_graph_seed",
+      "provenance": "associative"
+    },
+    {
       "from": "SCR:scripts/run_zenodo_dual_supervision.py",
       "to": "SCR:scripts/run_zenodo_official_benchmark.py",
-      "weight": 0.2606,
+      "weight": 0.2585,
       "coactivations": 0,
       "similarity": 0.6847,
       "origin": "semantic_seed",
@@ -3609,7 +3795,7 @@
     {
       "from": "SCR:scripts/benchmark_mge_modes.py",
       "to": "SCR:scripts/benchmark_physics_rules.py",
-      "weight": 0.2602,
+      "weight": 0.2581,
       "coactivations": 0,
       "similarity": 0.6753,
       "origin": "semantic_seed",
@@ -3618,7 +3804,7 @@
     {
       "from": "WP-003",
       "to": "WP-004",
-      "weight": 0.2601,
+      "weight": 0.258,
       "coactivations": 0,
       "similarity": 0.8112,
       "origin": "semantic_seed",
@@ -3627,7 +3813,7 @@
     {
       "from": "SCR:scripts/run_grading.py",
       "to": "SCR:src/sl_vision/evaluator.py",
-      "weight": 0.26,
+      "weight": 0.2579,
       "coactivations": 0,
       "similarity": 0.6895,
       "origin": "semantic_seed",
@@ -3636,7 +3822,7 @@
     {
       "from": "SCR:scripts/run_experiment.py",
       "to": "SCR:scripts/run_grading.py",
-      "weight": 0.2599,
+      "weight": 0.2578,
       "coactivations": 0,
       "similarity": 0.7699,
       "origin": "semantic_seed",
@@ -3645,25 +3831,16 @@
     {
       "from": "ST-001",
       "to": "WP-003",
-      "weight": 0.2594,
+      "weight": 0.2573,
       "coactivations": 0,
-      "similarity": 0.823,
+      "similarity": 0.7848,
       "origin": "semantic_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "SCR:src/sl_vision/agent.py",
-      "to": "ST-001",
-      "weight": 0.2586,
-      "coactivations": 0,
-      "similarity": 0.6877,
-      "origin": "cross_graph_seed",
       "provenance": "associative"
     },
     {
       "from": "SCR:scripts/prepare_4class_dataset.py",
       "to": "SCR:tests/test_dataset.py",
-      "weight": 0.2584,
+      "weight": 0.2563,
       "coactivations": 0,
       "similarity": 0.6875,
       "origin": "semantic_seed",
@@ -3672,7 +3849,7 @@
     {
       "from": "INT-002",
       "to": "WP-002",
-      "weight": 0.2582,
+      "weight": 0.2561,
       "coactivations": 0,
       "similarity": 0.6966,
       "origin": "cross_graph_seed",
@@ -3681,7 +3858,7 @@
     {
       "from": "SCR:scripts/prepare_4class_dataset.py",
       "to": "SCR:src/sl_vision/dataset.py",
-      "weight": 0.2574,
+      "weight": 0.2553,
       "coactivations": 0,
       "similarity": 0.6859,
       "origin": "semantic_seed",
@@ -3690,7 +3867,7 @@
     {
       "from": "INT-001",
       "to": "SCR:src/sl_vision/mge.py",
-      "weight": 0.2573,
+      "weight": 0.2552,
       "coactivations": 3,
       "similarity": 0.5504,
       "origin": "hebbian_coactivation",
@@ -3699,7 +3876,7 @@
     {
       "from": "SCR:src/sl_vision/mge.py",
       "to": "SPEC-001",
-      "weight": 0.2573,
+      "weight": 0.2552,
       "coactivations": 3,
       "similarity": 0.4777,
       "origin": "hebbian_coactivation",
@@ -3708,7 +3885,7 @@
     {
       "from": "SCR:src/sl_vision/mge.py",
       "to": "ST-007",
-      "weight": 0.2573,
+      "weight": 0.2552,
       "coactivations": 3,
       "similarity": 0.457,
       "origin": "hebbian_coactivation",
@@ -3717,7 +3894,7 @@
     {
       "from": "SCR:src/sl_vision/mge.py",
       "to": "WP-013",
-      "weight": 0.2573,
+      "weight": 0.2552,
       "coactivations": 3,
       "similarity": 0.4625,
       "origin": "hebbian_coactivation",
@@ -3726,7 +3903,7 @@
     {
       "from": "INT-001",
       "to": "WP-008",
-      "weight": 0.2571,
+      "weight": 0.255,
       "coactivations": 0,
       "similarity": 0.7242,
       "origin": "cross_graph_seed",
@@ -3735,7 +3912,7 @@
     {
       "from": "SCR:src/sl_vision/evaluator.py",
       "to": "WP-004",
-      "weight": 0.2561,
+      "weight": 0.2541,
       "coactivations": 0,
       "similarity": 0.7371,
       "origin": "cross_graph_seed",
@@ -3744,7 +3921,7 @@
     {
       "from": "INT-001",
       "to": "ST-004",
-      "weight": 0.2542,
+      "weight": 0.2522,
       "coactivations": 0,
       "similarity": 0.6814,
       "origin": "cross_graph_seed",
@@ -3753,7 +3930,7 @@
     {
       "from": "SCR:scripts/topo_3d_slice_demo.py",
       "to": "ST-004",
-      "weight": 0.2535,
+      "weight": 0.2515,
       "coactivations": 0,
       "similarity": 0.6577,
       "origin": "cross_graph_seed",
@@ -3762,7 +3939,7 @@
     {
       "from": "SCR:scripts/benchmark_physics_rules.py",
       "to": "SCR:scripts/run_exp_a_physics.py",
-      "weight": 0.253,
+      "weight": 0.251,
       "coactivations": 0,
       "similarity": 0.6656,
       "origin": "semantic_seed",
@@ -3771,7 +3948,7 @@
     {
       "from": "SCR:src/sl_vision/__init__.py",
       "to": "SCR:src/sl_vision/render.py",
-      "weight": 0.253,
+      "weight": 0.251,
       "coactivations": 0,
       "similarity": 0.6807,
       "origin": "semantic_seed",
@@ -3780,7 +3957,7 @@
     {
       "from": "WP-002",
       "to": "WP-010",
-      "weight": 0.2524,
+      "weight": 0.2504,
       "coactivations": 0,
       "similarity": 0.6996,
       "origin": "semantic_seed",
@@ -3789,7 +3966,7 @@
     {
       "from": "SCR:scripts/benchmark_4class_graders.py",
       "to": "SCR:scripts/run_zenodo_dual_supervision.py",
-      "weight": 0.2519,
+      "weight": 0.2499,
       "coactivations": 0,
       "similarity": 0.6724,
       "origin": "semantic_seed",
@@ -3798,25 +3975,16 @@
     {
       "from": "SCR:scripts/benchmark_4class_graders.py",
       "to": "SCR:src/sl_vision/grader.py",
-      "weight": 0.2518,
+      "weight": 0.2498,
       "coactivations": 0,
       "similarity": 0.6781,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
-      "from": "INT-002",
-      "to": "SCR:src/sl_vision/grader.py",
-      "weight": 0.2517,
-      "coactivations": 3,
-      "similarity": 0.5081,
-      "origin": "hebbian_coactivation",
-      "provenance": "associative"
-    },
-    {
       "from": "WP-005",
       "to": "WP-008",
-      "weight": 0.2517,
+      "weight": 0.2497,
       "coactivations": 0,
       "similarity": 0.7051,
       "origin": "semantic_seed",
@@ -3825,7 +3993,7 @@
     {
       "from": "SCR:src/sl_vision/morphology_features.py",
       "to": "ST-007",
-      "weight": 0.2512,
+      "weight": 0.2492,
       "coactivations": 3,
       "similarity": 0.5349,
       "origin": "hebbian_coactivation",
@@ -3834,7 +4002,7 @@
     {
       "from": "SCR:src/sl_vision/morphology_features.py",
       "to": "WP-013",
-      "weight": 0.2512,
+      "weight": 0.2492,
       "coactivations": 3,
       "similarity": 0.5837,
       "origin": "hebbian_coactivation",
@@ -3843,7 +4011,7 @@
     {
       "from": "SCR:src/sl_vision/vlm_veto.py",
       "to": "ST-007",
-      "weight": 0.2512,
+      "weight": 0.2492,
       "coactivations": 3,
       "similarity": 0.5949,
       "origin": "hebbian_coactivation",
@@ -3852,7 +4020,7 @@
     {
       "from": "SCR:src/sl_vision/vlm_veto.py",
       "to": "WP-013",
-      "weight": 0.2512,
+      "weight": 0.2492,
       "coactivations": 3,
       "similarity": 0.5987,
       "origin": "hebbian_coactivation",
@@ -3861,7 +4029,7 @@
     {
       "from": "WP-012",
       "to": "WP-013",
-      "weight": 0.2509,
+      "weight": 0.2489,
       "coactivations": 0,
       "similarity": 0.7417,
       "origin": "semantic_seed",
@@ -3870,7 +4038,7 @@
     {
       "from": "SCR:scripts/topo_3d_slice_demo.py",
       "to": "WP-009",
-      "weight": 0.2496,
+      "weight": 0.2476,
       "coactivations": 0,
       "similarity": 0.6598,
       "origin": "cross_graph_seed",
@@ -3879,7 +4047,7 @@
     {
       "from": "LT-001",
       "to": "MT-002",
-      "weight": 0.2489,
+      "weight": 0.2469,
       "coactivations": 0,
       "similarity": 0.6739,
       "origin": "semantic_seed",
@@ -3888,7 +4056,7 @@
     {
       "from": "INT-001",
       "to": "ST-003",
-      "weight": 0.2488,
+      "weight": 0.2468,
       "coactivations": 0,
       "similarity": 0.7142,
       "origin": "cross_graph_seed",
@@ -3897,7 +4065,7 @@
     {
       "from": "INT-001",
       "to": "MT-002",
-      "weight": 0.2486,
+      "weight": 0.2466,
       "coactivations": 0,
       "similarity": 0.6826,
       "origin": "cross_graph_seed",
@@ -3906,7 +4074,7 @@
     {
       "from": "WP-011",
       "to": "WP-013",
-      "weight": 0.2483,
+      "weight": 0.2463,
       "coactivations": 0,
       "similarity": 0.7206,
       "origin": "semantic_seed",
@@ -3915,16 +4083,25 @@
     {
       "from": "SCR:scripts/topo_3d_diff_demo.py",
       "to": "ST-004",
-      "weight": 0.2482,
+      "weight": 0.2462,
       "coactivations": 0,
       "similarity": 0.6467,
       "origin": "cross_graph_seed",
       "provenance": "associative"
     },
     {
+      "from": "MT-002",
+      "to": "WP-002",
+      "weight": 0.2449,
+      "coactivations": 0,
+      "similarity": 0.6492,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
       "from": "MT-001",
       "to": "SCR:src/sl_vision/evaluator.py",
-      "weight": 0.2461,
+      "weight": 0.2441,
       "coactivations": 0,
       "similarity": 0.6942,
       "origin": "cross_graph_seed",
@@ -3933,7 +4110,7 @@
     {
       "from": "ST-005",
       "to": "WP-006",
-      "weight": 0.2458,
+      "weight": 0.2438,
       "coactivations": 0,
       "similarity": 0.7618,
       "origin": "semantic_seed",
@@ -3942,16 +4119,25 @@
     {
       "from": "ST-007",
       "to": "WP-011",
-      "weight": 0.2457,
+      "weight": 0.2437,
       "coactivations": 0,
       "similarity": 0.7221,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
+      "from": "SCR:scripts/benchmark_v5_ml_graders.py",
+      "to": "SCR:scripts/run_exp_bc_fusion.py",
+      "weight": 0.243,
+      "coactivations": 0,
+      "similarity": 0.644,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
       "from": "SCR:scripts/run_zenodo_official_benchmark.py",
       "to": "ST-007",
-      "weight": 0.2447,
+      "weight": 0.2427,
       "coactivations": 0,
       "similarity": 0.6551,
       "origin": "cross_graph_seed",
@@ -3960,7 +4146,7 @@
     {
       "from": "ST-003",
       "to": "WP-002",
-      "weight": 0.2443,
+      "weight": 0.2423,
       "coactivations": 0,
       "similarity": 0.6991,
       "origin": "semantic_seed",
@@ -3969,7 +4155,7 @@
     {
       "from": "SCR:tests/test_morphology_and_vlm_veto.py",
       "to": "SCR:tests/test_tools.py",
-      "weight": 0.244,
+      "weight": 0.242,
       "coactivations": 0,
       "similarity": 0.6753,
       "origin": "semantic_seed",
@@ -3978,7 +4164,7 @@
     {
       "from": "INT-001",
       "to": "WP-007",
-      "weight": 0.2432,
+      "weight": 0.2413,
       "coactivations": 0,
       "similarity": 0.6613,
       "origin": "cross_graph_seed",
@@ -3987,7 +4173,7 @@
     {
       "from": "WP-005",
       "to": "WP-006",
-      "weight": 0.2432,
+      "weight": 0.2413,
       "coactivations": 0,
       "similarity": 0.6659,
       "origin": "semantic_seed",
@@ -3996,7 +4182,7 @@
     {
       "from": "SCR:src/sl_vision/grader.py",
       "to": "SCR:src/sl_vision/llm_client.py",
-      "weight": 0.2431,
+      "weight": 0.2412,
       "coactivations": 0,
       "similarity": 0.6357,
       "origin": "semantic_seed",
@@ -4005,7 +4191,7 @@
     {
       "from": "SCR:scripts/benchmark_physics_rules.py",
       "to": "SCR:src/sl_vision/grader.py",
-      "weight": 0.2425,
+      "weight": 0.2406,
       "coactivations": 0,
       "similarity": 0.6514,
       "origin": "semantic_seed",
@@ -4014,16 +4200,16 @@
     {
       "from": "LT-001",
       "to": "ST-003",
-      "weight": 0.242,
+      "weight": 0.2401,
       "coactivations": 0,
-      "similarity": 0.7297,
+      "similarity": 0.7157,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
       "from": "SCR:src/sl_vision/color_photometry.py",
       "to": "SCR:src/sl_vision/tools.py",
-      "weight": 0.2416,
+      "weight": 0.2397,
       "coactivations": 0,
       "similarity": 0.6477,
       "origin": "semantic_seed",
@@ -4032,7 +4218,7 @@
     {
       "from": "MT-001",
       "to": "WP-005",
-      "weight": 0.2414,
+      "weight": 0.2395,
       "coactivations": 0,
       "similarity": 0.6633,
       "origin": "semantic_seed",
@@ -4041,7 +4227,7 @@
     {
       "from": "SCR:scripts/extract_extended_features.py",
       "to": "SCR:tests/test_morphology_and_vlm_veto.py",
-      "weight": 0.2411,
+      "weight": 0.2392,
       "coactivations": 0,
       "similarity": 0.6543,
       "origin": "semantic_seed",
@@ -4050,7 +4236,7 @@
     {
       "from": "ST-005",
       "to": "WP-007",
-      "weight": 0.2411,
+      "weight": 0.2392,
       "coactivations": 0,
       "similarity": 0.6599,
       "origin": "semantic_seed",
@@ -4059,7 +4245,7 @@
     {
       "from": "SCR:src/sl_vision/__init__.py",
       "to": "WP-002",
-      "weight": 0.2395,
+      "weight": 0.2376,
       "coactivations": 0,
       "similarity": 0.6604,
       "origin": "cross_graph_seed",
@@ -4068,7 +4254,7 @@
     {
       "from": "ST-005",
       "to": "WP-009",
-      "weight": 0.2394,
+      "weight": 0.2375,
       "coactivations": 0,
       "similarity": 0.6603,
       "origin": "semantic_seed",
@@ -4077,7 +4263,7 @@
     {
       "from": "SCR:src/sl_vision/__init__.py",
       "to": "SCR:src/sl_vision/vlm_veto.py",
-      "weight": 0.2391,
+      "weight": 0.2372,
       "coactivations": 0,
       "similarity": 0.6598,
       "origin": "semantic_seed",
@@ -4086,7 +4272,7 @@
     {
       "from": "WP-009",
       "to": "WP-012",
-      "weight": 0.2389,
+      "weight": 0.237,
       "coactivations": 0,
       "similarity": 0.6596,
       "origin": "semantic_seed",
@@ -4095,7 +4281,7 @@
     {
       "from": "SCR:src/sl_vision/arc_geometry.py",
       "to": "SCR:src/sl_vision/morphology_features.py",
-      "weight": 0.2388,
+      "weight": 0.2369,
       "coactivations": 0,
       "similarity": 0.6676,
       "origin": "semantic_seed",
@@ -4104,7 +4290,7 @@
     {
       "from": "ST-003",
       "to": "ST-005",
-      "weight": 0.2387,
+      "weight": 0.2368,
       "coactivations": 0,
       "similarity": 0.6593,
       "origin": "semantic_seed",
@@ -4113,7 +4299,7 @@
     {
       "from": "WP-005",
       "to": "WP-010",
-      "weight": 0.2378,
+      "weight": 0.2359,
       "coactivations": 0,
       "similarity": 0.7067,
       "origin": "semantic_seed",
@@ -4122,16 +4308,25 @@
     {
       "from": "WP-006",
       "to": "WP-012",
-      "weight": 0.2373,
+      "weight": 0.2354,
       "coactivations": 0,
       "similarity": 0.6574,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
+      "from": "SCR:scripts/benchmark_v5_ml_graders.py",
+      "to": "SCR:scripts/run_vlm_veto_full.py",
+      "weight": 0.2345,
+      "coactivations": 0,
+      "similarity": 0.6327,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
       "from": "WP-002",
       "to": "WP-012",
-      "weight": 0.2362,
+      "weight": 0.2343,
       "coactivations": 0,
       "similarity": 0.6558,
       "origin": "semantic_seed",
@@ -4140,7 +4335,7 @@
     {
       "from": "INT-001",
       "to": "WP-005",
-      "weight": 0.2351,
+      "weight": 0.2332,
       "coactivations": 0,
       "similarity": 0.6855,
       "origin": "cross_graph_seed",
@@ -4149,7 +4344,7 @@
     {
       "from": "WP-007",
       "to": "WP-012",
-      "weight": 0.2348,
+      "weight": 0.2329,
       "coactivations": 0,
       "similarity": 0.6539,
       "origin": "semantic_seed",
@@ -4158,7 +4353,7 @@
     {
       "from": "SCR:src/sl_vision/morphology_features.py",
       "to": "SCR:src/sl_vision/tools.py",
-      "weight": 0.2345,
+      "weight": 0.2326,
       "coactivations": 0,
       "similarity": 0.657,
       "origin": "semantic_seed",
@@ -4167,7 +4362,7 @@
     {
       "from": "SCR:scripts/extract_extended_features.py",
       "to": "SCR:scripts/prepare_4class_dataset.py",
-      "weight": 0.2341,
+      "weight": 0.2322,
       "coactivations": 0,
       "similarity": 0.6529,
       "origin": "semantic_seed",
@@ -4176,7 +4371,7 @@
     {
       "from": "SCR:tests/test_mge.py",
       "to": "SCR:tests/test_tools.py",
-      "weight": 0.2341,
+      "weight": 0.2322,
       "coactivations": 0,
       "similarity": 0.6858,
       "origin": "semantic_seed",
@@ -4185,7 +4380,7 @@
     {
       "from": "SCR:scripts/extract_extended_features.py",
       "to": "SCR:src/sl_vision/dataset.py",
-      "weight": 0.2332,
+      "weight": 0.2313,
       "coactivations": 0,
       "similarity": 0.6515,
       "origin": "semantic_seed",
@@ -4194,7 +4389,7 @@
     {
       "from": "WP-008",
       "to": "WP-010",
-      "weight": 0.2332,
+      "weight": 0.2313,
       "coactivations": 0,
       "similarity": 0.6516,
       "origin": "semantic_seed",
@@ -4203,7 +4398,7 @@
     {
       "from": "SCR:scripts/run_exp_a_physics.py",
       "to": "SCR:scripts/run_exp_bc_fusion.py",
-      "weight": 0.2327,
+      "weight": 0.2308,
       "coactivations": 0,
       "similarity": 0.6509,
       "origin": "semantic_seed",
@@ -4212,7 +4407,7 @@
     {
       "from": "ST-005",
       "to": "WP-008",
-      "weight": 0.2327,
+      "weight": 0.2308,
       "coactivations": 0,
       "similarity": 0.6509,
       "origin": "semantic_seed",
@@ -4221,7 +4416,7 @@
     {
       "from": "SCR:scripts/run_experiment.py",
       "to": "SCR:scripts/run_zenodo_official_benchmark.py",
-      "weight": 0.2322,
+      "weight": 0.2303,
       "coactivations": 0,
       "similarity": 0.6475,
       "origin": "semantic_seed",
@@ -4230,7 +4425,7 @@
     {
       "from": "WP-002",
       "to": "WP-003",
-      "weight": 0.232,
+      "weight": 0.2301,
       "coactivations": 0,
       "similarity": 0.7069,
       "origin": "semantic_seed",
@@ -4239,7 +4434,7 @@
     {
       "from": "SCR:scripts/test_zoomed_vlm_dev.py",
       "to": "SCR:src/sl_vision/render.py",
-      "weight": 0.2319,
+      "weight": 0.23,
       "coactivations": 0,
       "similarity": 0.6465,
       "origin": "semantic_seed",
@@ -4248,16 +4443,25 @@
     {
       "from": "SCR:scripts/topo_3d_diff_demo.py",
       "to": "WP-009",
-      "weight": 0.2317,
+      "weight": 0.2298,
       "coactivations": 0,
       "similarity": 0.6368,
       "origin": "cross_graph_seed",
       "provenance": "associative"
     },
     {
+      "from": "SCR:scripts/benchmark_v5_ml_graders.py",
+      "to": "SCR:scripts/run_zenodo_official_benchmark.py",
+      "weight": 0.229,
+      "coactivations": 0,
+      "similarity": 0.6254,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
       "from": "WP-002",
       "to": "WP-009",
-      "weight": 0.2305,
+      "weight": 0.2287,
       "coactivations": 0,
       "similarity": 0.6478,
       "origin": "semantic_seed",
@@ -4266,7 +4470,7 @@
     {
       "from": "SCR:src/sl_vision/arc_geometry.py",
       "to": "SCR:tests/test_tools.py",
-      "weight": 0.2294,
+      "weight": 0.2276,
       "coactivations": 0,
       "similarity": 0.6066,
       "origin": "semantic_seed",
@@ -4275,7 +4479,7 @@
     {
       "from": "SCR:scripts/run_experiment.py",
       "to": "SCR:scripts/tune_vlm_veto.py",
-      "weight": 0.229,
+      "weight": 0.2272,
       "coactivations": 0,
       "similarity": 0.6455,
       "origin": "semantic_seed",
@@ -4284,7 +4488,7 @@
     {
       "from": "SCR:scripts/benchmark_4class_graders.py",
       "to": "SCR:scripts/benchmark_physics_rules.py",
-      "weight": 0.2286,
+      "weight": 0.2268,
       "coactivations": 0,
       "similarity": 0.6248,
       "origin": "semantic_seed",
@@ -4293,16 +4497,16 @@
     {
       "from": "ST-001",
       "to": "WP-004",
-      "weight": 0.2284,
+      "weight": 0.2266,
       "coactivations": 0,
-      "similarity": 0.7939,
+      "similarity": 0.755,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
       "from": "SCR:scripts/prepare_4class_dataset.py",
       "to": "SCR:scripts/prepare_full_dataset.py",
-      "weight": 0.2276,
+      "weight": 0.2258,
       "coactivations": 0,
       "similarity": 0.6436,
       "origin": "semantic_seed",
@@ -4311,7 +4515,7 @@
     {
       "from": "MT-001",
       "to": "SCR:scripts/run_experiment.py",
-      "weight": 0.2275,
+      "weight": 0.2257,
       "coactivations": 0,
       "similarity": 0.6273,
       "origin": "cross_graph_seed",
@@ -4320,7 +4524,7 @@
     {
       "from": "SCR:scripts/run_wp012_iter1.py",
       "to": "SCR:scripts/run_wp012_multiscale_cascade.py",
-      "weight": 0.227,
+      "weight": 0.2252,
       "coactivations": 0,
       "similarity": 0.6427,
       "origin": "semantic_seed",
@@ -4329,7 +4533,7 @@
     {
       "from": "INT-003",
       "to": "SCR:scripts/run_grading.py",
-      "weight": 0.2258,
+      "weight": 0.224,
       "coactivations": 0,
       "similarity": 0.641,
       "origin": "cross_graph_seed",
@@ -4338,7 +4542,7 @@
     {
       "from": "SCR:scripts/benchmark_physics_rules.py",
       "to": "SCR:tests/test_mge.py",
-      "weight": 0.2257,
+      "weight": 0.2239,
       "coactivations": 0,
       "similarity": 0.6065,
       "origin": "semantic_seed",
@@ -4347,7 +4551,7 @@
     {
       "from": "SCR:scripts/benchmark_4class_graders.py",
       "to": "SCR:scripts/run_experiment.py",
-      "weight": 0.2256,
+      "weight": 0.2238,
       "coactivations": 0,
       "similarity": 0.6407,
       "origin": "semantic_seed",
@@ -4356,7 +4560,7 @@
     {
       "from": "SCR:scripts/run_experiment.py",
       "to": "SCR:src/sl_vision/evaluator.py",
-      "weight": 0.2246,
+      "weight": 0.2228,
       "coactivations": 0,
       "similarity": 0.6695,
       "origin": "semantic_seed",
@@ -4365,7 +4569,7 @@
     {
       "from": "SCR:src/sl_vision/mge.py",
       "to": "SCR:src/sl_vision/tools.py",
-      "weight": 0.224,
+      "weight": 0.2222,
       "coactivations": 0,
       "similarity": 0.6319,
       "origin": "semantic_seed",
@@ -4374,7 +4578,7 @@
     {
       "from": "INT-002",
       "to": "ST-003",
-      "weight": 0.2239,
+      "weight": 0.2221,
       "coactivations": 0,
       "similarity": 0.6382,
       "origin": "cross_graph_seed",
@@ -4383,7 +4587,7 @@
     {
       "from": "SCR:scripts/run_exp_bc_fusion.py",
       "to": "SCR:scripts/run_wp012_multiscale_cascade.py",
-      "weight": 0.2238,
+      "weight": 0.222,
       "coactivations": 0,
       "similarity": 0.6381,
       "origin": "semantic_seed",
@@ -4392,7 +4596,7 @@
     {
       "from": "SCR:scripts/tune_vlm_veto.py",
       "to": "SCR:tests/test_morphology_and_vlm_veto.py",
-      "weight": 0.2227,
+      "weight": 0.2209,
       "coactivations": 0,
       "similarity": 0.6422,
       "origin": "semantic_seed",
@@ -4401,7 +4605,7 @@
     {
       "from": "SCR:src/sl_vision/color_photometry.py",
       "to": "WP-002",
-      "weight": 0.2221,
+      "weight": 0.2203,
       "coactivations": 0,
       "similarity": 0.634,
       "origin": "cross_graph_seed",
@@ -4410,7 +4614,7 @@
     {
       "from": "SCR:scripts/run_exp_bc_fusion.py",
       "to": "SCR:scripts/run_experiment.py",
-      "weight": 0.2212,
+      "weight": 0.2194,
       "coactivations": 0,
       "similarity": 0.6345,
       "origin": "semantic_seed",
@@ -4419,34 +4623,16 @@
     {
       "from": "SCR:src/sl_vision/color_photometry.py",
       "to": "ST-003",
-      "weight": 0.2212,
+      "weight": 0.2194,
       "coactivations": 0,
       "similarity": 0.632,
       "origin": "cross_graph_seed",
       "provenance": "associative"
     },
     {
-      "from": "SCR:src/sl_vision/agent.py",
-      "to": "SCR:src/sl_vision/render.py",
-      "weight": 0.2204,
-      "coactivations": 0,
-      "similarity": 0.6335,
-      "origin": "semantic_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "INT-001",
-      "to": "SCR:src/sl_vision/render.py",
-      "weight": 0.2203,
-      "coactivations": 0,
-      "similarity": 0.6336,
-      "origin": "cross_graph_seed",
-      "provenance": "associative"
-    },
-    {
       "from": "SCR:scripts/run_experiment.py",
       "to": "SCR:scripts/run_vlm_veto_full.py",
-      "weight": 0.2194,
+      "weight": 0.2176,
       "coactivations": 0,
       "similarity": 0.6321,
       "origin": "semantic_seed",
@@ -4455,7 +4641,7 @@
     {
       "from": "MT-001",
       "to": "SCR:src/sl_vision/llm_client.py",
-      "weight": 0.2184,
+      "weight": 0.2167,
       "coactivations": 0,
       "similarity": 0.6306,
       "origin": "cross_graph_seed",
@@ -4464,16 +4650,25 @@
     {
       "from": "SCR:scripts/run_exp_bc_fusion.py",
       "to": "SCR:scripts/run_vlm_veto_full.py",
-      "weight": 0.2184,
+      "weight": 0.2167,
       "coactivations": 0,
       "similarity": 0.6305,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
+      "from": "SCR:scripts/benchmark_mge_modes.py",
+      "to": "SCR:scripts/benchmark_v5_ml_graders.py",
+      "weight": 0.2164,
+      "coactivations": 0,
+      "similarity": 0.6086,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
       "from": "SCR:src/sl_vision/lens_hypothesis.py",
       "to": "SCR:src/sl_vision/vlm_veto.py",
-      "weight": 0.2177,
+      "weight": 0.216,
       "coactivations": 0,
       "similarity": 0.6103,
       "origin": "semantic_seed",
@@ -4482,7 +4677,7 @@
     {
       "from": "INT-001",
       "to": "SCR:src/sl_vision/llm_client.py",
-      "weight": 0.2169,
+      "weight": 0.2152,
       "coactivations": 0,
       "similarity": 0.6281,
       "origin": "cross_graph_seed",
@@ -4491,25 +4686,16 @@
     {
       "from": "SCR:scripts/run_exp_a_physics.py",
       "to": "SCR:scripts/run_wp012_iter1.py",
-      "weight": 0.2169,
+      "weight": 0.2152,
       "coactivations": 0,
       "similarity": 0.6283,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
-      "from": "INT-002",
-      "to": "SCR:src/sl_vision/tools.py",
-      "weight": 0.2168,
-      "coactivations": 0,
-      "similarity": 0.6282,
-      "origin": "cross_graph_seed",
-      "provenance": "associative"
-    },
-    {
       "from": "ST-001",
       "to": "ST-002",
-      "weight": 0.2157,
+      "weight": 0.214,
       "coactivations": 0,
       "similarity": 0.6267,
       "origin": "semantic_seed",
@@ -4518,7 +4704,7 @@
     {
       "from": "ST-001",
       "to": "ST-006",
-      "weight": 0.2146,
+      "weight": 0.2129,
       "coactivations": 0,
       "similarity": 0.6251,
       "origin": "semantic_seed",
@@ -4527,7 +4713,7 @@
     {
       "from": "SCR:src/sl_vision/evaluator.py",
       "to": "SCR:src/sl_vision/vlm_veto.py",
-      "weight": 0.2145,
+      "weight": 0.2128,
       "coactivations": 0,
       "similarity": 0.6249,
       "origin": "semantic_seed",
@@ -4536,7 +4722,7 @@
     {
       "from": "SCR:scripts/benchmark_4class_graders.py",
       "to": "SCR:scripts/prepare_4class_dataset.py",
-      "weight": 0.2142,
+      "weight": 0.2125,
       "coactivations": 0,
       "similarity": 0.6245,
       "origin": "semantic_seed",
@@ -4545,7 +4731,7 @@
     {
       "from": "SCR:scripts/benchmark_4class_graders.py",
       "to": "SCR:scripts/run_zenodo_official_benchmark.py",
-      "weight": 0.2142,
+      "weight": 0.2125,
       "coactivations": 0,
       "similarity": 0.6235,
       "origin": "semantic_seed",
@@ -4554,7 +4740,7 @@
     {
       "from": "SCR:src/sl_vision/arc_geometry.py",
       "to": "SCR:src/sl_vision/render.py",
-      "weight": 0.213,
+      "weight": 0.2113,
       "coactivations": 0,
       "similarity": 0.6449,
       "origin": "semantic_seed",
@@ -4563,16 +4749,34 @@
     {
       "from": "ST-002",
       "to": "ST-005",
-      "weight": 0.2129,
+      "weight": 0.2112,
       "coactivations": 0,
       "similarity": 0.6272,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
+      "from": "SCR:paper/scripts/make_figures.py",
+      "to": "SCR:src/sl_vision/grader.py",
+      "weight": 0.211,
+      "coactivations": 0,
+      "similarity": 0.5947,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "ST-002",
+      "to": "WP-006",
+      "weight": 0.2085,
+      "coactivations": 0,
+      "similarity": 0.6003,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
       "from": "ST-002",
       "to": "ST-006",
-      "weight": 0.2085,
+      "weight": 0.2068,
       "coactivations": 0,
       "similarity": 0.6164,
       "origin": "semantic_seed",
@@ -4581,7 +4785,7 @@
     {
       "from": "SCR:src/sl_vision/color_photometry.py",
       "to": "SCR:tests/test_mge.py",
-      "weight": 0.2079,
+      "weight": 0.2062,
       "coactivations": 0,
       "similarity": 0.604,
       "origin": "semantic_seed",
@@ -4590,7 +4794,7 @@
     {
       "from": "SCR:src/sl_vision/mge.py",
       "to": "SCR:src/sl_vision/morphology_features.py",
-      "weight": 0.2074,
+      "weight": 0.2057,
       "coactivations": 0,
       "similarity": 0.6059,
       "origin": "semantic_seed",
@@ -4599,7 +4803,7 @@
     {
       "from": "ST-001",
       "to": "WP-002",
-      "weight": 0.2074,
+      "weight": 0.2057,
       "coactivations": 0,
       "similarity": 0.6149,
       "origin": "semantic_seed",
@@ -4608,16 +4812,34 @@
     {
       "from": "SCR:src/sl_vision/__init__.py",
       "to": "SCR:src/sl_vision/lens_hypothesis.py",
-      "weight": 0.207,
+      "weight": 0.2053,
       "coactivations": 0,
       "similarity": 0.596,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
+      "from": "SCR:paper/scripts/make_figures.py",
+      "to": "SCR:scripts/run_grading.py",
+      "weight": 0.2042,
+      "coactivations": 0,
+      "similarity": 0.588,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:paper/scripts/make_figures.py",
+      "to": "SCR:src/sl_vision/render.py",
+      "weight": 0.2042,
+      "coactivations": 0,
+      "similarity": 0.5896,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
       "from": "SCR:scripts/extract_extended_features.py",
       "to": "SCR:src/sl_vision/tools.py",
-      "weight": 0.2058,
+      "weight": 0.2042,
       "coactivations": 0,
       "similarity": 0.6127,
       "origin": "semantic_seed",
@@ -4626,7 +4848,7 @@
     {
       "from": "LT-001",
       "to": "ST-002",
-      "weight": 0.2043,
+      "weight": 0.2027,
       "coactivations": 0,
       "similarity": 0.6105,
       "origin": "semantic_seed",
@@ -4635,7 +4857,7 @@
     {
       "from": "SCR:scripts/run_grading.py",
       "to": "SCR:scripts/run_zenodo_official_benchmark.py",
-      "weight": 0.2038,
+      "weight": 0.2022,
       "coactivations": 0,
       "similarity": 0.6082,
       "origin": "semantic_seed",
@@ -4644,7 +4866,7 @@
     {
       "from": "SCR:scripts/run_experiment.py",
       "to": "SCR:src/sl_vision/dataset.py",
-      "weight": 0.2031,
+      "weight": 0.2015,
       "coactivations": 0,
       "similarity": 0.5913,
       "origin": "semantic_seed",
@@ -4653,25 +4875,43 @@
     {
       "from": "SCR:src/sl_vision/branch_tree.py",
       "to": "SCR:src/sl_vision/vlm_veto.py",
-      "weight": 0.2028,
+      "weight": 0.2012,
       "coactivations": 0,
       "similarity": 0.6015,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
+      "from": "SCR:paper/scripts/make_figures.py",
+      "to": "SCR:src/sl_vision/reporter.py",
+      "weight": 0.2,
+      "coactivations": 0,
+      "similarity": 0.5849,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
       "from": "SCR:scripts/run_grading.py",
       "to": "SCR:scripts/run_zenodo_dual_supervision.py",
-      "weight": 0.2009,
+      "weight": 0.1993,
       "coactivations": 0,
       "similarity": 0.601,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
+      "from": "SCR:scripts/benchmark_v5_ml_graders.py",
+      "to": "SCR:tests/test_dataset.py",
+      "weight": 0.1988,
+      "coactivations": 0,
+      "similarity": 0.5851,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
       "from": "SCR:scripts/topo_3d_slice_demo.py",
       "to": "SCR:src/sl_vision/tools.py",
-      "weight": 0.2004,
+      "weight": 0.1988,
       "coactivations": 0,
       "similarity": 0.6049,
       "origin": "semantic_seed",
@@ -4680,7 +4920,7 @@
     {
       "from": "MT-001",
       "to": "WP-001",
-      "weight": 0.2,
+      "weight": 0.1984,
       "coactivations": 0,
       "similarity": 0.7051,
       "origin": "semantic_seed",
@@ -4689,16 +4929,25 @@
     {
       "from": "SCR:src/sl_vision/color_photometry.py",
       "to": "SCR:src/sl_vision/morphology_features.py",
-      "weight": 0.1998,
+      "weight": 0.1982,
       "coactivations": 0,
       "similarity": 0.6041,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
+      "from": "SCR:paper/scripts/make_figures.py",
+      "to": "SCR:scripts/run_exp_a_physics.py",
+      "weight": 0.1972,
+      "coactivations": 0,
+      "similarity": 0.5973,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
       "from": "INT-001",
       "to": "SCR:tests/test_tools.py",
-      "weight": 0.1985,
+      "weight": 0.1969,
       "coactivations": 0,
       "similarity": 0.6148,
       "origin": "cross_graph_seed",
@@ -4707,7 +4956,7 @@
     {
       "from": "SCR:scripts/test_zoomed_vlm_dev.py",
       "to": "SCR:scripts/tune_vlm_veto.py",
-      "weight": 0.198,
+      "weight": 0.1964,
       "coactivations": 0,
       "similarity": 0.6015,
       "origin": "semantic_seed",
@@ -4716,16 +4965,25 @@
     {
       "from": "INT-003",
       "to": "SCR:src/sl_vision/mge.py",
-      "weight": 0.1978,
+      "weight": 0.1962,
       "coactivations": 2,
       "similarity": 0.4433,
       "origin": "hebbian_coactivation",
       "provenance": "associative"
     },
     {
+      "from": "SCR:paper/scripts/make_figures.py",
+      "to": "SCR:src/sl_vision/__init__.py",
+      "weight": 0.1962,
+      "coactivations": 0,
+      "similarity": 0.5885,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
       "from": "SCR:src/sl_vision/grader.py",
       "to": "SCR:src/sl_vision/mge.py",
-      "weight": 0.1978,
+      "weight": 0.1962,
       "coactivations": 2,
       "similarity": 0.4713,
       "origin": "hebbian_coactivation",
@@ -4734,7 +4992,7 @@
     {
       "from": "SCR:src/sl_vision/__init__.py",
       "to": "SCR:src/sl_vision/branch_tree.py",
-      "weight": 0.1974,
+      "weight": 0.1958,
       "coactivations": 0,
       "similarity": 0.5844,
       "origin": "semantic_seed",
@@ -4743,7 +5001,7 @@
     {
       "from": "INT-002",
       "to": "SCR:src/sl_vision/mge.py",
-      "weight": 0.1973,
+      "weight": 0.1957,
       "coactivations": 2,
       "similarity": 0.5023,
       "origin": "hebbian_coactivation",
@@ -4752,7 +5010,7 @@
     {
       "from": "SCR:src/sl_vision/color_photometry.py",
       "to": "SPEC-001",
-      "weight": 0.1973,
+      "weight": 0.1957,
       "coactivations": 2,
       "similarity": 0.5366,
       "origin": "hebbian_coactivation",
@@ -4761,7 +5019,7 @@
     {
       "from": "SCR:src/sl_vision/color_photometry.py",
       "to": "ST-007",
-      "weight": 0.1973,
+      "weight": 0.1957,
       "coactivations": 2,
       "similarity": 0.4883,
       "origin": "hebbian_coactivation",
@@ -4770,7 +5028,7 @@
     {
       "from": "SCR:src/sl_vision/color_photometry.py",
       "to": "WP-013",
-      "weight": 0.1973,
+      "weight": 0.1957,
       "coactivations": 2,
       "similarity": 0.5034,
       "origin": "hebbian_coactivation",
@@ -4779,7 +5037,7 @@
     {
       "from": "SCR:scripts/extract_extended_features.py",
       "to": "SCR:scripts/prepare_full_dataset.py",
-      "weight": 0.1958,
+      "weight": 0.1942,
       "coactivations": 0,
       "similarity": 0.5984,
       "origin": "semantic_seed",
@@ -4788,7 +5046,7 @@
     {
       "from": "SCR:scripts/run_exp_bc_fusion.py",
       "to": "SCR:scripts/run_zenodo_official_benchmark.py",
-      "weight": 0.1957,
+      "weight": 0.1941,
       "coactivations": 0,
       "similarity": 0.5968,
       "origin": "semantic_seed",
@@ -4797,7 +5055,7 @@
     {
       "from": "SCR:scripts/run_exp_bc_fusion.py",
       "to": "SCR:scripts/tune_vlm_veto.py",
-      "weight": 0.1954,
+      "weight": 0.1938,
       "coactivations": 0,
       "similarity": 0.5979,
       "origin": "semantic_seed",
@@ -4806,16 +5064,61 @@
     {
       "from": "SCR:scripts/run_twostage_sl_abc.py",
       "to": "SCR:scripts/run_wp012_iter1.py",
-      "weight": 0.1953,
+      "weight": 0.1937,
       "coactivations": 0,
       "similarity": 0.5977,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
+      "from": "INT-001",
+      "to": "SCR:scripts/run_experiment.py",
+      "weight": 0.1934,
+      "coactivations": 2,
+      "similarity": 0.5142,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-002",
+      "to": "SCR:scripts/run_experiment.py",
+      "weight": 0.1934,
+      "coactivations": 2,
+      "similarity": 0.3438,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-003",
+      "to": "SCR:scripts/run_experiment.py",
+      "weight": 0.1934,
+      "coactivations": 2,
+      "similarity": 0.4462,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:scripts/run_experiment.py",
+      "to": "ST-007",
+      "weight": 0.1934,
+      "coactivations": 2,
+      "similarity": 0.5282,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:scripts/run_experiment.py",
+      "to": "WP-013",
+      "weight": 0.1934,
+      "coactivations": 2,
+      "similarity": 0.5264,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
       "from": "SCR:scripts/benchmark_4class_graders.py",
       "to": "SCR:scripts/benchmark_mge_modes.py",
-      "weight": 0.1944,
+      "weight": 0.1928,
       "coactivations": 0,
       "similarity": 0.592,
       "origin": "semantic_seed",
@@ -4824,7 +5127,7 @@
     {
       "from": "SCR:scripts/topo_3d_diff_demo.py",
       "to": "SCR:src/sl_vision/render.py",
-      "weight": 0.1944,
+      "weight": 0.1928,
       "coactivations": 0,
       "similarity": 0.5965,
       "origin": "semantic_seed",
@@ -4833,7 +5136,7 @@
     {
       "from": "SCR:scripts/topo_3d_slice_demo.py",
       "to": "SCR:src/sl_vision/io_utils.py",
-      "weight": 0.1932,
+      "weight": 0.1917,
       "coactivations": 0,
       "similarity": 0.5947,
       "origin": "semantic_seed",
@@ -4842,7 +5145,7 @@
     {
       "from": "SCR:scripts/run_vlm_veto_full.py",
       "to": "SCR:scripts/test_zoomed_vlm_dev.py",
-      "weight": 0.1925,
+      "weight": 0.191,
       "coactivations": 0,
       "similarity": 0.5937,
       "origin": "semantic_seed",
@@ -4851,7 +5154,7 @@
     {
       "from": "SCR:src/sl_vision/grader.py",
       "to": "SCR:src/sl_vision/morphology_features.py",
-      "weight": 0.1925,
+      "weight": 0.191,
       "coactivations": 2,
       "similarity": 0.5842,
       "origin": "hebbian_coactivation",
@@ -4860,7 +5163,7 @@
     {
       "from": "SCR:src/sl_vision/lens_hypothesis.py",
       "to": "WP-002",
-      "weight": 0.1918,
+      "weight": 0.1903,
       "coactivations": 0,
       "similarity": 0.5757,
       "origin": "cross_graph_seed",
@@ -4869,7 +5172,7 @@
     {
       "from": "MT-001",
       "to": "SCR:scripts/tune_vlm_veto.py",
-      "weight": 0.1917,
+      "weight": 0.1902,
       "coactivations": 0,
       "similarity": 0.5926,
       "origin": "cross_graph_seed",
@@ -4878,7 +5181,7 @@
     {
       "from": "SCR:scripts/run_exp_a_physics.py",
       "to": "SCR:scripts/run_experiment.py",
-      "weight": 0.1917,
+      "weight": 0.1902,
       "coactivations": 0,
       "similarity": 0.5925,
       "origin": "semantic_seed",
@@ -4887,7 +5190,7 @@
     {
       "from": "SCR:src/sl_vision/agent.py",
       "to": "SCR:src/sl_vision/reporter.py",
-      "weight": 0.191,
+      "weight": 0.1895,
       "coactivations": 0,
       "similarity": 0.5746,
       "origin": "semantic_seed",
@@ -4896,7 +5199,7 @@
     {
       "from": "SCR:scripts/benchmark_mge_modes.py",
       "to": "SCR:scripts/run_zenodo_dual_supervision.py",
-      "weight": 0.1902,
+      "weight": 0.1887,
       "coactivations": 0,
       "similarity": 0.5861,
       "origin": "semantic_seed",
@@ -4905,7 +5208,7 @@
     {
       "from": "SCR:src/sl_vision/reporter.py",
       "to": "WP-011",
-      "weight": 0.19,
+      "weight": 0.1885,
       "coactivations": 0,
       "similarity": 0.5902,
       "origin": "cross_graph_seed",
@@ -4914,7 +5217,7 @@
     {
       "from": "INT-002",
       "to": "WP-011",
-      "weight": 0.1895,
+      "weight": 0.188,
       "coactivations": 2,
       "similarity": 0.746,
       "origin": "hebbian_coactivation",
@@ -4923,7 +5226,7 @@
     {
       "from": "INT-002",
       "to": "WP-012",
-      "weight": 0.1895,
+      "weight": 0.188,
       "coactivations": 2,
       "similarity": 0.7847,
       "origin": "hebbian_coactivation",
@@ -4932,7 +5235,7 @@
     {
       "from": "INT-003",
       "to": "WP-012",
-      "weight": 0.1895,
+      "weight": 0.188,
       "coactivations": 2,
       "similarity": 0.8182,
       "origin": "hebbian_coactivation",
@@ -4941,7 +5244,7 @@
     {
       "from": "SCR:src/sl_vision/render.py",
       "to": "SCR:tests/test_tools.py",
-      "weight": 0.1895,
+      "weight": 0.188,
       "coactivations": 0,
       "similarity": 0.595,
       "origin": "semantic_seed",
@@ -4950,7 +5253,7 @@
     {
       "from": "SCR:src/sl_vision/color_photometry.py",
       "to": "SCR:src/sl_vision/io_utils.py",
-      "weight": 0.1892,
+      "weight": 0.1877,
       "coactivations": 0,
       "similarity": 0.585,
       "origin": "semantic_seed",
@@ -4959,16 +5262,25 @@
     {
       "from": "SCR:scripts/extract_extended_features.py",
       "to": "SCR:scripts/run_exp_a_physics.py",
-      "weight": 0.1887,
+      "weight": 0.1872,
       "coactivations": 0,
       "similarity": 0.5883,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
+      "from": "SCR:paper/scripts/make_figures.py",
+      "to": "SCR:src/sl_vision/tools.py",
+      "weight": 0.1868,
+      "coactivations": 0,
+      "similarity": 0.569,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
       "from": "SCR:scripts/run_vlm_veto_full.py",
       "to": "SCR:scripts/run_wp012_multiscale_cascade.py",
-      "weight": 0.1883,
+      "weight": 0.1868,
       "coactivations": 0,
       "similarity": 0.5878,
       "origin": "semantic_seed",
@@ -4977,7 +5289,7 @@
     {
       "from": "SCR:src/sl_vision/arc_geometry.py",
       "to": "SCR:src/sl_vision/tools.py",
-      "weight": 0.1876,
+      "weight": 0.1861,
       "coactivations": 0,
       "similarity": 0.6011,
       "origin": "semantic_seed",
@@ -4986,7 +5298,7 @@
     {
       "from": "SCR:src/sl_vision/lens_hypothesis.py",
       "to": "SCR:src/sl_vision/tools.py",
-      "weight": 0.1872,
+      "weight": 0.1857,
       "coactivations": 0,
       "similarity": 0.5695,
       "origin": "semantic_seed",
@@ -4995,7 +5307,7 @@
     {
       "from": "SCR:scripts/benchmark_mge_modes.py",
       "to": "SCR:scripts/run_grading.py",
-      "weight": 0.187,
+      "weight": 0.1855,
       "coactivations": 0,
       "similarity": 0.5816,
       "origin": "semantic_seed",
@@ -5004,7 +5316,7 @@
     {
       "from": "SCR:src/sl_vision/mge.py",
       "to": "WP-002",
-      "weight": 0.1868,
+      "weight": 0.1853,
       "coactivations": 0,
       "similarity": 0.5813,
       "origin": "cross_graph_seed",
@@ -5013,7 +5325,7 @@
     {
       "from": "SCR:scripts/prepare_4class_dataset.py",
       "to": "SCR:scripts/run_experiment.py",
-      "weight": 0.1867,
+      "weight": 0.1852,
       "coactivations": 0,
       "similarity": 0.5855,
       "origin": "semantic_seed",
@@ -5022,7 +5334,7 @@
     {
       "from": "SCR:scripts/run_experiment.py",
       "to": "SCR:scripts/run_twostage_sl_abc.py",
-      "weight": 0.1861,
+      "weight": 0.1846,
       "coactivations": 0,
       "similarity": 0.5845,
       "origin": "semantic_seed",
@@ -5031,7 +5343,7 @@
     {
       "from": "SCR:scripts/run_twostage_sl_abc.py",
       "to": "SCR:scripts/run_zenodo_dual_supervision.py",
-      "weight": 0.1858,
+      "weight": 0.1843,
       "coactivations": 0,
       "similarity": 0.5799,
       "origin": "semantic_seed",
@@ -5040,16 +5352,25 @@
     {
       "from": "SCR:scripts/tune_vlm_veto.py",
       "to": "SCR:src/sl_vision/agent.py",
-      "weight": 0.1858,
+      "weight": 0.1843,
       "coactivations": 0,
       "similarity": 0.5841,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
+      "from": "SCR:tests/test_branch_tree.py",
+      "to": "ST-001",
+      "weight": 0.1843,
+      "coactivations": 0,
+      "similarity": 0.5665,
+      "origin": "cross_graph_seed",
+      "provenance": "associative"
+    },
+    {
       "from": "SCR:src/sl_vision/render.py",
       "to": "SCR:src/sl_vision/reporter.py",
-      "weight": 0.1853,
+      "weight": 0.1838,
       "coactivations": 0,
       "similarity": 0.5699,
       "origin": "semantic_seed",
@@ -5058,7 +5379,7 @@
     {
       "from": "SCR:src/sl_vision/evaluator.py",
       "to": "SCR:src/sl_vision/reporter.py",
-      "weight": 0.1851,
+      "weight": 0.1836,
       "coactivations": 0,
       "similarity": 0.5776,
       "origin": "semantic_seed",
@@ -5067,7 +5388,7 @@
     {
       "from": "INT-001",
       "to": "SCR:src/sl_vision/lens_hypothesis.py",
-      "weight": 0.1846,
+      "weight": 0.1831,
       "coactivations": 0,
       "similarity": 0.5662,
       "origin": "cross_graph_seed",
@@ -5076,7 +5397,7 @@
     {
       "from": "SCR:src/sl_vision/__init__.py",
       "to": "SCR:src/sl_vision/io_utils.py",
-      "weight": 0.184,
+      "weight": 0.1825,
       "coactivations": 0,
       "similarity": 0.5817,
       "origin": "semantic_seed",
@@ -5085,7 +5406,7 @@
     {
       "from": "SCR:scripts/topo_3d_slice_demo.py",
       "to": "SCR:src/sl_vision/render.py",
-      "weight": 0.1838,
+      "weight": 0.1823,
       "coactivations": 0,
       "similarity": 0.5813,
       "origin": "semantic_seed",
@@ -5094,7 +5415,7 @@
     {
       "from": "SCR:tests/test_mge.py",
       "to": "SCR:tests/test_morphology_and_vlm_veto.py",
-      "weight": 0.1836,
+      "weight": 0.1821,
       "coactivations": 0,
       "similarity": 0.6043,
       "origin": "semantic_seed",
@@ -5103,7 +5424,7 @@
     {
       "from": "SCR:scripts/benchmark_mge_modes.py",
       "to": "SCR:tests/test_mge.py",
-      "weight": 0.1815,
+      "weight": 0.18,
       "coactivations": 0,
       "similarity": 0.5895,
       "origin": "semantic_seed",
@@ -5112,7 +5433,7 @@
     {
       "from": "SCR:scripts/run_twostage_sl_abc.py",
       "to": "ST-007",
-      "weight": 0.1776,
+      "weight": 0.1762,
       "coactivations": 0,
       "similarity": 0.5686,
       "origin": "cross_graph_seed",
@@ -5121,7 +5442,7 @@
     {
       "from": "SCR:scripts/topo_3d_slice_demo.py",
       "to": "WP-002",
-      "weight": 0.1769,
+      "weight": 0.1755,
       "coactivations": 0,
       "similarity": 0.5715,
       "origin": "cross_graph_seed",
@@ -5130,7 +5451,7 @@
     {
       "from": "SCR:scripts/benchmark_4class_graders.py",
       "to": "SCR:scripts/run_exp_a_physics.py",
-      "weight": 0.176,
+      "weight": 0.1746,
       "coactivations": 0,
       "similarity": 0.5703,
       "origin": "semantic_seed",
@@ -5139,7 +5460,7 @@
     {
       "from": "SCR:scripts/run_exp_a_physics.py",
       "to": "SCR:scripts/run_grading.py",
-      "weight": 0.1757,
+      "weight": 0.1743,
       "coactivations": 0,
       "similarity": 0.5698,
       "origin": "semantic_seed",
@@ -5148,7 +5469,7 @@
     {
       "from": "MT-001",
       "to": "SCR:tests/test_agent_loop.py",
-      "weight": 0.1695,
+      "weight": 0.1681,
       "coactivations": 0,
       "similarity": 0.5965,
       "origin": "cross_graph_seed",
@@ -5157,7 +5478,7 @@
     {
       "from": "WP-001",
       "to": "WP-003",
-      "weight": 0.1693,
+      "weight": 0.1679,
       "coactivations": 0,
       "similarity": 0.6906,
       "origin": "semantic_seed",
@@ -5166,7 +5487,7 @@
     {
       "from": "SCR:scripts/prepare_full_dataset.py",
       "to": "SCR:scripts/run_experiment.py",
-      "weight": 0.1689,
+      "weight": 0.1675,
       "coactivations": 0,
       "similarity": 0.5601,
       "origin": "semantic_seed",
@@ -5175,7 +5496,7 @@
     {
       "from": "SCR:scripts/run_wp012_iter1.py",
       "to": "SCR:scripts/test_zoomed_vlm_dev.py",
-      "weight": 0.1665,
+      "weight": 0.1652,
       "coactivations": 0,
       "similarity": 0.5568,
       "origin": "semantic_seed",
@@ -5184,7 +5505,7 @@
     {
       "from": "SCR:scripts/run_grading.py",
       "to": "SCR:scripts/run_twostage_sl_abc.py",
-      "weight": 0.1657,
+      "weight": 0.1644,
       "coactivations": 0,
       "similarity": 0.5556,
       "origin": "semantic_seed",
@@ -5193,7 +5514,7 @@
     {
       "from": "SCR:scripts/prepare_full_dataset.py",
       "to": "SCR:tests/test_dataset.py",
-      "weight": 0.1651,
+      "weight": 0.1638,
       "coactivations": 0,
       "similarity": 0.5548,
       "origin": "semantic_seed",
@@ -5202,7 +5523,7 @@
     {
       "from": "SCR:src/sl_vision/__init__.py",
       "to": "SCR:src/sl_vision/nn_preselector.py",
-      "weight": 0.1649,
+      "weight": 0.1636,
       "coactivations": 0,
       "similarity": 0.5546,
       "origin": "semantic_seed",
@@ -5211,7 +5532,7 @@
     {
       "from": "SCR:scripts/run_exp_bc_fusion.py",
       "to": "SCR:scripts/run_wp012_iter1.py",
-      "weight": 0.1628,
+      "weight": 0.1615,
       "coactivations": 0,
       "similarity": 0.5515,
       "origin": "semantic_seed",
@@ -5220,7 +5541,7 @@
     {
       "from": "SCR:src/sl_vision/arc_geometry.py",
       "to": "SCR:src/sl_vision/io_utils.py",
-      "weight": 0.1606,
+      "weight": 0.1593,
       "coactivations": 0,
       "similarity": 0.5638,
       "origin": "semantic_seed",
@@ -5229,7 +5550,7 @@
     {
       "from": "SCR:scripts/prepare_4class_dataset.py",
       "to": "SCR:scripts/run_twostage_sl_abc.py",
-      "weight": 0.1594,
+      "weight": 0.1581,
       "coactivations": 0,
       "similarity": 0.5465,
       "origin": "semantic_seed",
@@ -5238,16 +5559,16 @@
     {
       "from": "SCR:src/sl_vision/__init__.py",
       "to": "SCR:tests/test_agent_loop.py",
-      "weight": 0.1572,
+      "weight": 0.1559,
       "coactivations": 0,
-      "similarity": 0.5435,
+      "similarity": 0.5728,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
       "from": "SCR:scripts/run_vlm_veto_full.py",
       "to": "SCR:src/sl_vision/branch_tree.py",
-      "weight": 0.1557,
+      "weight": 0.1545,
       "coactivations": 0,
       "similarity": 0.5385,
       "origin": "semantic_seed",
@@ -5256,7 +5577,7 @@
     {
       "from": "SCR:tests/test_branch_tree.py",
       "to": "SCR:tests/test_dataset.py",
-      "weight": 0.1553,
+      "weight": 0.1541,
       "coactivations": 0,
       "similarity": 0.5293,
       "origin": "semantic_seed",
@@ -5265,7 +5586,7 @@
     {
       "from": "SCR:tests/test_agent_loop.py",
       "to": "ST-001",
-      "weight": 0.1548,
+      "weight": 0.1536,
       "coactivations": 0,
       "similarity": 0.5936,
       "origin": "cross_graph_seed",
@@ -5274,7 +5595,7 @@
     {
       "from": "SCR:scripts/topo_3d_diff_demo.py",
       "to": "SCR:src/sl_vision/arc_geometry.py",
-      "weight": 0.1541,
+      "weight": 0.1529,
       "coactivations": 0,
       "similarity": 0.5392,
       "origin": "semantic_seed",
@@ -5283,7 +5604,7 @@
     {
       "from": "SCR:scripts/topo_3d_diff_demo.py",
       "to": "SCR:src/sl_vision/tools.py",
-      "weight": 0.1514,
+      "weight": 0.1502,
       "coactivations": 0,
       "similarity": 0.5353,
       "origin": "semantic_seed",
@@ -5292,7 +5613,7 @@
     {
       "from": "SCR:scripts/prepare_4class_dataset.py",
       "to": "SCR:scripts/run_wp012_iter1.py",
-      "weight": 0.1479,
+      "weight": 0.1467,
       "coactivations": 0,
       "similarity": 0.5302,
       "origin": "semantic_seed",
@@ -5301,16 +5622,403 @@
     {
       "from": "INT-001",
       "to": "SCR:src/sl_vision/nn_preselector.py",
-      "weight": 0.1427,
+      "weight": 0.1416,
       "coactivations": 0,
       "similarity": 0.5231,
       "origin": "cross_graph_seed",
       "provenance": "associative"
     },
     {
+      "from": "INT-001",
+      "to": "SCR:src/sl_vision/branch_tree.py",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.4936,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-002",
+      "to": "SCR:src/sl_vision/agent.py",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.4347,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-002",
+      "to": "SCR:src/sl_vision/branch_tree.py",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.3771,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-002",
+      "to": "SCR:src/sl_vision/render.py",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.483,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-002",
+      "to": "ST-001",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.5012,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-003",
+      "to": "SCR:src/sl_vision/agent.py",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.4617,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-003",
+      "to": "SCR:src/sl_vision/branch_tree.py",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.392,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-003",
+      "to": "SCR:src/sl_vision/render.py",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.4684,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-003",
+      "to": "SCR:src/sl_vision/tools.py",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.4821,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-003",
+      "to": "ST-001",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.5333,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "LT-001",
+      "to": "SCR:scripts/run_experiment.py",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.4736,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "LT-001",
+      "to": "SCR:src/sl_vision/branch_tree.py",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.568,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "LT-001",
+      "to": "SCR:src/sl_vision/grader.py",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.5949,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "LT-001",
+      "to": "SCR:src/sl_vision/render.py",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.577,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "LT-001",
+      "to": "SCR:src/sl_vision/tools.py",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.5732,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "LT-001",
+      "to": "ST-007",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.5925,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "LT-001",
+      "to": "WP-013",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.596,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:scripts/run_experiment.py",
+      "to": "SCR:src/sl_vision/agent.py",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.5325,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:scripts/run_experiment.py",
+      "to": "SCR:src/sl_vision/branch_tree.py",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.4472,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:scripts/run_experiment.py",
+      "to": "SCR:src/sl_vision/render.py",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.45,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:scripts/run_experiment.py",
+      "to": "ST-001",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.5621,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/sl_vision/agent.py",
+      "to": "SCR:src/sl_vision/branch_tree.py",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.5197,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/sl_vision/agent.py",
+      "to": "SCR:src/sl_vision/grader.py",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.5877,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/sl_vision/agent.py",
+      "to": "ST-007",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.5199,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/sl_vision/agent.py",
+      "to": "WP-013",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.4991,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/sl_vision/branch_tree.py",
+      "to": "SCR:src/sl_vision/grader.py",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.4993,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/sl_vision/branch_tree.py",
+      "to": "SCR:src/sl_vision/render.py",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.491,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/sl_vision/branch_tree.py",
+      "to": "SCR:src/sl_vision/tools.py",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.4671,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/sl_vision/branch_tree.py",
+      "to": "SPEC-001",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.4876,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/sl_vision/branch_tree.py",
+      "to": "ST-007",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.4935,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/sl_vision/branch_tree.py",
+      "to": "WP-013",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.4672,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/sl_vision/grader.py",
+      "to": "SCR:src/sl_vision/render.py",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.54,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/sl_vision/grader.py",
+      "to": "SCR:src/sl_vision/tools.py",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.529,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/sl_vision/grader.py",
+      "to": "ST-001",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.5568,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/sl_vision/render.py",
+      "to": "SPEC-001",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.5463,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/sl_vision/render.py",
+      "to": "ST-001",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.5353,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/sl_vision/render.py",
+      "to": "ST-007",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.5115,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/sl_vision/render.py",
+      "to": "WP-013",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.5107,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/sl_vision/tools.py",
+      "to": "ST-001",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.4486,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/sl_vision/tools.py",
+      "to": "ST-007",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.48,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/sl_vision/tools.py",
+      "to": "WP-013",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.5047,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "ST-001",
+      "to": "ST-007",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.6308,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
+      "from": "ST-001",
+      "to": "WP-013",
+      "weight": 0.14,
+      "coactivations": 1,
+      "similarity": 0.5896,
+      "origin": "hebbian_coactivation",
+      "provenance": "associative"
+    },
+    {
       "from": "SCR:src/sl_vision/nn_preselector.py",
       "to": "ST-005",
-      "weight": 0.14,
+      "weight": 0.1389,
       "coactivations": 0,
       "similarity": 0.5518,
       "origin": "cross_graph_seed",
@@ -5319,7 +6027,7 @@
     {
       "from": "INT-003",
       "to": "SCR:src/sl_vision/color_photometry.py",
-      "weight": 0.1378,
+      "weight": 0.1367,
       "coactivations": 1,
       "similarity": 0.5429,
       "origin": "hebbian_coactivation",
@@ -5328,7 +6036,7 @@
     {
       "from": "SCR:src/sl_vision/color_photometry.py",
       "to": "SCR:src/sl_vision/grader.py",
-      "weight": 0.1378,
+      "weight": 0.1367,
       "coactivations": 1,
       "similarity": 0.5432,
       "origin": "hebbian_coactivation",
@@ -5337,7 +6045,7 @@
     {
       "from": "SCR:scripts/prepare_full_dataset.py",
       "to": "WP-001",
-      "weight": 0.1367,
+      "weight": 0.1356,
       "coactivations": 0,
       "similarity": 0.5143,
       "origin": "cross_graph_seed",
@@ -5346,7 +6054,7 @@
     {
       "from": "SCR:tests/test_agent_loop.py",
       "to": "SCR:tests/test_branch_tree.py",
-      "weight": 0.1347,
+      "weight": 0.1336,
       "coactivations": 0,
       "similarity": 0.5036,
       "origin": "semantic_seed",
@@ -5354,17 +6062,8 @@
     },
     {
       "from": "INT-001",
-      "to": "SCR:scripts/run_experiment.py",
-      "weight": 0.1345,
-      "coactivations": 1,
-      "similarity": 0.5142,
-      "origin": "hebbian_coactivation",
-      "provenance": "associative"
-    },
-    {
-      "from": "INT-001",
       "to": "SCR:scripts/run_zenodo_dual_supervision.py",
-      "weight": 0.1345,
+      "weight": 0.1334,
       "coactivations": 1,
       "similarity": 0.5016,
       "origin": "hebbian_coactivation",
@@ -5372,17 +6071,8 @@
     },
     {
       "from": "INT-002",
-      "to": "SCR:scripts/run_experiment.py",
-      "weight": 0.1345,
-      "coactivations": 1,
-      "similarity": 0.3438,
-      "origin": "hebbian_coactivation",
-      "provenance": "associative"
-    },
-    {
-      "from": "INT-002",
       "to": "SCR:scripts/run_zenodo_dual_supervision.py",
-      "weight": 0.1345,
+      "weight": 0.1334,
       "coactivations": 1,
       "similarity": 0.4015,
       "origin": "hebbian_coactivation",
@@ -5390,17 +6080,8 @@
     },
     {
       "from": "INT-003",
-      "to": "SCR:scripts/run_experiment.py",
-      "weight": 0.1345,
-      "coactivations": 1,
-      "similarity": 0.4462,
-      "origin": "hebbian_coactivation",
-      "provenance": "associative"
-    },
-    {
-      "from": "INT-003",
       "to": "SCR:scripts/run_zenodo_dual_supervision.py",
-      "weight": 0.1345,
+      "weight": 0.1334,
       "coactivations": 1,
       "similarity": 0.4884,
       "origin": "hebbian_coactivation",
@@ -5409,7 +6090,7 @@
     {
       "from": "SCR:scripts/run_experiment.py",
       "to": "SCR:src/sl_vision/morphology_features.py",
-      "weight": 0.1345,
+      "weight": 0.1334,
       "coactivations": 1,
       "similarity": 0.4604,
       "origin": "hebbian_coactivation",
@@ -5418,34 +6099,16 @@
     {
       "from": "SCR:scripts/run_experiment.py",
       "to": "SCR:src/sl_vision/vlm_veto.py",
-      "weight": 0.1345,
+      "weight": 0.1334,
       "coactivations": 1,
       "similarity": 0.4764,
       "origin": "hebbian_coactivation",
       "provenance": "associative"
     },
     {
-      "from": "SCR:scripts/run_experiment.py",
-      "to": "ST-007",
-      "weight": 0.1345,
-      "coactivations": 1,
-      "similarity": 0.5282,
-      "origin": "hebbian_coactivation",
-      "provenance": "associative"
-    },
-    {
-      "from": "SCR:scripts/run_experiment.py",
-      "to": "WP-013",
-      "weight": 0.1345,
-      "coactivations": 1,
-      "similarity": 0.5219,
-      "origin": "hebbian_coactivation",
-      "provenance": "associative"
-    },
-    {
       "from": "SCR:scripts/run_zenodo_dual_supervision.py",
       "to": "SCR:src/sl_vision/grader.py",
-      "weight": 0.1345,
+      "weight": 0.1334,
       "coactivations": 1,
       "similarity": 0.5702,
       "origin": "hebbian_coactivation",
@@ -5454,7 +6117,7 @@
     {
       "from": "SCR:scripts/run_zenodo_dual_supervision.py",
       "to": "SCR:src/sl_vision/morphology_features.py",
-      "weight": 0.1345,
+      "weight": 0.1334,
       "coactivations": 1,
       "similarity": 0.4795,
       "origin": "hebbian_coactivation",
@@ -5463,7 +6126,7 @@
     {
       "from": "SCR:scripts/run_zenodo_dual_supervision.py",
       "to": "SCR:src/sl_vision/vlm_veto.py",
-      "weight": 0.1345,
+      "weight": 0.1334,
       "coactivations": 1,
       "similarity": 0.4937,
       "origin": "hebbian_coactivation",
@@ -5472,7 +6135,7 @@
     {
       "from": "SCR:scripts/run_zenodo_dual_supervision.py",
       "to": "SPEC-001",
-      "weight": 0.1345,
+      "weight": 0.1334,
       "coactivations": 1,
       "similarity": 0.499,
       "origin": "hebbian_coactivation",
@@ -5481,7 +6144,7 @@
     {
       "from": "INT-001",
       "to": "SCR:scripts/run_zenodo_official_benchmark.py",
-      "weight": 0.1334,
+      "weight": 0.1323,
       "coactivations": 1,
       "similarity": 0.5425,
       "origin": "hebbian_coactivation",
@@ -5490,7 +6153,7 @@
     {
       "from": "INT-002",
       "to": "SCR:scripts/run_zenodo_official_benchmark.py",
-      "weight": 0.1334,
+      "weight": 0.1323,
       "coactivations": 1,
       "similarity": 0.4371,
       "origin": "hebbian_coactivation",
@@ -5499,7 +6162,7 @@
     {
       "from": "INT-003",
       "to": "SCR:scripts/run_zenodo_official_benchmark.py",
-      "weight": 0.1334,
+      "weight": 0.1323,
       "coactivations": 1,
       "similarity": 0.506,
       "origin": "hebbian_coactivation",
@@ -5508,7 +6171,7 @@
     {
       "from": "SCR:scripts/run_zenodo_official_benchmark.py",
       "to": "SCR:src/sl_vision/morphology_features.py",
-      "weight": 0.1334,
+      "weight": 0.1323,
       "coactivations": 1,
       "similarity": 0.4796,
       "origin": "hebbian_coactivation",
@@ -5517,7 +6180,7 @@
     {
       "from": "SCR:scripts/run_zenodo_official_benchmark.py",
       "to": "SCR:src/sl_vision/vlm_veto.py",
-      "weight": 0.1334,
+      "weight": 0.1323,
       "coactivations": 1,
       "similarity": 0.5886,
       "origin": "hebbian_coactivation",
@@ -5526,7 +6189,7 @@
     {
       "from": "SCR:scripts/run_zenodo_official_benchmark.py",
       "to": "SPEC-001",
-      "weight": 0.1334,
+      "weight": 0.1323,
       "coactivations": 1,
       "similarity": 0.5253,
       "origin": "hebbian_coactivation",
@@ -5535,7 +6198,7 @@
     {
       "from": "SCR:scripts/run_zenodo_official_benchmark.py",
       "to": "ST-006",
-      "weight": 0.1334,
+      "weight": 0.1323,
       "coactivations": 1,
       "similarity": 0.518,
       "origin": "hebbian_coactivation",
@@ -5544,7 +6207,7 @@
     {
       "from": "SCR:scripts/run_zenodo_official_benchmark.py",
       "to": "WP-011",
-      "weight": 0.1334,
+      "weight": 0.1323,
       "coactivations": 1,
       "similarity": 0.5488,
       "origin": "hebbian_coactivation",
@@ -5553,7 +6216,7 @@
     {
       "from": "SCR:scripts/run_zenodo_official_benchmark.py",
       "to": "WP-012",
-      "weight": 0.1334,
+      "weight": 0.1323,
       "coactivations": 1,
       "similarity": 0.4997,
       "origin": "hebbian_coactivation",
@@ -5562,7 +6225,7 @@
     {
       "from": "SCR:tests/test_branch_tree.py",
       "to": "SCR:tests/test_tools.py",
-      "weight": 0.1333,
+      "weight": 0.1322,
       "coactivations": 0,
       "similarity": 0.4963,
       "origin": "semantic_seed",
@@ -5571,7 +6234,7 @@
     {
       "from": "SCR:src/sl_vision/nn_preselector.py",
       "to": "WP-001",
-      "weight": 0.1325,
+      "weight": 0.1314,
       "coactivations": 0,
       "similarity": 0.5084,
       "origin": "cross_graph_seed",
@@ -5580,7 +6243,7 @@
     {
       "from": "INT-001",
       "to": "SCR:scripts/run_twostage_sl_abc.py",
-      "weight": 0.1323,
+      "weight": 0.1312,
       "coactivations": 1,
       "similarity": 0.4967,
       "origin": "hebbian_coactivation",
@@ -5589,7 +6252,7 @@
     {
       "from": "INT-002",
       "to": "SCR:scripts/run_twostage_sl_abc.py",
-      "weight": 0.1323,
+      "weight": 0.1312,
       "coactivations": 1,
       "similarity": 0.3388,
       "origin": "hebbian_coactivation",
@@ -5598,7 +6261,7 @@
     {
       "from": "INT-003",
       "to": "SCR:scripts/run_twostage_sl_abc.py",
-      "weight": 0.1323,
+      "weight": 0.1312,
       "coactivations": 1,
       "similarity": 0.4317,
       "origin": "hebbian_coactivation",
@@ -5607,7 +6270,7 @@
     {
       "from": "SCR:scripts/run_twostage_sl_abc.py",
       "to": "SCR:src/sl_vision/morphology_features.py",
-      "weight": 0.1323,
+      "weight": 0.1312,
       "coactivations": 1,
       "similarity": 0.4818,
       "origin": "hebbian_coactivation",
@@ -5616,7 +6279,7 @@
     {
       "from": "SCR:scripts/run_twostage_sl_abc.py",
       "to": "SCR:src/sl_vision/vlm_veto.py",
-      "weight": 0.1323,
+      "weight": 0.1312,
       "coactivations": 1,
       "similarity": 0.4631,
       "origin": "hebbian_coactivation",
@@ -5625,7 +6288,7 @@
     {
       "from": "SCR:scripts/run_twostage_sl_abc.py",
       "to": "SPEC-001",
-      "weight": 0.1323,
+      "weight": 0.1312,
       "coactivations": 1,
       "similarity": 0.4774,
       "origin": "hebbian_coactivation",
@@ -5634,7 +6297,7 @@
     {
       "from": "SCR:scripts/run_twostage_sl_abc.py",
       "to": "ST-006",
-      "weight": 0.1323,
+      "weight": 0.1312,
       "coactivations": 1,
       "similarity": 0.4388,
       "origin": "hebbian_coactivation",
@@ -5643,7 +6306,7 @@
     {
       "from": "SCR:scripts/run_twostage_sl_abc.py",
       "to": "WP-011",
-      "weight": 0.1323,
+      "weight": 0.1312,
       "coactivations": 1,
       "similarity": 0.44,
       "origin": "hebbian_coactivation",
@@ -5652,7 +6315,7 @@
     {
       "from": "SCR:scripts/run_twostage_sl_abc.py",
       "to": "WP-012",
-      "weight": 0.1323,
+      "weight": 0.1312,
       "coactivations": 1,
       "similarity": 0.4417,
       "origin": "hebbian_coactivation",

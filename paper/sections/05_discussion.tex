@@ -1,0 +1,60 @@
+\section{Discussion} \label{sec:discussion}
+
+\subsection{The Precision--Recall Tradeoff in Multi-Hypothesis Pruning} \label{sec:disc_tradeoff}
+
+Our within-system ablation and 100\% visual audit reveal a sharp coupling between false-positive suppression and faint-arc completeness. Escalating ambiguous fields through \slgraph\ and the flat $O(k)$ Candidate Vetting Registry lifts FP Control past $8.0/10$ ($+0.472$ on Frozen Test, $+0.539$ on Train) and delivers $83.7\%$ usable core-lens outlining, yet introduces a moderate Arc Recall dip ($-0.191$ Test, $-0.405$ Train).
+
+The 100\% visual audit pinpoints two distinct physical mechanisms behind this recall loss:
+\begin{enumerate}
+  \item \textbf{Over-pruning by \texttt{strict\_lens\_alt} (16 cases; 11 Major)}: when the Candidate Vetting pass labels a genuine but compact or moderately faint secondary arc/counter-image as \texttt{AMBIGUOUS} or \texttt{REJECTED\_INTERLOPER}, \texttt{strict\_lens\_alt} discards it alongside peripheral interlopers. When the Cross-Branch Adjudicator strongly penalizes outer false positives on \texttt{main}, it still favors the cleaner \texttt{strict\_lens\_alt} panel even at the cost of a missing inner counter-image.
+  \item \textbf{Compact inner-ring suppression (5 Major cases)}: in a small subset of tight Einstein rings ($r_{\rm E} \lesssim 0\farcs7$), the inner blue ring sits immediately adjacent to the $0\farcs45$ core mask or is partially absorbed by MGE, causing the agent to miss the ring and lock onto outer field objects instead.
+\end{enumerate}
+
+Both failure modes admit clean, deterministic remedies without sacrificing the FP Control gain: enforcing an inner-ring protection guardrail in \texttt{build\_pruned\_branch\_specs} that prohibits \texttt{strict\_lens\_alt} from removing either the sole high-S/N tangential arc or any inner ($r \le 2\farcs5$) blue-excess candidate, thereby confining strict pruning to peripheral companions, red foreground-colored galaxies, and diffraction spikes.
+
+\subsection{Negative Prototype Result: Parametric Gaussian-Arc Contour Fitting} \label{sec:disc_gaussian}
+
+To test whether parametric surface-brightness fitting could further regularize pixel-threshold masks and help distinguish thin lensed arcs from compact point sources or thick companion galaxies, we prototyped a fast ($28\text{--}133\ {\rm ms}$ per system) dual-model competition fitter on the VIS MGE residual map:
+\begin{equation}
+  I_{\rm blob}(x,y) = B + A \exp\!\left[-\frac{1}{2}\left(\frac{u^2}{\sigma_a^2} + \frac{v^2}{\sigma_b^2}\right)\right]
+\end{equation}
+competing via Bayesian Information Criterion ($\Delta\mathrm{BIC}$) against a polar Gaussian-blurred elliptical arc centered on $(x_{\rm fg}, y_{\rm fg})$,
+\begin{equation}
+  I_{\rm arc}(r,\theta) = B + A_0 \exp\!\left[-\frac{(r - r_{\rm arc}(\Delta\theta))^2}{2\sigma_r^2}\right] \exp\!\left[-\frac{1}{2}\left|\frac{\Delta\theta - \delta\theta_0}{\sigma_\theta}\right|^{2p}\right],
+\end{equation}
+with a periodic harmonic ridge for near-complete Einstein rings, yielding analytical $\pm 2.5\sigma$ and $\pm 3.0\sigma$ iso-intensity contours.
+
+Visual evaluation on five representative \euclid\ Q1 Train cutouts revealed a clear physical regime boundary:
+\begin{itemize}
+  \item On \textbf{moderate-to-high S/N} systems, the fitter cleanly separated thin giant arcs ($\sigma_r = 2.53\ {\rm px}$, $\sigma_t/\sigma_r = 7.24$, $\Delta\mathrm{BIC} = +3402.6$, $R^2 = 0.856$), complete Einstein rings ($\sigma_r = 1.39\ {\rm px}$, $\Delta\mathrm{BIC} = +6162.8$), PSF-like point stars ($\sigma_r = \sigma_t = 0.83\text{--}0.93\ {\rm px}$, $R^2 \approx 0.97$), and thick companion halos ($\sigma_r = 5.3\text{--}8.5\ {\rm px}$), with $\pm 2.5\sigma$ contours consistently tighter than $\pm 3.0\sigma$.
+  \item On \textbf{very low-S/N faint arcs} (e.g., \texttt{102158589}, Figure~\ref{fig:gallery}d, where the inner VIS arcs are faint and the central NISP bands fall in a detector chip gap; $R^2 < 0.40$), however, unconstrained azimuthal/radial parameters drifted outward into empty sky or adjacent core residuals.
+\end{itemize}
+Because adding parametric contour replacement risked degrading faint-arc robustness while increasing pipeline complexity, we deliberately declined to merge it into the production outlining loop. Native VIS pixel-level extraction with peak-guarded watershed splitting remains more faithful across the full S/N dynamic range of \euclid\ Q1.
+
+\subsection{Rules vs.\ Supervised Physical Grading and Scaling to \euclid\ DR1} \label{sec:disc_grading}
+
+Our direct comparison between zero-training 4-Gate rules and supervised ML graders trained on the exact same 59 physical features cleanly separates \textbf{threshold miscalibration} from \textbf{intrinsic label ambiguity}:
+\begin{enumerate}
+  \item \textbf{Threshold calibration explains the \texttt{B}$\rightarrow$\texttt{A} bias}: replacing fixed 4-Gate thresholds with data-driven weights (CatBoost or Logistic Regression) on the exact same physical features immediately doubles Grade~\texttt{B} recall ($28.6\% \rightarrow 57.1\text{--}61.9\%$), lifts ROC-AUC (\texttt{A} vs.\ \texttt{B/C}) by $+0.095$ ($0.547 \rightarrow 0.642$), raises Test accuracy to $57.6\text{--}59.8\%$, and reduces catastrophic \texttt{A}$\leftrightarrow$\texttt{C} flips from $3$ to $1$. Notably, adding the 5 VLM outlining sub-scores adds another $+2.2\%$ accuracy ($59.8\%$), indicating that visual outlining quality carries complementary information about morphological cleanliness.
+  \item \textbf{Intrinsic \texttt{A}/\texttt{B} boundary density and rare high-S/N Grade~\texttt{C} contaminants}: even with supervised ML on 59 physical features, Test accuracy saturates near $\sim 60\%$ and Grade~\texttt{C} recall remains near zero. In Zenodo~15025832, $28.3\%$ (26/92) of the frozen test set falls inside the narrow transition band $\texttt{expert\_score} \in [1.80, 2.30]$, where human expert consensus exhibits intrinsic scatter \citep{Walmsley2025,Holloway2025}, while Grade~\texttt{C} accounts for only $3.3\%$ (3/92) of test targets and consists largely of high-S/N spiral arms or ring-like contaminants rather than low-S/N noise.
+\end{enumerate}
+
+These numbers compare favorably with \citet{Holloway2025}, who showed that Bayesian fusion of eight calibrated machine-learning classifiers with citizen-science inspection achieves $52 \pm 2\%$ purity at $50\%$ completeness (rising to $61\%$ excluding Grade~\texttt{C}); our continuous-score CatBoost regressor already attains $66.7\%$ Grade~\texttt{A} purity (at $38.3\%$ recall) and $60.4\text{--}63.0\%$ purity at $61.7\%$ recall purely from \slagent's interpretable physical features.
+
+For \euclid\ DR1---expected to yield $\sim 10^4\text{--}10^5$ lens candidates across $\sim 10^8$ galaxies \citep{Lines2025,Li2025}---our budget of $\sim 59\text{k}$ tokens per system positions \slagent\ not as a blind all-sky scanner, but as an ideal \textbf{Tier-2 deep outlining, visual adjudication, and physical feature-extraction stage}: fast convolutional/ViT ensembles \citep[e.g., Zoobot~2.0;][]{Lines2025} filter the top $O(10^4)$ candidates, \slagent\ produces clean foreground-subtracted masks, multi-band photometry, and auditable hypothesis trees, and lightweight calibrated ML models (such as CatBoost or EBM) operate on those physical observables to deliver high-purity catalogues and robust initialization masks for downstream parametric lens modeling \citep{Nightingale2021}.
+
+\subsection{Remaining Failure Modes and Future Roadmap} \label{sec:disc_roadmap}
+
+To make the $16.3\%$ \texttt{MAJOR\_DEFECT} tail transparent, Figure~\ref{fig:failure_modes} showcases four representative failure cases from our 100\% Train visual audit, each mapping directly to one of four prioritized engineering remedies:
+\begin{itemize}
+  \item \textbf{P0 (Inner-Ring Guardrail; Figure~\ref{fig:failure_modes}a)}: in \texttt{102021493}, \texttt{strict\_lens\_alt} retains only the small NW counter-image while pruning the prominent SE primary arc. Protecting sole high-S/N tangential arcs and $r \le 2\farcs5$ blue-excess features from \texttt{strict\_lens\_alt} pruning, alongside auditing tight-ring core-mask interactions, directly targets the 16 \texttt{STRICT\_OVERPRUNE} and 31 major \texttt{MISSED\_ARC\_OR\_CI} failures.
+  \item \textbf{P1 (Stage~0 Color \& Star-Spike Prior; Figure~\ref{fig:failure_modes}b)}: in \texttt{102042913}, Stage~0 locks onto the bright blue arc immediately adjacent to the golden elliptical deflector, causing MGE to subtract the arc and outline the true foreground galaxy as \texttt{R1:c-img?fgcol}. Of the 12 remaining \texttt{FG\_OFF\_CENTER} failures, 4 lock onto adjacent blue arcs and 2 onto saturated foreground stars; explicitly preferring red/yellow elliptical cores near $(150, 150)$ can eliminate over half of these tail failures.
+  \item \textbf{P2 (Diffraction-Spike Suppression \& Label Sanity Check; Figure~\ref{fig:failure_modes}c)}: in \texttt{102157954}, a diagonal diffraction spike from a bright NW foreground star is segmented into multiple false arcs (despite red off-foreground curvature markers). Suppressing high-linearity stellar spike segments and adding a deterministic post-processing check promoting mislabeled sole/wide-span \texttt{c-img} detections to \texttt{arc} will clear residual spike false positives and $\sim 15$ \texttt{MINOR\_ISSUE} cases.
+  \item \textbf{P3 (Companion Deblending \& Calibrated Ensemble Grading; Figure~\ref{fig:failure_modes}d)}: in \texttt{102021010}, a crisp curved inner arc bridges across low-S/N emission into an adjacent southern companion galaxy to form a single ``amoeba'' contour (\texttt{R3:img}), motivating earlier peak-guided deblending triggers. Downstream, combining \slagent's 59 physical observables with explicit VLM morphological-contaminant veto scores and isotonic probability calibration will target high-S/N Grade~\texttt{C} spiral/merger contaminants and further raise Grade~\texttt{A} purity.
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig5_failure_modes.pdf}
+\caption{Representative \texttt{MAJOR\_DEFECT} failure modes identified in our 100\% Train visual audit (top row: \euclid\ RGB context; bottom row: final \slagent\ outlines). (a)~\texttt{STRICT\_OVERPRUNE} (\texttt{102021493}): \texttt{strict\_lens\_alt} prunes the bright SE primary arc, leaving only \texttt{R4:c-img}. (b)~\texttt{FG\_OFF\_CENTER} (\texttt{102042913}): Stage~0 locks onto the adjacent blue arc at $(143,147)$ instead of the golden deflector at $(150,150)$, inverting foreground and arc. (c)~\texttt{FP\_PERIPHERAL} (\texttt{102157954}): a bright NW stellar diffraction spike is falsely outlined as arcs \texttt{R6/R7/R10/R11}. (d)~\texttt{AMOEBA\_BLOB} (\texttt{102021010}): the curved southern inner arc bridges with an adjacent southern companion galaxy into a single merged contour (\texttt{R3:img}). \label{fig:failure_modes}}
+\end{figure*}
