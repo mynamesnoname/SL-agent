@@ -100,52 +100,59 @@ def evaluate_model_on_records(
     import torch
 
     model.eval()
+    prev_use_cache = getattr(model.config, "use_cache", None)
+    model.config.use_cache = True
     device = next(model.parameters()).device
     pad_id = processor.tokenizer.pad_token_id
     eos_id = processor.tokenizer.eos_token_id
 
     pred_rows: list[dict[str, Any]] = []
-    with torch.no_grad():
-        for rec in records:
-            imgs = bundle.load_example_images(rec)
-            prompt_text = render_chat_template(processor, rec["messages"], add_generation_prompt=True)
-            inputs = processor(
-                text=[prompt_text],
-                images=[imgs],
-                return_tensors="pt",
-                padding=True,
-            )
-            inputs = {k: v.to(device) if hasattr(v, "to") else v for k, v in inputs.items()}
-            prompt_len = int(inputs["input_ids"].shape[1])
+    try:
+        with torch.no_grad():
+            for rec in records:
+                imgs = bundle.load_example_images(rec)
+                prompt_text = render_chat_template(processor, rec["messages"], add_generation_prompt=True)
+                inputs = processor(
+                    text=[prompt_text],
+                    images=[imgs],
+                    return_tensors="pt",
+                    padding=True,
+                )
+                inputs = {k: v.to(device) if hasattr(v, "to") else v for k, v in inputs.items()}
+                prompt_len = int(inputs["input_ids"].shape[1])
 
-            gen_ids = model.generate(
-                **inputs,
-                do_sample=False,
-                max_new_tokens=cfg.grpo.max_completion_length,
-                pad_token_id=pad_id,
-                eos_token_id=eos_id,
-            )
-            comp = processor.tokenizer.decode(gen_ids[0, prompt_len:], skip_special_tokens=True)
-            rew = compute_verifiable_reward(
-                completion=comp,
-                task=rec["task"],
-                gt_label=rec["gt_label"],
-                expert_score=rec["expert_score"],
-                constraints=cfg.output_constraints,
-                modeling_binary=rec["modeling_binary"],
-                gt_vetting=rec["gt_vetting"],
-                known_candidate_ids=rec["known_candidate_ids"],
-            )
-            pred_rows.append(
-                {
-                    "sample_id": rec["sample_id"],
-                    "split": rec["split"],
-                    "gt_label": rec["gt_label"],
-                    "expert_score": rec["expert_score"],
-                    "completion": comp,
-                    **rew,
-                }
-            )
+                gen_ids = model.generate(
+                    **inputs,
+                    do_sample=False,
+                    use_cache=True,
+                    max_new_tokens=cfg.grpo.max_completion_length,
+                    pad_token_id=pad_id,
+                    eos_token_id=eos_id,
+                )
+                comp = processor.tokenizer.decode(gen_ids[0, prompt_len:], skip_special_tokens=True)
+                rew = compute_verifiable_reward(
+                    completion=comp,
+                    task=rec["task"],
+                    gt_label=rec["gt_label"],
+                    expert_score=rec["expert_score"],
+                    constraints=cfg.output_constraints,
+                    modeling_binary=rec["modeling_binary"],
+                    gt_vetting=rec["gt_vetting"],
+                    known_candidate_ids=rec["known_candidate_ids"],
+                )
+                pred_rows.append(
+                    {
+                        "sample_id": rec["sample_id"],
+                        "split": rec["split"],
+                        "gt_label": rec["gt_label"],
+                        "expert_score": rec["expert_score"],
+                        "completion": comp,
+                        **rew,
+                    }
+                )
+    finally:
+        if prev_use_cache is not None:
+            model.config.use_cache = prev_use_cache
 
     metrics = compute_classification_report(pred_rows, task=records[0]["task"])
     if out_preds_path is not None:

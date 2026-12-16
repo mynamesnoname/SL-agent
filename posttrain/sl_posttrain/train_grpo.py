@@ -165,9 +165,11 @@ def run_grpo(
         imgs = bundle.load_example_images(rec)
         prompt_text = render_chat_template(processor, rec["messages"], add_generation_prompt=True)
 
-        # 1. Online Rollout: sample G completions from current policy
+        # 1. Online Rollout: sample G completions from current policy (enable KV cache for 5-8x faster generation)
         model.eval()
         model.set_adapter("policy")
+        prev_cache = getattr(model.config, "use_cache", None)
+        model.config.use_cache = True
         prompt_inputs = processor(
             text=[prompt_text],
             images=[imgs],
@@ -177,17 +179,22 @@ def run_grpo(
         prompt_inputs = {k: v.to(device) if hasattr(v, "to") else v for k, v in prompt_inputs.items()}
         prompt_len = int(prompt_inputs["input_ids"].shape[1])
 
-        with torch.no_grad():
-            gen_ids = model.generate(
-                **prompt_inputs,
-                do_sample=True,
-                temperature=cfg.grpo.temperature,
-                top_p=cfg.grpo.top_p,
-                num_return_sequences=G,
-                max_new_tokens=max_comp_len,
-                pad_token_id=pad_id,
-                eos_token_id=eos_id,
-            )
+        try:
+            with torch.no_grad():
+                gen_ids = model.generate(
+                    **prompt_inputs,
+                    do_sample=True,
+                    use_cache=True,
+                    temperature=cfg.grpo.temperature,
+                    top_p=cfg.grpo.top_p,
+                    num_return_sequences=G,
+                    max_new_tokens=max_comp_len,
+                    pad_token_id=pad_id,
+                    eos_token_id=eos_id,
+                )
+        finally:
+            if prev_cache is not None:
+                model.config.use_cache = prev_cache
 
         comp_ids = gen_ids[:, prompt_len:]
         completions = processor.tokenizer.batch_decode(comp_ids, skip_special_tokens=True)
