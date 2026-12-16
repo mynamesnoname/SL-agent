@@ -100,6 +100,9 @@ def evaluate_model_on_records(
     import torch
 
     model.eval()
+    was_gc = bool(getattr(model, "is_gradient_checkpointing", False))
+    if was_gc:
+        model.gradient_checkpointing_disable()
     prev_use_cache = getattr(model.config, "use_cache", None)
     model.config.use_cache = True
     device = next(model.parameters()).device
@@ -153,6 +156,11 @@ def evaluate_model_on_records(
     finally:
         if prev_use_cache is not None:
             model.config.use_cache = prev_use_cache
+        if was_gc:
+            try:
+                model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+            except TypeError:
+                model.gradient_checkpointing_enable()
 
     metrics = compute_classification_report(pred_rows, task=records[0]["task"])
     if out_preds_path is not None:

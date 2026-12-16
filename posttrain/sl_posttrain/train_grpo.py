@@ -136,9 +136,29 @@ def run_grpo(
     global_step = 0
     best_val_acc = -1.0
     rng = random.Random(cfg.seed)
-    rec_pool = list(train_records)
-    rng.shuffle(rec_pool)
-    pool_idx = 0
+
+    # Class-balanced prompt sampling (strictly on train_core) so Dr.GRPO allocates
+    # rollout compute evenly across decision boundaries & minority classes (e.g. B and C)
+    by_label: dict[str, list[dict[str, Any]]] = {}
+    for r in train_records:
+        by_label.setdefault(r["gt_label"], []).append(r)
+    label_keys = sorted(by_label.keys())
+    for k in label_keys:
+        rng.shuffle(by_label[k])
+    label_cursors = {k: 0 for k in label_keys}
+    rr_idx = 0
+
+    def _next_balanced_record() -> dict[str, Any]:
+        nonlocal rr_idx
+        lbl = label_keys[rr_idx % len(label_keys)]
+        rr_idx += 1
+        bucket = by_label[lbl]
+        cur = label_cursors[lbl]
+        if cur >= len(bucket):
+            rng.shuffle(bucket)
+            cur = 0
+        label_cursors[lbl] = cur + 1
+        return bucket[cur]
 
     if resume_from_checkpoint is not None:
         st_path = Path(resume_from_checkpoint) / "grpo_state.pt"
@@ -152,22 +172,23 @@ def run_grpo(
     optimizer.zero_grad(set_to_none=True)
     accum_groups = 0
     skipped_zero_var = 0
+    rollout_attempts = 0
     metrics_window: list[dict[str, float]] = []
     history: list[dict[str, Any]] = []
 
     while global_step < cfg.grpo.max_steps:
-        if pool_idx >= len(rec_pool):
-            rng.shuffle(rec_pool)
-            pool_idx = 0
-        rec = rec_pool[pool_idx]
-        pool_idx += 1
+        rec = _next_balanced_record()
+        rollout_attempts += 1
 
         imgs = bundle.load_example_images(rec)
         prompt_text = render_chat_template(processor, rec["messages"], add_generation_prompt=True)
 
-        # 1. Online Rollout: sample G completions from current policy (enable KV cache for 5-8x faster generation)
+        # 1. Online Rollout: disable gradient checkpointing temporarily so transformers 5.x honors use_cache=True (6-8x faster!)
         model.eval()
         model.set_adapter("policy")
+        was_gc = bool(getattr(model, "is_gradient_checkpointing", False))
+        if was_gc:
+            model.gradient_checkpointing_disable()
         prev_cache = getattr(model.config, "use_cache", None)
         model.config.use_cache = True
         prompt_inputs = processor(
@@ -195,6 +216,11 @@ def run_grpo(
         finally:
             if prev_cache is not None:
                 model.config.use_cache = prev_cache
+            if was_gc:
+                try:
+                    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+                except TypeError:
+                    model.gradient_checkpointing_enable()
 
         comp_ids = gen_ids[:, prompt_len:]
         completions = processor.tokenizer.batch_decode(comp_ids, skip_special_tokens=True)
@@ -215,9 +241,15 @@ def run_grpo(
         ]
         rewards = torch.tensor([r["total_reward"] for r in reward_dicts], dtype=torch.float32, device=device)
 
-        # Dynamic sampling: skip uninformative zero-variance groups
+        # Dynamic sampling: skip uninformative zero-variance groups (with live heartbeat every 10 attempts)
         if cfg.grpo.dynamic_sampling and float(rewards.std().item()) < 1e-4:
             skipped_zero_var += 1
+            if skipped_zero_var % 10 == 0:
+                print(
+                    f"[Dr.GRPO][heartbeat] step={global_step}/{cfg.grpo.max_steps} "
+                    f"attempts={rollout_attempts} accum={accum_groups}/{grad_accum} skipped_zv={skipped_zero_var}",
+                    flush=True,
+                )
             continue
 
         # Dr.GRPO advantage (mean-centered, NO std division!)
@@ -291,7 +323,8 @@ def run_grpo(
                     f"[Dr.GRPO] step={global_step}/{cfg.grpo.max_steps} "
                     f"reward={avg['reward']:.3f} acc={avg['acc']:.3f} kl={avg['kl']:.4f} "
                     f"fmt={avg['format_ok']:.2f} eng={avg['english_ok']:.2f} "
-                    f"words={avg['words']:.1f} skipped_zv={skipped_zero_var}"
+                    f"words={avg['words']:.1f} skipped_zv={skipped_zero_var}",
+                    flush=True,
                 )
                 if swan is not None:
                     swan.log({f"grpo/{k}": v for k, v in avg.items()}, step=global_step)
@@ -324,7 +357,8 @@ def run_grpo(
                 val_acc = float(val_metrics["accuracy"])
                 print(
                     f"[Dr.GRPO][VAL] step={global_step} accuracy={val_acc:.4f} "
-                    f"macro_f1={val_metrics['macro_f1']:.4f} english_ok={val_metrics['english_ok_rate']:.3f}"
+                    f"macro_f1={val_metrics['macro_f1']:.4f} english_ok={val_metrics['english_ok_rate']:.3f}",
+                    flush=True,
                 )
                 if swan is not None:
                     swan.log({"val/accuracy": val_acc, "val/macro_f1": val_metrics["macro_f1"]}, step=global_step)
