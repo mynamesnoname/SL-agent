@@ -16,10 +16,10 @@ pip install -U pip
 pip install -U -r posttrain/requirements.txt
 pip install -e . --no-deps
 
-# Optional FlashAttention-2 acceleration (never blocks install; falls back cleanly to PyTorch SDPA)
+# Optional prebuilt FlashAttention-2 wheel only (never compile from source; PyTorch SDPA uses native Flash/cuDNN kernels)
 if python3 -c "import torch; exit(0 if torch.cuda.is_available() and torch.cuda.get_device_capability()[0] >= 8 else 1)" 2>/dev/null; then
-    echo "[setup_env] Ampere/Hopper GPU detected; attempting prebuilt flash-attn install (non-fatal)..."
-    pip install --no-build-isolation flash-attn || echo "[setup_env] flash-attn skipped; PyTorch SDPA will be used automatically."
+    echo "[setup_env] Checking for prebuilt flash-attn wheel (optional; PyTorch SDPA is used otherwise)..."
+    pip install --only-binary=:all: flash-attn 2>/dev/null || echo "[setup_env] No prebuilt flash-attn wheel for this Python/CUDA; using native PyTorch SDPA."
 fi
 
 echo "[setup_env] Done! Verify with: python3 posttrain/run_pipeline.py dry_run --config posttrain/configs/colab_h100_80g.yaml"
