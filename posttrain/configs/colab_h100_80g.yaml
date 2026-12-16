@@ -63,11 +63,12 @@ grpo:
   scale_rewards: false
   epsilon_low: 0.20
   epsilon_high: 0.28
-  temperature: 0.90
+  temperature: 1.05
   top_p: 0.95
+  sampling_mode: natural
   dynamic_sampling: true
-  logging_steps: 5
-  save_steps: 30
+  logging_steps: 1
+  save_steps: 15
   save_total_limit: 3
 
 # Readability & Output Distribution Guardrails

@@ -30,12 +30,12 @@ lora:
     - up_proj
     - down_proj
 
-# Effective batch size = 4 * 8 = 32 (mathematically identical gradient to 80GB profiles)
+# Effective batch size = 2 * 16 = 32 (mathematically identical to 80GB profiles, ~24 GB peak VRAM -> zero allocator retries)
 sft:
   epochs: 3
-  per_device_train_batch_size: 4
+  per_device_train_batch_size: 2
   per_device_eval_batch_size: 4
-  gradient_accumulation_steps: 8
+  gradient_accumulation_steps: 16
   warmup_ratio: 0.08
   weight_decay: 0.01
   max_grad_norm: 1.0
@@ -61,6 +61,7 @@ grpo:
   epsilon_high: 0.28
   temperature: 1.05
   top_p: 0.95
+  sampling_mode: natural
   dynamic_sampling: true
   logging_steps: 1
   save_steps: 10

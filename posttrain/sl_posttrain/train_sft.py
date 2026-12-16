@@ -208,7 +208,7 @@ def run_sft(
                 if global_step % cfg.sft.logging_steps == 0 or is_last:
                     avg_loss = running_loss / max(micro_count, 1)
                     lr_now = scheduler.get_last_lr()[0]
-                    print(f"[SFT] epoch={epoch+1}/{cfg.sft.epochs} step={global_step}/{total_steps} loss={avg_loss:.4f} lr={lr_now:.2e}")
+                    print(f"[SFT] epoch={epoch+1}/{cfg.sft.epochs} step={global_step}/{total_steps} loss={avg_loss:.4f} lr={lr_now:.2e}", flush=True)
                     if swan is not None:
                         swan.log({"sft/loss": avg_loss, "sft/lr": lr_now}, step=global_step)
                     running_loss = 0.0
@@ -242,7 +242,8 @@ def run_sft(
         val_acc = float(val_metrics["accuracy"])
         print(
             f"[SFT][VAL] epoch={epoch+1} accuracy={val_acc:.4f} macro_f1={val_metrics['macro_f1']:.4f} "
-            f"format_ok={val_metrics['format_ok_rate']:.3f} english_ok={val_metrics['english_ok_rate']:.3f}"
+            f"format_ok={val_metrics['format_ok_rate']:.3f} english_ok={val_metrics['english_ok_rate']:.3f}",
+            flush=True,
         )
         if swan is not None:
             swan.log(

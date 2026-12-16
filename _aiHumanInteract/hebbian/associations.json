@@ -2,8 +2,8 @@
   "schema_version": "paths-to-modernity-hebbian-associative-v1",
   "embedding_backend": "mlx",
   "embedding_model": "mlx:mlx-community/Qwen3-Embedding-0.6B-4bit-DWQ",
-  "node_count": 91,
-  "synapse_count": 599,
+  "node_count": 92,
+  "synapse_count": 605,
   "hubs": [
     {
       "id": "SPEC-001",
@@ -27,8 +27,8 @@
       "id": "SCR:scripts/run_experiment.py",
       "graph": "scripts",
       "title": "scripts/run_experiment.py",
-      "degree": 40,
-      "associative_strength": 9.8388,
+      "degree": 41,
+      "associative_strength": 10.1062,
       "access_count": 2,
       "is_hub": true
     },
@@ -465,6 +465,24 @@
       "is_hub": true
     },
     {
+      "id": "SCR:scripts/run_exp_a_physics.py",
+      "graph": "scripts",
+      "title": "scripts/run_exp_a_physics.py",
+      "degree": 11,
+      "associative_strength": 2.4857,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:posttrain/run_pipeline.py",
+      "graph": "scripts",
+      "title": "posttrain/run_pipeline.py",
+      "degree": 9,
+      "associative_strength": 2.4552,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
       "id": "SCR:scripts/tune_vlm_veto.py",
       "graph": "scripts",
       "title": "scripts/tune_vlm_veto.py",
@@ -497,24 +515,6 @@
       "title": "3D 等高线切片山峰/山谷提取 + VIS/NIR 多波段颜色验身（v6）",
       "degree": 8,
       "associative_strength": 2.3087,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "SCR:scripts/run_exp_a_physics.py",
-      "graph": "scripts",
-      "title": "scripts/run_exp_a_physics.py",
-      "degree": 10,
-      "associative_strength": 2.2605,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "SCR:posttrain/run_pipeline.py",
-      "graph": "scripts",
-      "title": "posttrain/run_pipeline.py",
-      "degree": 8,
-      "associative_strength": 2.1469,
       "access_count": 0,
       "is_hub": true
     },
@@ -618,11 +618,29 @@
       "is_hub": true
     },
     {
+      "id": "SCR:posttrain/run_a100_suite.sh",
+      "graph": "scripts",
+      "title": "posttrain/run_a100_suite.sh",
+      "degree": 6,
+      "associative_strength": 1.581,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
       "id": "SCR:scripts/extract_extended_features.py",
       "graph": "scripts",
       "title": "scripts/extract_extended_features.py",
       "degree": 7,
       "associative_strength": 1.5795,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:tests/test_posttrain.py",
+      "graph": "scripts",
+      "title": "tests/test_posttrain.py",
+      "degree": 7,
+      "associative_strength": 1.5718,
       "access_count": 0,
       "is_hub": true
     },
@@ -672,15 +690,6 @@
       "is_hub": true
     },
     {
-      "id": "SCR:tests/test_posttrain.py",
-      "graph": "scripts",
-      "title": "tests/test_posttrain.py",
-      "degree": 6,
-      "associative_strength": 1.342,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
       "id": "SCR:tests/test_mge.py",
       "graph": "scripts",
       "title": "tests/test_mge.py",
@@ -690,11 +699,29 @@
       "is_hub": true
     },
     {
+      "id": "SCR:posttrain/sl_posttrain/config.py",
+      "graph": "scripts",
+      "title": "posttrain/sl_posttrain/config.py",
+      "degree": 5,
+      "associative_strength": 1.2929,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
       "id": "SCR:src/sl_vision/topo_peaks.py",
       "graph": "scripts",
       "title": "src/sl_vision/topo_peaks.py",
       "degree": 4,
       "associative_strength": 1.2859,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:posttrain/setup_env.sh",
+      "graph": "scripts",
+      "title": "posttrain/setup_env.sh",
+      "degree": 5,
+      "associative_strength": 1.2666,
       "access_count": 0,
       "is_hub": true
     },
@@ -753,29 +780,11 @@
       "is_hub": true
     },
     {
-      "id": "SCR:posttrain/sl_posttrain/config.py",
-      "graph": "scripts",
-      "title": "posttrain/sl_posttrain/config.py",
-      "degree": 4,
-      "associative_strength": 1.0556,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
       "id": "SCR:src/sl_vision/lens_hypothesis.py",
       "graph": "scripts",
       "title": "src/sl_vision/lens_hypothesis.py",
       "degree": 5,
       "associative_strength": 0.9804,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "SCR:posttrain/setup_env.sh",
-      "graph": "scripts",
-      "title": "posttrain/setup_env.sh",
-      "degree": 4,
-      "associative_strength": 0.9536,
       "access_count": 0,
       "is_hub": true
     },
@@ -848,8 +857,8 @@
       "id": "SCR:scripts/run_experiment.py",
       "graph": "scripts",
       "title": "scripts/run_experiment.py",
-      "degree": 40,
-      "associative_strength": 9.8388,
+      "degree": 41,
+      "associative_strength": 10.1062,
       "access_count": 2,
       "is_hub": true
     },
@@ -1286,6 +1295,24 @@
       "is_hub": true
     },
     {
+      "id": "SCR:scripts/run_exp_a_physics.py",
+      "graph": "scripts",
+      "title": "scripts/run_exp_a_physics.py",
+      "degree": 11,
+      "associative_strength": 2.4857,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:posttrain/run_pipeline.py",
+      "graph": "scripts",
+      "title": "posttrain/run_pipeline.py",
+      "degree": 9,
+      "associative_strength": 2.4552,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
       "id": "SCR:scripts/tune_vlm_veto.py",
       "graph": "scripts",
       "title": "scripts/tune_vlm_veto.py",
@@ -1318,24 +1345,6 @@
       "title": "3D 等高线切片山峰/山谷提取 + VIS/NIR 多波段颜色验身（v6）",
       "degree": 8,
       "associative_strength": 2.3087,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "SCR:scripts/run_exp_a_physics.py",
-      "graph": "scripts",
-      "title": "scripts/run_exp_a_physics.py",
-      "degree": 10,
-      "associative_strength": 2.2605,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "SCR:posttrain/run_pipeline.py",
-      "graph": "scripts",
-      "title": "posttrain/run_pipeline.py",
-      "degree": 8,
-      "associative_strength": 2.1469,
       "access_count": 0,
       "is_hub": true
     },
@@ -1439,11 +1448,29 @@
       "is_hub": true
     },
     {
+      "id": "SCR:posttrain/run_a100_suite.sh",
+      "graph": "scripts",
+      "title": "posttrain/run_a100_suite.sh",
+      "degree": 6,
+      "associative_strength": 1.581,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
       "id": "SCR:scripts/extract_extended_features.py",
       "graph": "scripts",
       "title": "scripts/extract_extended_features.py",
       "degree": 7,
       "associative_strength": 1.5795,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:tests/test_posttrain.py",
+      "graph": "scripts",
+      "title": "tests/test_posttrain.py",
+      "degree": 7,
+      "associative_strength": 1.5718,
       "access_count": 0,
       "is_hub": true
     },
@@ -1493,15 +1520,6 @@
       "is_hub": true
     },
     {
-      "id": "SCR:tests/test_posttrain.py",
-      "graph": "scripts",
-      "title": "tests/test_posttrain.py",
-      "degree": 6,
-      "associative_strength": 1.342,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
       "id": "SCR:tests/test_mge.py",
       "graph": "scripts",
       "title": "tests/test_mge.py",
@@ -1511,11 +1529,29 @@
       "is_hub": true
     },
     {
+      "id": "SCR:posttrain/sl_posttrain/config.py",
+      "graph": "scripts",
+      "title": "posttrain/sl_posttrain/config.py",
+      "degree": 5,
+      "associative_strength": 1.2929,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
       "id": "SCR:src/sl_vision/topo_peaks.py",
       "graph": "scripts",
       "title": "src/sl_vision/topo_peaks.py",
       "degree": 4,
       "associative_strength": 1.2859,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:posttrain/setup_env.sh",
+      "graph": "scripts",
+      "title": "posttrain/setup_env.sh",
+      "degree": 5,
+      "associative_strength": 1.2666,
       "access_count": 0,
       "is_hub": true
     },
@@ -1574,29 +1610,11 @@
       "is_hub": true
     },
     {
-      "id": "SCR:posttrain/sl_posttrain/config.py",
-      "graph": "scripts",
-      "title": "posttrain/sl_posttrain/config.py",
-      "degree": 4,
-      "associative_strength": 1.0556,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
       "id": "SCR:src/sl_vision/lens_hypothesis.py",
       "graph": "scripts",
       "title": "src/sl_vision/lens_hypothesis.py",
       "degree": 5,
       "associative_strength": 0.9804,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "SCR:posttrain/setup_env.sh",
-      "graph": "scripts",
-      "title": "posttrain/setup_env.sh",
-      "degree": 4,
-      "associative_strength": 0.9536,
       "access_count": 0,
       "is_hub": true
     },
@@ -3658,6 +3676,15 @@
       "provenance": "associative"
     },
     {
+      "from": "SCR:posttrain/run_a100_suite.sh",
+      "to": "SCR:posttrain/setup_env.sh",
+      "weight": 0.313,
+      "coactivations": 0,
+      "similarity": 0.7373,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
       "from": "LT-001",
       "to": "MT-001",
       "weight": 0.3117,
@@ -3694,6 +3721,15 @@
       "provenance": "associative"
     },
     {
+      "from": "SCR:posttrain/run_a100_suite.sh",
+      "to": "SCR:posttrain/run_pipeline.py",
+      "weight": 0.3083,
+      "coactivations": 0,
+      "similarity": 0.7311,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
       "from": "MT-001",
       "to": "WP-003",
       "weight": 0.3071,
@@ -3716,7 +3752,7 @@
       "to": "SCR:posttrain/sl_posttrain/train_sft.py",
       "weight": 0.3047,
       "coactivations": 0,
-      "similarity": 0.7263,
+      "similarity": 0.7347,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
@@ -3869,7 +3905,7 @@
       "to": "SCR:posttrain/sl_posttrain/modeling.py",
       "weight": 0.2843,
       "coactivations": 0,
-      "similarity": 0.6991,
+      "similarity": 0.7052,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
@@ -3986,7 +4022,7 @@
       "to": "SCR:posttrain/sl_posttrain/modeling.py",
       "weight": 0.2772,
       "coactivations": 0,
-      "similarity": 0.6896,
+      "similarity": 0.7098,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
@@ -4122,6 +4158,15 @@
       "weight": 0.2681,
       "coactivations": 0,
       "similarity": 0.6774,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:posttrain/run_a100_suite.sh",
+      "to": "SCR:scripts/run_experiment.py",
+      "weight": 0.2674,
+      "coactivations": 0,
+      "similarity": 0.6765,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
@@ -4607,7 +4652,7 @@
       "to": "SCR:posttrain/sl_posttrain/modeling.py",
       "weight": 0.2459,
       "coactivations": 0,
-      "similarity": 0.6479,
+      "similarity": 0.6549,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
@@ -4837,6 +4882,15 @@
       "provenance": "associative"
     },
     {
+      "from": "SCR:posttrain/run_a100_suite.sh",
+      "to": "SCR:posttrain/sl_posttrain/config.py",
+      "weight": 0.2373,
+      "coactivations": 0,
+      "similarity": 0.6363,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
       "from": "SCR:src/sl_vision/__init__.py",
       "to": "SCR:src/sl_vision/vlm_veto.py",
       "weight": 0.2372,
@@ -5044,6 +5098,15 @@
       "provenance": "associative"
     },
     {
+      "from": "SCR:posttrain/run_a100_suite.sh",
+      "to": "SCR:tests/test_posttrain.py",
+      "weight": 0.2298,
+      "coactivations": 0,
+      "similarity": 0.6264,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
       "from": "SCR:scripts/topo_3d_diff_demo.py",
       "to": "WP-009",
       "weight": 0.2298,
@@ -5102,7 +5165,7 @@
       "to": "SCR:tests/test_posttrain.py",
       "weight": 0.2277,
       "coactivations": 0,
-      "similarity": 0.6235,
+      "similarity": 0.6384,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
@@ -5170,6 +5233,15 @@
       "provenance": "associative"
     },
     {
+      "from": "SCR:posttrain/run_a100_suite.sh",
+      "to": "SCR:scripts/run_exp_a_physics.py",
+      "weight": 0.2252,
+      "coactivations": 0,
+      "similarity": 0.6203,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
       "from": "SCR:scripts/run_wp012_iter1.py",
       "to": "SCR:scripts/run_wp012_multiscale_cascade.py",
       "weight": 0.2252,
@@ -5183,7 +5255,7 @@
       "to": "SCR:posttrain/sl_posttrain/train_grpo.py",
       "weight": 0.2244,
       "coactivations": 0,
-      "similarity": 0.6192,
+      "similarity": 0.6202,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
@@ -5480,7 +5552,7 @@
       "to": "SCR:posttrain/sl_posttrain/modeling.py",
       "weight": 0.2104,
       "coactivations": 0,
-      "similarity": 0.6006,
+      "similarity": 0.6043,
       "origin": "semantic_seed",
       "provenance": "associative"
     },

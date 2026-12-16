@@ -37,6 +37,9 @@ class LoraCfg:
             "down_proj",
         ]
     )
+    vision_target_modules: list[str] = field(
+        default_factory=lambda: ["qkv", "proj", "linear_fc1", "linear_fc2"]
+    )
 
 
 @dataclass
@@ -76,6 +79,7 @@ class GrpoCfg:
     epsilon_high: float = 0.28
     temperature: float = 0.90
     top_p: float = 0.95
+    sampling_mode: str = "natural"  # "natural" maximizes Accuracy; "balanced" maximizes Macro-F1
     dynamic_sampling: bool = True
     logging_steps: int = 5
     save_steps: int = 30

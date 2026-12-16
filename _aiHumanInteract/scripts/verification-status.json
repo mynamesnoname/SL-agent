@@ -1,6 +1,6 @@
 {
   "schema_version": "paths-to-modernity-verification-receipt-v1",
-  "timestamp": "2026-12-15T13:53:48",
+  "timestamp": "2026-12-16T17:50:14",
   "runner_command": "conda run -n sl-agent pytest -v",
   "overall_status": "passed",
   "exit_code": 0,
@@ -60,19 +60,20 @@
   },
   "file_hashes": {
     "paper/scripts/make_figures.py": "f1b4a7e3f78ec90800e58a8c03ae89785c91d5d47f97efd1965469984761371a",
+    "posttrain/run_a100_suite.sh": "96fe853c87335d602c8b278a38a7af0eb31ad988135cc4e45650223ea52e990d",
     "posttrain/run_pipeline.py": "91d2a59f4fc6c356a235df16949d157f5826b22727e9ab7b8f662d8498efa44b",
-    "posttrain/setup_env.sh": "b1dd8c60c1f4569164cdaca3f2c4846b0c77949dd7638b3cb1ee3de37b8779eb",
+    "posttrain/setup_env.sh": "c4d177856a454489e7d494e4faaa0f9e3416826633c9a786de280bc59404b347",
     "posttrain/sl_posttrain/__init__.py": "ba3fcea50283b762ccfb38f092a248a1711ce3dc8ea689937c22fae3730a34d3",
     "posttrain/sl_posttrain/augment.py": "05639cf92e40a6dd44197a0f8c075f15f419e1ada1bccf53e6cf167ed1d9283a",
-    "posttrain/sl_posttrain/config.py": "fa45486c0fa7a044e4ae6e9207ea626f32a83d0471396b7422073616aaf90523",
+    "posttrain/sl_posttrain/config.py": "e21c389cb76bdf475877b67d33136026715e42f671570050842cc3f0c7494a96",
     "posttrain/sl_posttrain/dataset_loader.py": "d21878970b1011e8b5467c5114fbd117dfbed6486b2b5796f45137946b894715",
-    "posttrain/sl_posttrain/evaluate.py": "2d9d4780daeb437f911601aacb9181113e4d7bded61bc8f182962214c7a5fdf2",
-    "posttrain/sl_posttrain/modeling.py": "3d2f8cc5d6d511a0eeb7c0a212d2f5cc174fd78b566bf16a20d8495b15d8654c",
+    "posttrain/sl_posttrain/evaluate.py": "b01b327b2b103abb2a41cc989afbd8866ccb237ad80e8ec084146de4f0de9c86",
+    "posttrain/sl_posttrain/modeling.py": "f1ab22062363d4c263a8c144fbc18af2fd4bec0ab2aa78c19fdd02509e675c19",
     "posttrain/sl_posttrain/prompts.py": "ee7cfb68af4e6d205b95c34b68bfba07679b2e840ce37362230c455da4e949c0",
     "posttrain/sl_posttrain/rewards.py": "ee3632d6fcd2c691b41823f27f714a807febf9df55d5928e1742701a562f4721",
     "posttrain/sl_posttrain/tools_p3m.py": "785fb130dd612102f07b7ab77d3f09212bce2514e3e30b670f606d13663d4773",
-    "posttrain/sl_posttrain/train_grpo.py": "f274df454948b06c26a10760fef37fe5d5dc1d158fc8aa39cec1e0c24db191c9",
-    "posttrain/sl_posttrain/train_sft.py": "9dd2eef70ce6a6238d9dec097536d3dc706169f030272b8cea5479be1aed75ef",
+    "posttrain/sl_posttrain/train_grpo.py": "cf4af0928a8b6e8b299c67ab754eaa47b2956be6c889a890d7f8dc7d48b0a7da",
+    "posttrain/sl_posttrain/train_sft.py": "369a9acfaafef6d314372c0a620a731248105357f460f70841829b617b73845d",
     "scripts/benchmark_4class_graders.py": "2340f1d42a21f140098297682f34a160638b8fd29bd52dcba66654c69305737e",
     "scripts/benchmark_mge_modes.py": "f1736b076fe56433224e666a0dcff533df4f5643acbee635eb516e3912925739",
     "scripts/benchmark_physics_rules.py": "a9b68f4505c27baac5ab8c2c1f3d129daf2bbec7d21ea3c57e8f88548caaf7d1",
@@ -124,5 +125,5 @@
     "tests/test_posttrain.py": "bb670237f72e63726a4f9838828f032e09cc35ea3070b8a95d06fd9e07a17678",
     "tests/test_tools.py": "b8d2397ca4dfeddf85ef50980ba6d58ad9154c6b140863b29cf081baa081fd7c"
   },
-  "output_tail": "tests/test_posttrain.py::test_hardware_profiles_keep_portable_bf16_and_effective_batch_size PASSED [ 63%]\ntests/test_posttrain.py::test_per_quadrant_d4_preserves_quadrant_semantics_across_all_8_ops PASSED [ 65%]\ntests/test_posttrain.py::test_reward_guardrails_penalize_chinese_mixing_repetition_shorthand_and_ac_flips PASSED [ 68%]\ntests/test_posttrain.py::test_pure_vision_target_does_not_hallucinate_hidden_numbers PASSED [ 70%]\ntests/test_posttrain.py::test_zenodo_dataset_spec001_guards_if_built PASSED [ 73%]\ntests/test_tools.py::test_toolbox_foreground_arc_and_render PASSED       [ 75%]\ntests/test_tools.py::test_arc_center_on_foreground_geometry PASSED       [ 78%]\ntests/test_tools.py::test_nn_preselector_mlp16 PASSED                    [ 80%]\ntests/test_tools.py::test_ellipse_interloper_flag PASSED                 [ 82%]\ntests/test_tools.py::test_topo_peaks_and_multiband_color PASSED          [ 85%]\ntests/test_tools.py::test_angular_radius_threshold_flag PASSED           [ 87%]\ntests/test_tools.py::test_tight_core_mask_preserves_inner_arc PASSED     [ 90%]\ntests/test_tools.py::test_psf_matched_color_and_yattalens_consistency PASSED [ 92%]\ntests/test_tools.py::test_color_space_elliptical_trajectory_recovery PASSED [ 95%]\ntests/test_tools.py::test_four_band_weighted_blue_excess_outlier_guard PASSED [ 97%]\ntests/test_tools.py::test_post_outlining_grading_scorecard PASSED        [100%]\n\n============================= 41 passed in 21.85s =============================="
+  "output_tail": "tests/test_posttrain.py::test_hardware_profiles_keep_portable_bf16_and_effective_batch_size PASSED [ 63%]\ntests/test_posttrain.py::test_per_quadrant_d4_preserves_quadrant_semantics_across_all_8_ops PASSED [ 65%]\ntests/test_posttrain.py::test_reward_guardrails_penalize_chinese_mixing_repetition_shorthand_and_ac_flips PASSED [ 68%]\ntests/test_posttrain.py::test_pure_vision_target_does_not_hallucinate_hidden_numbers PASSED [ 70%]\ntests/test_posttrain.py::test_zenodo_dataset_spec001_guards_if_built PASSED [ 73%]\ntests/test_tools.py::test_toolbox_foreground_arc_and_render PASSED       [ 75%]\ntests/test_tools.py::test_arc_center_on_foreground_geometry PASSED       [ 78%]\ntests/test_tools.py::test_nn_preselector_mlp16 PASSED                    [ 80%]\ntests/test_tools.py::test_ellipse_interloper_flag PASSED                 [ 82%]\ntests/test_tools.py::test_topo_peaks_and_multiband_color PASSED          [ 85%]\ntests/test_tools.py::test_angular_radius_threshold_flag PASSED           [ 87%]\ntests/test_tools.py::test_tight_core_mask_preserves_inner_arc PASSED     [ 90%]\ntests/test_tools.py::test_psf_matched_color_and_yattalens_consistency PASSED [ 92%]\ntests/test_tools.py::test_color_space_elliptical_trajectory_recovery PASSED [ 95%]\ntests/test_tools.py::test_four_band_weighted_blue_excess_outlier_guard PASSED [ 97%]\ntests/test_tools.py::test_post_outlining_grading_scorecard PASSED        [100%]\n\n============================= 41 passed in 14.64s =============================="
 }

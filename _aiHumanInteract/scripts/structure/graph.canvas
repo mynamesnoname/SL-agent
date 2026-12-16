@@ -11,19 +11,29 @@
       "text": "## `paper/scripts/make_figures.py`\n\n**Role:** `entrypoint` · **LOC:** 477 · **Hub:** 0.16\n\nGenerate publication-grade AAS (ApJ/ApJS) figures for the SL-Agent paper (final system only)."
     },
     {
-      "id": "SCR-posttrain_run_pipeline.py",
+      "id": "SCR-posttrain_run_a100_suite.sh",
       "type": "text",
       "x": 400,
       "y": 0,
       "width": 350,
       "height": 190,
       "color": "5",
-      "text": "## `posttrain/run_pipeline.py`\n\n**Role:** `entrypoint` · **LOC:** 190 · **Hub:** 0.30\n\nUnified CLI entrypoint for SOTA Qwen3.5-4B post-training (Colab H100 & Linux A100)."
+      "text": "## `posttrain/run_a100_suite.sh`\n\n**Role:** `entrypoint` · **LOC:** 93 · **Hub:** 0.16\n\nTurnkey experiment suite runner for rented Linux A100 servers (40GB or 80GB)."
+    },
+    {
+      "id": "SCR-posttrain_run_pipeline.py",
+      "type": "text",
+      "x": 800,
+      "y": 0,
+      "width": 350,
+      "height": 190,
+      "color": "5",
+      "text": "## `posttrain/run_pipeline.py`\n\n**Role:** `entrypoint` · **LOC:** 190 · **Hub:** 0.44\n\nUnified CLI entrypoint for SOTA Qwen3.5-4B post-training (Colab H100 & Linux A100)."
     },
     {
       "id": "SCR-posttrain_setup_env.sh",
       "type": "text",
-      "x": 800,
+      "x": 1200,
       "y": 0,
       "width": 350,
       "height": 190,
@@ -33,8 +43,8 @@
     {
       "id": "SCR-posttrain_sl_posttrain___init__.py",
       "type": "text",
-      "x": 1200,
-      "y": 0,
+      "x": 0,
+      "y": 240,
       "width": 350,
       "height": 190,
       "color": "6",
@@ -43,107 +53,107 @@
     {
       "id": "SCR-posttrain_sl_posttrain_augment.py",
       "type": "text",
-      "x": 0,
+      "x": 400,
       "y": 240,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `posttrain/sl_posttrain/augment.py`\n\n**Role:** `module` · **LOC:** 118 · **Hub:** 0.32\n\nPhysically exact D4 dihedral symmetry transforms & extensible image preprocessing."
+      "text": "## `posttrain/sl_posttrain/augment.py`\n\n**Role:** `module` · **LOC:** 118 · **Hub:** 0.33\n\nPhysically exact D4 dihedral symmetry transforms & extensible image preprocessing."
     },
     {
       "id": "SCR-posttrain_sl_posttrain_config.py",
       "type": "text",
-      "x": 400,
+      "x": 800,
       "y": 240,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `posttrain/sl_posttrain/config.py`\n\n**Role:** `module` · **LOC:** 155 · **Hub:** 0.68\n\nTyped YAML configuration loader for Colab H100/L4 and Linux A100 servers."
+      "text": "## `posttrain/sl_posttrain/config.py`\n\n**Role:** `module` · **LOC:** 159 · **Hub:** 0.73\n\nTyped YAML configuration loader for Colab H100/L4 and Linux A100 servers."
     },
     {
       "id": "SCR-posttrain_sl_posttrain_dataset_loader.py",
       "type": "text",
-      "x": 800,
+      "x": 1200,
       "y": 240,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `posttrain/sl_posttrain/dataset_loader.py`\n\n**Role:** `module` · **LOC:** 138 · **Hub:** 0.36\n\nZero-leakage loader for the Zenodo `euclid_q1_sl_vi_v1` dataset package."
+      "text": "## `posttrain/sl_posttrain/dataset_loader.py`\n\n**Role:** `module` · **LOC:** 138 · **Hub:** 0.39\n\nZero-leakage loader for the Zenodo `euclid_q1_sl_vi_v1` dataset package."
     },
     {
       "id": "SCR-posttrain_sl_posttrain_evaluate.py",
       "type": "text",
-      "x": 1200,
-      "y": 240,
+      "x": 0,
+      "y": 480,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `posttrain/sl_posttrain/evaluate.py`\n\n**Role:** `module` · **LOC:** 195 · **Hub:** 0.30\n\nUnified deterministic evaluator for val iteration and blind Frozen Test (SPEC-001)."
+      "text": "## `posttrain/sl_posttrain/evaluate.py`\n\n**Role:** `module` · **LOC:** 208 · **Hub:** 0.32\n\nUnified deterministic evaluator for val iteration and blind Frozen Test (SPEC-001)."
     },
     {
       "id": "SCR-posttrain_sl_posttrain_modeling.py",
       "type": "text",
-      "x": 0,
-      "y": 480,
-      "width": 350,
-      "height": 190,
-      "color": "6",
-      "text": "## `posttrain/sl_posttrain/modeling.py`\n\n**Role:** `module` · **LOC:** 143 · **Hub:** 0.32\n\nModel & differential-LR rsLoRA loader for Qwen3.5-4B / Qwen-VL on H100/A100/L4."
-    },
-    {
-      "id": "SCR-posttrain_sl_posttrain_prompts.py",
-      "type": "text",
       "x": 400,
       "y": 480,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `posttrain/sl_posttrain/prompts.py`\n\n**Role:** `module` · **LOC:** 366 · **Hub:** 0.48\n\nCanonical English astronomy-standard prompts & grounded SFT target synthesis."
+      "text": "## `posttrain/sl_posttrain/modeling.py`\n\n**Role:** `module` · **LOC:** 166 · **Hub:** 0.33\n\nModel & differential-LR rsLoRA loader for Qwen3.5-4B / Qwen-VL on H100/A100/L4."
     },
     {
-      "id": "SCR-posttrain_sl_posttrain_rewards.py",
+      "id": "SCR-posttrain_sl_posttrain_prompts.py",
       "type": "text",
       "x": 800,
       "y": 480,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `posttrain/sl_posttrain/rewards.py`\n\n**Role:** `module` · **LOC:** 231 · **Hub:** 0.31\n\nSOTA Verifiable Rewards & 4-Layer Output Distribution / Readability Guardrails."
+      "text": "## `posttrain/sl_posttrain/prompts.py`\n\n**Role:** `module` · **LOC:** 366 · **Hub:** 0.51\n\nCanonical English astronomy-standard prompts & grounded SFT target synthesis."
     },
     {
-      "id": "SCR-posttrain_sl_posttrain_tools_p3m.py",
+      "id": "SCR-posttrain_sl_posttrain_rewards.py",
       "type": "text",
       "x": 1200,
       "y": 480,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `posttrain/sl_posttrain/tools_p3m.py`\n\n**Role:** `module` · **LOC:** 87 · **Hub:** 0.57\n\nExtensible Form 2 (`SL-p3m`) deterministic parallel inspection tools."
+      "text": "## `posttrain/sl_posttrain/rewards.py`\n\n**Role:** `module` · **LOC:** 231 · **Hub:** 0.34\n\nSOTA Verifiable Rewards & 4-Layer Output Distribution / Readability Guardrails."
     },
     {
-      "id": "SCR-posttrain_sl_posttrain_train_grpo.py",
+      "id": "SCR-posttrain_sl_posttrain_tools_p3m.py",
       "type": "text",
       "x": 0,
       "y": 720,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `posttrain/sl_posttrain/train_grpo.py`\n\n**Role:** `module` · **LOC:** 345 · **Hub:** 0.21\n\nStage 2: Online Verifiable-Reward Dr.GRPO + DAPO Trainer (Dual-Adapter Zero-Overhead KL)."
+      "text": "## `posttrain/sl_posttrain/tools_p3m.py`\n\n**Role:** `module` · **LOC:** 87 · **Hub:** 0.60\n\nExtensible Form 2 (`SL-p3m`) deterministic parallel inspection tools."
     },
     {
-      "id": "SCR-posttrain_sl_posttrain_train_sft.py",
+      "id": "SCR-posttrain_sl_posttrain_train_grpo.py",
       "type": "text",
       "x": 400,
       "y": 720,
       "width": 350,
       "height": 190,
       "color": "6",
-      "text": "## `posttrain/sl_posttrain/train_sft.py`\n\n**Role:** `module` · **LOC:** 277 · **Hub:** 0.21\n\nStage 1: Grounded Multimodal SFT Trainer (bf16 + Differential-LR rsLoRA)."
+      "text": "## `posttrain/sl_posttrain/train_grpo.py`\n\n**Role:** `module` · **LOC:** 402 · **Hub:** 0.23\n\nStage 2: Online Verifiable-Reward Dr.GRPO + DAPO Trainer (Dual-Adapter Zero-Overhead KL)."
+    },
+    {
+      "id": "SCR-posttrain_sl_posttrain_train_sft.py",
+      "type": "text",
+      "x": 800,
+      "y": 720,
+      "width": 350,
+      "height": 190,
+      "color": "6",
+      "text": "## `posttrain/sl_posttrain/train_sft.py`\n\n**Role:** `module` · **LOC:** 278 · **Hub:** 0.23\n\nStage 1: Grounded Multimodal SFT Trainer (bf16 + Differential-LR rsLoRA)."
     },
     {
       "id": "SCR-scripts_benchmark_4class_graders.py",
       "type": "text",
-      "x": 800,
+      "x": 1200,
       "y": 720,
       "width": 350,
       "height": 190,
@@ -153,8 +163,8 @@
     {
       "id": "SCR-scripts_benchmark_mge_modes.py",
       "type": "text",
-      "x": 1200,
-      "y": 720,
+      "x": 0,
+      "y": 960,
       "width": 350,
       "height": 190,
       "color": "5",
@@ -163,7 +173,7 @@
     {
       "id": "SCR-scripts_benchmark_physics_rules.py",
       "type": "text",
-      "x": 0,
+      "x": 400,
       "y": 960,
       "width": 350,
       "height": 190,
@@ -173,7 +183,7 @@
     {
       "id": "SCR-scripts_benchmark_v5_ml_graders.py",
       "type": "text",
-      "x": 400,
+      "x": 800,
       "y": 960,
       "width": 350,
       "height": 190,
@@ -183,7 +193,7 @@
     {
       "id": "SCR-scripts_build_zenodo_posttrain_dataset.py",
       "type": "text",
-      "x": 800,
+      "x": 1200,
       "y": 960,
       "width": 350,
       "height": 190,
@@ -193,8 +203,8 @@
     {
       "id": "SCR-scripts_extract_extended_features.py",
       "type": "text",
-      "x": 1200,
-      "y": 960,
+      "x": 0,
+      "y": 1200,
       "width": 350,
       "height": 190,
       "color": "5",
@@ -203,7 +213,7 @@
     {
       "id": "SCR-scripts_prepare_4class_dataset.py",
       "type": "text",
-      "x": 0,
+      "x": 400,
       "y": 1200,
       "width": 350,
       "height": 190,
@@ -213,7 +223,7 @@
     {
       "id": "SCR-scripts_prepare_full_dataset.py",
       "type": "text",
-      "x": 400,
+      "x": 800,
       "y": 1200,
       "width": 350,
       "height": 190,
@@ -223,7 +233,7 @@
     {
       "id": "SCR-scripts_run_exp_a_physics.py",
       "type": "text",
-      "x": 800,
+      "x": 1200,
       "y": 1200,
       "width": 350,
       "height": 190,
@@ -233,8 +243,8 @@
     {
       "id": "SCR-scripts_run_exp_bc_fusion.py",
       "type": "text",
-      "x": 1200,
-      "y": 1200,
+      "x": 0,
+      "y": 1440,
       "width": 350,
       "height": 190,
       "color": "5",
@@ -243,7 +253,7 @@
     {
       "id": "SCR-scripts_run_experiment.py",
       "type": "text",
-      "x": 0,
+      "x": 400,
       "y": 1440,
       "width": 350,
       "height": 190,
@@ -253,7 +263,7 @@
     {
       "id": "SCR-scripts_run_grading.py",
       "type": "text",
-      "x": 400,
+      "x": 800,
       "y": 1440,
       "width": 350,
       "height": 190,
@@ -263,7 +273,7 @@
     {
       "id": "SCR-scripts_run_twostage_sl_abc.py",
       "type": "text",
-      "x": 800,
+      "x": 1200,
       "y": 1440,
       "width": 350,
       "height": 190,
@@ -273,8 +283,8 @@
     {
       "id": "SCR-scripts_run_vlm_veto_full.py",
       "type": "text",
-      "x": 1200,
-      "y": 1440,
+      "x": 0,
+      "y": 1680,
       "width": 350,
       "height": 190,
       "color": "5",
@@ -283,7 +293,7 @@
     {
       "id": "SCR-scripts_run_wp012_iter1.py",
       "type": "text",
-      "x": 0,
+      "x": 400,
       "y": 1680,
       "width": 350,
       "height": 190,
@@ -293,7 +303,7 @@
     {
       "id": "SCR-scripts_run_wp012_multiscale_cascade.py",
       "type": "text",
-      "x": 400,
+      "x": 800,
       "y": 1680,
       "width": 350,
       "height": 190,
@@ -303,7 +313,7 @@
     {
       "id": "SCR-scripts_run_zenodo_dual_supervision.py",
       "type": "text",
-      "x": 800,
+      "x": 1200,
       "y": 1680,
       "width": 350,
       "height": 190,
@@ -313,8 +323,8 @@
     {
       "id": "SCR-scripts_run_zenodo_official_benchmark.py",
       "type": "text",
-      "x": 1200,
-      "y": 1680,
+      "x": 0,
+      "y": 1920,
       "width": 350,
       "height": 190,
       "color": "5",
@@ -323,7 +333,7 @@
     {
       "id": "SCR-scripts_test_zoomed_vlm_dev.py",
       "type": "text",
-      "x": 0,
+      "x": 400,
       "y": 1920,
       "width": 350,
       "height": 190,
@@ -333,7 +343,7 @@
     {
       "id": "SCR-scripts_topo_3d_diff_demo.py",
       "type": "text",
-      "x": 400,
+      "x": 800,
       "y": 1920,
       "width": 350,
       "height": 190,
@@ -343,7 +353,7 @@
     {
       "id": "SCR-scripts_topo_3d_slice_demo.py",
       "type": "text",
-      "x": 800,
+      "x": 1200,
       "y": 1920,
       "width": 350,
       "height": 190,
@@ -353,8 +363,8 @@
     {
       "id": "SCR-scripts_tune_vlm_veto.py",
       "type": "text",
-      "x": 1200,
-      "y": 1920,
+      "x": 0,
+      "y": 2160,
       "width": 350,
       "height": 190,
       "color": "5",
@@ -363,7 +373,7 @@
     {
       "id": "SCR-src_sl_vision___init__.py",
       "type": "text",
-      "x": 0,
+      "x": 400,
       "y": 2160,
       "width": 350,
       "height": 190,
@@ -373,7 +383,7 @@
     {
       "id": "SCR-src_sl_vision_agent.py",
       "type": "text",
-      "x": 400,
+      "x": 800,
       "y": 2160,
       "width": 350,
       "height": 190,
@@ -383,7 +393,7 @@
     {
       "id": "SCR-src_sl_vision_arc_geometry.py",
       "type": "text",
-      "x": 800,
+      "x": 1200,
       "y": 2160,
       "width": 350,
       "height": 190,
@@ -393,8 +403,8 @@
     {
       "id": "SCR-src_sl_vision_branch_tree.py",
       "type": "text",
-      "x": 1200,
-      "y": 2160,
+      "x": 0,
+      "y": 2400,
       "width": 350,
       "height": 190,
       "color": "6",
@@ -403,7 +413,7 @@
     {
       "id": "SCR-src_sl_vision_color_photometry.py",
       "type": "text",
-      "x": 0,
+      "x": 400,
       "y": 2400,
       "width": 350,
       "height": 190,
@@ -413,7 +423,7 @@
     {
       "id": "SCR-src_sl_vision_dataset.py",
       "type": "text",
-      "x": 400,
+      "x": 800,
       "y": 2400,
       "width": 350,
       "height": 190,
@@ -423,7 +433,7 @@
     {
       "id": "SCR-src_sl_vision_evaluator.py",
       "type": "text",
-      "x": 800,
+      "x": 1200,
       "y": 2400,
       "width": 350,
       "height": 190,
@@ -433,8 +443,8 @@
     {
       "id": "SCR-src_sl_vision_grader.py",
       "type": "text",
-      "x": 1200,
-      "y": 2400,
+      "x": 0,
+      "y": 2640,
       "width": 350,
       "height": 190,
       "color": "6",
@@ -443,7 +453,7 @@
     {
       "id": "SCR-src_sl_vision_io_utils.py",
       "type": "text",
-      "x": 0,
+      "x": 400,
       "y": 2640,
       "width": 350,
       "height": 190,
@@ -453,7 +463,7 @@
     {
       "id": "SCR-src_sl_vision_lens_hypothesis.py",
       "type": "text",
-      "x": 400,
+      "x": 800,
       "y": 2640,
       "width": 350,
       "height": 190,
@@ -463,7 +473,7 @@
     {
       "id": "SCR-src_sl_vision_llm_client.py",
       "type": "text",
-      "x": 800,
+      "x": 1200,
       "y": 2640,
       "width": 350,
       "height": 190,
@@ -473,8 +483,8 @@
     {
       "id": "SCR-src_sl_vision_mge.py",
       "type": "text",
-      "x": 1200,
-      "y": 2640,
+      "x": 0,
+      "y": 2880,
       "width": 350,
       "height": 190,
       "color": "6",
@@ -483,7 +493,7 @@
     {
       "id": "SCR-src_sl_vision_morphology_features.py",
       "type": "text",
-      "x": 0,
+      "x": 400,
       "y": 2880,
       "width": 350,
       "height": 190,
@@ -493,7 +503,7 @@
     {
       "id": "SCR-src_sl_vision_nn_preselector.py",
       "type": "text",
-      "x": 400,
+      "x": 800,
       "y": 2880,
       "width": 350,
       "height": 190,
@@ -503,7 +513,7 @@
     {
       "id": "SCR-src_sl_vision_paths.py",
       "type": "text",
-      "x": 800,
+      "x": 1200,
       "y": 2880,
       "width": 350,
       "height": 190,
@@ -513,8 +523,8 @@
     {
       "id": "SCR-src_sl_vision_render.py",
       "type": "text",
-      "x": 1200,
-      "y": 2880,
+      "x": 0,
+      "y": 3120,
       "width": 350,
       "height": 190,
       "color": "6",
@@ -523,7 +533,7 @@
     {
       "id": "SCR-src_sl_vision_reporter.py",
       "type": "text",
-      "x": 0,
+      "x": 400,
       "y": 3120,
       "width": 350,
       "height": 190,
@@ -533,7 +543,7 @@
     {
       "id": "SCR-src_sl_vision_tools.py",
       "type": "text",
-      "x": 400,
+      "x": 800,
       "y": 3120,
       "width": 350,
       "height": 190,
@@ -543,7 +553,7 @@
     {
       "id": "SCR-src_sl_vision_topo_peaks.py",
       "type": "text",
-      "x": 800,
+      "x": 1200,
       "y": 3120,
       "width": 350,
       "height": 190,
@@ -553,8 +563,8 @@
     {
       "id": "SCR-src_sl_vision_vlm_veto.py",
       "type": "text",
-      "x": 1200,
-      "y": 3120,
+      "x": 0,
+      "y": 3360,
       "width": 350,
       "height": 190,
       "color": "6",
@@ -563,7 +573,7 @@
     {
       "id": "SCR-tests_test_agent_loop.py",
       "type": "text",
-      "x": 0,
+      "x": 400,
       "y": 3360,
       "width": 350,
       "height": 190,
@@ -573,7 +583,7 @@
     {
       "id": "SCR-tests_test_branch_tree.py",
       "type": "text",
-      "x": 400,
+      "x": 800,
       "y": 3360,
       "width": 350,
       "height": 190,
@@ -583,7 +593,7 @@
     {
       "id": "SCR-tests_test_dataset.py",
       "type": "text",
-      "x": 800,
+      "x": 1200,
       "y": 3360,
       "width": 350,
       "height": 190,
@@ -593,8 +603,8 @@
     {
       "id": "SCR-tests_test_mge.py",
       "type": "text",
-      "x": 1200,
-      "y": 3360,
+      "x": 0,
+      "y": 3600,
       "width": 350,
       "height": 190,
       "color": "6",
@@ -603,7 +613,7 @@
     {
       "id": "SCR-tests_test_morphology_and_vlm_veto.py",
       "type": "text",
-      "x": 0,
+      "x": 400,
       "y": 3600,
       "width": 350,
       "height": 190,
@@ -613,7 +623,7 @@
     {
       "id": "SCR-tests_test_paths.py",
       "type": "text",
-      "x": 400,
+      "x": 800,
       "y": 3600,
       "width": 350,
       "height": 190,
@@ -623,7 +633,7 @@
     {
       "id": "SCR-tests_test_posttrain.py",
       "type": "text",
-      "x": 800,
+      "x": 1200,
       "y": 3600,
       "width": 350,
       "height": 190,
@@ -633,8 +643,8 @@
     {
       "id": "SCR-tests_test_tools.py",
       "type": "text",
-      "x": 1200,
-      "y": 3600,
+      "x": 0,
+      "y": 3840,
       "width": 350,
       "height": 190,
       "color": "6",
@@ -1212,9 +1222,9 @@
     },
     {
       "id": "scr-edge-71",
-      "fromNode": "SCR-posttrain_run_pipeline.py",
+      "fromNode": "SCR-posttrain_run_a100_suite.sh",
       "fromSide": "right",
-      "toNode": "SCR-posttrain_sl_posttrain_config.py",
+      "toNode": "SCR-posttrain_run_pipeline.py",
       "toSide": "left",
       "label": "invokes"
     },
@@ -1222,7 +1232,7 @@
       "id": "scr-edge-72",
       "fromNode": "SCR-posttrain_run_pipeline.py",
       "fromSide": "right",
-      "toNode": "SCR-posttrain_sl_posttrain_dataset_loader.py",
+      "toNode": "SCR-posttrain_sl_posttrain_config.py",
       "toSide": "left",
       "label": "invokes"
     },
@@ -1230,7 +1240,7 @@
       "id": "scr-edge-73",
       "fromNode": "SCR-posttrain_run_pipeline.py",
       "fromSide": "right",
-      "toNode": "SCR-posttrain_sl_posttrain_evaluate.py",
+      "toNode": "SCR-posttrain_sl_posttrain_dataset_loader.py",
       "toSide": "left",
       "label": "invokes"
     },
@@ -1238,7 +1248,7 @@
       "id": "scr-edge-74",
       "fromNode": "SCR-posttrain_run_pipeline.py",
       "fromSide": "right",
-      "toNode": "SCR-posttrain_sl_posttrain_rewards.py",
+      "toNode": "SCR-posttrain_sl_posttrain_evaluate.py",
       "toSide": "left",
       "label": "invokes"
     },
@@ -1246,7 +1256,7 @@
       "id": "scr-edge-75",
       "fromNode": "SCR-posttrain_run_pipeline.py",
       "fromSide": "right",
-      "toNode": "SCR-posttrain_sl_posttrain_train_grpo.py",
+      "toNode": "SCR-posttrain_sl_posttrain_rewards.py",
       "toSide": "left",
       "label": "invokes"
     },
@@ -1254,12 +1264,20 @@
       "id": "scr-edge-76",
       "fromNode": "SCR-posttrain_run_pipeline.py",
       "fromSide": "right",
-      "toNode": "SCR-posttrain_sl_posttrain_train_sft.py",
+      "toNode": "SCR-posttrain_sl_posttrain_train_grpo.py",
       "toSide": "left",
       "label": "invokes"
     },
     {
       "id": "scr-edge-77",
+      "fromNode": "SCR-posttrain_run_pipeline.py",
+      "fromSide": "right",
+      "toNode": "SCR-posttrain_sl_posttrain_train_sft.py",
+      "toSide": "left",
+      "label": "invokes"
+    },
+    {
+      "id": "scr-edge-78",
       "fromNode": "SCR-posttrain_setup_env.sh",
       "fromSide": "right",
       "toNode": "SCR-posttrain_run_pipeline.py",
@@ -1267,7 +1285,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-78",
+      "id": "scr-edge-79",
       "fromNode": "SCR-posttrain_sl_posttrain_dataset_loader.py",
       "fromSide": "right",
       "toNode": "SCR-posttrain_sl_posttrain_augment.py",
@@ -1275,7 +1293,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-79",
+      "id": "scr-edge-80",
       "fromNode": "SCR-posttrain_sl_posttrain_dataset_loader.py",
       "fromSide": "right",
       "toNode": "SCR-posttrain_sl_posttrain_prompts.py",
@@ -1283,18 +1301,10 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-80",
-      "fromNode": "SCR-posttrain_sl_posttrain_evaluate.py",
-      "fromSide": "right",
-      "toNode": "SCR-posttrain_sl_posttrain_dataset_loader.py",
-      "toSide": "left",
-      "label": "invokes"
-    },
-    {
       "id": "scr-edge-81",
       "fromNode": "SCR-posttrain_sl_posttrain_evaluate.py",
       "fromSide": "right",
-      "toNode": "SCR-posttrain_sl_posttrain_modeling.py",
+      "toNode": "SCR-posttrain_sl_posttrain_dataset_loader.py",
       "toSide": "left",
       "label": "invokes"
     },
@@ -1302,12 +1312,20 @@
       "id": "scr-edge-82",
       "fromNode": "SCR-posttrain_sl_posttrain_evaluate.py",
       "fromSide": "right",
-      "toNode": "SCR-posttrain_sl_posttrain_rewards.py",
+      "toNode": "SCR-posttrain_sl_posttrain_modeling.py",
       "toSide": "left",
       "label": "invokes"
     },
     {
       "id": "scr-edge-83",
+      "fromNode": "SCR-posttrain_sl_posttrain_evaluate.py",
+      "fromSide": "right",
+      "toNode": "SCR-posttrain_sl_posttrain_rewards.py",
+      "toSide": "left",
+      "label": "invokes"
+    },
+    {
+      "id": "scr-edge-84",
       "fromNode": "SCR-posttrain_sl_posttrain_prompts.py",
       "fromSide": "right",
       "toNode": "SCR-posttrain_sl_posttrain_tools_p3m.py",
@@ -1315,18 +1333,10 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-84",
-      "fromNode": "SCR-posttrain_sl_posttrain_train_grpo.py",
-      "fromSide": "right",
-      "toNode": "SCR-posttrain_sl_posttrain_dataset_loader.py",
-      "toSide": "left",
-      "label": "invokes"
-    },
-    {
       "id": "scr-edge-85",
       "fromNode": "SCR-posttrain_sl_posttrain_train_grpo.py",
       "fromSide": "right",
-      "toNode": "SCR-posttrain_sl_posttrain_evaluate.py",
+      "toNode": "SCR-posttrain_sl_posttrain_dataset_loader.py",
       "toSide": "left",
       "label": "invokes"
     },
@@ -1334,7 +1344,7 @@
       "id": "scr-edge-86",
       "fromNode": "SCR-posttrain_sl_posttrain_train_grpo.py",
       "fromSide": "right",
-      "toNode": "SCR-posttrain_sl_posttrain_modeling.py",
+      "toNode": "SCR-posttrain_sl_posttrain_evaluate.py",
       "toSide": "left",
       "label": "invokes"
     },
@@ -1342,15 +1352,15 @@
       "id": "scr-edge-87",
       "fromNode": "SCR-posttrain_sl_posttrain_train_grpo.py",
       "fromSide": "right",
-      "toNode": "SCR-posttrain_sl_posttrain_rewards.py",
+      "toNode": "SCR-posttrain_sl_posttrain_modeling.py",
       "toSide": "left",
       "label": "invokes"
     },
     {
       "id": "scr-edge-88",
-      "fromNode": "SCR-posttrain_sl_posttrain_train_sft.py",
+      "fromNode": "SCR-posttrain_sl_posttrain_train_grpo.py",
       "fromSide": "right",
-      "toNode": "SCR-posttrain_sl_posttrain_dataset_loader.py",
+      "toNode": "SCR-posttrain_sl_posttrain_rewards.py",
       "toSide": "left",
       "label": "invokes"
     },
@@ -1358,7 +1368,7 @@
       "id": "scr-edge-89",
       "fromNode": "SCR-posttrain_sl_posttrain_train_sft.py",
       "fromSide": "right",
-      "toNode": "SCR-posttrain_sl_posttrain_evaluate.py",
+      "toNode": "SCR-posttrain_sl_posttrain_dataset_loader.py",
       "toSide": "left",
       "label": "invokes"
     },
@@ -1366,21 +1376,21 @@
       "id": "scr-edge-90",
       "fromNode": "SCR-posttrain_sl_posttrain_train_sft.py",
       "fromSide": "right",
-      "toNode": "SCR-posttrain_sl_posttrain_modeling.py",
+      "toNode": "SCR-posttrain_sl_posttrain_evaluate.py",
       "toSide": "left",
       "label": "invokes"
     },
     {
       "id": "scr-edge-91",
-      "fromNode": "SCR-scripts_run_exp_a_physics.py",
+      "fromNode": "SCR-posttrain_sl_posttrain_train_sft.py",
       "fromSide": "right",
-      "toNode": "SCR-scripts_benchmark_4class_graders.py",
+      "toNode": "SCR-posttrain_sl_posttrain_modeling.py",
       "toSide": "left",
       "label": "invokes"
     },
     {
       "id": "scr-edge-92",
-      "fromNode": "SCR-scripts_run_exp_bc_fusion.py",
+      "fromNode": "SCR-scripts_run_exp_a_physics.py",
       "fromSide": "right",
       "toNode": "SCR-scripts_benchmark_4class_graders.py",
       "toSide": "left",
@@ -1390,15 +1400,15 @@
       "id": "scr-edge-93",
       "fromNode": "SCR-scripts_run_exp_bc_fusion.py",
       "fromSide": "right",
-      "toNode": "SCR-scripts_run_exp_a_physics.py",
+      "toNode": "SCR-scripts_benchmark_4class_graders.py",
       "toSide": "left",
       "label": "invokes"
     },
     {
       "id": "scr-edge-94",
-      "fromNode": "SCR-scripts_run_twostage_sl_abc.py",
+      "fromNode": "SCR-scripts_run_exp_bc_fusion.py",
       "fromSide": "right",
-      "toNode": "SCR-scripts_benchmark_4class_graders.py",
+      "toNode": "SCR-scripts_run_exp_a_physics.py",
       "toSide": "left",
       "label": "invokes"
     },
@@ -1406,7 +1416,7 @@
       "id": "scr-edge-95",
       "fromNode": "SCR-scripts_run_twostage_sl_abc.py",
       "fromSide": "right",
-      "toNode": "SCR-scripts_run_exp_bc_fusion.py",
+      "toNode": "SCR-scripts_benchmark_4class_graders.py",
       "toSide": "left",
       "label": "invokes"
     },
@@ -1414,15 +1424,15 @@
       "id": "scr-edge-96",
       "fromNode": "SCR-scripts_run_twostage_sl_abc.py",
       "fromSide": "right",
-      "toNode": "SCR-scripts_run_wp012_iter1.py",
+      "toNode": "SCR-scripts_run_exp_bc_fusion.py",
       "toSide": "left",
       "label": "invokes"
     },
     {
       "id": "scr-edge-97",
-      "fromNode": "SCR-scripts_run_wp012_iter1.py",
+      "fromNode": "SCR-scripts_run_twostage_sl_abc.py",
       "fromSide": "right",
-      "toNode": "SCR-scripts_benchmark_4class_graders.py",
+      "toNode": "SCR-scripts_run_wp012_iter1.py",
       "toSide": "left",
       "label": "invokes"
     },
@@ -1430,7 +1440,7 @@
       "id": "scr-edge-98",
       "fromNode": "SCR-scripts_run_wp012_iter1.py",
       "fromSide": "right",
-      "toNode": "SCR-scripts_run_exp_a_physics.py",
+      "toNode": "SCR-scripts_benchmark_4class_graders.py",
       "toSide": "left",
       "label": "invokes"
     },
@@ -1438,15 +1448,15 @@
       "id": "scr-edge-99",
       "fromNode": "SCR-scripts_run_wp012_iter1.py",
       "fromSide": "right",
-      "toNode": "SCR-scripts_run_exp_bc_fusion.py",
+      "toNode": "SCR-scripts_run_exp_a_physics.py",
       "toSide": "left",
       "label": "invokes"
     },
     {
       "id": "scr-edge-100",
-      "fromNode": "SCR-scripts_run_wp012_multiscale_cascade.py",
+      "fromNode": "SCR-scripts_run_wp012_iter1.py",
       "fromSide": "right",
-      "toNode": "SCR-scripts_benchmark_4class_graders.py",
+      "toNode": "SCR-scripts_run_exp_bc_fusion.py",
       "toSide": "left",
       "label": "invokes"
     },
@@ -1454,7 +1464,7 @@
       "id": "scr-edge-101",
       "fromNode": "SCR-scripts_run_wp012_multiscale_cascade.py",
       "fromSide": "right",
-      "toNode": "SCR-scripts_run_exp_a_physics.py",
+      "toNode": "SCR-scripts_benchmark_4class_graders.py",
       "toSide": "left",
       "label": "invokes"
     },
@@ -1462,7 +1472,7 @@
       "id": "scr-edge-102",
       "fromNode": "SCR-scripts_run_wp012_multiscale_cascade.py",
       "fromSide": "right",
-      "toNode": "SCR-scripts_run_exp_bc_fusion.py",
+      "toNode": "SCR-scripts_run_exp_a_physics.py",
       "toSide": "left",
       "label": "invokes"
     },
@@ -1470,7 +1480,7 @@
       "id": "scr-edge-103",
       "fromNode": "SCR-scripts_run_wp012_multiscale_cascade.py",
       "fromSide": "right",
-      "toNode": "SCR-scripts_run_wp012_iter1.py",
+      "toNode": "SCR-scripts_run_exp_bc_fusion.py",
       "toSide": "left",
       "label": "invokes"
     },
@@ -1478,15 +1488,15 @@
       "id": "scr-edge-104",
       "fromNode": "SCR-scripts_run_wp012_multiscale_cascade.py",
       "fromSide": "right",
-      "toNode": "SCR-scripts_test_zoomed_vlm_dev.py",
+      "toNode": "SCR-scripts_run_wp012_iter1.py",
       "toSide": "left",
       "label": "invokes"
     },
     {
       "id": "scr-edge-105",
-      "fromNode": "SCR-scripts_run_zenodo_dual_supervision.py",
+      "fromNode": "SCR-scripts_run_wp012_multiscale_cascade.py",
       "fromSide": "right",
-      "toNode": "SCR-scripts_benchmark_4class_graders.py",
+      "toNode": "SCR-scripts_test_zoomed_vlm_dev.py",
       "toSide": "left",
       "label": "invokes"
     },
@@ -1494,7 +1504,7 @@
       "id": "scr-edge-106",
       "fromNode": "SCR-scripts_run_zenodo_dual_supervision.py",
       "fromSide": "right",
-      "toNode": "SCR-scripts_run_exp_bc_fusion.py",
+      "toNode": "SCR-scripts_benchmark_4class_graders.py",
       "toSide": "left",
       "label": "invokes"
     },
@@ -1502,15 +1512,15 @@
       "id": "scr-edge-107",
       "fromNode": "SCR-scripts_run_zenodo_dual_supervision.py",
       "fromSide": "right",
-      "toNode": "SCR-scripts_run_zenodo_official_benchmark.py",
+      "toNode": "SCR-scripts_run_exp_bc_fusion.py",
       "toSide": "left",
       "label": "invokes"
     },
     {
       "id": "scr-edge-108",
-      "fromNode": "SCR-scripts_run_zenodo_official_benchmark.py",
+      "fromNode": "SCR-scripts_run_zenodo_dual_supervision.py",
       "fromSide": "right",
-      "toNode": "SCR-scripts_benchmark_4class_graders.py",
+      "toNode": "SCR-scripts_run_zenodo_official_benchmark.py",
       "toSide": "left",
       "label": "invokes"
     },
@@ -1518,12 +1528,20 @@
       "id": "scr-edge-109",
       "fromNode": "SCR-scripts_run_zenodo_official_benchmark.py",
       "fromSide": "right",
-      "toNode": "SCR-scripts_run_exp_bc_fusion.py",
+      "toNode": "SCR-scripts_benchmark_4class_graders.py",
       "toSide": "left",
       "label": "invokes"
     },
     {
       "id": "scr-edge-110",
+      "fromNode": "SCR-scripts_run_zenodo_official_benchmark.py",
+      "fromSide": "right",
+      "toNode": "SCR-scripts_run_exp_bc_fusion.py",
+      "toSide": "left",
+      "label": "invokes"
+    },
+    {
+      "id": "scr-edge-111",
       "fromNode": "SCR-scripts_test_zoomed_vlm_dev.py",
       "fromSide": "right",
       "toNode": "SCR-scripts_tune_vlm_veto.py",
@@ -1531,7 +1549,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-111",
+      "id": "scr-edge-112",
       "fromNode": "SCR-scripts_topo_3d_diff_demo.py",
       "fromSide": "right",
       "toNode": "SCR-scripts_topo_3d_slice_demo.py",
@@ -1539,7 +1557,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-112",
+      "id": "scr-edge-113",
       "fromNode": "SCR-src_sl_vision_agent.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_branch_tree.py",
@@ -1547,7 +1565,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-113",
+      "id": "scr-edge-114",
       "fromNode": "SCR-src_sl_vision_agent.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_evaluator.py",
@@ -1555,7 +1573,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-114",
+      "id": "scr-edge-115",
       "fromNode": "SCR-src_sl_vision_agent.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_grader.py",
@@ -1563,18 +1581,10 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-115",
-      "fromNode": "SCR-src_sl_vision_agent.py",
-      "fromSide": "right",
-      "toNode": "SCR-src_sl_vision_io_utils.py",
-      "toSide": "left",
-      "label": "invokes"
-    },
-    {
       "id": "scr-edge-116",
       "fromNode": "SCR-src_sl_vision_agent.py",
       "fromSide": "right",
-      "toNode": "SCR-src_sl_vision_mge.py",
+      "toNode": "SCR-src_sl_vision_io_utils.py",
       "toSide": "left",
       "label": "invokes"
     },
@@ -1582,7 +1592,7 @@
       "id": "scr-edge-117",
       "fromNode": "SCR-src_sl_vision_agent.py",
       "fromSide": "right",
-      "toNode": "SCR-src_sl_vision_morphology_features.py",
+      "toNode": "SCR-src_sl_vision_mge.py",
       "toSide": "left",
       "label": "invokes"
     },
@@ -1590,7 +1600,7 @@
       "id": "scr-edge-118",
       "fromNode": "SCR-src_sl_vision_agent.py",
       "fromSide": "right",
-      "toNode": "SCR-src_sl_vision_render.py",
+      "toNode": "SCR-src_sl_vision_morphology_features.py",
       "toSide": "left",
       "label": "invokes"
     },
@@ -1598,7 +1608,7 @@
       "id": "scr-edge-119",
       "fromNode": "SCR-src_sl_vision_agent.py",
       "fromSide": "right",
-      "toNode": "SCR-src_sl_vision_reporter.py",
+      "toNode": "SCR-src_sl_vision_render.py",
       "toSide": "left",
       "label": "invokes"
     },
@@ -1606,7 +1616,7 @@
       "id": "scr-edge-120",
       "fromNode": "SCR-src_sl_vision_agent.py",
       "fromSide": "right",
-      "toNode": "SCR-src_sl_vision_tools.py",
+      "toNode": "SCR-src_sl_vision_reporter.py",
       "toSide": "left",
       "label": "invokes"
     },
@@ -1614,12 +1624,20 @@
       "id": "scr-edge-121",
       "fromNode": "SCR-src_sl_vision_agent.py",
       "fromSide": "right",
-      "toNode": "SCR-src_sl_vision_vlm_veto.py",
+      "toNode": "SCR-src_sl_vision_tools.py",
       "toSide": "left",
       "label": "invokes"
     },
     {
       "id": "scr-edge-122",
+      "fromNode": "SCR-src_sl_vision_agent.py",
+      "fromSide": "right",
+      "toNode": "SCR-src_sl_vision_vlm_veto.py",
+      "toSide": "left",
+      "label": "invokes"
+    },
+    {
+      "id": "scr-edge-123",
       "fromNode": "SCR-src_sl_vision_color_photometry.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_mge.py",
@@ -1627,7 +1645,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-123",
+      "id": "scr-edge-124",
       "fromNode": "SCR-src_sl_vision_render.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_io_utils.py",
@@ -1635,7 +1653,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-124",
+      "id": "scr-edge-125",
       "fromNode": "SCR-src_sl_vision_tools.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_arc_geometry.py",
@@ -1643,7 +1661,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-125",
+      "id": "scr-edge-126",
       "fromNode": "SCR-src_sl_vision_tools.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_color_photometry.py",
@@ -1651,7 +1669,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-126",
+      "id": "scr-edge-127",
       "fromNode": "SCR-src_sl_vision_tools.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_io_utils.py",
@@ -1659,7 +1677,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-127",
+      "id": "scr-edge-128",
       "fromNode": "SCR-src_sl_vision_tools.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_lens_hypothesis.py",
@@ -1667,7 +1685,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-128",
+      "id": "scr-edge-129",
       "fromNode": "SCR-src_sl_vision_tools.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_mge.py",
@@ -1675,7 +1693,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-129",
+      "id": "scr-edge-130",
       "fromNode": "SCR-src_sl_vision_tools.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_nn_preselector.py",
@@ -1683,7 +1701,7 @@
       "label": "invokes"
     },
     {
-      "id": "scr-edge-130",
+      "id": "scr-edge-131",
       "fromNode": "SCR-src_sl_vision_tools.py",
       "fromSide": "right",
       "toNode": "SCR-src_sl_vision_topo_peaks.py",

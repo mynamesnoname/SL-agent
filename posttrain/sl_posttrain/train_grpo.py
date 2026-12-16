@@ -137,28 +137,44 @@ def run_grpo(
     best_val_acc = -1.0
     rng = random.Random(cfg.seed)
 
-    # Class-balanced prompt sampling (strictly on train_core) so Dr.GRPO allocates
-    # rollout compute evenly across decision boundaries & minority classes (e.g. B and C)
-    by_label: dict[str, list[dict[str, Any]]] = {}
-    for r in train_records:
-        by_label.setdefault(r["gt_label"], []).append(r)
-    label_keys = sorted(by_label.keys())
-    for k in label_keys:
-        rng.shuffle(by_label[k])
-    label_cursors = {k: 0 for k in label_keys}
-    rr_idx = 0
+    # Prompt sampling mode (strictly on train_core):
+    #   - "natural" (default): preserves true Euclid Q1 class prior -> maximizes primary Accuracy metric
+    #   - "balanced": round-robin across labels -> boosts minority Macro-F1 (e.g. Grade C recall)
+    sampling_mode = getattr(cfg.grpo, "sampling_mode", "natural")
+    if sampling_mode == "balanced":
+        by_label: dict[str, list[dict[str, Any]]] = {}
+        for r in train_records:
+            by_label.setdefault(r["gt_label"], []).append(r)
+        label_keys = sorted(by_label.keys())
+        for k in label_keys:
+            rng.shuffle(by_label[k])
+        label_cursors = {k: 0 for k in label_keys}
+        rr_idx = 0
 
-    def _next_balanced_record() -> dict[str, Any]:
-        nonlocal rr_idx
-        lbl = label_keys[rr_idx % len(label_keys)]
-        rr_idx += 1
-        bucket = by_label[lbl]
-        cur = label_cursors[lbl]
-        if cur >= len(bucket):
-            rng.shuffle(bucket)
-            cur = 0
-        label_cursors[lbl] = cur + 1
-        return bucket[cur]
+        def _next_record() -> dict[str, Any]:
+            nonlocal rr_idx
+            lbl = label_keys[rr_idx % len(label_keys)]
+            rr_idx += 1
+            bucket = by_label[lbl]
+            cur = label_cursors[lbl]
+            if cur >= len(bucket):
+                rng.shuffle(bucket)
+                cur = 0
+            label_cursors[lbl] = cur + 1
+            return bucket[cur]
+    else:
+        nat_pool = list(train_records)
+        rng.shuffle(nat_pool)
+        nat_idx = 0
+
+        def _next_record() -> dict[str, Any]:
+            nonlocal nat_idx
+            if nat_idx >= len(nat_pool):
+                rng.shuffle(nat_pool)
+                nat_idx = 0
+            item = nat_pool[nat_idx]
+            nat_idx += 1
+            return item
 
     if resume_from_checkpoint is not None:
         st_path = Path(resume_from_checkpoint) / "grpo_state.pt"
@@ -177,7 +193,7 @@ def run_grpo(
     history: list[dict[str, Any]] = []
 
     while global_step < cfg.grpo.max_steps:
-        rec = _next_balanced_record()
+        rec = _next_record()
         rollout_attempts += 1
 
         imgs = bundle.load_example_images(rec)

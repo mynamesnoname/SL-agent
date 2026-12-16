@@ -91,8 +91,14 @@ def render_chat_template(processor, messages: list[dict[str, Any]], add_generati
 
 
 def attach_rslora(model, cfg: PostTrainConfig, adapter_name: str = "default"):
-    """Attach Rank-Stabilized LoRA (`use_rslora=True`) with optional vision-tower gating."""
+    """Attach Rank-Stabilized LoRA (`use_rslora=True`) with Qwen3.5 ViT + LLM support."""
     from peft import LoraConfig, get_peft_model
+
+    targets = list(cfg.lora.target_modules)
+    if cfg.lora.train_vision_tower:
+        for vm in cfg.lora.vision_target_modules:
+            if vm not in targets:
+                targets.append(vm)
 
     lora_kwargs: dict[str, Any] = {
         "r": cfg.lora.r,
@@ -101,7 +107,7 @@ def attach_rslora(model, cfg: PostTrainConfig, adapter_name: str = "default"):
         "use_rslora": cfg.lora.use_rslora,
         "bias": "none",
         "task_type": "CAUSAL_LM",
-        "target_modules": list(cfg.lora.target_modules),
+        "target_modules": targets,
     }
     if not cfg.lora.train_vision_tower:
         lora_kwargs["exclude_modules"] = r".*(visual|vision_tower|vision_model).*"

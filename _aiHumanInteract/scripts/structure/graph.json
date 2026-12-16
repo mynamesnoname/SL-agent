@@ -1,7 +1,7 @@
 {
   "schema_version": "paths-to-modernity-scripts-graph-v1",
-  "node_count": 64,
-  "edge_count": 131,
+  "node_count": 65,
+  "edge_count": 132,
   "cyclic_dependency": null,
   "nodes": [
     {
@@ -34,6 +34,26 @@
       "centrality": 0.1636
     },
     {
+      "id": "SCR:posttrain/run_a100_suite.sh",
+      "path": "posttrain/run_a100_suite.sh",
+      "name": "run_a100_suite.sh",
+      "directory": "posttrain",
+      "language": "shell",
+      "role": "entrypoint",
+      "status": "untracked",
+      "loc": 93,
+      "summary": "Turnkey experiment suite runner for rented Linux A100 servers (40GB or 80GB).",
+      "inferred_note": null,
+      "inferred_evidence": null,
+      "classes": [],
+      "functions": [],
+      "is_entrypoint": true,
+      "governed_by_plans": [],
+      "governed_by_specs": [],
+      "verifies_specs": [],
+      "centrality": 0.1636
+    },
+    {
       "id": "SCR:posttrain/run_pipeline.py",
       "path": "posttrain/run_pipeline.py",
       "name": "run_pipeline.py",
@@ -54,7 +74,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.3026
+      "centrality": 0.4417
     },
     {
       "id": "SCR:posttrain/setup_env.sh",
@@ -63,7 +83,7 @@
       "directory": "posttrain",
       "language": "shell",
       "role": "entrypoint",
-      "status": "clean",
+      "status": "modified",
       "loc": 25,
       "summary": "Portable environment bootstrapper for Google Colab (H100/A100/L4) and Linux A100 servers.",
       "inferred_note": null,
@@ -119,7 +139,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.3159
+      "centrality": 0.3304
     },
     {
       "id": "SCR:posttrain/sl_posttrain/config.py",
@@ -128,8 +148,8 @@
       "directory": "posttrain/sl_posttrain",
       "language": "python",
       "role": "module",
-      "status": "clean",
-      "loc": 155,
+      "status": "modified",
+      "loc": 159,
       "summary": "Typed YAML configuration loader for Colab H100/L4 and Linux A100 servers.",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -148,7 +168,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.6816
+      "centrality": 0.7334
     },
     {
       "id": "SCR:posttrain/sl_posttrain/dataset_loader.py",
@@ -172,7 +192,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.3584
+      "centrality": 0.3926
     },
     {
       "id": "SCR:posttrain/sl_posttrain/evaluate.py",
@@ -182,7 +202,7 @@
       "language": "python",
       "role": "module",
       "status": "clean",
-      "loc": 195,
+      "loc": 208,
       "summary": "Unified deterministic evaluator for val iteration and blind Frozen Test (SPEC-001).",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -196,7 +216,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.2956
+      "centrality": 0.3238
     },
     {
       "id": "SCR:posttrain/sl_posttrain/modeling.py",
@@ -205,8 +225,8 @@
       "directory": "posttrain/sl_posttrain",
       "language": "python",
       "role": "module",
-      "status": "clean",
-      "loc": 143,
+      "status": "modified",
+      "loc": 166,
       "summary": "Model & differential-LR rsLoRA loader for Qwen3.5-4B / Qwen-VL on H100/A100/L4.",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -215,6 +235,7 @@
         "resolve_attn_implementation",
         "resolve_torch_dtype",
         "load_base_vlm_and_processor",
+        "render_chat_template",
         "attach_rslora",
         "is_vision_param",
         "build_differential_optimizer",
@@ -224,7 +245,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.3155
+      "centrality": 0.33
     },
     {
       "id": "SCR:posttrain/sl_posttrain/prompts.py",
@@ -251,7 +272,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.4783
+      "centrality": 0.5083
     },
     {
       "id": "SCR:posttrain/sl_posttrain/rewards.py",
@@ -276,7 +297,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.3083
+      "centrality": 0.3377
     },
     {
       "id": "SCR:posttrain/sl_posttrain/tools_p3m.py",
@@ -299,7 +320,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.5701
+      "centrality": 0.5957
     },
     {
       "id": "SCR:posttrain/sl_posttrain/train_grpo.py",
@@ -308,8 +329,8 @@
       "directory": "posttrain/sl_posttrain",
       "language": "python",
       "role": "module",
-      "status": "clean",
-      "loc": 345,
+      "status": "modified",
+      "loc": 402,
       "summary": "Stage 2: Online Verifiable-Reward Dr.GRPO + DAPO Trainer (Dual-Adapter Zero-Overhead KL).",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -322,7 +343,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.2065
+      "centrality": 0.2261
     },
     {
       "id": "SCR:posttrain/sl_posttrain/train_sft.py",
@@ -331,8 +352,8 @@
       "directory": "posttrain/sl_posttrain",
       "language": "python",
       "role": "module",
-      "status": "clean",
-      "loc": 277,
+      "status": "modified",
+      "loc": 278,
       "summary": "Stage 1: Grounded Multimodal SFT Trainer (bf16 + Differential-LR rsLoRA).",
       "inferred_note": null,
       "inferred_evidence": null,
@@ -345,7 +366,7 @@
       "governed_by_plans": [],
       "governed_by_specs": [],
       "verifies_specs": [],
-      "centrality": 0.2065
+      "centrality": 0.2261
     },
     {
       "id": "SCR:scripts/benchmark_4class_graders.py",
@@ -1687,7 +1708,7 @@
       "directory": "tests",
       "language": "python",
       "role": "test",
-      "status": "untracked",
+      "status": "clean",
       "loc": 162,
       "summary": "Deterministic unit tests for the SOTA Qwen3.5-4B post-training suite.",
       "inferred_note": null,
@@ -2532,6 +2553,17 @@
       ]
     },
     {
+      "from": "SCR:posttrain/run_a100_suite.sh",
+      "to": "SCR:posttrain/run_pipeline.py",
+      "from_path": "posttrain/run_a100_suite.sh",
+      "to_path": "posttrain/run_pipeline.py",
+      "relationship": "invokes",
+      "provenance": "observed",
+      "details": [
+        "posttrain/run_pipeline.py"
+      ]
+    },
+    {
       "from": "SCR:posttrain/run_pipeline.py",
       "to": "SCR:posttrain/sl_posttrain/config.py",
       "from_path": "posttrain/run_pipeline.py",
@@ -2649,7 +2681,8 @@
       "relationship": "invokes",
       "provenance": "observed",
       "details": [
-        "load_model_with_adapter()"
+        "load_model_with_adapter()",
+        "render_chat_template()"
       ]
     },
     {
@@ -2706,7 +2739,8 @@
       "provenance": "observed",
       "details": [
         "load_base_vlm_and_processor()",
-        "build_differential_optimizer()"
+        "build_differential_optimizer()",
+        "render_chat_template()"
       ]
     },
     {
@@ -2752,7 +2786,8 @@
       "details": [
         "load_base_vlm_and_processor()",
         "build_differential_optimizer()",
-        "attach_rslora()"
+        "attach_rslora()",
+        "render_chat_template()"
       ]
     },
     {
